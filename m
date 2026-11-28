@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795874422;
-	b=r7vcUBXzdARpAR7O//w9wWTvWRZreqrd8G81xXkVVkS0z3QII3QFppoxb5N4bFfd3RDr
-	 I8wiRRQfb/XwZ88wMm3kRt92xkArGTGvAl/QfdngGMWpYAcoCDXcxGyYb6NWjMjamcfN+
-	 dLci7Uh/4cfIKQ2JtUh6X+evBnZpXrl/pBWzB+b1125q3QBwlKwTZyuyeSdASJloMqylZ
-	 pU5wyeTt9ZI72iF6Fm1Z2evLi0icwJ49YMqjZBCviAYqTs6qaiQIVoJi+ZADIz9ChXa8n
-	 rnpY4aJkwqcWu8p51t4MooJNz0aib5SCQ+AwvQYf2ldtMxKNePy7kb1oFBxJTwIfiGg==
+	t=1795874425;
+	b=ZXDvmdbm77cwX1UJqls2zVMqIN2r2KorwQomehlc9dK7/JjLr4f1qhnf5YwSNES9c3W6
+	 f2NEwzfG2szAbq7bLguHbeoK0zD/50sCHwvU4DDjIl8lxQf3gW/+i3ZpZ7Q4OoS9VoXrS
+	 jmcPCoTW+bX6NBvEbPKh4XCwXgW+qUnr7BronICcQvysFtO9OKUdECrPWcp7hIK3m6yDR
+	 VeGu0yqxYUKVvzZ8MddRdGAB/t2r50p218wjTgHUk0pSzfCiai8eSRsaDU9qONiimhMoY
+	 JQ+nJExOB8DAusVDRgYuiheg0D0m/1CmH2UyNUfe6S9+tOhrMQ0/E4mAwFlsgbuVYsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795874422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795874425;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
 	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=NAMrV92QAa0htwOQTUl0DW2cKPTE7G4L9fdKc8MfP1w=;
-	b=4uxxyZDPEhzUsp2eKnvjzLBEZcdW5p0aMnP87KeDiPlrc5Yiz49Vn10I5dxllG3qkN8u
-	 ugHyVsXYxysivoEPswoVKhOKG6IF1SdFoRWWb3xV9btop5gznKM2yO80iamPUf95izIb3
-	 7eQHpQyZfa8qGwjsTRUR7y1NR7Q9yw2aGanHVLh8KxI3kw5GPuW1EwlV6kF2F7ktyG3zz
-	 dSn2vLubtsBusOpGXZyhqT6KV8IKRSjGqj/VuXY402N+MpTGJlFkJBtUH59SxPOPgrGDZ
-	 Dq1YmaTfg72LacMR+R5jCO/Nw2xwlX81Y7Qf7z/xtGgjzBre/10shcbFT2G/19napCg==
+	bh=N0jbrFHUp5gflqIFygPq0+v4PrInYVOfPjI7RbtxTPQ=;
+	b=Z9KteYCnaw+pyTgWq6rVN8rcQzAYI9BtXyhcznWHUvoOATX1TXUQvUvQ18sFTYBawgyE
+	 ajrbzidEhOxFODxh3Xt3jSnUsTw9VLgGaye0uy2RZ2554sLfro6sQIPnFbf3OXuXmSm1C
+	 0xETviio8ScryzPYJt4LRrOzLUdRxxXHG91fVDo0SG+hq7J4L5XMBGIcs9D3ilFT2FNpp
+	 UuPW+JdBMlwvYiAmU9hT/08rymP6RXM0M6QzvTJ3OfxDzUlSTB5HsEnj8xVeJPjGLVD2L
+	 nFScp1S/h3mdn4hjm2le1kZ/jvP5t+PN7No1fwDDSWqXSjAc8/Do51F2FRro/4xL9eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=LlY+o2v4;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=oDkVmMJU;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534A4606A337
-	for <linux-leds@vger.kernel.org>; Sat, 28 Nov 2026 14:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534A4606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0248606A685
+	for <linux-leds@vger.kernel.org>; Sat, 28 Nov 2026 14:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0248606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=LlY+o2v4
-DKIM2-Signature:  i=1; m=1; t=1795874419;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=oDkVmMJU
+DKIM2-Signature:  i=1; m=1; t=1795874421;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PGxpbnV4LWxlZHNAdmdlci5rZXJuZWwub3JnPg==;
  d=gmx.de;
- s=s31663417:rsa-sha256:fwcEPitWMI+uNke94QojLljP7mLk
-   zaUtyXk4O9KnUVzrh4+J1EY0QTgWwJuf4UgMFaxYVA9fpb4RbOJD1i5JEy7JMMeEKMDCsoozaEO
-   gyTvNGmRBkcrlMSfYCpsA5m2OVn62PK2x8To0NQANY1sdRdKDNEGFvLUlJbuOgl3QXCqPicTmox
-   URPNoXYd6PZKTi0OGsz2y3nVanWPzoRYrYTC3jNk1STP+ow8q34oMOmYJLE6AmK7hAAUcYkAfwb
-   B4hGvMuMvWHpbM4tjhnkgDPnARPs0nKa9JMVSMGoFp46wjwAiUoMYd/27k9JNC6boZs2kMKNcGo
-   5p6TdoSxGTss0g==;
+ s=s31663417:rsa-sha256:MXWz55x2zeMhv5wAurXJks4Y5GFR
+   +Pak0eCMhiaKE1KTignKau3x6ty5UcT9i5aIyqEQeHIbtRNQRZKh2JDHtjU/WsD/wiAvS7/fQo9
+   nx7jlbQc31l0n6iDARLYqYQHQk+joRZbr+NpP6EgdwqPtfDCcEiaDPWIOGZJg2o6tfuVb1ghDr1
+   8XaKa9tLIaJJm5SHts6YtabAY9JGIdKngNKYsCGe73sqfEbEHpI1Zm/UFvt+8/wA0FoeAmSg3/g
+   OUQolwqT7WXhR7S8vffPhEmXttH8mwaclJxgKISBEGVTT3cHgiI7fli/6urbIoC1Q6olOXW+4WA
+   BgWyVmsVF9sRrA==;
 Message-Instance:  m=1;
  h=sha256:
-   1YBofnwG8YK7y5JH/eGHPi3VnZPyKww97dcYXdsSTBI=:
-   AJjrcuLeAjNbG1qC4pE54+CYHPMnFdksxvTxBMxPf1E=,
+   bFmlJXdMnSOPj6vLHpNtq4vpDOgMkk9I8biNYPDvqjg=:
+   YOVte6OTqVgkn+Qq+UBPDTLP3U5PahCtuT9lW0Hu9yE=,
   sha512:
-   Vu5qNSmf1bVV+LCEjKkvvkmpXhoQbOrSueauwcuJxBjSN+5ZEzh+c41UBS6mgxy/6leEuVu+3/G4T1+p51bXLQ==:
-   N+2hWfDU8HHzJyV0jAQEkPOjROSfIVwd6uvBa/OTKMLrz3+VpGCt+xl7UlKa9BqOrrd3zvbpYxef7j7iXCd+zA==;
+   peY9lENY15kLrB66sX1+bwiKil8IpX81YbyXWwRoexeeFGMPYtXMEsPbdc1cWm6GFFwxUr/o52+ytfbVjEemwA==:
+   g7g9aadNumuHlTIJN8RwsMk91XIGonqCiqq/5Np8eMPyTZjgI93MZNQtmt8OYU5Avd76E4OVsre+SU8PRwANcw==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1795874416; x=1796479216; i=w_armin@gmx.de;
-	bh=NAMrV92QAa0htwOQTUl0DW2cKPTE7G4L9fdKc8MfP1w=;
+	s=s31663417; t=1795874411; x=1796479211; i=w_armin@gmx.de;
+	bh=N0jbrFHUp5gflqIFygPq0+v4PrInYVOfPjI7RbtxTPQ=;
 	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding:cc:
 	 content-transfer-encoding:content-type:date:from:message-id:
 	 mime-version:reply-to:subject:to;
-	b=LlY+o2v4Fj4l1iXhtFxuLQwlqwPx+ZQByYdnIwBw7uuYWaGUfv/IdtC+MwoIhgfC
-	 63FQ8GuIzIxjTCD3OyqGuw0DK3Mgn7XXWjJwyHREQ8TKXhgUWY9+EfjiKP6EQb1IQ
-	 ZqG4QbAu+XrajNOmIJwh9wy4bpZ2Zba1aAwlz/B5YX17y2yLo6mZ9NYCf1LPFTeiz
-	 fOgwVy9+wOaMRZthvfbD7XTATP1Msbi36lFf0XZomye7f1PEYFQUs+2ViCMuq9161
-	 zyyuI8e3xsdvimYLHyE2wgTM0Wgvt6+nlGG/p8VBqzclsWMfh4uc27031aGNKDieo
-	 jv9oObleSEgqEvXwaQ==
+	b=oDkVmMJU5GYBJX4ugnpvgXMlNY08N/QJ2b4sMeYsY/4aVKcfLRFb6KCeZkrFveYV
+	 U5pIHDCY5hF5Drs5KNhT5Zn402MsDykJ4hVHgnXqXvFI3Y3UDCbjCS/CC3S2T4OKW
+	 6hkVTklnLtx+n+OzRm2z0LPVJTX9tFzWRjKTJHTQFGCp0JJN0bZdT+5y63o48Wt7l
+	 s4kA3Dmek5YitBXHwjVBL2v7Ati0DL50AIWJnNAyksAdVtX42LcagIxJYIpiKiBLn
+	 ulen/VeI36suXFOa0Vo8A2Wwexj47dEfAtjDpQZ2SUOSPxdD54GWfdHK0b1lNt93J
+	 h3FYfYEvDm7+Nh/Mig==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
 Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MZTqg-1y2avO0sVS-00NZ2e; Sat, 28
- Nov 2026 15:00:16 +0100
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MKsj7-1xnzwU0ohR-00UOps; Sat, 28
+ Nov 2026 15:00:11 +0100
 From: Armin Wolf <W_Armin@gmx.de>
 To: lee@kernel.org,
 	pavel@kernel.org
 Cc: linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	i@rong.moe
-Subject: [PATCH v4 07/10] leds: class: Use correct type for brightness_hw_changed field
-Date: Sat, 28 Nov 2026 14:58:44 +0100
-Message-ID: <20261128135954.186682-8-W_Armin@gmx.de>
+Subject: [PATCH v4 03/10] leds: flash: Constify sysfs attributes
+Date: Sat, 28 Nov 2026 14:58:40 +0100
+Message-ID: <20261128135954.186682-4-W_Armin@gmx.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261128135954.186682-1-W_Armin@gmx.de>
 References: <20261128135954.186682-1-W_Armin@gmx.de>
@@ -90,140 +90,319 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:TfC6HbzyysDunNz7y92JFS/nYPgALjZm8d/6uGmaWM3j8QL/eLv
- 3TxPxwBDs+jfmSuSw9LQG6EMmKcKhi0Px/FhRwf11O79j97v1z37adETvqKzkWiQfhzJ45I
- ik5hefb4GBk6oe+mYcV09ESzsuYZ+AaNZRErY9FqR7z0paBa0MWJhAhMYlinqyK6Y+z6+75
- Cf3hEo36EOl3I/gGin0EQ==
+X-Provags-ID: V03:K1:PAkCGOgMyi7UIjAyvEPORq9CCZDUByL5+4ouqDbOokuFFIAytNU
+ lltWxAbD/pqHeuRohK8+FvMJ4Vet3+Z2mQT4CcPIPEWKMUl6TBzeyeBkUs7sHY9vMIZxtFz
+ /oDP8Ud3OEitDYKYHjGdCy3ltNzqDEWBwIpTBgBk8oK3GIS9VRmLVZTMDBljIvVe3lhfHRJ
+ dXhocV2MpcPnXLmkzXs9A==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Z/vzytsBf0Y=;s4NW3crV5PSwEzEtWeeOSpB1Bh5
- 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
+UI-OutboundReport: notjunk:1;M01:P0:TT0sKZJYJIk=;YjPRt7rANHqKhKHpgf7ja1vLWl1
+ 48zE07GKGdzBLlle5NiSbzl7Io3KWUhFeQakiuVp6CVk7gMLZ/aE61BGqwNIJA9Wg/ikefa8w
+ dF9JCPZtq5RnJYTwyp2Pr6E0hWWm2ibYXe/TxdvP/jISHdiEGatC5sodgm7YI0z019QwsJPjG
+ OtzkonI61xCmebtbyMArN/PLrbyVuAzEnj/Zs1JuQd9b+V9WSSRiS6luOKvUBz+SRN/VEnxn6
+ dOxi4nhEeGSGGHIYOa4w49C8rdgXSh+eg8EGcxQ1a+OYiCz7h5y0/C/iQTB5AK4pnoyKhof/2
+ EaIH+4vSWgODnHiqGDZlSdJXrI05So70bTNarL2Te1tLYCVrwEupo0Frg5JokP7anWLTa7x5W
+ pPc15x0NUxKdBGSYFRjzDFYErGign1BunpcYMJ74s6LKWQ0I0qo1+RU+ndGTJ7UcROuS+m0vA
+ TnWn2yVVpZ0sGYIw0Qkk2fJEajc3TlbkbN4pwh1vbGDBD3RTv4pUZJGJ3c5naqlXtGgb6kd8r
+ QgYX5RNyHQzay8c/CzaXBc0TZ9TX4tOTEnhd7RitZmBVFV0GJcHJeokZIt6ayoK4G68isF4M7
+ r4lpEroNdzbGGIk/KM2+3QR96tmnG/x4AO4Itu4AismVecnDwXVRc+jc3lWeEAHLXbHjnUpqr
+ kAhMAZuwf3qeg67gOWF0+QBwTWcw5829wb/FDgyECxGkRDbMC8A9rafTn4rug1yTYLAIudy61
+ AFPIgjzW+jmSs42QtLntIYrsY9nELK8YZW8Mn/+6uComIhSP26aJ4fkmQkaAH8Uhs1/5kncEa
+ 5oZ5hJwrOhxNzirGYVgyx2dMJh/+sXSMzrWg70nDuZs/fDXGj2IDj1HIO3WhguAoOUUdyyKNo
+ b5hlHQ+4tz7+9ed4ND19ttlkynt4yXFOf+5++kfNdS5IEw0tYq0Qg9sKgSmCozg1/bqDcTzde
+ IIrizlwdAuvbElH76lSKFeZad5VjQYLDNUejzBSln6YKDwLcbxWVwNSasChFvdigkpu2LYK4G
+ sLe+bh6APN54vsBNlm1jBbe0eTZl79iXy3vwPwhIYemekivLGepAsxQVXCq6aSts+ZE5szxVg
+ zotiCgHUFQZmYk9N7Pb5vJ5b/AVCr4aapn5OptDptu/78qxcd7Pir9o7ZLzitoK0GlMVpjFo/
+ lXYg8uTYQi2lurGbbd0IU3hXqWyflJ61x7CgTWR+aNqM8unzxHqm5hCMR+7U+wY9kJQtljWUw
+ nFMxAiUbk7/+jBq/0DYNNbdWhclfwjBdPcAiuQb3FxVgy8hWY2egHwkAW2scOuWCtrcTJcJx0
+ zrEFvzABlFBklP4y5Z2rBOebJ1/McJ06KVI2xIBBkm+xYknkA7JQ09TvdJQ9Rn9GbRzV4KdQl
+ 8sDm7mV/1Y2zTDEwcsf67cNTBmxfmDp9La14ip4YMGmzTuUcSJDO8cblzOo7f565z8+4XUsBr
+ tO8dYnWZYjcRUkVIvMNSs8E2oao6zDJ/s6w0APw+r7HyuMm28MBffV41x9J7hOj5W45w6YOjQ
+ A7ZfvWqGf5eZwWgebc7tpzM5LMNHc5virdWCeZ23jrrUE0y1ONxUbunTHZTtg9l4Jx13dIApg
+ 2+KrBm9Wx0MjwfxtxUXP8MvYptMQ1Gz0eqb1GHl/KtAKTKGWUIIh6OBXgz8+jOCMlwCCk4U7w
+ U32+6O6uNTOGz8vgto1UvpptMuPH/TS9epHa7j32l5KqJ9JvR2NpSR9mkfG0/QifYBuqU35ii
+ NK2BZgoB6p3od1znjRPrU9KTEmwPEAxvEyBtvI2wFE6XkWqYuJOHPLv1a+h/Hyb52IHjf2GhX
+ JUtUPFwBxYTrbJ7RS1Ps6w1/Qfn5YQZoBBpnWQgjH1IGxLVaYB68+k+jNuwHBqIkiqE9l3T0l
+ NXvUxNoi1iGU+xyZ+HkT3esHf6LtzYmSKYOT/S9eHgvRktJIHFPH41ogb/thq5ZCcJK9OgpCE
+ hLRvw+d8ynSSaFfNo36tPbDm25/KbC+zwJumbvHiVnOKercieOwrS7k9aGnz0yQnjOTh2sGMB
+ 0Y3mkwUhVxrbiiaMOV9CY3IJwr/LPsPAPO0Dkwp7N6kk4P0sScQ72vufAR14RP4e8rZxeTgxl
+ M061gIP47FjHCZuysSYsWpR6YIXBIUJCZfadEzSccNZ+6o2wnTuCjlHSSF26dRZz2hUtbtptU
+ J3lmd2a/IAY0SzDn7S84ma+E0cPBVHSE78P52Dddy80fypJoYk/Yb7KikMxYREPVNMk0ofNsp
+ tBKH/oAv44Fx6XxM66WPkdI2LjcVhUXo6z1NaQC2eXZu17d/taWtdQvRCNoZAcMNfIEMflnWk
+ /zjh+G5a64rk75colEePRNivokg2hpBrVeSUacScy63oSjqXcno5PxapL5zCeAuqy+qxYUc2T
+ WWGkQl155AredK0ukHrfRUahfKI7CftbaTFq1QVauLG1UYZU7rivgH6ITopuSfIXVV5XbLMmj
+ yJO4mqZH4Z/bia23iuQtAcpPwXFVh+6zSayng33gwmJqmp56ks3jgiqxb9bAtSSNNlX+q4tDy
+ HNW3eWuIXurW5c4HcypuFdBXz47c2ylvxdZ5IoyFsWAWwHSxHjnOWNj5ZyHLY/qy15T8+GYwf
+ +zrM4dkpypx3v1MMX0FzHaYPxLVAOgxu+GbiX0ruy63AxBPa08qzYWPK1k9z/nTORiZXy/k/+
+ wWr3o5208H8vhbM35bOyhu+IOJhyh1h1SkEvgQthv2UxtvR3i0jAEnuaN3Y37fWNEJh8IN2LI
+ 2hYdK1a6jVJttGotl8emMlo3t7B/fEFqJNhLV1AqkyjOxNU9gyRU32NqRmW7QsigBLeF+i3VD
+ sTz3BFfo4Vp4/yiYCXVpOBYa66u2OaIX6KEJY1klhh7NQTPbwrBjoFZc3//Xvdi7BTpsJRBPX
+ GwsfMW/4HuDvmKFNsPWn+RUFOkHkLiCzCIEWewWbF/0dfhhnvtIGlvWvR381AMhxUrEt4AWSt
+ cFeylKhJ6w5SvVOAYizc/YoeP4DC6CkoeaI9Sh3oUj4G6WINFVG7nKkmEqX10WPyMaitxPjSI
+ HI5/knbcCr4k7MPWOF5hDB/oI/yZPj75I4A52PPTgTdVJP6nX3dtWWokzeBIZf2zCNJMyttIA
+ WmXN2oaSZs188KVG7kFsqFbvFQVFtPW9XxML28YhvVdcW32CbjjNXYrFx39La/tro3MoX6NbX
+ xrGGdlfNoE1NdHtF92opd0xmfLMwa8+nvF6bEiraS7sC38vs0MhHnKEwIiZKy31MTkPJb3Jqh
+ RE4vczD0Qs8mhF58jlns5QOlEek4eloFLJv5RLlS9FhqlKhQoRzvSKSeOjjwkqDn5PhseBumw
+ izizJ42KNM/CIentnwbIQAyRwatGt1pv+1KlM2aVr1DQEkPsfPNfIkDXAlJOaAvrf6HAeyYbS
+ m08yqymumMAwPuOZLv0x8Q5iSeKfYdE+vHXhCTx6HapCeRcp3U4MYMXxrpsYa0kZ+6aLonYuo
+ rW6hziP3slSv6LQ3fmjqiu5eZh/UVj3SIPK3MerYxHrbz3+Qw+lFjw3Vcd5C4sFzTK+6pSlK8
+ 9dZFtDtZwvfAv6jTFee6NKoQCG7ZetSZhWKzBT+ijRU+EFI3Sl4362gv7deymVyn73jRc4tN6
+ LnzEomfTVaB6ZTn/dQcV52OF6QZFZp/HzrTNnTAlCksXwWTymgz5F7dCAjYJgnBzMThQHEots
+ owLlUQ+lt4FH7Hl9Do1ZzAbC1GXqstOuRPiUa7KkceqkFtlRGaFrgP+IvpNi1uKt6WDP9tmWe
+ q8WtOd5jU4VvOzha1kPbjizv/jZdoE7zKOPojNVrOQF5Do0fQr/EB5a+DQ8Ij8w+IeV7nrrvS
+ JVQpn3SjC4UbMLKJYwX5GBOArVGijSriKJWOjgqcwwrBJO/yCsEiB9FlsnBSKzbtvdv2aI5Y1
+ szRoECDjWMMJrS9yoO17ZReYU5bzHCUz2C4gVHiha+o3bxc/RIlEiJgbe+xqstoxfpwnt2kdE
+ zAjeduHWHyxiYvCqo8nNd+CUQKOyxJ2Mdue5IsOlcEWrZk8AMQH9ucp8MMho78nUhgX+DyXbx
+ NgM0/lqJhUYkdvFLzQ747EQ5PQu/u5B865xD6d1sgwbzboPYQtzCPXLRMoGDwSSqQIJraeBaZ
+ iZrFY8sfot5RpuU8jPS/zz+1ha56HtMNegAnq7vs7wjzD8NVSyLhCJQO5FYrpothpMKCm7KeC
+ 3i/8zxusVQOvSLzXS4jhkqGGUht+vg5uGw+k8NwGJB4cJSm5d3LwOYFaKoOJO4hw64A3H7+nB
+ P7Qingzs8b7T4JP6TbusADnt5sJ8fo2YW8VukkBXVrNbfaWFiIBiF0xWDNy9oQxmGm+7DycL/
+ X4je2mDbfeTef/rpD9tWBPre8+jlJqZRsWOcnlmEmA7LP3LgBM945ree7XNOylPNKTv/VtVCO
+ KwwBcW8uNwxOS2kyOgHneErdKVidemzByy7RK2u5efVbPTfRROSFq6Tp3OO0MuvwgBkbT3kAz
+ TP56S5myblhOytLDNBePtDaeva8hGaTNhrgkqXzYsLMK4kfsJ91uJualvW8BJOkh7HfddpdDk
+ U4I71lRD4cU4Pwyl+xFSG1v1abzbJmoLyAhOkrKp339aNZjCw+JHXRSNFjzJmC6HTmAjzOa+l
+ dHiqBuSrIcwQCR9FTNLXB/IkNgbDAWVNrQDlOP73p0tCbxHhzt512vVBDgs4RIMvvggezdGiq
+ PEQL0dOnaZHB+9ysHzYJ/kML5eF7xRIv/D9eY8/q+78nfxrqdMGW5Dfe7iZEWDxWA4pu00Yj9
+ i/tzxTdn+AhooLkPCcMutXkTD3dUEV6YtSdZb49wm4qULqptFXYWGRC1TFrtbNdKuMsjlZTgL
+ 7DghuNW7cTuQLf2Sr5E4ADaVQBjoQlmAC9D0laFssY18ft9F2fkYClmv5QojkaB43SgtWO83w
+ Qpw8ZYlyMT2AD0D9QXX44p0WOq76Em59XCpgfO+KMA4kstESKNJtLnMxV09htAzfs0Pl3oIZA
+ 36Npr2G0Xv3N0vLN2+F8oUZj52BG7EM+rudOFkkjL2P5PH03NblpZFx1aPLM6936eVWRYc8fn
+ GNHYxMjcS01od2xgmj6SZVktt/MRe88z3bSDJUGCi6qc7gHT0mnFo0iOr4+7XQ10sDDnqjtJJ
+ jET72yJhavNykYd11+xOK/6ngFtvkOirbIwSbePfUA8+NjKWxac2xmWcInlqLlFE6S0TXT2Ti
+ WOYuN4e3JBkFPbakhjzgYOFVUq6gCFpSoaZ4Cnf75cC7O9TLbGMvkY1AaAgA8WNHW215lLLTN
+ hSt/nVjrl5FRh6TS2mwuIft7bPjNXkvGU+p3xg8ZBJPCssCYZDe8vj6GOACdLjip9ecwkx1X/
+ J3QDsH3i3MiRpQnXqMWfTyOFxyvpl2MUjRxsSyfGIFcewEnzozxHpxTXntzyxT1PaoEP5D5Hm
+ ZvG9qSv6wusRdS2S2c1p9+kkn2QQ0bFIpbCPEd025MJKSDrjKmkbIGl8Gi3oSKI5ENjdTGErt
+ l78xLBWxs8jOwAryaMskJXoVF9/YvzFAKj1ySUrieh0+vnGYMQfZNYPKs9hFuvgmyWhYh0ZVL
+ ppfTzYQ3873cYWQa/G2U3YYOAs7KxovNth+E+vDTTeo93//6uAZNV0wKXHpUvWIieYO/yfBXL
+ it5ibyGzEv/bC16NVnMZWugXNDU0dQ2Mjcrn0E+W7OvWBaqVEhAqvpk39bZ1lCQaQnJBht2zZ
+ matpTUBnVPjITLJmH+er3x7h40BZIgwmA4eiVx+AE3UxcqMhNF4EIA52/zzUmE6/AKk88A90b
+ k8tCNXkNiLtKqZ426j4Du6gIl7WuAf3Nd7JFLU2AV9O2u/tz0w2qcK6/dIK9DEEfL3WssisC2
+ G6bGjpAXNdgqvu2KuOxdOwIBZgkvBpj5gc7xxtiD+WkVkEjYhQ1w1+2hLMb9NMU8T9JY7bHjx
+ QPUdxf2ziwe5nXGgQ8ClTAbZm8+pu9A4ZCrdty3GEF4E92cRsXD/v9FpykyAZoBkEz5Zg+zQg
+ NmsAmi97IY5CR0QMujy/qeL+lvwcyOWmjGD+0iottVjK9UNrx5jg4ldf9otdCwoZKnD0sznlN
+ CJ+MfU0YLstSlnhtNop8lWJrNB+8+y8tTWjQzmPZ0yxxsMfTEw+DaiFGLCR9Mp48wmLdUp6Ic
+ lLopvFg35/goiusUr9Cpo1f45uQ0NJaz/YlKlWpK1qa7siM7uQ7Oobfl0S1T0UEkc67dcudSK
+ PEaE+5aBW4WuP0wXubLDaOr/qOdFe+c0QJ20wO9HNEnN3Z/e7nXCUMOPBjQ2oEOKMcY3mJDhV
+ LYldg4Ee4o5XQP6UH0TZ66cr+F3e0S18Dip8E5leatKhYv8CkBaF9OXg+GYFkAbmpNGNTrhc4
+ BLNTCJUwbZkAylt2b3QU6QAhtCLqBTjOvkYM4aJvsUJTkbADCxS5yTvMunbW9Oru6k+KmNg6C
+ ZSHLBiA0JOWIufUQkvaA+qgUcfFLH1oltXTCLKRJfmGNeDIK+sWVcksaA/dQcncqDmcuOelXa
+ zMiiUPwm8eFzabxsG0W2OlIRy/Z+E5ybiMQqeM9AygJK+JWSf5/wIWqomwxBJIVu5GjBWqlwz
+ Od2p0sHYjMs4r8BEtK7GFA8msAQzIUg6rGOguFOTHmuxOtuzVB6Sfs/QyYBt4ZBGJVe+20VQz
+ W4SELfHEUz3QbkIdC/51ccdlgo54j6W3856e7Wkp2r88PbnxleCEmVH0FgtvmlD+qVa+/TIMh
+ rxevNGLpqzlqG8n6glDm9RqQZokqgT5VfLyrNtTShzFc4UUq6trdezSIdYeyoT44YlVqggRtN
+ epCUUBfnkThn+/nWzPwoWu89iX11sFAj99e/sLEob1UYACsjwmRguVRYTYyoYz9XSxGWUNE9v
+ z4VBUZEk3Nj6C8gZBPIf14/kQVZXrYscJxO9XfMZv0qMWSjn/SB40XE9ESD+fQaESXb0ZDeur
+ bB9wqLBNr/Jytcv6GpmT+JpmOOuWwmy2vtgDDHMFnv1gN8Qf9Kx1o4IZe5MJE/yYH08SsMSYE
+ AmYvcIWkw83bWdTw/8B8gHSFsvLjd2z/gI0bshAuMboPnIjicylkaKJNx5GIxMAUSeO3aumLm
+ UQVJiyRuvLpNxiOmQG0ooxasqPzKFP6GsmBPoztYEjUttICwIryfNWI2PTmksg6bPs9jaWxLs
+ 1M9Rkckm0glVtGjSwKWu22FO37kC6hwuQq6nnnCRkdw0Uyn06MtWuGCiSgkcuWGOA4ZwUJChw
+ X9iIRYb8dlik81W2iPfhVDIJmtLw76jIa6LEfYYGRYtL5a26g2symLsii/suF6N3oo5g0vPNb
+ PeCiffAgWyAmDkQWSDSDQUyC75EU0HKES8RyzIAHH1T5cKXETehUKaTULhAlh142qmHDR9PLX
+ 4MKZyjpFfIyHys0wAEqQlRvGRVWJ9YQ3hj62xnKEz6l0utqcuXLJ1ltYZVT/QpSF00gBasHTv
+ xy7rnBsjvvY46G2N6Oh/vJ2lGbH7yVTVmp6Se+omaJfczo3fxtdJMnYr6VxWh1eeRcsc7u0jY
+ CicX+N9GT8XOb+4luW4PjtojIUQJiGODfhJwejhg=
 
-Device drivers can supply a unsigned integer using
-led_classdev_notify_brightness_hw_changed(), but the associated
-field can only store signed integers, leading to issues for very
-large brightness values.
-
-Fix this by using the correct type for the brightness_hw_changed
-field.
+Mark all sysfs attributes as const to ensure that they are placed
+in readonly memory to prevent accidental/malicious modification.
 
 Reviewed-by: Rong Zhang <i@rong.moe>
 Signed-off-by: Armin Wolf <W_Armin@gmx.de>
 =2D--
- include/linux/leds.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/leds/led-class-flash.c | 68 ++++++++++++++++++----------------
+ 1 file changed, 37 insertions(+), 31 deletions(-)
 
-diff --git a/include/linux/leds.h b/include/linux/leds.h
-index beaf23993063..a2b5373460e2 100644
-=2D-- a/include/linux/leds.h
-+++ b/include/linux/leds.h
-@@ -236,7 +236,7 @@ struct led_classdev {
- #endif
+diff --git a/drivers/leds/led-class-flash.c b/drivers/leds/led-class-flash=
+.c
+index b641788c5a28..b96d4906b66b 100644
+=2D-- a/drivers/leds/led-class-flash.c
++++ b/drivers/leds/led-class-flash.c
+@@ -12,6 +12,7 @@
+ #include <linux/leds.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
++#include <linux/sysfs.h>
 =20
- #ifdef CONFIG_LEDS_BRIGHTNESS_HW_CHANGED
--	int			 brightness_hw_changed;
-+	unsigned int		brightness_hw_changed;
- 	struct kernfs_node	*brightness_hw_changed_kn;
- #endif
+ #define has_flash_op(fled_cdev, op)				\
+ 	(fled_cdev && fled_cdev->ops->op)
+@@ -34,7 +35,8 @@ static const char * const led_flash_fault_names[] =3D {
+ };
 =20
+ static ssize_t flash_brightness_store(struct device *dev,
+-		struct device_attribute *attr, const char *buf, size_t size)
++				      const struct device_attribute *attr, const char *buf,
++				      size_t size)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -62,8 +64,8 @@ static ssize_t flash_brightness_store(struct device *dev=
+,
+ 	return ret;
+ }
+=20
+-static ssize_t flash_brightness_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static ssize_t flash_brightness_show(struct device *dev, const struct dev=
+ice_attribute *attr,
++				     char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -73,20 +75,22 @@ static ssize_t flash_brightness_show(struct device *de=
+v,
+=20
+ 	return sysfs_emit(buf, "%u\n", fled_cdev->brightness.val);
+ }
+-static DEVICE_ATTR_RW(flash_brightness);
+=20
+-static ssize_t max_flash_brightness_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static const DEVICE_ATTR_RW(flash_brightness);
++
++static ssize_t max_flash_brightness_show(struct device *dev, const struct=
+ device_attribute *attr,
++					 char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+=20
+ 	return sysfs_emit(buf, "%u\n", fled_cdev->brightness.max);
+ }
+-static DEVICE_ATTR_RO(max_flash_brightness);
+=20
+-static ssize_t flash_strobe_store(struct device *dev,
+-		struct device_attribute *attr, const char *buf, size_t size)
++static const DEVICE_ATTR_RO(max_flash_brightness);
++
++static ssize_t flash_strobe_store(struct device *dev, const struct device=
+_attribute *attr,
++				  const char *buf, size_t size)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -116,8 +120,7 @@ static ssize_t flash_strobe_store(struct device *dev,
+ 	return ret;
+ }
+=20
+-static ssize_t flash_strobe_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static ssize_t flash_strobe_show(struct device *dev, const struct device_=
+attribute *attr, char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -131,10 +134,11 @@ static ssize_t flash_strobe_show(struct device *dev,
+=20
+ 	return sysfs_emit(buf, "%u\n", state);
+ }
+-static DEVICE_ATTR_RW(flash_strobe);
+=20
+-static ssize_t flash_timeout_store(struct device *dev,
+-		struct device_attribute *attr, const char *buf, size_t size)
++static const DEVICE_ATTR_RW(flash_strobe);
++
++static ssize_t flash_timeout_store(struct device *dev, const struct devic=
+e_attribute *attr,
++				   const char *buf, size_t size)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -162,28 +166,29 @@ static ssize_t flash_timeout_store(struct device *de=
+v,
+ 	return ret;
+ }
+=20
+-static ssize_t flash_timeout_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static ssize_t flash_timeout_show(struct device *dev, const struct device=
+_attribute *attr,
++				  char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+=20
+ 	return sysfs_emit(buf, "%u\n", fled_cdev->timeout.val);
+ }
+-static DEVICE_ATTR_RW(flash_timeout);
+=20
+-static ssize_t max_flash_timeout_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static const DEVICE_ATTR_RW(flash_timeout);
++
++static ssize_t max_flash_timeout_show(struct device *dev, const struct de=
+vice_attribute *attr,
++				      char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+=20
+ 	return sysfs_emit(buf, "%u\n", fled_cdev->timeout.max);
+ }
+-static DEVICE_ATTR_RO(max_flash_timeout);
+=20
+-static ssize_t flash_fault_show(struct device *dev,
+-		struct device_attribute *attr, char *buf)
++static const DEVICE_ATTR_RO(max_flash_timeout);
++
++static ssize_t flash_fault_show(struct device *dev, const struct device_a=
+ttribute *attr, char *buf)
+ {
+ 	struct led_classdev *led_cdev =3D dev_get_drvdata(dev);
+ 	struct led_classdev_flash *fled_cdev =3D lcdev_to_flcdev(led_cdev);
+@@ -205,44 +210,45 @@ static ssize_t flash_fault_show(struct device *dev,
+ 	ret +=3D sysfs_emit_at(buf, ret, "\n");
+ 	return ret;
+ }
+-static DEVICE_ATTR_RO(flash_fault);
+=20
+-static struct attribute *led_flash_strobe_attrs[] =3D {
++static const DEVICE_ATTR_RO(flash_fault);
++
++static const struct attribute *const led_flash_strobe_attrs[] =3D {
+ 	&dev_attr_flash_strobe.attr,
+ 	NULL,
+ };
+=20
+-static struct attribute *led_flash_timeout_attrs[] =3D {
++static const struct attribute *const led_flash_timeout_attrs[] =3D {
+ 	&dev_attr_flash_timeout.attr,
+ 	&dev_attr_max_flash_timeout.attr,
+ 	NULL,
+ };
+=20
+-static struct attribute *led_flash_brightness_attrs[] =3D {
++static const struct attribute *const led_flash_brightness_attrs[] =3D {
+ 	&dev_attr_flash_brightness.attr,
+ 	&dev_attr_max_flash_brightness.attr,
+ 	NULL,
+ };
+=20
+-static struct attribute *led_flash_fault_attrs[] =3D {
++static const struct attribute *const led_flash_fault_attrs[] =3D {
+ 	&dev_attr_flash_fault.attr,
+ 	NULL,
+ };
+=20
+ static const struct attribute_group led_flash_strobe_group =3D {
+-	.attrs =3D led_flash_strobe_attrs,
++	.attrs_const =3D led_flash_strobe_attrs,
+ };
+=20
+ static const struct attribute_group led_flash_timeout_group =3D {
+-	.attrs =3D led_flash_timeout_attrs,
++	.attrs_const =3D led_flash_timeout_attrs,
+ };
+=20
+ static const struct attribute_group led_flash_brightness_group =3D {
+-	.attrs =3D led_flash_brightness_attrs,
++	.attrs_const =3D led_flash_brightness_attrs,
+ };
+=20
+ static const struct attribute_group led_flash_fault_group =3D {
+-	.attrs =3D led_flash_fault_attrs,
++	.attrs_const =3D led_flash_fault_attrs,
+ };
+=20
+ static void led_flash_resume(struct led_classdev *led_cdev)
 =2D-=20
 2.56.1
 
