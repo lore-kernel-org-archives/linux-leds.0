@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795902767;
-	b=0EpkBI0baBN7/R7eV3Zn/DhbQGsjrk4LdPCCaboh9JEtpZmQXo273XtQmgpd7/6ubbsI
-	 WVJZEyKFCYhPlfEztEu3yV/giHFcLGSvkyRtIK5FFaBr9fMeiC4mxMsAbGYmwrN9aJz8d
-	 AodyJGTdKlNYO/r8sCqosdzkLLqXO6K9HMB8rO9kN6d1DQLYI4T0yDIVefbtcIsM+Ph4Y
-	 oO9GHBu/ifb7CNzSz4ORUTeWUc5gOrAY0UyRXI2xWt1q4bfR8LEWdGB/BHCwbXlQ8ANLv
-	 +4YqUCB/Pi1jpZk004VXSeJGMo612akemjEC/T9LUTfwBLtqF2gZFOZw+PX0vf9stnw==
+	t=1795903012;
+	b=z0Uh3LlwksEQ9+i7Sx7OKAzqhck7fTPFGYDElzz3plPT3/0p7w5dPDMnzFxHPICyKIu0
+	 /RSeBgbeskdedmRqGKKdbVjlCdHbegRKHRGTehHnxTNeN4m98YOpRfNKfuOwrp1sgHTuj
+	 PT/QA2L2/4PCKsnFUizDubGYPf6FpWoUqDwLgRzDvV25A0GGsSAFECDqdnCMlJuSTSI0G
+	 oQRgcDy6bBaCxkGzslvv3t4ef2htwUf/G60BiAGh4+Cm+8OQO252OVYlR8+V7JTMjb/c/
+	 0+31c/wCMAjhrQx6K/1e5NRN0z+ynbeaxcftmpnoLQ3CKNw7HkpMDIZlTYlE4M6HuNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795902767;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MzQjKzxtOaXqCmGbLE/MAOrueCSzSgiXolXr4xW+pog=;
-	b=Uy5E7VJQ8JLREoC5Cmef/gF9nPR5UpNO4unzLWKpJUjHDv/mdL9a+RTI00LDThsBs8qe
-	 v9f4zMyz7qGkA6AFXNhoXwp0e+E17IJeopcmKNXX1lKOwAOpbKWYkpXj4nGiXnFprtQw7
-	 m1tYgeDuMCjkazqey9y7GRknmO5T9xvjp9y/rdnxR+rUGS2skB7xXDruzfTETBNNbEGX1
-	 z066L/WI5qwpbPFMACjR553Xun4cTGN+2dMCBLznpfl0mgrszXLh0MVVis1tN7JiEvCmf
-	 BKJDTIIQuEy91cLtpmc2QL0gcQByMlxHdW+mvFJe35DLovdxSjxbS3jcXDkxbuFb8Mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903012;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Vc8T4AUbaGdfllrmIp65krrj1mQJsTFO8VnXkb8iSOo=;
+	b=rhhxvJf5H+qZtS55PyWpRw9O+Nyh9fq2vG5fGAHBh2HBR1IsP2de8U0ega1F4LO8teVo
+	 74qFsGVasHPi1+VbvHJEHh7fX+gYSn2x0yhkx2YsRqFDyINfOPuQxsvaw/UsiERFhTYgQ
+	 wbEqFOoSSGVDYTGspQVs38vrejmR85AcKrSlmuoCxWROu7Z5Hk/5K89oCsgqWP/f/VwXh
+	 9dXpch+5BDzzVch1p/9gTYXAuPR/9BT9CjP4+oTej9uAll3OS5MCOxxkc731GUsf7e9kt
+	 YdamumgwEroEEdt2b8TCCl7G9occ8m0ZX9245owU8RsKI9pTUzhfoMklrua4GLbuaow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=KOdVr9yR;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJHJ475K;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9394606A323;
-	Sat, 28 Nov 2026 21:52:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9394606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1F4606A332
+	for <linux-leds@vger.kernel.org>; Sat, 28 Nov 2026 21:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=KOdVr9yR
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 5C7B9E8387D;
-	Sat, 28 Nov 2026 22:52:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1795902762;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=MzQjKzxtOaXqCmGbLE/MAOrueCSzSgiXolXr4xW+pog=;
-	b=KOdVr9yRZP2deNSLvQxrSGN/oGKgz4U+xnEthxALrOzk8kKe6Sa91LkguhtlRrj2S06Czj
-	hTif5jcfCpoay8pLBhcU5vVHjPkxuILaCymyIRxwq+NMP6i59Q3B9pLayCPYjlWn4v8y9M
-	TOgWRB2mOzYd5i1zAN0JSQyfFSca5BEWqBf7g0OAhNNyClY4Afx6Uev8jcNbniaUnv6HKN
-	4VCCIrrJePkfIIAJIZ/Wxl1r/Ic6Dwfrf2+3nNHAcQ2AsYkMW/7IkvX0p6nluOslAcBeNH
-	kWYDNupF2xJ6oDZyprGG5D+JXFt1hTFhnEBzUvIvnDPjvNEzgsEu8k7l+xTRjg==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id NJx-c6VHojRg; Sat, 28 Nov 2026 22:52:42 +0100 (CET)
-Received: from p14sgen5.netbird.selfhosted (tmo-125-100.customers.d1-online.com [80.187.125.100])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 28 Nov 2026 22:52:41 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	=?UTF-8?q?=C3=81lvaro=20Fern=C3=A1ndez=20Rojas?= <noltari@gmail.com>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] leds: Fix "(null)" LED names after registering
-Date: Sat, 28 Nov 2026 22:52:27 +0100
-Message-ID: <20261128215230.66205-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJHJ475K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F881F0089B;
+	Sat, 28 Nov 2026 21:56:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795903011;
+	bh=Vc8T4AUbaGdfllrmIp65krrj1mQJsTFO8VnXkb8iSOo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MJHJ475KCuWIG4iuz/4snSbRtc0ZuZ5j6sKZJGwuWzf0uZoVY8kL2pbgDw2D0mhBQ
+	 OGsOJh9oc49ZQrwPkHYSrPubR++tAM9duDNW+90FiFi219bqiTwObGtolnk77M7S3P
+	 Rb9VAJTfuECATWZ63LLLoC7c+EDhe8w2VCdJaWNdN123eQ4WZ0ueJaiKaJuEHtQ6uo
+	 lppAcRbFJ+0Bz6mpC9aMOutZuEFT+qnvir9qlUkHO5V9ji14PUmnOmF6YBEO+Tf/lT
+	 4Q2AXhk4dRnlFXcO/EtgZCwfHfi0qGBQOz3V9DovPkc7SdPhIEIZiBHqB8xuln9R+V
+	 Hh2M2Jv60t8vg==
+Message-ID: <sashiko-outbox-239056@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] leds: class: Fix the LED name in the debug message
+ after registering
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Carlo Szelinsky" <github@szelinsky.de>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261128215230.66205-2-github@szelinsky.de>
+References: <20261128215230.66205-1-github@szelinsky.de>
+ <20261128215230.66205-2-github@szelinsky.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 28 Nov 2026 21:56:51 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -74,37 +60,53 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Drivers that register with init_data usually leave cdev.name unset,
-because the LED core builds the name itself. Four places still print
-cdev.name after registering, so they say "(null)":
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] leds: uninitialized rwsem race in led_trigger_read() [1]
+--
 
-- the debug message in led_classdev_register_ext()
-- the probe message in leds-syscon (dev_info, so it is in every boot log)
-- the debug messages in leds-bcm6328 and leds-bcm6358
+commit 49db16c343f5b4c3b48a74345ac2e46cd2c2cac1
+Author: Carlo Szelinsky <github@szelinsky.de>
 
-Patch 1 fixes the core message to print the name of the LED device.
-Patches 2 and 3 remove the driver messages, as the core message now
-covers them.
+leds: class: Fix the LED name in the debug message after registering
 
-I saw it with leds-syscon on an OpenWrt switch (6.18). The patches are
-build-tested on mainline only.
+This commit updates the registration debug message in
+led_classdev_register_ext() to print dev_name(led_cdev->dev) instead of
+led_cdev->name, which is unset when init_data is used.
 
-Carlo Szelinsky (3):
-  leds: class: Fix the LED name in the debug message after registering
-  leds: syscon: Remove the probe message
-  leds: bcm6328, bcm6358: Remove the registration debug message
+> diff --git a/drivers/leds/led-class.c b/drivers/leds/led-class.c
+> index 00be3cb96c00f..23d692035150f 100644
+> --- a/drivers/leds/led-class.c
+> +++ b/drivers/leds/led-class.c
+> @@ -586,7 +586,7 @@ int led_classdev_register_ext(struct device *parent,
+>  	mutex_unlock(&led_cdev->led_access);
 
- drivers/leds/led-class.c    | 2 +-
- drivers/leds/leds-bcm6328.c | 2 --
- drivers/leds/leds-bcm6358.c | 2 --
- drivers/leds/leds-syscon.c  | 1 -
- 4 files changed, 1 insertion(+), 6 deletions(-)
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can led_trigger_read()
+call down_read() on led_cdev->trigger_lock before it is initialized [1]?
 
+In led_classdev_register_ext(), device_create_with_groups() exposes the
+trigger sysfs attribute before init_rwsem(&led_cdev->trigger_lock) runs.
+Unlike other sysfs callbacks, led_trigger_read() does not acquire
+led_cdev->led_access:
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+CPU0                                  CPU1
+led_classdev_register_ext()
+  mutex_lock(&led_cdev->led_access)
+  device_create_with_groups(...)
+                                      led_trigger_read()
+                                        down_read(&led_cdev->trigger_lock)
+                                          <-- uninitialized rw_semaphore
+  init_rwsem(&led_cdev->trigger_lock)
 
+A concurrent read of the trigger sysfs file during registration operates on
+an uninitialized rw_semaphore, corrupting lock state and crashing the
+kernel.
+
+[1] https://sashiko.dev/#/bug/linux-376c7db5-ddc1-4faa-9f5b-43d2d3b7cb0d
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128215230.6620=
+5-1-github@szelinsky.de?part=3D1
