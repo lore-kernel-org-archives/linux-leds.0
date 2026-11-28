@@ -1,77 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795872267;
-	b=1nzR3b+eTk3WdTTPT53j5Bhnexz7cicZW6Uq+7NFChdcdhr+X+FWsRVZcO3DytxuMatz
-	 h7sLTw2Szc/b4SWMlCiB0yXtk0yYmborH3ViSDdYfZo2fGXhCXaoo9jdES7uVzORzbPde
-	 fywe/xvW9W5oPf+FPaerQwolgu0HV12xeQFn3QHbnQ4LKLRsM8cKkIcOsd+4BEJmDohqc
-	 hMOUK63IWgKQED/zwtfQqJVlJ8jRw617XY213jOVQ/ce6bO8ob4iwF+hh9AWfq5UO2GYL
-	 Rr6vHWLYjZ2ETwO3a1nHM/kjvoBbWz2txl1UPqrd/IlYV/hNyhllNuAUITiloQgzWzQ==
+	t=1795874412;
+	b=2tkgQ1NkYZpaeOpdw568pW9CQCxJ8v0yjZCJd5ChcJHwVmQBEmV+Vv4MCA4+jpCWA2qz
+	 vW35JKxveVmaWJ7gsIBkWP/ehMdKaxOqZV8f7MML0nasUKHCfLMIQZKnYgYQRcdqd8J8g
+	 SKcwmuUdE2zWYE5/GeN49DoqLTwPG805tC47X8dcUNg6McZ8yQcIq5LRWG9dVbPmxRKoY
+	 x85L08JviyixMJ7ZJKOuP4MRCVqFM4OKiWulm0NdoGKDlz4Pbx4DHKf65YfsSoW8PJ0+4
+	 iCxwU7EykRNj54zgHWS54v308Hdycf00hDC5yxyeZPZOfSWpMvsJQdxSE6skCT9dCew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795872267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795874412;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=CAI2e3ZTbesnZxOiZ0jtrb62kTx8LFqit3eGNbnsYPE=;
-	b=I8fSH/iT95x0kgP5Hx0vru1ODu2a2G1Ase/0e0wGTK/aNpi+iF8f8NgEApnMqLlJiSeD
-	 qgbFHmvvGj/4kAo1aXJwD6gxvkuqAJ0H0XHwDNsoCxISLWRqXi//0sVToQGNR1MDz7GWT
-	 XHVo2rLVyRNjNBldhcKai3OuoiZPGDFPcCFQgeu+u+3XtltuYQYKjeVRDzRoTRCfFZRnQ
-	 d/hZHnA+vv9hIaIOfzycTs4WOsWnOErg3S3tlj4G0Ge3QcTM2cfr6SR7hEN7dt/+CXQyN
-	 2r+NprYsCU36U394PauIITql0AeayZyYumXVw0GT+GQm01RWpT4XNHFOgMkJJ6Vl5/Q==
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=nvDqMRxHAbj8VjQiMrRlNGIKcpi28OjUAGKEfpabXAk=;
+	b=JZMMxuw0TJ9XLdhIRW+7lXHgBwTE3L2Sbg5ie+mT6H5MkjSCczVTIswM9uuYlBcqDMBT
+	 WU2Gs1I9Z36OOKHB92pREuYBLikYo4F2mowFzN7f58m1aWygbIzPhKzlcyx3VfNYFeYMx
+	 JIVpP4tIdjnZ2IYaYzSb33MH+qvuc3EnGrBHA57RWx/xJCODeHgs4ZVd2IIo3D53f+jle
+	 2H5TIWGjtWkihJI1ZrxTX1N7USkMlzVxTtMPGg62q0j1kk3NPh3scvlR0FJHjftiDakl2
+	 hpPpfKqjZHTRF94g552GbZoAtRHC59zH8WTz8hwRKhg/jC6SB78E9N8wPpz3+qxWLKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmx.de;
 	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=DS3W+R7i;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Qofv0FKH;
+	arc=none smtp.remote-ip=212.227.17.21
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A9C606A325
-	for <linux-leds@vger.kernel.org>; Sat, 28 Nov 2026 13:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A9C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799DD606A32E
+	for <linux-leds@vger.kernel.org>; Sat, 28 Nov 2026 14:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 799DD606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=DS3W+R7i
-DKIM2-Signature:  i=1; m=1; t=1795872264;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Qofv0FKH
+DKIM2-Signature:  i=1; m=1; t=1795874409;
  mf=PFdfQXJtaW5AZ214LmRlPg==;
  rt=PGxpbnV4LWxlZHNAdmdlci5rZXJuZWwub3JnPg==;
  d=gmx.de;
- s=s31663417:rsa-sha256:HTxG78MBpenDKylDadx5xE4j/kFQ
-   sIORT4hR0p1YC94Wx2S5Pxd0tZDzBPttRi29dyn/n61wmAZV2elXGdwAYAE7N7+Z9AJYL3j3UCa
-   bZm3IIS0JBQh3GLpPHjfLsw63qVTud3J7erCFQuZ7fIqTaTXRlxjsxSATINzDcSH5xMl27sr+Cw
-   nk4eqEJ3p8H7fVVlzHyPmn44udhrcNr+cxguN+f/jHRIo1GDzvfvsMZknPZlYmVpL7JI5RmGymv
-   IGqGxz5Jdhu7fYnbx7OoS2qtdSli8sZUUqWbZimeYVi43pZ10k9Xv4VU2gkvJ9qLOgodKYAKwPq
-   A1oXiOsfadajXQ==;
+ s=s31663417:rsa-sha256:HEEUMYqfM00n6IkE+4FF5IET5GqX
+   FJ5fGV1faEj1T+QE10/UOVSTcRs9/vgBLkpvlJWGM5mDEXmOKOTIXYVvLc+w7QsoRo4q90+eF/z
+   L+jwhuZiwfRT6RseAbGvFLn3VAULtlYmRPiT6v2fzn6ouFkpLv9tOEJqyTlPC7RQVK5G/DE/It7
+   FWrEqekzmnwFTSSdSa8H0LYUtOgEa22KuQQhaN/noFDT5ljbCffrANbHtOAJSFzG0uqmmJOTnRV
+   LzxIiZSapdB5d5fRzbM/4GahNJyzQ3608LriYJawtXMHNbSw9KpArbmS+9I/O2XDZOPLoFnGOIf
+   NS79P6jKmdbD1w==;
 Message-Instance:  m=1;
  h=sha256:
-   Z/MtLbApC8Slwpx5xWaUfjrAOrLdunyRG04n+bp20Zw=:
-   cBCt0Zt8sJu5F8KtO0YybGcyCPBN26CI2Ia7KdzKqck=,
+   RdfQx9djcwBdbhRUnJcQEoO7WlPu2jlrsCp/LKDcmz8=:
+   7EnRTEdi1HNgc/661bK670XQpLa/hYdtVPxzzpGV1Gk=,
   sha512:
-   2zE1uv1D5OCXk0wTM52gSr2PGaP0kJC9zvUI4hrAjHNSuR7S+DLHtS1LEFaDwUGN96x5ZtJSSkFejJR7VHZFtw==:
-   PhnJ1qAMYhO+93yx2oNP2DOQ0dRnVwmJg/lRH+bcg8vGXD4APM4LjBrTYPzL+PCnr5lj0EtfU4Pv93e6lKlw+w==;
+   ZA279vwKuTXlwCu14AuHbCYzfX/T5n5KB5mmVUHpPAWOyRYhCi+y1Q6VQUNDG0Thcnw7SOY42HNHd/ZPOFL2rA==:
+   Kmldgrnw/j0KhS8lQQlOq7IgPb0wSZ96KzcosL0+vfOJ7WZd4ugIK4hZuG57E3GTtElw9ZXeTd75RTIH4wMyuw==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1795872251; x=1796477051; i=w_armin@gmx.de;
-	bh=CAI2e3ZTbesnZxOiZ0jtrb62kTx8LFqit3eGNbnsYPE=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=DS3W+R7itCR8wM8G9DKROilk7JU03XskP6UwBQ904R6m68IXMA7LeuPA+qMS02zC
-	 bfDNHdn1AUnnOulltMZShXxkg3zAdvFgp8073EAMEzC4BksROE12GULDRwlwpZU2d
-	 PYIAy2MJne4f6s2l6QFTk8yn/Ca0p9HOm7uOEmeXNlK3MbBkEVR2SFowZMKVss+hN
-	 FhWm/00mEP0LjjFAdc+c/JL7/fMPTBbuGaj8qJ3vVfmULKjcCctZFxQQx7T69rHlU
-	 M/ZhvbM936KDKLyrGn5gsuoiSIj6KF6FNA53QaUA7bYe0sAzdOA4+2bKV20GQojaP
-	 PA1A8EqfqmB4qFUmVQ==
+	s=s31663417; t=1795874406; x=1796479206; i=w_armin@gmx.de;
+	bh=nvDqMRxHAbj8VjQiMrRlNGIKcpi28OjUAGKEfpabXAk=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Qofv0FKH4UjqKTEjwsp+lfHixXRcQ2ClH2i3DO5j7X8yI/3pj+vTGlCvZNonPD1P
+	 9TpDFy0jAIik02TxkMylExliKqGp8AvINWamIZvs0APEPiwKXxfOwCtCVOrxFy2/i
+	 3KGqXDR1//2utW3bAhTUzGSOjsGZhAy5K84uzAP2qz6FUWf7rhBFoXcAZznH8GvBQ
+	 usZE5TPxBcmNfI/cFuDyedNsQmLOynuKInXBYZTRhAaWUAypuzz6OhDRA+y1DSWaR
+	 IkC4SJhzge+08yA5uMk/NReMZjmg/yxbUpjSB21iKu8I4bFTiK01pC4MooBRHIIkD
+	 ZuZPtwGn4ydP1LrdeA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MjS9C-1yCRyT0Exe-00bmaB; Sat, 28
- Nov 2026 14:24:11 +0100
-Message-ID: <1bb5237d-17ba-4c5b-8f9a-15f06eb3c09b@gmx.de>
-Date: Sat, 28 Nov 2026 14:24:09 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MfYLQ-1y8XXR2xeC-00ZnBX; Sat, 28
+ Nov 2026 15:00:06 +0100
+From: Armin Wolf <W_Armin@gmx.de>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	i@rong.moe
+Subject: [PATCH v4 00/10] leds: class: Support custom sysfs groups on multicolor and flash LEDs
+Date: Sat, 28 Nov 2026 14:58:37 +0100
+Message-ID: <20261128135954.186682-1-W_Armin@gmx.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -81,344 +87,165 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/11] leds: class: Split led_classdev_register_ext()
-To: Lee Jones <lee@kernel.org>
-Cc: pavel@kernel.org, linux-leds@vger.kernel.org,
- linux-kernel@vger.kernel.org, i@rong.moe
-References: <20261120212431.152081-1-W_Armin@gmx.de>
- <20261120212431.152081-9-W_Armin@gmx.de>
- <179568576204.32537.4412828047245874349@kernel.org>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <179568576204.32537.4412828047245874349@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:KY9BmXI/4QgwsvMsHNRbF+8ZtLGatDfaVcgILtLCpT5+wAytWS5
- dk5O18Dgv/fP0i05qNqC6ReTzmOiGMllsbPo96mJGhlE5DcnQzr/yTFSVU6E33ucRLP5erv
- Xhvs4PFWkQccnzLqculfT2TyjE4VFT20m3azwDICP7SlA4/cVH9CvZJvCWXdfr7UMQp2QM+
- 9lT7TtrwNMgYZ16CXBzXw==
+X-Provags-ID: V03:K1:ecjRsXZASreVdVm3fHtbECYeQwRUJSVniyeKTO3xcN6bomQ5l5h
+ bRcpKU9zasAiAK8WihOz+8nRy8l7krKluPdq8W6zNZf1T8bFSOLgeqIbT4juQ83PEWd9kNV
+ 9l7VrvZE+7tzERNMJ86aH/pCOT/uznIYiumCgZzOCutGAdfjy4y4VDQP9FHd7MJBzZyJ+0/
+ psgppzFMvEFQgnYhzj4iA==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:6nPnabyD94I=;k+fKyS+LDfrJkKhi3GLlZIv2z8j
- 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
+UI-OutboundReport: notjunk:1;M01:P0:/FVHdVIVwew=;n+IHPFTstG1cBMx20rA+yjJj4JV
+ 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
 
-Am 27.11.26 um 15:42 schrieb Lee Jones:
+Until now drivers are unable to atomically register custom sysfs
+groups below multicolor and flash LED class devices, because the
+led_cdev->sysfs_groups field is being overwritten inside the
+associated initialization functions. This patch series tries to
+fix this.
 
-> --- checkpatch.pl (4 issues) ---
-> Line 149: ERROR: code indent should use tabs where possible
-> Line 149: WARNING: please, no spaces at the start of a line
-> Line 150: ERROR: code indent should use tabs where possible
-> Line 150: WARNING: please, no spaces at the start of a line
-> ----------------------------------
->
-> ???
+The first three patches constify the sysfs attributes of all three
+LED flavors, while the next four patches fix various unrelated issues
+affecting LED device initialization. The next two patches migrate
+the multicolor and flash LEDs to use struct device_type for
+registering their sysfs attributes, so that led_cdev->sysfs_groups is
+not touched anymore. The last patch contains a minor optimization
+for multicolor LEDs.
 
-My bad, i forgot to reinstall my post-commit hook when cloning the kernel =
-tree.
+All patches have been tested on real hardware, with the flash LED
+interface being tested using a custom kernel module.
 
->> Split led_classdev_register_ext() into two separate internal functions
->> to prepare for future changes around LED class device initialization.
->>
->> Signed-off-by: Armin Wolf <W_Armin@gmx.de>
->> ---
->>   drivers/leds/led-class.c | 102 ++++++++++++++++++++++++++++++++------=
--
->>   drivers/leds/leds.h      |   3 ++
->>   2 files changed, 87 insertions(+), 18 deletions(-)
->>
->> diff --git a/drivers/leds/led-class.c b/drivers/leds/led-class.c
->> index 8494a1ca0353..2f62141268ab 100644
->> --- a/drivers/leds/led-class.c
->> +++ b/drivers/leds/led-class.c
->> @@ -253,9 +253,15 @@ static struct led_classdev *led_module_get(struct =
-device *led_dev)
->>   	return led_cdev;
->>   }
->>
->> +static void led_classdev_release(struct device *dev)
->> +{
->> +	kfree(dev);
->> +}
->> +
->>   static const struct class leds_class =3D {
->>   	.name =3D "leds",
->>   	.dev_groups =3D led_groups,
->> +	.dev_release =3D led_classdev_release,
->>   	.pm =3D &leds_class_dev_pm_ops,
->>   };
->>
->> @@ -490,16 +496,19 @@ static int led_classdev_next_name(const char *ini=
-t_name, char *name,
->>   }
->>
->>   /**
->> - * led_classdev_register_ext - register a new object of led_classdev c=
-lass
->> - *			       with init data.
->> - *
->> - * @parent: parent of LED device
->> + * led_classdev_init - Initialize a new LED class device.
->> + * @parent: parent of LED device.
->>    * @led_cdev: the led_classdev structure for this device.
->> - * @init_data: LED class device initialization data
->> + * @init_data: LED class device initialization data.
->> + *
->> + * Initializes a new LED class device, but does not register with the
->> + * subsystem yet. Useful for performing additional initialization befo=
-re
->> + * adding the LED class device to the subsystem using led_classdev_add=
-().
->> + *
->> + * Return: Zero on success or a negative error code on failure.
->>    */
->> -int led_classdev_register_ext(struct device *parent,
->> -			      struct led_classdev *led_cdev,
->> -			      struct led_init_data *init_data)
->> +int led_classdev_init(struct device *parent, struct led_classdev *led_=
-cdev,
->> +		      struct led_init_data *init_data)
->>   {
->>   	char composed_name[LED_MAX_NAME_SIZE];
->>   	char final_name[LED_MAX_NAME_SIZE];
->> @@ -564,12 +573,52 @@ int led_classdev_register_ext(struct device *pare=
-nt,
->>   	if (!led_cdev->max_brightness)
->>   		led_cdev->max_brightness =3D LED_FULL;
->>
->> +	led_cdev->dev =3D kzalloc_obj(*led_cdev->dev);
->> +	if (!led_cdev->dev)
->> +		return -ENOMEM;
->> +
->> +	device_initialize(led_cdev->dev);
->> +	led_cdev->dev->class =3D &leds_class;
->> +	led_cdev->dev->parent =3D parent;
->> +	led_cdev->dev->groups =3D led_cdev->groups;
->> +	dev_set_drvdata(led_cdev->dev, led_cdev);
->> +	ret =3D kobject_set_name(&led_cdev->dev->kobj, "%s", final_name);
->> +	if (ret) {
->> +		put_device(led_cdev->dev);
->> +		led_cdev->dev =3D NULL;
->> +		return ret;
->> +	}
->> +
->> +	led_cdev->wq =3D leds_wq;
->> +
->> +	led_init_core(led_cdev);
->> +
->> +	return 0;
->> +}
->> +EXPORT_SYMBOL_GPL(led_classdev_init);
->> +
->> +/**
->> + * led_classdev_add - Add a new LED class device to the subsystem.
->> + * @led_cdev: the led_classdev structure for this device.
->> + * @init_data: LED class device initialization data.
->> + *
->> + * Adds a new LED class device to the subsystem, allowing userspace ap=
-plications
->> + * and/or kernel consumers to access it.
->> + *
->> + * Returns: Zero on success or a negative error code on failure.
->> + */
->> +int led_classdev_add(struct led_classdev *led_cdev, struct led_init_da=
-ta *init_data)
->> +{
->> +	int ret;
->> +
->>   	mutex_lock(&led_cdev->led_access);
->> -	led_cdev->dev =3D device_create_with_groups(&leds_class, parent, 0,
->> -						  led_cdev, led_cdev->groups, "%s", final_name);
->> -	if (IS_ERR(led_cdev->dev)) {
->> +
->> +	ret =3D device_add(led_cdev->dev);
->> +	if (ret < 0) {
-> Does (ret) work for this?
+Changes since v3:
+- add Reviewed-by tag for Rong Zhang
+- drop patch for the KTD202X driver (issue was already fixed)
+- fix checkpatch issues
+- replace if (ret < 0) with if (ret)
 
-I believe so.
+Changes since v2:
+- fix issue inside KTD202X driver
 
-Thanks,
-Armin Wolf
+Armin Wolf (10):
+  leds: class: Constify sysfs attributes
+  leds: multicolor: Constify sysfs attributes
+  leds: flash: Constify sysfs attributes
+  leds: class: Create "brightness_hw_changed" attribute atomically
+  leds: class: Fix race condition when creating the device
+  leds: class: Access brightness_hw_changed exactly once
+  leds: class: Use correct type for brightness_hw_changed field
+  leds: class: Split led_classdev_register_ext()
+  leds: Support custom sysfs groups on multicolor and flash LEDs
+  leds: multicolor: Adjust maximum subled intensity during
+    initialization
 
->>   		mutex_unlock(&led_cdev->led_access);
->> -		return PTR_ERR(led_cdev->dev);
->> +		put_device(led_cdev->dev);
->> +		led_cdev->dev =3D NULL;
->> +		return ret;
->>   	}
->>
->>   	if (init_data && init_data->fwnode)
->> @@ -588,10 +637,6 @@ int led_classdev_register_ext(struct device *paren=
-t,
->>
->>   	led_update_brightness(led_cdev);
->>
->> -	led_cdev->wq =3D leds_wq;
->> -
->> -	led_init_core(led_cdev);
->> -
->>   	/* add to the list of leds */
->>   	down_write(&leds_list_lock);
->>   	list_add_tail(&led_cdev->node, &leds_list);
->> @@ -603,11 +648,32 @@ int led_classdev_register_ext(struct device *pare=
-nt,
->>
->>   	mutex_unlock(&led_cdev->led_access);
->>
->> -	dev_dbg(parent, "Registered led device: %s\n",
->> -			led_cdev->name);
->> +	dev_dbg(led_cdev->dev->parent, "Registered led device: %s\n", led_cde=
-v->name);
->>
->>   	return 0;
->>   }
->> +EXPORT_SYMBOL_GPL(led_classdev_add);
->> +
->> +/**
->> + * led_classdev_register_ext - register a new object of led_classdev c=
-lass
->> + *                             with init data.
->> + *
->> + * @parent: parent of LED device.
->> + * @led_cdev: the led_classdev structure for this device.
->> + * @init_data: LED class device initialization data.
->> + */
->> +int led_classdev_register_ext(struct device *parent,
->> +                              struct led_classdev *led_cdev,
->> +                              struct led_init_data *init_data)
->> +{
->> +	int ret;
->> +
->> +	ret =3D led_classdev_init(parent, led_cdev, init_data);
->> +	if (ret < 0)
-> if (ret)
->
-> ?
->
->> +		return ret;
->> +
->> +	return led_classdev_add(led_cdev, init_data);
->> +}
->>   EXPORT_SYMBOL_GPL(led_classdev_register_ext);
->>
->>   /**
->> diff --git a/drivers/leds/leds.h b/drivers/leds/leds.h
->> index 6d00e6f44126..def7166f062a 100644
->> --- a/drivers/leds/leds.h
->> +++ b/drivers/leds/leds.h
->> @@ -18,6 +18,9 @@ static inline int led_get_brightness(struct led_class=
-dev *led_cdev)
->>   }
->>
->>   void led_init_core(struct led_classdev *led_cdev);
->> +int led_classdev_init(struct device *parent, struct led_classdev *led_=
-cdev,
->> +		      struct led_init_data *init_data);
->> +int led_classdev_add(struct led_classdev *led_cdev, struct led_init_da=
-ta *init_data);
->>   void led_stop_software_blink(struct led_classdev *led_cdev);
->>   void led_set_brightness_nopm(struct led_classdev *led_cdev, unsigned =
-int value);
->>   void led_set_brightness_nosleep(struct led_classdev *led_cdev, unsign=
-ed int value);
->> --=20
->> 2.56.1
->>
+ drivers/leds/led-class-flash.c      | 159 ++++++++++---------
+ drivers/leds/led-class-multicolor.c |  78 +++++-----
+ drivers/leds/led-class.c            | 233 +++++++++++++++++++---------
+ drivers/leds/leds.h                 |   3 +
+ include/linux/led-class-flash.h     |   5 -
+ include/linux/leds.h                |   2 +-
+ 6 files changed, 284 insertions(+), 196 deletions(-)
+
+=2D-=20
+2.56.1
+
