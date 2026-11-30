@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056326;
-	b=HIPvUe/Nxi7Z/6Dv7NtpWGwxS2sh8RzM6phdvkGDYZuAxZbDxlanwDcgL+qgXDRcgl/f
-	 CCJDb+dHzwJVYIIYzief+xe3h2mWTxy2fvP57HTcIGH+J2zMTaq3BmnAsPaDgZHL2l+ur
-	 z9a1sSZPwX1H/ib3JR/UUnrQvDPVVOzpDwR0wJtGlxXAOjUVgF/h3CSJhzZRsuOfH2fKH
-	 U20pDjbmuNJjf/nVFJGmjjHt4MppKjSUkWjGYd3WoYsOrISZePJVvWjWGmaCl+AiqxSS/
-	 /YnOwKZM7nLlVUWNVUMTD8h9HCSfLJKiuqP5+1Ge3V2xw5PI7AWrRxVYcv31fW1eQ3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056326;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=TS+au9g/T+9TO0dEbWi49MXjOtz/ZmxFu8JcypE1qk1BDkpNIewOT/lzte7Br8XFO9B6
-	 AXz0F73qBkClu+9riecHdyMNg2KlkSkFhfmnKSg35ZCScYXEAAjs//oCzad99B3cQQVeP
-	 WpCiz8IFRc1BofJvpfSmJ0lmZtCe7vByzyZ1YRxaYeCNhzzDNJRKG05Hh+HJrv5g0uRWg
-	 FOvCwPyNWLVJUBnzbaGMzZQlXRJFQk8eBuQEG0ERO5U1S2AfNUcGgpVMlXKNSvav1ignd
-	 KQeNaf/gUFTbmxwqdTZoJFN2FFx9MxYxeyOHvMzB20RNs2OHBVSbvM6chTdBHlHrflA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057520;
+	b=MmMvHWWytdisxaXQ+dbJgQvoW7HC0Ybj4aCyBt/6goJGE2V/zdQcechqOUtCfZFCye65
+	 ef6fsh/4eukNbTYkqJULWgv09KsBdKXOwUPAbda8qDfQXA4TluBIvLMW/BFWHGIIlD2t6
+	 LIr7/igQY3EW0Q8qlJtOkiGAjTKmFEU0LARk/SymRzGGE49ZriMNOekjCAV/ziOv5Rw+P
+	 gMPxv6Fy8cbVB62/3j1hIX6oKtAS1xO6lWJhP2/TesIoelUrwPLNgaLGNGwOa21ZJ6O3f
+	 kDNoBt90ni7ecWhVdZnzo5ECirK9JtV5p3XZOUUsJBfHInrIzw57FmaHjNV2XynlEgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+	b=wCZwzHxix2kf6NL4rn0QK9sd3Rd4mJxhm2zD1jh9X/HR0ushzPCwcPnmIiDMk7BJwx5o
+	 GwVDJS9oqgo6tIL/kOrmF396DKrYMr2eGBe2BO5KWdemZT+jVzd6Xr4/yWHnJOGufTB+X
+	 QBu2O6cQe2DCwjpK8pBfNhyf9p+z3QjAYxPBJXrIKC9/JaPYXGKJgNuUQQyOYHEmBeTB1
+	 yt082DuAOjfeFp0oe8lV89HN7yzfI0tw45IFe1RbYWgFXxgEzqDr6i3LcDS6t+80nFA/k
+	 EE9WxQxoeMqtiv5w4gubbmScEk98NNkvQCwi5IWt1zXH+UhyIhFKlEdAzuFiBQ3XHVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y16hQOnj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FDE606A33D;
-	Mon, 30 Nov 2026 16:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1FDE606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42ED606A32C
+	for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 16:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42ED606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kkaAWrME
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EE0D0C2AC6A;
-	Mon, 30 Nov 2026 16:32:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C50BA6007C;
-	Mon, 30 Nov 2026 16:32:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id EEB4F11EA04AF;
-	Mon, 30 Nov 2026 17:31:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796056322; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W7itOX9u9x6sqnn3B+P0bH8qmSwhrxhyQLcWecgC02I=;
-	b=kkaAWrMEGB62vHKJVkurCfeAhyWqTGRctjE4VhlY4TNY6KELUTVrJssfFVLiPEt/lvMWnW
-	LWpuHrhhcX7dRZbu7uzQffgelctsJBqBawJQBziqFYwlrUwCErxqHXkGFL9p6HZlRobXvH
-	230xbY9Gai0VqhOUY9/Ru/izs3soa4TlvbJ7aXrv+eoqbc2jCweOM52wQy+6Dkt2De6ITt
-	dStT2JHik0bT/uMQLMa2IXICcwQXuVfDy6YA+4xkP1yzvOvoyTq/2a+KuGzWFTolc/oJVh
-	J6ZgGugD3LtkNR9CIS1bDOlGKgyY/HAqVJ6dQiDiqYS+iojlO143VE7JSbcP8g==
-Message-ID: <b362e981-01ed-4b1b-b561-76306fde3094@bootlin.com>
-Date: Mon, 30 Nov 2026 17:31:55 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y16hQOnj
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a192844so1235117066b.1
+        for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 08:51:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796057518; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pRpGARk4mtKhDlcMAbeOvz9ToRU34J4MvoBTB33Idf+ydXsuJEZ6c8afGGmE2MyWnZ
+         q+KmfRNxlmhkdCO/cZLRq6kUYO6YI8jm552lRHAOioT9iBWSA7+qBvmia9seoh9A2MyI
+         HvNRrJVBtOyWU/3EQsbWRwKlLTuNl/dkQoR2ZL2Ehy44oVB9HTm3mvGNpOp9cdMsba8o
+         TZBciT6bFTDCfIcSqMkLUi9twH6fKMLj3e1y71+gtA5ynIMC9Cs4LBThZD2AdQBSS0xQ
+         kAv8Yz9D8j3fUzi64BqnDb8VCz/YCJGWDxNn0yBRItEjEjF7dgpTvj2Vm8EZ4WcbRbY/
+         rSFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        fh=oJHPKrieibZOT6P3Co/jBRitG73+xMyCR1vu3Lm2ezE=;
+        b=XOpIkHLf5TuFQsTCsl9GyPmxHv1mmFHpTG6/Uoby5IJdR5rIpgsM8QWn8wv6tR483B
+         6KhVVQQ6Y1i7sZoxUIV1v7Skw4JgHrqY6TMYzLzf9CDc3HcxqlP4bBPJ4qj3iySfgBJ5
+         5N4sQDyMCQANMqkESXH7twjxdc6nvOKHxnv68VxzxEuhGDAhIlMZVfzSWgPbp31QTU0A
+         saBk+QvHpVHnObR5f77F+RxT4SoB8iGrjyZHAlYwhWGmU+hIskxCWS9fQxkkLmvx2iVj
+         mM1BGsLgScWItKkip46q/50FRspv1KZPoHQsavHqVeBBuR+5jYmJmcrqkc5RIKMv8//A
+         fWfg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057518; x=1796662318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        b=y16hQOnjpKfWg2/jI2FqUnAhE5vy8sN55hHWdYZaG21OHsIiObwrvyPOQDYj3Hs1Dh
+         97Nf6QyrBQn4ZQnPwAa1RryBdGUsm3Rs7oz5mjRpjDZ3K+NzUWamw/2tBTOqlo718CFT
+         FzowRLAtUs31dWuxqL91xfhmfXMg3YA5T2/KCszEAIJqX/peaRbSKO0KR1nnbOXzSQA3
+         LnCY6rYtCYhct0oe1NPCB//jrhPP37jkNKfIl6x5Iwt0U7RaGO5DT9w8wg7CWEh3g0rA
+         m/QmShn/54xQRO1zpVFu4LsmwGHz1MASBX+DFycrhdlPVKMDJ53fMneVu8LrzPHgFnN/
+         Vu9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057518; x=1796662318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EO3JbAedEiAodx9seqaCvErXEHLvUgBVPK/5b9R25FU=;
+        b=kTQeCde0YS3McGpyvYfPzVUuir20L4NGJTDEYT/ssAkG8O34KZKOMGZib3L98r+sAZ
+         bQ0NFjYcAw+FFnLTq4yfJnOuqbybUF8NO2WVYjVulqyVnM066vRO6asfOqQZdPrdO4yh
+         4hcKljC4xIkIP4B0VxLfMzBKsQsAKGp2CTJs3sTjsA2fOT97Sqr5yP1N2qI1d3kt7pqm
+         X6DT0ovX3RLNl+ClAS+bDpJQx911uSmphMYX57OBdlAE8m9gVkyUHi0L39otPN2pZERw
+         EDttgCPOU+RyaVpuxYfqSotXQYjuVuzOHTtggLbFJlscAhWhE6atdZGQbxgXVDgX56dx
+         2Q/w==
+X-Forwarded-Encrypted: i=1; AL+hErFALSkEDH/C3Ly0z9gkN6j2iUyD/1HBmy5jL9/C0h5URuPaesxmzVpJc9FU69ygVsTyCXYsfTsSjFpH@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UYsCT0FCZthVKc/GulZ3EtZUIQuQU1QYFKR1SBZsGf/G2ETjI
+	euG1WwPhTRV4ViLMGBHCe64oJLxdYts4SMrT9QQOlh31OKWm50E6/Pws1mv3/aNSeI7zXAmSpMT
+	U9VWJjOL/Q7MV2fKM66+Kn2sI3uUnVJE=
+X-Gm-Gg: AZFdTZdUcAWAvvhqZDOSfcg7vo3PTpzPoa/vE+Hrruwz2OrsdvI6Z2B/Els39Gm3u1b
+	gFdX8GqzeXc1pp192P1ZQaK5QAFv6OkUHzr+xHdAWl+AtfwXD5a6yE0u6CJBMohhWDJO7jl5KF4
+	59EYbhNoMFe0wOsLV0C+lYl+DVH6xgbGsqlh7UYmP99Cq+w83q5Hm8ieInfsN53qo7LbUj3HET9
+	sTSNnAxVpCXc8M4V/lLZY0uhgBuwf3KczpOx8nzsw5insQmqsZQxDiS+GESpjK8/vmtSGyaj/9a
+	ntMRFYJ2xOpwPZIJkRzlju1E3NQ1RNncKppX8uuZletNEX4G+3b7nWBYZGL6+xfo8WypmCuD9l/
+	7SwwZNTepfOwy2zmchFJpSIeaEgvE8td9vscVbAOwlbABe00PNIcTIY/w4eW704RhZXsi700w/x
+	190eGn4KvQrTOuHqfuN2QhIEqfYF6JnTNZPb3+4oOkCH9pC3k06PGHbg==
+X-Received: by 2002:a17:906:9d04:b0:c44:9a32:b27 with SMTP id
+ a640c23a62f3a-c513a846655mr2093343666b.25.1796057518010; Mon, 30 Nov 2026
+ 08:51:58 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -62,500 +105,232 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH net-next v6 2/2] net: pse-pd: add LED trigger support via
- notification path
-To: Carlo Szelinsky <github@szelinsky.de>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Jonas Jelonek <jelonek.jonas@gmail.com>,
- Ross Cawston <ross@r-sc.ca>, netdev@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261128121525.3909836-1-github@szelinsky.de>
- <20261128121525.3909836-3-github@szelinsky.de>
-From: Kory Maincent <kory.maincent@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261128121525.3909836-3-github@szelinsky.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261120-add-i2c-support-for-lp5860-v2-1-bcb2ce00a7f5@gmail.com> <179568570057.32537.6911328929277957458@kernel.org>
+In-Reply-To: <179568570057.32537.6911328929277957458@kernel.org>
+From: Peter LaDow <pladow@gmail.com>
+Date: Mon, 30 Nov 2026 08:51:46 -0800
+X-Gm-Features: Aa3M54oudQN5UnMmh6YnyeVvQ2LdbNpenXrrgyjDBLloywPSkG5JVfIqIqCE3AI
+Message-ID: <CAN8Q1EfnpvQfun_o0khp+v8BScXi=3fho+AKXxtsq3W38jds3w@mail.gmail.com>
+Subject: Re: [PATCH v2] leds: lp5860: Add I2C interface support
+To: Lee Jones <lee@kernel.org>
+Cc: Nam Tran <trannamatk@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
+	linux-leds@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Before submitting an updated patch, I have some questions on the feedback.
+
+On Fri, Nov 27, 2026 at 6:30=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+> On Fri, 20 Nov 2026, Peter LaDow via B4 Relay wrote:
+
+> > Changes include:
+> > - Adding the leds-lp5860-i2c bus driver module to handle the LP5860's
+> >   10-bit register addressing scheme over I2C.
+> > - Updating Kconfig and Makefile so I2C and SPI bus support can be built
+> >   independently or together.
+>
+> This is also not expected / wanted.
+
+This is unclear.  What is expected?  What is wanted?  This device can
+operate in either SPI or I2C mode.  And it is possible to have both in
+the same system.  Or are you thinking it better to do so through the
+device tree?  That is, the driver would support both SPI _and_ I2C
+mode simultaneously?
+
+> Take a look at the Git history to see how we usually describe changes.
+
+Or is this a commenting issue?
+
+> > +static int lp5860_i2c_reg_read(void *context, unsigned int reg, unsign=
+ed int *val)
+> > +{
+> > +     struct lp5860_i2c *i2c =3D context;
+> > +     int ret;
+> > +
+> > +     ret =3D i2c_smbus_read_byte_data(i2c->clients[reg >> 8], reg & 0x=
+ff);
+>
+> What prevents 'reg >> 8' from exceeding 'LP5860_I2C_NUM_PAGES - 1' if a c=
+aller
+> or debugfs passes an out-of-range register?  Setting 'max_register' in
+> 'lp5860_i2c_regmap_config' bounds normal regmap accesses as long as
+> 'LP5860_MAX_REG' is strictly less than 0x400, but guarding or masking the=
+ page
+> index (or checking 'LP5860_MAX_REG') makes the invariant explicit.
+>
+> Also, no magic numbers.  You should define these.
+
+I went too far here.  I was debugging things through debugfs and left
+this in.  I will remove it as it is not necessary.
+
+> > +     if (ret < 0)
+> > +             return ret;
+> > +
+> > +     *val =3D ret;
+> > +     return 0;
+> > +}
+> > +
+> > +static int lp5860_i2c_reg_write(void *context, unsigned int reg, unsig=
+ned int val)
+> > +{
+> > +     struct lp5860_i2c *i2c =3D context;
+> > +
+> > +     return i2c_smbus_write_byte_data(i2c->clients[reg >> 8], reg & 0x=
+ff, val);
+> > +}
+> > +
+> > +static const struct regmap_bus lp5860_i2c_regmap_bus =3D {
+> > +     .reg_read =3D lp5860_i2c_reg_read,
+> > +     .reg_write =3D lp5860_i2c_reg_write,
+> > +};
+> > +
+> > +static const struct regmap_config lp5860_i2c_regmap_config =3D {
+> > +     .name =3D "lp5860",
+> > +     .reg_bits =3D 16,
+> > +     .val_bits =3D 8,
+> > +     .max_register =3D LP5860_MAX_REG,
+> > +};
+> > +
+> > +static int lp5860_i2c_probe(struct i2c_client *client)
+> > +{
+> > +     struct device *dev =3D &client->dev;
+> > +     struct lp5860_i2c *i2c;
+>
+> 'i2c' makes this sound like it's part of the I2C API, and it only
+> contains an array of i2c_clients, making the whole thing superfluous.
+>
+> Why not just:
+>
+>         clients =3D devm_kcalloc(dev, LP5860_I2C_NUM_PAGES, sizeof(*clien=
+ts), GFP_KERNEL);
+>
+> > +     struct lp5860 *lp5860;
+> > +     unsigned int multi_leds;
+> > +     unsigned int page;
+> > +     int ret;
+> > +
+> > +     if ((client->flags & I2C_CLIENT_TEN) ||
+> > +         client->addr < 0x40 || client->addr > 0x4c || (client->addr &=
+ 0x03))
+>
+> Please define the magic numbers.
+>
+> Use tabs not spaces - and they are 8 not 4.
+>
+> > +             return dev_err_probe(dev, -EINVAL,
+> > +                                  "Use the page-zero I2C address (0x40=
+, 0x44, 0x48 or 0x4c).\n");
+>
+> Don't list out raw values in user-facing documentation like this.
+>
+> > +     if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_BYTE=
+_DATA))
+> > +             return dev_err_probe(dev, -EOPNOTSUPP,
+> > +                                  "SMBus byte-data transactions are no=
+t supported.\n");
+> > +
+> > +     multi_leds =3D device_get_child_node_count(dev);
+> > +     if (!multi_leds)
+> > +             return dev_err_probe(dev, -ENODEV, "LEDs are not defined =
+in Device Tree!\n");
+> > +
+> > +     if (multi_leds > LP5860_MAX_LED)
+> > +             return dev_err_probe(dev, -EINVAL, "Too many LEDs specifi=
+ed.\n");
+> > +
+> > +     lp5860 =3D devm_kzalloc(dev, struct_size(lp5860, leds, multi_leds=
+), GFP_KERNEL);
+> > +     if (!lp5860)
+> > +             return -ENOMEM;
+> > +
+> > +     i2c =3D devm_kzalloc(dev, sizeof(*i2c), GFP_KERNEL);
+> > +     if (!i2c)
+> > +             return -ENOMEM;
+> > +
+> > +     i2c->clients[0] =3D client;
+> > +     for (page =3D 1; page < LP5860_I2C_NUM_PAGES; page++) {
+>
+> for (int page =3D 1; ...
+>
+> > +             i2c->clients[page] =3D devm_i2c_new_dummy_device(dev, cli=
+ent->adapter,
+> > +                                                            client->ad=
+dr | page);
+>
+> This last part needs a comment.
+>
+> > +             if (IS_ERR(i2c->clients[page]))
+> > +                     return dev_err_probe(dev, PTR_ERR(i2c->clients[pa=
+ge]),
+> > +                                          "Failed to reserve I2C regis=
+ter page %u.\n", page);
+> > +     }
+> > +
+> > +     lp5860->regmap =3D devm_regmap_init(dev, &lp5860_i2c_regmap_bus, =
+i2c,
+> > +                                       &lp5860_i2c_regmap_config);
+> > +     if (IS_ERR(lp5860->regmap))
+> > +             return dev_err_probe(dev, PTR_ERR(lp5860->regmap),
+> > +                                  "Failed to initialise Regmap.\n");
+> > +
+> > +     lp5860->dev =3D dev;
+> > +
+> > +     ret =3D devm_mutex_init(dev, &lp5860->lock);
+> > +     if (ret)
+> > +             return ret;
+> > +
+> > +     i2c_set_clientdata(client, lp5860);
+> > +
+> > +     return lp5860_device_init(dev);
+> > +}
+> > +
+> > +static void lp5860_i2c_remove(struct i2c_client *client)
+> > +{
+> > +     lp5860_device_remove(&client->dev);
+> > +}
+> > +
+> > +static const struct of_device_id lp5860_i2c_of_match[] =3D {
+> > +     { .compatible =3D "ti,lp5860" },
+> > +     {}
+> > +};
+> > +MODULE_DEVICE_TABLE(of, lp5860_i2c_of_match);
+> > +
+> > +static const struct i2c_device_id lp5860_i2c_ids[] =3D {
+> > +     { .name =3D "lp5860" },
+> > +     {}
+> > +};
+> > +MODULE_DEVICE_TABLE(i2c, lp5860_i2c_ids);
+> > +
+> > +static struct i2c_driver lp5860_i2c_driver =3D {
+> > +     .driver =3D {
+> > +             .name =3D "lp5860-i2c",
+> > +             .of_match_table =3D lp5860_i2c_of_match,
+> > +     },
+> > +     .probe =3D lp5860_i2c_probe,
+> > +     .remove =3D lp5860_i2c_remove,
+> > +     .id_table =3D lp5860_i2c_ids,
+> > +};
+> > +module_i2c_driver(lp5860_i2c_driver);
+> > +
+> > +MODULE_DESCRIPTION("TI LP5860 RGB LED I2C driver");
+> > +MODULE_LICENSE("GPL");
+> >
+> > ---
+> > base-commit: c016466c8c8b01af27ac66d97b64fa9c9e431a3d
+> > change-id: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
+> >
+> > Best regards,
+> > --
+> > Peter LaDow <pladow@gmail.com>
+> >
+> >
+>
+> --
+> Lee Jones
 
 
 
-On 11/28/26 13:15, Carlo Szelinsky wrote:
-> Add two LED triggers per PI, "delivering" and "enabled", so a board
-> can show the PoE state of each port on its LEDs.
-> 
-> The core updates the triggers when the IRQ or poll path reports an
-> event, when a PI is enabled or disabled through its regulator, for
-> example from ethtool, and when the core itself switches a PI on or off
-> to share the power budget. "enabled" shows the admin state as ethtool
-> reports it, also under software power control, where the hardware
-> stays off until a PD is detected.
-> 
-> "delivering" changes when a PD is plugged in or removed, and only an
-> IRQ or the poll helper reports that. So the core registers it only
-> for a controller with one of them. For a driver that calls
-> devm_pse_irq_helper() after registering, the helper adds it.
-> 
-> Reading the PI state can be slow, pd692x0 for example waits 30 ms per
-> command. So the core reads a state only while an LED uses its
-> trigger. It counts the bound LEDs in the .activate and .deactivate
-> callbacks. When an LED is bound, at registration or later from sysfs,
-> .activate also reads the state of that trigger and shows it.
-> 
-> The triggers are registered before the PI regulators. So a consumer
-> that enables a regulator right away finds the triggers ready, and
-> devres removes the triggers only after the regulators are gone. A
-> "delivering" trigger that the IRQ helper added goes away before the
-> IRQ. Once no LED is bound to it, the core no longer touches it.
-> 
-> The triggers are per PI, as phy_led_triggers.c does it per PHY, so a
-> board can bind a port LED with linux,default-trigger alone. One
-> trigger with a per-LED port setting, like ledtrig-netdev, can be added
-> later if the number of triggers becomes a problem.
-
-Human readable commit message please.
-
-> Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-> ---
->   drivers/net/pse-pd/pse_core.c | 307 ++++++++++++++++++++++++++++++++++
->   include/linux/pse-pd/pse.h    |   4 +
->   2 files changed, 311 insertions(+)
-> 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index 2fb10f5d8f8e..0e8584567042 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-> @@ -8,6 +8,7 @@
->   #include <linux/device.h>
->   #include <linux/ethtool.h>
->   #include <linux/ethtool_netlink.h>
-> +#include <linux/leds.h>
->   #include <linux/of.h>
->   #include <linux/phy.h>
->   #include <linux/pse-pd/pse.h>
-> @@ -350,6 +351,7 @@ pse_pi_is_admin_enable_pending(struct pse_controller_dev *pcdev, int id)
->   static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   					     int id,
->   					     struct netlink_ext_ack *extack);
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id);
->   
->   /**
->    * pse_pw_d_retry_power_delivery - Retry power delivery for pending ports in a
-> @@ -387,6 +389,9 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
->   		ret = _pse_pi_delivery_power_sw_pw_ctrl(pcdev, i, &extack);
->   		if (ret == -ERANGE)
->   			prio_max = pcdev->pi[i].prio;
-> +		/* The core switched this PI on without an event for it */
-> +		if (!ret)
-> +			pse_led_update(pcdev, i);
->   	}
->   }
->   
-> @@ -501,6 +506,7 @@ static int pse_disable_pi_pol(struct pse_controller_dev *pcdev, int id)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (ret)
->   		notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
-> +	pse_led_update(pcdev, id);
->   
->   	ntf.notifs = notifs;
->   	ntf.id = id;
-> @@ -678,6 +684,287 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
->   	return 0;
->   }
->   
-> +/**
-> + * struct pse_pi_led_triggers - LED triggers of a PSE PI
-> + *
-> + * @delivering: LED trigger for the power delivering state
-> + * @enabled: LED trigger for the admin enabled state
-> + * @pcdev: the PSE controller of the PI
-> + * @id: PI index
-> + * @nr_delivering: number of LEDs bound to @delivering
-> + * @nr_enabled: number of LEDs bound to @enabled
-> + * @last_delivering: last delivering state, for change detection
-> + * @last_enabled: last enabled state, for change detection
-> + *
-> + * @nr_delivering and @nr_enabled are changed under pcdev->lock.
-> + */
-> +struct pse_pi_led_triggers {
-> +	struct led_trigger delivering;
-> +	struct led_trigger enabled;
-> +	struct pse_controller_dev *pcdev;
-> +	int id;
-> +	unsigned int nr_delivering;
-> +	unsigned int nr_enabled;
-> +	bool last_delivering;
-> +	bool last_enabled;
-> +};
-> +
-> +#if IS_ENABLED(CONFIG_LEDS_TRIGGERS)
-> +/**
-> + * pse_pi_get_states - Read the delivering and enabled state of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + * @delivering: out, true if the PI delivers power. NULL to not read it.
-> + * @enabled: out, true if the PI is admin enabled, as ethtool reports it.
-> + *	     NULL to not read it.
-> + *
-> + * Reading a state can be slow, so read only the ones asked for.
-> + *
-> + * Return: 0 on success, negative errno on failure.
-> + */
-> +static int pse_pi_get_states(struct pse_controller_dev *pcdev, int id,
-> +			     bool *delivering, bool *enabled)
-> +{
-> +	struct pse_admin_state admin_state = {};
-> +	struct pse_pw_status pw_status = {};
-> +	int ret;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (delivering) {
-> +		ret = pcdev->ops->pi_get_pw_status(pcdev, id, &pw_status);
-> +		if (ret)
-> +			return ret;
-> +
-> +		*delivering = pw_status.c33_pw_status ==
-> +			      ETHTOOL_C33_PSE_PW_D_STATUS_DELIVERING ||
-> +			      pw_status.podl_pw_status ==
-> +			      ETHTOOL_PODL_PSE_PW_D_STATUS_DELIVERING;
-> +	}
-> +
-> +	if (!enabled)
-> +		return 0;
-> +
-> +	/* Under software power control, the hardware is off until a PD
-> +	 * is detected, so use the admin state the core keeps.
-> +	 */
-> +	if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[id].pw_d)) {
-> +		*enabled = pcdev->pi[id].admin_state_enabled;
-> +		return 0;
-> +	}
-> +
-> +	ret = pcdev->ops->pi_get_admin_state(pcdev, id, &admin_state);
-> +	if (ret)
-> +		return ret;
-> +
-> +	*enabled = admin_state.c33_admin_state ==
-> +		   ETHTOOL_C33_PSE_ADMIN_STATE_ENABLED ||
-> +		   admin_state.podl_admin_state ==
-> +		   ETHTOOL_PODL_PSE_ADMIN_STATE_ENABLED;
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * pse_led_update - Update the LED triggers of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + *
-> + * Reads the PI state and fires the triggers whose state changed. Reading
-> + * the state can be slow, so do nothing while no LED uses the triggers:
-> + * pse_led_activate() reads it when an LED is bound.
-> + */
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id)
-> +{
-> +	struct pse_pi_led_triggers *trigs;
-> +	bool delivering = false, enabled = false;
-> +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	if (!pcdev->pi_led_trigs)
-> +		return;
-> +
-> +	trigs = &pcdev->pi_led_trigs[id];
-> +	/* No LED bound. This also covers a PI that is not described and
-> +	 * a trigger that is not registered.
-> +	 */
-> +	if (!trigs->nr_delivering && !trigs->nr_enabled)
-> +		return;
-> +
-> +	if (pse_pi_get_states(pcdev, id,
-> +			      trigs->nr_delivering ? &delivering : NULL,
-> +			      trigs->nr_enabled ? &enabled : NULL))
-> +		return;
-> +
-> +	if (trigs->nr_delivering && trigs->last_delivering != delivering) {
-> +		trigs->last_delivering = delivering;
-> +		led_trigger_event(&trigs->delivering,
-> +				  delivering ? LED_FULL : LED_OFF);
-> +	}
-> +
-> +	if (trigs->nr_enabled && trigs->last_enabled != enabled) {
-> +		trigs->last_enabled = enabled;
-> +		led_trigger_event(&trigs->enabled,
-> +				  enabled ? LED_FULL : LED_OFF);
-> +	}
-> +}
-> +
-> +/* An LED was bound to @trig, at registration or later from sysfs. Read
-> + * its state, as pse_led_update() skips a trigger while no LED is bound
-> + * to it. Only touch @trig: the other trigger may not be registered.
-> + */
-> +static void pse_led_activate(struct pse_pi_led_triggers *trigs,
-> +			     struct led_trigger *trig, unsigned int *nr,
-> +			     bool *last, struct led_classdev *led_cdev)
-> +{
-> +	bool is_delivering = trig == &trigs->delivering;
-> +	struct pse_controller_dev *pcdev = trigs->pcdev;
-> +	bool state;
-> +
-> +	mutex_lock(&pcdev->lock);
-> +	(*nr)++;
-> +	if (!pse_pi_get_states(pcdev, trigs->id,
-> +			       is_delivering ? &state : NULL,
-> +			       is_delivering ? NULL : &state)) {
-> +		if (*last != state) {
-> +			*last = state;
-> +			led_trigger_event(trig, state ? LED_FULL : LED_OFF);
-> +		}
-> +	}
-> +	led_set_brightness(led_cdev, *last ? LED_FULL : LED_OFF);
-> +	mutex_unlock(&pcdev->lock);
-> +}
-> +
-> +static int pse_led_delivering_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	pse_led_activate(trigs, &trigs->delivering, &trigs->nr_delivering,
-> +			 &trigs->last_delivering, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_delivering_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     delivering);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_delivering--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +static int pse_led_enabled_activate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	pse_led_activate(trigs, &trigs->enabled, &trigs->nr_enabled,
-> +			 &trigs->last_enabled, led_cdev);
-> +	return 0;
-> +}
-> +
-> +static void pse_led_enabled_deactivate(struct led_classdev *led_cdev)
-> +{
-> +	struct pse_pi_led_triggers *trigs =
-> +		container_of(led_cdev->trigger, struct pse_pi_led_triggers,
-> +			     enabled);
-> +
-> +	mutex_lock(&trigs->pcdev->lock);
-> +	trigs->nr_enabled--;
-> +	mutex_unlock(&trigs->pcdev->lock);
-> +}
-> +
-> +/* "delivering" follows the PD, which only an event source reports. */
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	int i, ret;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!trigs->pcdev)
-> +			continue;
-> +
-> +		trigs->delivering.name = devm_kasprintf(dev, GFP_KERNEL,
-> +							"pse-%s:port%d:delivering",
-> +							dev_name(dev), i);
-> +		if (!trigs->delivering.name)
-> +			return -ENOMEM;
-> +		trigs->delivering.activate = pse_led_delivering_activate;
-> +		trigs->delivering.deactivate = pse_led_delivering_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->delivering);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	struct device *dev = pcdev->dev;
-> +	const char *dev_id;
-> +	int i, ret;
-> +
-> +	dev_id = dev_name(dev);
-> +
-> +	pcdev->pi_led_trigs = devm_kzalloc_objs(dev, *pcdev->pi_led_trigs,
-> +						pcdev->nr_lines);
-> +	if (!pcdev->pi_led_trigs)
-> +		return -ENOMEM;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs = &pcdev->pi_led_trigs[i];
-> +
-> +		/* Skip PIs not described in device tree */
-> +		if (!pcdev->no_of_pse_pi && !pcdev->pi[i].np)
-> +			continue;
-> +
-> +		trigs->pcdev = pcdev;
-> +		trigs->id = i;
-> +
-> +		trigs->enabled.name = devm_kasprintf(dev, GFP_KERNEL,
-> +						     "pse-%s:port%d:enabled",
-> +						     dev_id, i);
-> +		if (!trigs->enabled.name)
-> +			return -ENOMEM;
-> +		trigs->enabled.activate = pse_led_enabled_activate;
-> +		trigs->enabled.deactivate = pse_led_enabled_deactivate;
-> +
-> +		ret = devm_led_trigger_register(dev, &trigs->enabled);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	/* A driver that sets up its IRQ after registering gets "delivering"
-> +	 * from devm_pse_irq_helper().
-> +	 */
-> +	if (pcdev->irq || pcdev->polling)
-> +		return pse_led_delivering_register(pcdev);
-
-I don't get why you separate the registration of the two led triggers.
-What is the reason for that?
-
-> +	return 0;
-> +}
-> +#else
-> +static inline void pse_led_update(struct pse_controller_dev *pcdev, int id) {}
-
-Please no inline in C files. Let the compiler decide.
-
-> +static int pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +
-> +static int pse_led_delivering_register(struct pse_controller_dev *pcdev)
-> +{
-> +	return 0;
-> +}
-> +#endif /* CONFIG_LEDS_TRIGGERS */
-> +
->   static int pse_pi_enable(struct regulator_dev *rdev)
->   {
->   	struct pse_controller_dev *pcdev = rdev_get_drvdata(rdev);
-> @@ -708,6 +995,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   			pcdev->pi[id].admin_state_enabled = 1;
->   			ret = 0;
->   		}
-> +		pse_led_update(pcdev, id);
->   		mutex_unlock(&pcdev->lock);
->   		return ret;
->   	}
-> @@ -715,6 +1003,7 @@ static int pse_pi_enable(struct regulator_dev *rdev)
->   	ret = ops->pi_enable(pcdev, id);
->   	if (!ret)
->   		pcdev->pi[id].admin_state_enabled = 1;
-> +	pse_led_update(pcdev, id);
->   	mutex_unlock(&pcdev->lock);
->   
->   	return ret;
-> @@ -732,6 +1021,7 @@ static int pse_pi_disable(struct regulator_dev *rdev)
->   	ret = _pse_pi_disable(pcdev, id);
->   	if (!ret)
->   		pi->admin_state_enabled = 0;
-> +	pse_led_update(pcdev, id);
->   
->   	mutex_unlock(&pcdev->lock);
->   	return 0;
-> @@ -1153,6 +1443,14 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
->   			goto free_kfifo;
->   	}
->   
-> +	/* Register the LED triggers before the regulators: a consumer can
-> +	 * enable a regulator as soon as it exists, which updates the LEDs.
-> +	 * devres then also removes the triggers only after the regulators.
-> +	 */
-> +	ret = pse_led_triggers_register(pcdev);
-> +	if (ret)
-> +		goto free_kfifo;
-> +
->   	/* Each regulator name len is pcdev dev name + 7 char +
->   	 * int max digit number (10) + 1
->   	 */
-> @@ -1386,6 +1684,9 @@ static void pse_handle_events(struct pse_controller_dev *pcdev,
->   				notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
->   		}
->   
-> +		/* After pse_set_config_isr(), which can switch the PI */
-> +		pse_led_update(pcdev, i);
-> +
->   		dev_dbg(pcdev->dev,
->   			"Sending PSE notification EVT 0x%lx\n", notifs);
->   
-> @@ -1524,6 +1825,12 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
->   		return ret;
->   	}
->   
-> +	/* The controller is already registered, so add the "delivering"
-> +	 * LED triggers now. See pse_led_triggers_register().
-> +	 */
-> +	if (pcdev->pi_led_trigs)
-> +		return pse_led_delivering_register(pcdev);
-> +
->   	return 0;
->   }
->   EXPORT_SYMBOL_GPL(devm_pse_irq_helper);
-> diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-> index e40ed754dbdb..c7253332ec48 100644
-> --- a/include/linux/pse-pd/pse.h
-> +++ b/include/linux/pse-pd/pse.h
-> @@ -12,6 +12,8 @@
->   #include <uapi/linux/ethtool_netlink_generated.h>
->   #include <linux/regulator/driver.h>
->   
-> +struct pse_pi_led_triggers;
-> +
->   /* Maximum current in uA according to IEEE 802.3-2022 Table 145-1 */
->   #define MAX_PI_CURRENT 1920000
->   /* Maximum power in mW according to IEEE 802.3-2022 Table 145-16 */
-> @@ -312,6 +314,7 @@ struct pse_ntf {
->    * @ntf_fifo_lock: protect @ntf_fifo writer
->    * @unregistering: set under @lock when unregistering starts; the PSE
->    *		   core switches no PI on after that
-> + * @pi_led_trigs: per-PI LED trigger state array
->    */
->   struct pse_controller_dev {
->   	const struct pse_controller_ops *ops;
-> @@ -339,6 +342,7 @@ struct pse_controller_dev {
->   	DECLARE_KFIFO_PTR(ntf_fifo, struct pse_ntf);
->   	spinlock_t ntf_fifo_lock; /* Protect @ntf_fifo writer */
->   	bool unregistering;
-> +	struct pse_pi_led_triggers *pi_led_trigs;
-
-There is one led trigger per PI isn't it? So why do you put it here 
-instead of in the pse_pi structure?
-
->   };
->   
->   /**
-
--- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
-
+--
+To love for the sake of being loved is human, but to love for the sake
+of loving is angelic. -- Alphonse de Lamartine.
