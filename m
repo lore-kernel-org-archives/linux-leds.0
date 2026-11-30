@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025631;
-	b=5Zt16YjaXVGwobCb/qsiRPkgYI3rNlxP52wHHagd5rZHSwhsm9NqQNQIv905DHQUKn8y
-	 2mQolul7PqYwT2fA+2L1WMz6sD5H407KGtaqIiGgygrHm9/P3hnImKQWFsFIxI1lL/9Sj
-	 LLb6Pp100TfSqvVp+BSRjd0LiypiyIfDtKw0eahu2Vf4gZgZBjPFw6o6RxJfOyQ/3wR1N
-	 meq7OCyrovoTClouC/JmoOMRXfsZacqP7kYDNGfwhEQoTgrLVynOgq4KBqxyL2vkP+ZOh
-	 AVIF905cvhOyhDVOzylmEe8z4xvkCIRxRWiXPRDYtO5MQlYHHgWH9l33NYZLkXKC8sw==
+	t=1796025892;
+	b=RXVjXj95PUmJoos9oZdmhKjCqKHhce6tsJgrbUGciVJNEBOfdQvn+JepTjo+wOhrT4Yq
+	 KCX1dYGFJ/r0Y7Arc6b8vtdfUhM0F/7F8mJqjJHWGgSxPbQFYWEE131SKsaMacv0xxkLh
+	 7zhFT0OYREh+opaGhbnp6NYhgb+RWoBPoGOoJDuey267ede1s3W5X7Ya1QDOFg4rg+tlf
+	 X+95nLQb07IYzKlRxr7To369Apv5rPkGme2OmDm87g476XdE5revtafSjWALwafowDs7Z
+	 RvKmFxAyUAHKLZf7FWPE0fBVhhg3YGGMqsdFoTIqfHXsmQ3pLqumft4eZFpfr+mWHgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4urTcdtMIlMsCOEBZjPw6E7COHMS1IU0sTF+y4S9z0Q=;
-	b=D0+nUmVaEcOz7W+qW4+N9yJvR6fHiggFsnFJXwNMs4zmepLc+sLq0u6Uh3AmUcVEtPNv
-	 vzBopXifc159WJodp7Evq+QKP+b87+fMwpr3FERbrVw1OrzGwmd2eBdLb+nihwoZeNq4A
-	 fl/bWQebvh4a4Jz84+Y4IGqLw4NxYtH5MKmTORtExhuWbd2usn/b0DRU3MDXbfv4axapH
-	 nJ5VfHVoI8ulM6WN9BDIKqzDc272L4jFbythnOnz855sTp/ugXziFjWfrKtJYyKjgLfIu
-	 UuiDFsJ5WA5P4J7llkk3uiEdKeh3Oex8Gogiz9pixeOOYnkzLzaC3Ym/MC48ZcHeFxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025892;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Vo/aFqMTubQdKyEvrGRhqoN/GblIjo49QPQhIVQ2s5g=;
+	b=hnkNjmeJ+te6l5RrQTgZ+cUdHPZC3CWGXlbcjgik1j1bB05ZQ6vE+uJKLl+L+Bcml9bB
+	 YdKrm8iY3D4eG7KE/WQSKCv1LVBQh42gmejCrqiZDJLCBgk6JwoUjRdenvqN2KLYPBJCl
+	 lAs9Kz1Pu0iVd1QUIy8iRQxtGiHkIFiaIHmSZvYawT6CaZGEd+N506Sryc66DGMxXsRSv
+	 uYLgUKZeg8h4cmCgZC5mc5jXbRbxYhqzNLLsxmhABxgMNgCJC7yVStTuthVUlWXgvyAbf
+	 pZHw3wZpDWnvD1Ev5r3ZiieP44qF3sGgnr9zSRxnLpzi67TwKs03qtliZGhSIyUyOnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqKHQCGZ;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpaSyJEU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95B9B606A32A
-	for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 08:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B9B606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8C9606A68A
+	for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 08:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JqKHQCGZ
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1977601c88.1
-        for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 00:00:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796025631; x=1796630431; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4urTcdtMIlMsCOEBZjPw6E7COHMS1IU0sTF+y4S9z0Q=;
-        b=JqKHQCGZzc/4dtX5Z362uDUWxyo5Q23siFKYLVsPWY9a09YLnyJg9z1go2jbIyyArH
-         B8IhOk4dZo5V9Ad0HYCr5xprXkf/PKJFItAUYbXSAqhgNKzPO17f/7o4mymt524xtChy
-         tE6EPMyg1m+Mw6/vr1rMwdYRz8rj9+7eW5dzGlftVz7WU+r53TCY1KnOjNhBwFwSq9YZ
-         BeKT2+vrglEZGKBKLtwCoSTLJZtgFOrqwMpjDUIMyWQDRR9ZIQjN4Q9zGPvig3WOVNqf
-         KY4PwgLdj0JwPbfDyY/jbh2OXntitY9IW073h0BMHGGtwBeVU6CyHSZifUDEkulpHCuc
-         OYPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796025631; x=1796630431;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4urTcdtMIlMsCOEBZjPw6E7COHMS1IU0sTF+y4S9z0Q=;
-        b=WEkguEy7IEieIdiOXt5jCuRe8VcyCZYFkYButvE6oYscWdS4XMrHS5KKSNg8FhY0cv
-         3eiSZuA6LQInyyFQxl33fH8zUhALsFmo/cuTKNMgrnXhsBkoi/DHU2kHrd6SRsccXRpx
-         YSRjsr1DIRjfC+YNJBjYtCJ+rwTB2sALmVChvpOuNx9mP5WNG0wmZyifr39ZwGWD+Syj
-         lY/PThwBJXrqxUNTouXlFogFqs2i21iBncViesoTCopTcsBI5EToUZgNZDGB26pms3Lt
-         fsmsrXXept0diL54DN2MN0Rp6/fqiu3vy69IpX9FAfD8IerRbE22qITcEd6QDiZNdmQg
-         7C9g==
-X-Forwarded-Encrypted: i=1; AL+hErGM8rn1dGBQbHOyPP5RGWpgkiN5mTeH6jeVD+i9jd1TZIPx2OU9zDuRtaQnQRULzSEBD0rWiHssisGi@vger.kernel.org
-X-Gm-Message-State: APuU4Z/V+fl5+2ZSKz1x/FK+VaLNY1rczngQ1xB/sFncSiSUsEa76QxH
-	rP9GTyy5wEETVW3hDf61a5J+A6sT5cjFqSf7d1quYvUmzSPPvYkO+/WeGUSxaQ==
-X-Gm-Gg: AZFdTZc/y3WJRKENPm1BJ6IuNvr0k9oQVq0E1EcnoRYZPZmYmgX86pihPZorFOzzC8a
-	UTwIVWfneFeO0PaYxXSh+xLq38xPs/g9JhyD+5ixC9WpDOyUJX7jG8s9ATW3Nf2SMCSnqPzTLz/
-	SpEqw1TjfEzWvxtUl9t9TcxXS40QlgjHrp8J7YhTuJfm7Ev9dSoDgYKgfblugqg+xsf3JNIvaxQ
-	rFMJYs40peRt2IX2NsiJUZ4q94Y7e9vONIURL2ywNrqwMXMdx1JkLWJCSrPNQvyJPbEF3SM4afc
-	SvXdRcv1KHQAFKVzRN2pAONCPDBCysOcfc1OzW+tYRngZglOmZXYpsxGqI65ORtvYkVL0EcmErq
-	3ng3TW40xtbPbsPIPrr+/i1AQDx44ckpsqHIOBWDAyqcGE4o7iPKsfvyZL0XN5/mkMa4P0fOJHI
-	0F17B17uUm/2P6eBBZrrYLcbkrpMcoUKF+iO1d9c6N0kFaro6k6ljtbJf0mML5OE70X6Csof3oO
-	rrm9qTk6SVH5kCS3FSbcfotVpzT4Hfl5Xo7IgMptNUYw0S1maUsV0nxO+yIkUgrGv2DM0tugi3t
-	UVk+MADqr6Ej0Rdsp7J4IPiXNHGk9pf5v0MoGWs=
-X-Received: by 2002:a05:693c:41c3:10b0:386:acf5:b4b5 with SMTP id 5a478bee46e88-386acf5b7c7mr22813339eec.23.1796025630645;
-        Mon, 30 Nov 2026 00:00:30 -0800 (PST)
-Received: from amd.ban-spse ([165.204.217.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm57568534eec.17.2026.11.30.00.00.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:00:30 -0800 (PST)
-From: Priyanka Mani <priyankamani2100@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Florian Eckert <fe@dev.tdt.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Priyanka Mani <priyankamani2100@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] leds: ledtrig-tty: Fix memory leak in ttyname_store() on timeout
-Date: Mon, 30 Nov 2026 07:59:50 +0000
-Message-ID: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpaSyJEU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC981F00899;
+	Mon, 30 Nov 2026 08:04:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796025891;
+	bh=Vo/aFqMTubQdKyEvrGRhqoN/GblIjo49QPQhIVQ2s5g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cpaSyJEUfHMqIRwFuZv16Q1z4SFcSwmvwrI1R7BDz0pkcp32/fxNGmeQOg5wGycC+
+	 JJI/fMYMCkjTn+T1RhU0imouctyaRpLRa6eA00tCGv56LBzL1VQM8fNnafzMLQVN8u
+	 1WDeq26AyZU69DlywVSd44jAFlzEKEw3npD17nbqey9kx4z/labdFyX3qjBlp11e+x
+	 ShDt1JKNIEqIHWsYEStEyW4bdydFGiS8RituAEZGwL6VE6G7x8/224/HyoMSrwIz8D
+	 Hb72f4VQZVgMFhkeLxTLYhDglQNT+1jjCkPItC3xux5+gh3ZMSDFd/lOR6XSm8XV2j
+	 5sgYOBRlwlhSw==
+Message-ID: <sashiko-outbox-240659@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] leds: ledtrig-tty: Fix memory leak in ttyname_store()
+ on timeout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Priyanka Mani" <priyankamani2100@gmail.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 08:04:50 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -99,39 +59,20 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-ttyname_store() duplicates the user supplied name with kmemdup_nul()
-before waiting for the trigger work to complete. If the wait times out,
-the function returns -ETIMEDOUT without freeing the duplicated name, so
-every timed out write to the ttyname attribute leaks that buffer.
+> ttyname_store() duplicates the user supplied name with kmemdup_nul()
+> before waiting for the trigger work to complete. If the wait times out,
+> the function returns -ETIMEDOUT without freeing the duplicated name, so
+> every timed out write to the ttyname attribute leaks that buffer.
+>=20
+> Free the buffer before returning on the error path.
+>=20
+> Fixes: 76675f69bed5 ("leds: ledtrig-tty: Replace mutex with completion")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
 
-Free the buffer before returning on the error path.
+Sashiko has reviewed this patch and found no issues.
 
-Fixes: 76675f69bed5 ("leds: ledtrig-tty: Replace mutex with completion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
----
- drivers/leds/trigger/ledtrig-tty.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/leds/trigger/ledtrig-tty.c b/drivers/leds/trigger/ledtrig-tty.c
-index 3725571144d9..dde0d4172301 100644
---- a/drivers/leds/trigger/ledtrig-tty.c
-+++ b/drivers/leds/trigger/ledtrig-tty.c
-@@ -94,8 +94,10 @@ static ssize_t ttyname_store(struct device *dev,
- 
- 	reinit_completion(&trigger_data->sysfs);
- 	completion = ledtrig_tty_wait_for_completion(dev);
--	if (completion < 0)
-+	if (completion < 0) {
-+		kfree(ttyname);
- 		return completion;
-+	}
- 
- 	kfree(trigger_data->ttyname);
- 	tty_kref_put(trigger_data->tty);
--- 
-2.43.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ee85f4614c5e030d763=
+6ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com?part=3D1
