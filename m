@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043246;
-	b=tddK7EbyAM/sakmY4pVhTLfNz7d+pmgmyjxDCtd8vBMBavQSEyTMrwDZBzz0plN83qq/
-	 m2xyShFY6i7lp41SSuu3dNCPbZ5cN4b/Hb3eFlQEHcf8QGMRdgdZW9C0Jzu90oTR6rhQ6
-	 fPTfNu1Sedv4BVo4EDjysfGF/r5oI2uJbcReLB1J1D0zl3bQxYLn1jEj/sKbHZZGSX4lb
-	 Kw1RnW40kodOZmLaDGoJGMNesOSotzxKsjYUjvNp1lEywrwv46VS6KqXSczKRaQgOLMp0
-	 rLz98ScnAI4nZDWuxNXoDM7eDJjA8Wp+xKRqHakzhSdc+W+fxvVSI7v1xSQeu1C7f6g==
+	t=1796043268;
+	b=AXXbVjV3XBYxiNXrqp89R11G0uLxjTyi6xaDvwO6P65Oo+nfrpDu/5/2bv8/Y8eYaTY3
+	 oWbvbGrLeZs7qpw56jnQ0KZzvtLH9ikIYay9QdYM3AhrpRSRtY/ZtDCdpzLZc9haw7m4m
+	 Wyq1QYJLz+yM0nbdNsqp3IoCAEDrCJmWA6Y5lHwudJ3A5w68DSJzGt2pF6FdziUNAmeW2
+	 4XWsNSQGzKRnGulgqHsbIsGhZDa7sggBf2imJ58dVU/B3n2Hs5d2ZDMF1Ts0u7q5GasdM
+	 4Smj2ostKJ49FjOrEfC6/22sZBPJFViLVsFJUMpnf25UNeO1dYlbL/qYS1iaBVFLLgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043246;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3EgjcHg8y1ODTKEKvnDJWEUPv2zGbYdB7aZuh+9vuvI=;
-	b=IMXnsQ5qWRFLJYql/LEZ26NUCfl+B6nHDU1JOgUmrtre6cVhb+8JuCkmKqglEKljWaEI
-	 3FEENs13d5k/oF9TTYgytpAVkSWdir0Fer1Rtg5P/nu4hQw4xsYX1eqZ6ec9JUq7TfYTc
-	 DlLNN7+57Q+Ufuyz4OLtGI7J278RuNKx3epEZqylTTGSZSiu0hRoISUGAazvLZT7xskcW
-	 6Xs5MRxmKY+T1Ni7H109lZH4eM585Va5EX2/QgZweKiB2OwX5tK8qQ9aSMbTqGufpEljb
-	 BRoHmJpAdSutAcWYsV2eUD6LFbEn/v47y68ANVgnNPzSx2vbf/PL+tks0Aqpc1qaFkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043268;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=OC5L3uIAmrSOlYDBmitID5dEHQO2ZA+vaUd+TpXN0rQ=;
+	b=wekMGvuh4CVhZcPfIwDhP8btbSZaT1yqM5so/HiNZ59pd64ocBQpUBmzWWb7rRQI2DSQ
+	 8XEtI6QRYTpcEGKVKNocw0ngWOXqEiXAOieab7wm++2JhAgCenAsd7TgNm52f4gytmGBo
+	 CdIEL3YXJnUjAcQEfwjNRa2B2oP9VuBE9Yw2CpG/RCqv4NyVZy57JfqDxsddgcZltIrwK
+	 VS0v/1f3BkSLmOcElpFDKAGT4Uo9LK1rdgOEQlHTsnCo6M6V1y9e1jbuY4MDrOU7kkWGY
+	 brNNxNGdF8+VR+CScp3DLSy+fCJK58hHhi0R4AmbRMcpRSgnO4g/WwVJcaA+84bJeIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rp3wwZ9b;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6EYLcaA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E768D606A31C;
-	Mon, 30 Nov 2026 12:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E768D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6D0606A31C
+	for <linux-leds@vger.kernel.org>; Mon, 30 Nov 2026 12:54:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rp3wwZ9b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=3E
-	gjcHg8y1ODTKEKvnDJWEUPv2zGbYdB7aZuh+9vuvI=; b=Rp3wwZ9bNfSTHOHYkN
-	fsNMOef+Y+x+Un/xyJIkr7eQfkPGIw73z/ZqIhuS1xexdr+GLl9EwBcCvJvfqvKR
-	d1VtgjrqVW4aY5vWr6MSDEcgcV4SP9zw8A+JK48w7VAkMl84hEkujL3o0xBSJg8d
-	0IXpt6KiI9GKvpj2aLriXqTsY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wBnL8_PcQ1ryS5kLA--.55863S2;
-	Mon, 30 Nov 2026 20:53:36 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: lee@kernel.org
-Cc: pavel@kernel.org,
-	griffin@kroah.com,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] leds: pca995x: select REGMAP_I2C
-Date: Mon, 30 Nov 2026 20:53:33 +0800
-Message-ID: <20261130125333.76493-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K6EYLcaA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF2D71F0089B;
+	Mon, 30 Nov 2026 12:54:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796043268;
+	bh=OC5L3uIAmrSOlYDBmitID5dEHQO2ZA+vaUd+TpXN0rQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=K6EYLcaA8f8DKy2YPEjIRdamq1d0UDfhgSZh834GfpZHsreQeK3twhONYUFA1Xsrz
+	 2EPCnCEHGFdNmfGEFOGXMkDWXEAPeLY22Ci+uZH0tSPjq75ac+qmgzsNs4t5GO9sAi
+	 qVJAVfctoZvV+k8NZLmD0bpiexrapO34MeZx28n1orrUdu4UDSOqAcK3ml7NaLtypm
+	 ETg9iMwiQp6uOC+utwXQF9tjfaESFLOaCKrQB08fyGpycDcsO/H+K5zluda3fMSsml
+	 p2Kl4WqvU83uEF5s8SqHqTmd8szSrI4Zk+hVF1l430MybSyEWBsg5hkUAM0HjD5JHa
+	 vl2SVQhSrg0nw==
+Message-ID: <sashiko-outbox-241108@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] leds: lm3697: select REGMAP_I2C
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pengpeng Hou" <hppiscas@163.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261130125120.76022-1-hppiscas@163.com>
+References: <20261130125120.76022-1-hppiscas@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 12:54:27 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,46 +58,28 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBnL8_PcQ1ryS5kLA--.55863S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruFyxWFW7uw1DKrWDXw1DZFb_yoWkuFXE9a
-	y8Cr17tayvgrW8KrnFvF4fZry0yan5Wr1UJrsYq3s3Zw1fZFsagrZ09as0vry7GayxJF90
-	gw18A3Wjkr17GjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRETKZDUUUUU==
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hCud2sNcdDC-QAA3f
 
-leds-pca995x.c initializes an I2C regmap using
-devm_regmap_init_i2c(), but LEDS_PCA995X does not select REGMAP_I2C.
-The driver can therefore be enabled without the required
-register-transport implementation and fail to build.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] leds: lm3697: uncapitalized commit subject description after
+  prefix
+--
 
-Select REGMAP_I2C so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+commit 31993a7d871a574b8547286e3665ae839dac32f5
+Author: Pengpeng Hou <hppiscas@163.com>
 
-The issue was found by our static-analysis tool and manually reviewed.
+leds: lm3697: select REGMAP_I2C
 
-Fixes: ee4e80b2962e ("leds: pca995x: Add support for PCA995X chips")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-AI assistance: gpt 5 (patch preparation and review).
+This commit selects REGMAP_I2C for LEDS_LM3697 in Kconfig so the I2C
+regmap backend used by leds-lm3697.c is always built when the driver is
+enabled.
 
- drivers/leds/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+> leds: lm3697: select REGMAP_I2C
 
-diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-index 7ec2c8d..f60a26e 100644
---- a/drivers/leds/Kconfig
-+++ b/drivers/leds/Kconfig
-@@ -606,6 +606,7 @@ config LEDS_PCA995X
- 	tristate "LED Support for PCA995x I2C chips"
- 	depends on LEDS_CLASS
- 	depends on I2C
-+	select REGMAP_I2C
- 	help
- 	  This option enables support for LEDs connected to PCA995x
- 	  LED driver chips accessed via the I2C bus. Supported
+[Severity: Low]
+This isn't a bug, but LEDs subsystem commit subjects capitalize the
+description after the prefix ("leds: lm3697: Select REGMAP_I2C").
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130125120.7602=
+2-1-hppiscas@163.com?part=3D1
