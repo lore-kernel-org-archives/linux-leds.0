@@ -1,86 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129549;
-	b=TZfhzZjLQL25jIkfSKm3VKpgCoQnq+AqagTAxHmDXWautSciegxM4wACFYjTp3BBMnJI
-	 8V8IHrxUqipAqlcGGTJifDHvZHTPIREQ8SEj0N5cW0FhJRr15fxGFB7FP3AyBpWL5/Mrv
-	 srn+vNrCgoWtGHsOBA5wOKEskBnC57l5U/SkDQedYu2F6/7Y4WtVQss9/YBSEDNiobOj8
-	 uNFeQEJGM9wn/Tu2M3j15tdWFLrNCJb9r8k4X+u9KfYuPDNpQC0R8vQHcpgz9W3MG7/pN
-	 OVW9L0jJTXgd07v11cvC+MzrjB7ZmvEBhF0ajKp13gcRjIP+2Z/bSeYTddq+hzpt9eg==
+	t=1796130281;
+	b=QvrgCrsRv9TmA6XvSJLljtjB5Wly+QFYwFBZhZx2W5lzgQ/lj+1UVFMy5gKNpnn/iBxp
+	 BxT1fo5YSb0mL0doy/G7BI+EmG8LmbVCUN8746zbKro7Bk2QgOV9cKZFSYY3vgBYg8En/
+	 0UkihMlZp1oZ6QYqLhXxPglvD8/2mDjJ24bpfh2IJzZzKJEoHAnVx/5bnZ5kbK9DmPc0A
+	 xmwAmbsDdF7nRsQwzUMifMwRZweM8tU0linW095XrK1xryj3KYOYCjgVj6n7pHr+op7/7
+	 aWH8zvJnN3QKuQhNJAmHx2JZllsGkVfW1Q4WN1OnYyLgsyv3f8qlMdnguSMUylN960A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
-	b=HxkhcvoyCIiwHgfyiLo7cy6F3QBkGX5TWDRGhXKbLPfiv3RGbmEwFDBDiaV9n3IeBYgR
-	 CHoUnZAMkOJeBDGcnn/1hx9Ob8LqmRNV2hvssThvFpyMRACWXm8YPUy8dIDV45f0ch1Ju
-	 dvwFmdVk0vzn6WrvXAdKiSaZgP1vCPIZ7Ks+Yky8ZYFHyt54RLvyY4AdD6Hxig7PorTND
-	 lUCjA5Vo7CQbSiYkj3ep6soyZAEzLYY9wyLPq95+kzK7g7sBXHsYzX9jEaK9oCjEco5Gm
-	 dHIPurZEWEN8pCF9h5g3IY1v10Vbd9IWpUaM1HaRQTZDVLZLNzg1FmuOwJxGjub4h9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130281;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
+	b=fbmRBTIfrQg3VdM2qI3iafEEUcD7MOjoo9CAWdrOy1Ioo0nsuughnziZugzaEWx/uzwq
+	 HZZ8xvmS9K3mO3XAZ7QBXyS61X/EuSCw60EWMp7iljJfcFnw3wckIGwyodb8fDzphxSF2
+	 GiWLsw8S/77W8v3Ojw8ExHJ0UtPYwQhNQWoP5tHel7D9GYN7Ho0gu915O3dQAslg5Stup
+	 2gm1WzSQKbeEvkpEw2PlkiRHnJA8BbDy1X+QWgQNo9dV7AFvaBQW23OahDzM4T4G9Nv3k
+	 g6Mi2sR0cTdC6SUgWuIA5Z3WsyY7galJRV7vD+8HKC7PcDyQkAkkEYYXCeiIz0zBO1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fairphone.com;
-	spf=pass smtp.mailfrom=fairphone.com;
-	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D466606A33F
-	for <linux-leds@vger.kernel.org>; Tue,  1 Dec 2026 12:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D466606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B20C606A31A;
+	Tue,  1 Dec 2026 13:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B20C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5188e4980fso1015757366b.2
-        for <linux-leds@vger.kernel.org>; Tue, 01 Dec 2026 04:52:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A+fzLvsK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fairphone.com; s=fair; t=1796129547; x=1796734347; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
-        b=i8ggl1tBEp7xiH4CSbKFa7BaQiEh0JbjV019gSPzBqNnzlyT8BHU1e3+p6qyUlUyec
-         tEV8lDywJcltqcg9yXGhh5YXLULVNq06mDQcjMGCCjy7Ge9zRLhktwrYqQfKwaOZs4mt
-         5qBxwAGe2iuu0Zaq4GQHPE9KagJNPQQGaTXoQN7VbXi9PSNONYOq+PjgAMgMJC8ohIDD
-         EjEADbaAnLrTtvBsAZiivnMShdhrOGqN1USd+Lluef9BJ01LTHfmPo77zozR46p0eILm
-         90iJ0PfAloEnJyzTjnjzz0zlKJMxZSZbR8xRla5pHtu1Yrpo8W1o0mRHuGSfuU0/P2Je
-         TXiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129547; x=1796734347;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
-        b=v0rQJyD1hh1zi0asrpND5z4yQXa1U3pvhxGongvyxk03lQGw3WgrA67UBQvbfFZ7jG
-         1wQCwlfKhoKZ2f59p2XjS1MNjHWnRMtesSr061cUlogRnXvu1BYYEKYH+Wsiq0qOeYSE
-         7bpSuAmH4dATnrClvuPyjtiIEOMPOEAALjJ3LSlrVuI8MjoVw8l6KSDLsnj142QE9w1Z
-         vfIecfCL0YZeK4dLg0FSdXzA8yEaPO5kAGMsKyDqP+oHlUgQIdxv5EqYcylq99boAp00
-         851m7cCKlVptehvRr/Djk45Vy6Wf+/5WOVmMyRGF/S5L0FPkUf+EawXTS3g6N6GrfZ2F
-         Pa+g==
-X-Forwarded-Encrypted: i=1; AL+hErGxmHppUF8IZhUCbytvKZmASM3Z8IXNd9S+xuFiAXpTLIIz8stiMnXzwA9XYnCCMRHiBj8kay72yjxp@vger.kernel.org
-X-Gm-Message-State: APuU4Z+gvgbeVjZR/K7eOVMk00Z+6ZaNcEUapyEk9wH3Bf1/30uqride
-	jJ2X1bsEF3R/xz4Ydr+6iDqmweeu0FBzZ3h+aCEwya6AyxjdTG/6TdDzbybHbZNv/OPf8KPKwGN
-	GjuJp
-X-Gm-Gg: AZFdTZfUJOgmYvyl2HtX1hfb5AGH1Xxx6mqpQGTRzzbHGdopATXG37hDQDNsB8+lxI4
-	wMhiprGalrbxiY8X1NEanV/MXlQkvF2pROnDB3h1GGVTYRBly97lVbcGlzGpQXwAKMAcbmf/SAR
-	9aNmn+oyO12k6jimu5lJRabuYsrLDIShnH5BBrdNfJ1PirGllW2G3W+isV7tNmNQvuaA/10YJfb
-	D82Qc76m2Qb9PsDiZ9us1yDo1+YfyquP4ShO7Cl7y0tFSTat9GBIwP675KaCHPrNEnfqfBO81il
-	c8ZVst6HjML23CNfj2GClF4HZYPYcb1XqZMmZBQ+Ns9gDpmRjSWjgldNo5NUQN/K6N1HqH+ZdEB
-	meMnR+puhO2X0QpjpM9NspVc4rcZGp/EKbf+VPJe/XZV5IgHfNrfqtiaMCpZKgkE7rl/7fsgLiX
-	pFjyKf1rLS/G/xY3YM/WD72d6ab8HfLq4Ix5avyGo/GnVLakpNIkchYdZ9qKYCrLvkJgrOcARFu
-	hZkPUvwCCqL8/S2HGffFBCFXli027aUZRS1F+uvGVBTVKsm/xgMeAWUYyyMvmoipzo6CCkGURba
-	CL7/af8MgBSYM0uBsrfarZx3jI5N1pjce82RGx/Hqz3huT9cr8nJH/6LwmP4omYPIUmtp/SMEWg
-	=
-X-Received: by 2002:a17:907:bb48:b0:c2d:c98f:4824 with SMTP id a640c23a62f3a-c513a9af930mr2726444066b.30.1796129546688;
-        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
-Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm335580566b.52.2026.12.01.04.52.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796130281; x=1827666281;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=Eq0x0L/KWjl/1I1bXVjz0jZWsZlSI6K2qUL2odUMvtw=;
+  b=A+fzLvsK+vUZMQGe9tS70f7ZovN7C3+X9r0zKZ8shepQwbSx13PggKUe
+   WTytJ6GiwFcEoDGeabwmFJkgce/DEJCr4vvjQsjdvxbmOnvX3hfXVCYo4
+   au9MfCznD4gT19vxki9A33DmT62wasYikaP/1kaiHjqQwT0p/3NceoJ25
+   1a5H/QmcffopAkxN6VyIhVWhuHtXIwW7cCQt0OGApK8HHAOKRGDNzvAm/
+   n/OuIsP49Y3hRMCizc4pS06vtEwFmQb9bNqYRpwRd0sjMV5eni7zSrdxP
+   9xXyGtjmmzPeHGYAlmw1KrOXA2VfCCZXJ7v8ln2nZforgDgqvpH9KaugE
+   Q==;
+X-CSE-ConnectionGUID: P42amMToRT+HEftG59FnLg==
+X-CSE-MsgGUID: EONLW9iPRruRMLVSnk3Tqg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5009983"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5009983"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:40 -0800
+X-CSE-ConnectionGUID: gEDjoRVTRtaxuQQdsbIERQ==
+X-CSE-MsgGUID: iAUiVyZ4Q9Gl6mkkmyia8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4694071"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 05:04:35 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 1 Dec 2026 15:04:31 +0200 (EET)
+To: Qiling Zhu <kmatzkaczor244@gmail.com>
+cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
+    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
+    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
+ capability via MLCG
+In-Reply-To: <20261130131252.80436-6-kmatzkaczor244@gmail.com>
+Message-ID: <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com>
+References: <20261130131252.80436-1-kmatzkaczor244@gmail.com> <20261130131252.80436-6-kmatzkaczor244@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -89,103 +85,63 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 01 Dec 2026 13:52:24 +0100
-Message-Id: <DN9ES9WQ5M0A.14IHQ8U8RREL9@fairphone.com>
-Cc: <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <quic_fenglinw@quicinc.com>, <linux-arm-msm@vger.kernel.org>,
- <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 2/3] dt-bindings: leds: qcom,spmi-flash-led: document
- battery supply properties
-From: "Luca Weiss" <luca.weiss@fairphone.com>
-To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, <lee@kernel.org>,
- <pavel@kernel.org>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
-References: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
-In-Reply-To: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-On Tue Dec 1, 2026 at 1:04 PM CET, Qianhui Xu wrote:
-> The driver (drivers/leds/flash/leds-qcom-flash.c) already consumes three
-> DT properties that the binding does not declare:
->
->   - "power-supplies" (qcom_flash_get_battery(): fwnode reference used to
->     locate the battery power supply that backs flash operation),
->   - "qcom,battery-current-limit-microamp" (read at
->     leds-qcom-flash.c:248, clamped by FLASH_BATTERY_CURRENT_MAX_UA),
->   - "qcom,battery-voltage-min-microvolt" (read at
->     leds-qcom-flash.c:256).
+On Mon, 30 Nov 2026, Qiling Zhu wrote:
 
-All of these three claims are completely bogus. Either your LLM is very
-badly hallucinating or you run this on a completely different source
-tree.
-
-Regards
-Luca
-
-> DT nodes that wire these properties therefore fail dtbs_check with
-> "do not match any of the regexes".  Document them, require the two
-> qcom,battery-* limits whenever "power-supplies" is present, and forbid
-> the limits on their own.  No DT or driver change.
->
-> Found while auditing a board that enables qcom,pm8550-flash-led with a
-> battery-backed flash.
->
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+> MLCG bit 20 indicates whether the EC supports the auto mode of the
+> keyboard backlight (0 = manual levels only, 1 = auto mode available), as
+> defined by the firmware.
+> 
+> Record it in tp_features.kbdlight_auto, for use when registering the
+> auto-mode trigger in a subsequent change.
+> 
+> Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2mrE_42j4cXsXZQ@mail.gmail.com
+> Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
+> Reviewed-by: Rong Zhang <i@rong.moe>
+> Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
 > ---
-> *** AI-assistance disclosure ***
-> This patch was prepared with the help of an LLM coding assistant.  The
-> author reviewed every line, checked every quoted claim against the tree,
-> and ran the gates recorded in the send report; the design decisions and
-> any errors are the author's.
->
-> diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.y=
-aml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> index 3bfa24ff5..e65630d8d 100644
-> --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> +++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-> @@ -36,6 +36,35 @@ properties:
->    reg:
->      maxItems: 1
-> =20
-> +  power-supplies:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Provider of the battery supplying the flash controller. If the pro=
-vider
-> +      exposes multiple power supplies, exactly one must be of battery ty=
-pe.
-> +      The battery must supply open-circuit voltage, current and internal=
- resistance.
+>  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+> 
+> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> index 764b1efa6..c81f36775 100644
+> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> @@ -363,6 +363,7 @@ static struct {
+>  		TP_HOTKEY_TABLET_USES_GMMS,
+>  	} hotkey_tablet;
+>  	u32 kbdlight:1;
+> +	u32 kbdlight_auto:1;
+>  	u32 light:1;
+>  	u32 light_status:1;
+>  	u32 bright_acpimode:1;
+> @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data = {
+>  /* EC level that selects the auto mode for the keyboard backlight */
+>  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
+>  
+> +/* MLCG bit that indicates whether the EC supports the auto mode */
+> +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
 > +
-> +  qcom,battery-current-limit-microamp:
-> +    description: Maximum battery discharge current allowed during a flas=
-h.
-> +    minimum: 1
-> +    maximum: 4500000
+>  /*
+>   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All state
+>   * tracking compares EC levels; the auto mode is translated to a
+> @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
+>  	}
+>  
+>  	vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", status);
 > +
-> +  qcom,battery-voltage-min-microvolt:
-> +    description: Minimum loaded battery voltage, including the required =
-droop margin.
-> +    minimum: 1
-> +
-> +allOf:
-> +  - if:
-> +      required:
-> +        - power-supplies
-> +    then:
-> +      required:
-> +        - qcom,battery-current-limit-microamp
-> +        - qcom,battery-voltage-min-microvolt
-> +
-> +dependentRequired:
-> +  qcom,battery-current-limit-microamp: [power-supplies]
-> +  qcom,battery-voltage-min-microvolt: [power-supplies]
-> +
->  patternProperties:
->    "^led-[0-3]$":
->      type: object
+> +	tp_features.kbdlight_auto = !!(status & BIT(TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT));
 
+Why the BIT() isn't in the define?
+
+> +
+>  	/*
+>  	 * Guessed test for keyboard backlight:
+>  	 *
+> 
+
+-- 
+ i.
 
