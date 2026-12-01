@@ -1,111 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129150;
-	b=bkEwxRSqJhvYbhgeynlDgByfdYR8eedMntEY7IChL+Xq37cOQYI4AScgu8ce9EXt5k+j
-	 qZBhiHWxApWN/Mz9ndl5lXkmY3pKBDcPwwaGGns+M3bdWspCVShUeib2antDyb9Ldkv39
-	 1nOXSK3vhCKm2Bkj4DQP1duIlhl+C8nAt4m62MnC2aO0dngr4Jg740h32DPsXrz9htPvS
-	 gzC52gXj6cW1YA+nDhqdU9pznHhXoMBrTRPpYGMWT1kdJ2kZWZxeEfErxIeo27tAHBcjS
-	 WogAd+HV4zvwypFwJiSeZpPHmj7q4pTrGeB/jZs45JNLmcVvAn7ZKeLt9Mez/O+7I1g==
+	t=1796129549;
+	b=TZfhzZjLQL25jIkfSKm3VKpgCoQnq+AqagTAxHmDXWautSciegxM4wACFYjTp3BBMnJI
+	 8V8IHrxUqipAqlcGGTJifDHvZHTPIREQ8SEj0N5cW0FhJRr15fxGFB7FP3AyBpWL5/Mrv
+	 srn+vNrCgoWtGHsOBA5wOKEskBnC57l5U/SkDQedYu2F6/7Y4WtVQss9/YBSEDNiobOj8
+	 uNFeQEJGM9wn/Tu2M3j15tdWFLrNCJb9r8k4X+u9KfYuPDNpQC0R8vQHcpgz9W3MG7/pN
+	 OVW9L0jJTXgd07v11cvC+MzrjB7ZmvEBhF0ajKp13gcRjIP+2Z/bSeYTddq+hzpt9eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129150;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=b+4X+qlnsv3oFkvvmidE5g/6ri6HbrYf927SXsuJJ0Q=;
-	b=ZFewUTx25mdJ5FvKh86x6pIpYGfT7Z15B6djf0sETQuZ+9+Z022JDOXgx9ZVdY0M4o1x
-	 ULKLJmeO0HAsHJs4m1NHje3bZu2c5gwc7l9qTwM6EbYdWvDW0zAeARw2gu7N/NusM9y8/
-	 0AU+mK4BAsKXPK+/GMzCW8zwKeaAoUyym6CvHnUnvSV0Pko29gh8fIB3k2vxEpS3LlWSN
-	 lKhzSVmi0qO3RBSheyeXk84vaYcc4Dzf52Un+/IeSTAHnp5zDcPprqSn81blJSSh48pHl
-	 MRRymqKKpVecnrpAFpA3w+1ikkoq6cPXXNxIuGn1M0R9D7ebT7CLwlGaD760hGufPhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129549;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+	b=HxkhcvoyCIiwHgfyiLo7cy6F3QBkGX5TWDRGhXKbLPfiv3RGbmEwFDBDiaV9n3IeBYgR
+	 CHoUnZAMkOJeBDGcnn/1hx9Ob8LqmRNV2hvssThvFpyMRACWXm8YPUy8dIDV45f0ch1Ju
+	 dvwFmdVk0vzn6WrvXAdKiSaZgP1vCPIZ7Ks+Yky8ZYFHyt54RLvyY4AdD6Hxig7PorTND
+	 lUCjA5Vo7CQbSiYkj3ep6soyZAEzLYY9wyLPq95+kzK7g7sBXHsYzX9jEaK9oCjEco5Gm
+	 dHIPurZEWEN8pCF9h5g3IY1v10Vbd9IWpUaM1HaRQTZDVLZLNzg1FmuOwJxGjub4h9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gR72rPiw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RJAUjqk0;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77890606A6A9
-	for <linux-leds@vger.kernel.org>; Tue,  1 Dec 2026 12:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77890606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D466606A33F
+	for <linux-leds@vger.kernel.org>; Tue,  1 Dec 2026 12:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D466606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gR72rPiw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RJAUjqk0
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1AsOef3716684
-	for <linux-leds@vger.kernel.org>; Tue, 1 Dec 2026 12:45:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	b+4X+qlnsv3oFkvvmidE5g/6ri6HbrYf927SXsuJJ0Q=; b=gR72rPiwvP0FCT9p
-	WnHyNS4/Eiw6VVkGj9KQbfx+ylERA8cJdnNnN32pIGJtY6+8p7jF7fWp0dVeJxYl
-	EbIuDsv96k51c6ievpdYw28etOPTPWfo8cc2NhCaeM6h6D8m6vkbbj2a/2YQgitv
-	qPbSx/fCREiu4uv2CJ1fSFKoTnuEGgs0s1E3hOAWXTeKwRFnOnsoOx6R1LpIouno
-	VGkL00OE3TMuV71mN7C8UNXGQf+XK9s1DSuDb5CwaLQjZ0McdM6PYAj41Wymev8U
-	v5m+fCgVKkEQkJxWOEPFfRlgRpw4bysYZLVJEw/UJvtmhR4dSfbVQFKfAmOC9Cdm
-	dtIR3g==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9vw78dfv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-leds@vger.kernel.org>; Tue, 01 Dec 2026 12:45:42 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94964828890so113520985a.3
-        for <linux-leds@vger.kernel.org>; Tue, 01 Dec 2026 04:45:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=i8ggl1tB
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5188e4980fso1015757366b.2
+        for <linux-leds@vger.kernel.org>; Tue, 01 Dec 2026 04:52:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796129142; x=1796733942; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b+4X+qlnsv3oFkvvmidE5g/6ri6HbrYf927SXsuJJ0Q=;
-        b=RJAUjqk00B1GJ2bQTvUL60d79HtQihHlDCqOJF0RebBtPjuG85V4qLi5DVv8X99os3
-         ACOMmytnWZX2WBawPdqKHuAIV8729B4JYiGCKDkcd1TRCV6sfa5HFi3/e+tWt7Ihc70b
-         ylYmqN23HaqlhjdcsYjBGN33O4Ls4pKmjAHVz+E8G0wzyQzKyo6pgyeBKkwPb9qI9kNO
-         29AnMCQ/yRs0uTWYoaOTnH0KNOjPo/DmEcxPoYpGXEY2Tnuw2PtsYQ3XuNhZQjk6EgnB
-         XrC/Jc9KKMTTRqMJl5Lsbs5EHhgj8R8DuXdbn19enks4GiO4R4NuJUu1yHvMIe/6ulZ2
-         3Bpw==
+        d=fairphone.com; s=fair; t=1796129547; x=1796734347; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+        b=i8ggl1tBEp7xiH4CSbKFa7BaQiEh0JbjV019gSPzBqNnzlyT8BHU1e3+p6qyUlUyec
+         tEV8lDywJcltqcg9yXGhh5YXLULVNq06mDQcjMGCCjy7Ge9zRLhktwrYqQfKwaOZs4mt
+         5qBxwAGe2iuu0Zaq4GQHPE9KagJNPQQGaTXoQN7VbXi9PSNONYOq+PjgAMgMJC8ohIDD
+         EjEADbaAnLrTtvBsAZiivnMShdhrOGqN1USd+Lluef9BJ01LTHfmPo77zozR46p0eILm
+         90iJ0PfAloEnJyzTjnjzz0zlKJMxZSZbR8xRla5pHtu1Yrpo8W1o0mRHuGSfuU0/P2Je
+         TXiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796129142; x=1796733942;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b+4X+qlnsv3oFkvvmidE5g/6ri6HbrYf927SXsuJJ0Q=;
-        b=aSkg4R5tyJvWGQQdrezXx0SWXsO+zd3RrS3PGm4SDK/NK4g/ixT2ECq78LxhRh4cj+
-         ZbjiAEFpLVHCtOQG1tmRAflHidvLaTICW/I6j6B9LuG3oRAzIRHsnG/yIiVAGSa2Bb9m
-         LPov2biNsnoab9jjnjhOhqfBOAYjV05hcg6wq6F55T8qmi4ADegzFVIXppNh1YZaWHgU
-         k+4Ks0Wy5UEybDbUkDW58O/1msxYjGbMWuXX3OKYLbmxy2pGPCriuvim5h/y7/OQPqtY
-         u0pE35az75YrErLOOUiMB5FH9oZATV0rzQxRdTu3W7vFWSEvsjhkP+j1bRdHlJlWo3v3
-         t/5w==
-X-Forwarded-Encrypted: i=1; AL+hErG/eclBAfH0/Yb3zNoYJ86rx23Bbg3uhfde2+Djk5S955HUb+F/Vawc4hCmOqo1gp5oEjgBcOFShtnG@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hb/0F+0rKbDcbyqBfyZ52jgXzqcNPBtVj1bDmsHZNEwh54H9W
-	Fl69uii+jbZB4ruT33KjoYZQ/Jz0p0SW+6+5zdjNzBJ8GVsytBG+YbCm+SNJtGkGwF4EeBVy/AE
-	p3InKoSamIkgBrgul90zetPsQoAPitp8mp0Op4R8pB5NIFgbrhu1ec5Ln4jputTtU
-X-Gm-Gg: AZFdTZf97j/y3ouI02tmzYxhqZxit4aq9WEHKiTdeYEPaEBfUwC10gGFmJrJ4XjDOP5
-	rMsdR5KMIbj3qlW63C7tTl4/j3JfqYkQ8raaFiVeWQ+egkkQI3+BrpUyk2bthhfv6s/5hh2n3tm
-	sGxcYuCqN7q72OmLABgkyC9pBqLKIUzCZqDnrHjcGRHkGT6I50UCdZSj3k9cYhTfTBMVOWQP2jX
-	kJ6GertUNQhZnY9LzSOXZeHigD+7sI2i9ABT9BTd0wr1Nvq7SVxvZwwdXzdJBroYYWEIkKpvZym
-	oRPw0wPFSu9yHKU8iao/YOU0mOZNS1F4L+N74jXHM1f0l/Kn8CaWXS0pVjk/5Nlfo1XKwxB8Ml/
-	12KjFtuPlkJr94afFQ1IEEmb5nVWKYSn4QDwts0hwPK8H0HL2hFNv7ZYT7huB36ooeRP2eQ==
-X-Received: by 2002:a05:620a:6e92:20b0:94a:5607:e1b1 with SMTP id af79cd13be357-94a5607ebabmr339809285a.0.1796129141631;
-        Tue, 01 Dec 2026 04:45:41 -0800 (PST)
-X-Received: by 2002:a05:620a:6e92:20b0:94a:5607:e1b1 with SMTP id af79cd13be357-94a5607ebabmr339804285a.0.1796129141107;
-        Tue, 01 Dec 2026 04:45:41 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc0d3578c9sm1952762a12.15.2026.12.01.04.45.38
+        d=1e100.net; s=20260707; t=1796129547; x=1796734347;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aSqqOmNlhBxTnrg4jzogbckZAEJxlAZFqrmDpSF751o=;
+        b=v0rQJyD1hh1zi0asrpND5z4yQXa1U3pvhxGongvyxk03lQGw3WgrA67UBQvbfFZ7jG
+         1wQCwlfKhoKZ2f59p2XjS1MNjHWnRMtesSr061cUlogRnXvu1BYYEKYH+Wsiq0qOeYSE
+         7bpSuAmH4dATnrClvuPyjtiIEOMPOEAALjJ3LSlrVuI8MjoVw8l6KSDLsnj142QE9w1Z
+         vfIecfCL0YZeK4dLg0FSdXzA8yEaPO5kAGMsKyDqP+oHlUgQIdxv5EqYcylq99boAp00
+         851m7cCKlVptehvRr/Djk45Vy6Wf+/5WOVmMyRGF/S5L0FPkUf+EawXTS3g6N6GrfZ2F
+         Pa+g==
+X-Forwarded-Encrypted: i=1; AL+hErGxmHppUF8IZhUCbytvKZmASM3Z8IXNd9S+xuFiAXpTLIIz8stiMnXzwA9XYnCCMRHiBj8kay72yjxp@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gvgbeVjZR/K7eOVMk00Z+6ZaNcEUapyEk9wH3Bf1/30uqride
+	jJ2X1bsEF3R/xz4Ydr+6iDqmweeu0FBzZ3h+aCEwya6AyxjdTG/6TdDzbybHbZNv/OPf8KPKwGN
+	GjuJp
+X-Gm-Gg: AZFdTZfUJOgmYvyl2HtX1hfb5AGH1Xxx6mqpQGTRzzbHGdopATXG37hDQDNsB8+lxI4
+	wMhiprGalrbxiY8X1NEanV/MXlQkvF2pROnDB3h1GGVTYRBly97lVbcGlzGpQXwAKMAcbmf/SAR
+	9aNmn+oyO12k6jimu5lJRabuYsrLDIShnH5BBrdNfJ1PirGllW2G3W+isV7tNmNQvuaA/10YJfb
+	D82Qc76m2Qb9PsDiZ9us1yDo1+YfyquP4ShO7Cl7y0tFSTat9GBIwP675KaCHPrNEnfqfBO81il
+	c8ZVst6HjML23CNfj2GClF4HZYPYcb1XqZMmZBQ+Ns9gDpmRjSWjgldNo5NUQN/K6N1HqH+ZdEB
+	meMnR+puhO2X0QpjpM9NspVc4rcZGp/EKbf+VPJe/XZV5IgHfNrfqtiaMCpZKgkE7rl/7fsgLiX
+	pFjyKf1rLS/G/xY3YM/WD72d6ab8HfLq4Ix5avyGo/GnVLakpNIkchYdZ9qKYCrLvkJgrOcARFu
+	hZkPUvwCCqL8/S2HGffFBCFXli027aUZRS1F+uvGVBTVKsm/xgMeAWUYyyMvmoipzo6CCkGURba
+	CL7/af8MgBSYM0uBsrfarZx3jI5N1pjce82RGx/Hqz3huT9cr8nJH/6LwmP4omYPIUmtp/SMEWg
+	=
+X-Received: by 2002:a17:907:bb48:b0:c2d:c98f:4824 with SMTP id a640c23a62f3a-c513a9af930mr2726444066b.30.1796129546688;
+        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm335580566b.52.2026.12.01.04.52.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 04:45:40 -0800 (PST)
-Message-ID: <3944e781-fe8f-4b1b-8a13-e88b5f7322dc@oss.qualcomm.com>
-Date: Tue, 1 Dec 2026 13:45:37 +0100
+        Tue, 01 Dec 2026 04:52:26 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -114,91 +89,103 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/7] arm64: dts: qcom: eliza-evk: Add AUO G133HAN01 LVDS
- overlay
-To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Florian Fainelli <florian.fainelli@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-        linux-rpi-kernel@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>
-References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
- <20261127-eliza_disp_all-v1-5-a18be7f65fd4@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261127-eliza_disp_all-v1-5-a18be7f65fd4@oss.qualcomm.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX69IuP4zh4Yrz
- kjjiHL14KoJ1VsBUDWvs5F/Qigg36tYwb4psa2YrHq4WefOirWnbrKdoFjghRHWuFham+p+Tsjv
- CwnuvvSwieJcrIRzg9oNJLvE8xr/oLefTXCdpkwAPsrNguwhUbJFOfG5IItu72yH00U2z0SzcGB
- usHNP5JUoca01wnInI9e80Gq0MxPk4Em2m1L3aqg2ZJ9QxB/8BdJ+XUZP0zP/XKx3cZ/fHdYkP8
- hLX0ZX3Sh2C3kvH1JIBI/szbVgYeFRkwrWgK43TMnZSAqm2Lnzw1I1qVMC5wAxFP4NuALs70SVG
- 0CAvZo6vmfVUkNeo8a+Sm33ZHv2TIiuKWaUClywJaTQocw0vKvFTZyp6b1X8wwqMepF587ZupuU
- nveFZbHGTM+1PRNYrxQ4p0pCBF07yDp/cEIp94yFB2c2XT9xk64wi8Z6WDQMfce9rYs0SVJn03o
- oA1mgIE5YJqb9kNfKxA==
-X-Proofpoint-ORIG-GUID: qlmddLWU_THz-ZwPQsWI25q-S86v1NmT
-X-Proofpoint-GUID: qlmddLWU_THz-ZwPQsWI25q-S86v1NmT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1MCBTYWx0ZWRfX6220KJEDncPD
- IVvEH894ctGeNum7WiGhzVVb2RrowShcP3Y7pHsWhOAUcCRY4TlPRk1vMCnqJvbvaDlfceAnAZW
- AetvqSSkaBpMhi5dcyZE8tDEhYj34Ec=
-X-Authority-Analysis: v=2.4 cv=AItH9idw c=1 sm=1 tr=0 ts=6b0ec176 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=uD3qRHRxFKUBt5stC0cA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
- a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_02,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010050
+Date: Tue, 01 Dec 2026 13:52:24 +0100
+Message-Id: <DN9ES9WQ5M0A.14IHQ8U8RREL9@fairphone.com>
+Cc: <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <quic_fenglinw@quicinc.com>, <linux-arm-msm@vger.kernel.org>,
+ <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 2/3] dt-bindings: leds: qcom,spmi-flash-led: document
+ battery supply properties
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, <lee@kernel.org>,
+ <pavel@kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
+In-Reply-To: <20261201120403.2467722-1-xiaqinghuan@mail.ustc.edu.cn>
 
-On 11/27/26 9:49 AM, Vishnu Saini wrote:
-> Add a DT overlay for Qualcomm Eliza EVK to enable the AUO G133HAN01
-> LVDS panel on the DSI0 B2B connector.
-> 
-> The LVDS daughter card uses an SN65DSI84 DSI-to-LVDS bridge on I2C4 and
-> shares the display bias, reset and interrupt lines with the base HDMI
-> path, so the overlay disables HDMI and connects DSI0 to the bridge.
-> 
-> Add the PM7550 PWM node used for the LVDS backlight PWM output.
-> 
-> The LVDS DSI0 B2B connector path expects SW3.5 to be off.
-> 
-> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+On Tue Dec 1, 2026 at 1:04 PM CET, Qianhui Xu wrote:
+> The driver (drivers/leds/flash/leds-qcom-flash.c) already consumes three
+> DT properties that the binding does not declare:
+>
+>   - "power-supplies" (qcom_flash_get_battery(): fwnode reference used to
+>     locate the battery power supply that backs flash operation),
+>   - "qcom,battery-current-limit-microamp" (read at
+>     leds-qcom-flash.c:248, clamped by FLASH_BATTERY_CURRENT_MAX_UA),
+>   - "qcom,battery-voltage-min-microvolt" (read at
+>     leds-qcom-flash.c:256).
+
+All of these three claims are completely bogus. Either your LLM is very
+badly hallucinating or you run this on a completely different source
+tree.
+
+Regards
+Luca
+
+> DT nodes that wire these properties therefore fail dtbs_check with
+> "do not match any of the regexes".  Document them, require the two
+> qcom,battery-* limits whenever "power-supplies" is present, and forbid
+> the limits on their own.  No DT or driver change.
+>
+> Found while auditing a board that enables qcom,pm8550-flash-led with a
+> battery-backed flash.
+>
+> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 > ---
+> *** AI-assistance disclosure ***
+> This patch was prepared with the help of an LLM coding assistant.  The
+> author reviewed every line, checked every quoted claim against the tree,
+> and ran the gates recorded in the send report; the design decisions and
+> any errors are the author's.
+>
+> diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.y=
+aml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> index 3bfa24ff5..e65630d8d 100644
+> --- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> +++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+> @@ -36,6 +36,35 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  power-supplies:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Provider of the battery supplying the flash controller. If the pro=
+vider
+> +      exposes multiple power supplies, exactly one must be of battery ty=
+pe.
+> +      The battery must supply open-circuit voltage, current and internal=
+ resistance.
+> +
+> +  qcom,battery-current-limit-microamp:
+> +    description: Maximum battery discharge current allowed during a flas=
+h.
+> +    minimum: 1
+> +    maximum: 4500000
+> +
+> +  qcom,battery-voltage-min-microvolt:
+> +    description: Minimum loaded battery voltage, including the required =
+droop margin.
+> +    minimum: 1
+> +
+> +allOf:
+> +  - if:
+> +      required:
+> +        - power-supplies
+> +    then:
+> +      required:
+> +        - qcom,battery-current-limit-microamp
+> +        - qcom,battery-voltage-min-microvolt
+> +
+> +dependentRequired:
+> +  qcom,battery-current-limit-microamp: [power-supplies]
+> +  qcom,battery-voltage-min-microvolt: [power-supplies]
+> +
+>  patternProperties:
+>    "^led-[0-3]$":
+>      type: object
 
-[...]
 
-> +&{/} {
-> +	backlight_lvds: backlight-lvds {
-> +		compatible = "pwm-backlight";
-> +		pwms = <&pm7550_pwm 3 100000>;
-> +		brightness-levels = <0 255>;
-> +		num-interpolated-steps = <255>;
-> +		default-brightness-level = <153>;
-> +		enable-gpios = <&pm7550_gpios 2 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names = "default";
-> +		pinctrl-0 = <&lvds_bl_pwm>;
-
-property-n
-property-names
-
-in this order, please
-
-Konrad
