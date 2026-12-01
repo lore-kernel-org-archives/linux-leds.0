@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.72.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140746;
-	b=Kp3jqg+DdwhMys4CZAIBGfTnv7Nq+bEzHfhYzG6ejwmpW47Xb3hn2RRS+efDzFgpKHu5
-	 n2H12a6VA6ZvYa+0TwQNhnIFVp1aBg0pWC95W9yyZuiw7NxJ6Xb7bixt1DFkDw95G4kCz
-	 3sprWk9hJFIJj1TcjEYWiM1ufHD7sYRHHhEVO67eK9Ov78ouPdOMsu5ZInkOvfukPBn3R
-	 H4ZJacLPcqH2xvAMVjIfaO4EkJ9kAFeMQZS0dVYRfb4r+iPmw7Q8LXwgN+FsbCHGf8krE
-	 Nn/T0sX6mKqnpHTGsZcVT4um6ZZOe8YOK2zIJy8aj3VxG8h8onMWhkxkrcMHqMZXkxw==
+	t=1796168707;
+	b=ZpXJKp7x9/PVgmtoaUZ5gkqHNzM8tUvepNHJlhtLNPmLybO1D7ojfgorEs3A4kgrTfyF
+	 5hMDqTXEVMpkXce33qegUr9aQWdHPOc/J6jI3u4WHqnoBRXjw+PmfU3+6DaMq9cIefJ30
+	 +Zmy6cVq0F1129fmTSG9UzLydYg9kAVjo/k1AugTRVShQXZABatALZBfCNAuG6iLyZWdI
+	 F3yeXbQoLhklL1cFNB0MxhBhdfz7634CK4lkocy205bEeFa+T7bdoueG+l48N2XG35Bf8
+	 DrbCus/Qa0ouZQ8L2QIvj0hMKvd7jqWU2esvcwEIJCZJdSeU1CeRq9J5yuHT1vaL1sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140746;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=B8BdKAgxHzg+uSoaU6xyEC/JrNUhYygkctMm9gXmPIw=;
-	b=psedr04Z00OEkE3kWi2BTeeCzezejf6yMwVra+x7iHaZtJKoN81P2RMFIkAaxKYTfGBZ
-	 lCSN5tkRYBHoB0jBBCV8AAeiLDlDC+pP6rh2co1KXbLlUOnBsNN2U2uN4yHSK62gvHixL
-	 9Mfi8sgBwEKto3JYGoXWcb1dCeQTDbvEwpNxlrxoUcTb4NwyQYr11AFQUl5qvn+Yv0++c
-	 KWVluIVsc54A4RuiNR5qiHOFxxQvDjxylffsUmOrM/4Pcoafp0wUklbE9POQvJf/HNEeL
-	 7RcmDav9r9hF+V+0jVjal+pI2rwE32/LrillesTLA9aWur2k1e7WIqqq81LnnXKMhHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168707;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ:X-Apple-Category-Label;
+	bh=x66iGHkB1RiyRD3k5MllHSD5vPGpD/9djmjaIs60CvM=;
+	b=Q2fDp8Dg/y2hNhDg71Eket6G3WeNXgyLhY2f+fCP0qEyTF+jOwgEn42F1o6WEEV7aqzv
+	 KdPJwitPjEtfQcKB12OjDj75KopazEMDlVPsubLv8bDPHhROJgcdGPukBKEkGS653+RE4
+	 FoR8FpLcLHh81yoK6dqAVyvJzqrp2UPosY/aJVLnXpppWk8SEtVIJSr9c3+bp41FwKnnp
+	 9TQVHdx8oKbWTbtmwjSlOze9ehmBiSe4uswiTUbWaUNRaJRVCVZJ9TmSMiSgP/iT/r8Od
+	 5iISg+BVF4UEFVBqfSOsf1Ce8X+kW7pLKiV45RbfjiASrUo0cIMHhbgzQGuAkRMyJ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NCmmVaa/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sO+BoZSY;
+	arc=none smtp.remote-ip=57.103.72.141
+Received: from outbound.ms.icloud.com (ms-2003e-snip4-11.eps.apple.com [57.103.72.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E91606A320
-	for <linux-leds@vger.kernel.org>; Tue,  1 Dec 2026 15:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF6F606A329
+	for <linux-leds@vger.kernel.org>; Tue,  1 Dec 2026 23:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF6F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCmmVaa/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C99A1F000C1;
-	Tue,  1 Dec 2026 15:59:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796140746;
-	bh=B8BdKAgxHzg+uSoaU6xyEC/JrNUhYygkctMm9gXmPIw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NCmmVaa/v2GBhNwj1upRLmcwnqmv1CCmYiXevekamXX6/TuGrL7wHRykmSLmrOs5o
-	 I+Qs8QWDQ2mx3KbSi+g3CqD+iAbnbg5Z010ZMEUjXiiq7GLQG2ybdCtstR/iHwwdFi
-	 664eNihwB6pYcVNBVzJ01YouJ0+MU3jDFZ1AfJg/y52OOnU/7dCqcJejlZcaxTP2Iu
-	 gkjr1aSLHblymVnJnGsOyJwWSgUTIAMAF8odSsAWqBrKXU9RtNlkilrmb9dZydb9Rl
-	 baQuZdFpgL9AIYck5cmIk8HhTk479h3gmBAZg+zd84VH+B2zYd1t7KvD6hMXFxutOW
-	 JVB56TrOpnDkg==
-Message-ID: <sashiko-outbox-243631@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH linux-next] leds: netxbig: drop the second allocation of
- the leds array
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261201155641.717600-1-sashal@kernel.org>
-References: <20261201155641.717600-1-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 15:59:05 +0000
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=sO+BoZSY
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-7 (Postfix) with ESMTPS id C924518000A3;
+	Tue, 01 Dec 2026 23:45:04 +0000 (UTC)
+X-ICL-RepId: 01a233ff-6301-7462-91c8-754137fc19ee
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1796168706; x=1827704706; bh=x66iGHkB1RiyRD3k5MllHSD5vPGpD/9djmjaIs60CvM=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=sO+BoZSYUEKfTmG+0+RdZHCmqb1OK1Kh46Grrb68KY1OeQ1Ntbh2X7l6RSsC5zfdPZ06aUZQq47aGHOnz2s6PRsGefH+MiEWHQbm0HjiNXQWTeCQlmGfWMAwza0BVD6rPpN2blqykProKj8tMxuaLtgEMozx+6vjPZU5j1n8bNnEbuJ809QmgHxCCBLcjVUgtfJkgeJbZBhxMl4S54YugbwKT8dkWgZ52+QncoVd9JYt94xpSfq5GdHyJtAOJOElFEqNVj+wFvGerwqanqb7cJKHPiBnyA6VeRZ4qyhQknorxa5v6m14T+VpHMDz/MqXfj8pA/aE+EmWLnO6Z3Ez0Q==
+Received: from komputa (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-7 (Postfix) with ESMTPSA id 7B48C1800107;
+	Tue, 01 Dec 2026 23:45:03 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: aer@tuxedocomputers.com
+Cc: W_Armin@gmx.de,
+	bentiss@kernel.org,
+	cmmazzo@icloud.com,
+	hansg@kernel.org,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	miguel.ojeda.sandonis@gmail.com,
+	pavel@ucw.cz,
+	tgu@tuxedocomputers.com,
+	wse@tuxedocomputers.com
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via hid-lamparray helper
+Date: Tue,  1 Dec 2026 17:44:50 -0600
+Message-ID: <20261201234450.39120-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+References: <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,33 +71,61 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: QIdFR2QEZfM50PVxc3sQQMnMP7pUY5mf
+X-Authority-Info-Out: v=2.4 cv=dv9OmFg4 c=1 sm=1 tr=0 ts=6b0f5c01
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=rTYalSTkCNLXJ8AnNgZk:22 a=IdMPTVdII9hHJdoco4YA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfX8mBcxPmsGkXt
+ 38Df8zP+LUNmLqE75SLjfZ2VhEs3b+PsQ59qlndvmffYmgq4sOflPicNxl9yeOATeKXwj30gGai
+ h7EMRg0vATWxhn8NTe0zr/425Q26sqWepaPEPLJySaN7YK0IRw5ibpvS5zhP3v9Ay1GfzW+FwoW
+ l6OZ+gYRGdKI/NA41Pxxp7AZlIqLa3MQynrPpB0byKo6SE2aRWoPxP1x3g9fAU/DgCuyyt283ZZ
+ rIytv+jsrH/HJBXG/FlauQ8CfliXTxf1qYKzqp43l/ujT7TB1i5cl8UaDp7jqSFIgLrhhLLT0W/
+ ojv2wAGeWJk0DQQpizoEqGQK1z4pIzqbQsrPxqr3gqjuB7BZiUopEDZ3t4T7u8=
+X-Proofpoint-ORIG-GUID: QIdFR2QEZfM50PVxc3sQQMnMP7pUY5mf
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA5NCBTYWx0ZWRfX222gpGbrI/D3
+ /US8fnHFSJPP32e4xynrHn9zFA2953jqNjnn02GlFlB0NwwiWIIOhas6Bq76NNij8tS6FfKBAz5
+ KrN5NHBoZGAjnf7OB3blQiPOsWvpAiY=
+X-JNJ: AAAAAAABniDZeOl8BpY5FLbzIKUFjsMqIylTDlBshNiuSquQ+y5TSz7WmquMHooHirdtnj
+ VmDbbVTut6tAdhprsdCjGMSjIfT22o4RvimJjPiBvSxjV16k7qhEID1M2EmZpitjKP/azk
+ XZWuipkygkfzlqrh1xVDROLnsiac+68sTffWmdCWM0kTmfUmU6IRv81ja6F4UzxGaK39NA
+ M8fJ8Q4ulPDR7OjgGJ52122qtsRcjF37jgzOyhEieDaSKH9l8E1M5lgK2gCRPAp86YLZ96
+ SHoTN7cOY3GSxMfZx/9h9h7F3uYnW9CSa0LCUyYvgQkkSkmolGhGz0x1p5uTr9GBlboRyU
+ c+rGP5OE8huZCznexO/Yz7xaQy+mWzCTSdJXc9nlf1XHJzMhNXgtUbYwmOZAVi5qOH4mnK
+ 3y2XNeacvfwrxNclJ+pMvD0WhwmiG296SlDlzsudKQiRgjPvOBFbwxajuBGYYdVfd0wTip
+ /JLuKFT75KOmbxPna/1nbSbGh+lxCQ/Wzv52fJAwiTk1FYCPtKB6F87UdvFmfTDKTQLeUW
+ eXmgJAoQsHY3Jzi8yhUjLTjQtILpg2AECDwFpQQBrLG0T/iV1S7lchIpef4tXRGCs0ZgrB
+ qW1QEi4aa715UXSJ2XRAupyrq6l6a/TlVK+yO98MN6TnehbZk0mE17EzQ2fU69EWSdDOIu
+ xA/QH+YOpDrLVUjzhkb2nRm8eml6YutSsFo9mM0OaUMZLP1Cq8VS8XGhdEuSn23q1PQ6T5
+ YaKYRifZhUSsKEbqEyqsyF7FoB167EExAqlO4r1Zw/XMgn4ViyCwgUSwh+JVZ2p4+vHSZc
+ I6nx72Oym37UWYOvxdkWX45SnhqhPO/Nh0rTsMnhPi4kH3ORD92K5kdKYb5JPuW3UHAt0R
+ ZUhTLsvQTs+BhTE9GUyFzqxBaw8JMNVxf1jLc/V7/ioNnYSL9g5LC5JGmOxENNk4nsRDAe
+ UqKRRb9n1P+f+iF0nyLey+JtiE1v0DzimqkwbveTQZltg47DOG92I2vVZUeAt9Nhn5NzrU
+ D0eM3u23pHmhnr8D6DEGe2/lCipDC4xSMRNbXlqy90qQaujGo0YYsOmWvFM2P5c5JtfQu+
+ R/QcvDphVL/R8QVGQkmm/t/qACzi3C2oQc7w3sNpwzh5BK9Yr8wGGMbtKrl4xpiKR4xZ5m
+ CzUz7TZXPBp43S+nvdKQ6pZohBb75YGRZeMCDUYvBFH/xGV6b8PZanUCUJt/E67ea+zHA7
+ /KqDQ0LS6nCeZByHiFHVscs45xQOY/lTfvsrLiyHwWzc2l7SfOzzHg7VtFvRY64sjpEbqZ
+ 46nvgoJAKaS3jN3vK0NofHu10bgIifxJM=
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-> Since next-20261120 the merge of the leds-lj tree with the origin tree
-> allocates the leds array in netxbig_leds_get_of_pdata() twice:
->=20
-> 	leds =3D devm_kzalloc_objs(dev, *leds, num_leds);
-> 	leds =3D devm_kcalloc(dev, num_leds, sizeof(*leds), GFP_KERNEL);
-> 	if (!leds)
-> 		return -ENOMEM;
->=20
-> The first line is the origin side, from commit 4dd10fbbeb9c ("treewide:
-> Convert devm_kmalloc() family to the devm_kmalloc_obj() family"). The
-> second is the leds-lj side: commit 41ea2c75f886 ("leds: netxbig: Fix
-> platform device reference leak on successful probe") only changed the
-> error path below it. The first array is never used and stays allocated
-> until the device is unbound.
->=20
-> Keep the devm_kzalloc_objs() call and drop the devm_kcalloc() one, as
-> the merge does for the other allocations in this function.
->=20
-> Fixes: 7fa58f4b0c86 ("Merge branch 'for-leds-next' of https://git.kernel.=
-org/pub/scm/linux/kernel/git/lee/leds.git")
-> Link: https://lore.kernel.org/all/c05653b5-c8bd-46ca-aaf5-281e8d74f1e6@si=
-rena.org.uk/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+With that response from the maintainers, I'll go through my parts of
+this series (the uninitialized report buffer, the suspend/resume
+races, and anything else in my patches that turns out to be real)
+and either fix or explain them. However, I don't think I will start
+until the 5th since finals are this week, so if you respin before
+then, feel free to fold in whatever.
 
-Sashiko has reviewed this patch and found no issues.
+I do also have a question for Jiri and Benjamin. I have a working
+fork that supports multi-zone devices; it's based off of Tim's v4
+and I've been running it on my school laptop since August because
+it controls the multiple zones present on my laptop and this
+single-zone series can't. I'm planning on adding it once this gets
+merged, unless you'd perfer otherwise. Should the single
+rgb:kbd_backlight node and use_leds_uapi be treated as stable ABI
+that multi-zone has to extend?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201155641.7176=
-00-1-sashal@kernel.org?part=3D1
+Thanks,
+Cristian Mazzotta
