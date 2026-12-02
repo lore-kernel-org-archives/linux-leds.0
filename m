@@ -1,50 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252367;
-	b=laVx75i+n4/ECr0CdpjhxTmjiJispPKvEhQbFQofky3BWWa43JwPj+6tptr8+AyZzuKv
-	 6aIKkOjV+/CGtosEZ6MjypB3gUJrLzLff+V1/4NKNKKEvnNf8seHdjcHgSxPSQZgZMgHe
-	 NWoBOj91T9QwWfjOc7mP4G4vJT1nib27wVTgjqJ1HYvvxBn5UQiQocLXcEWmJ67aqn2Th
-	 b1D9KWcJ2W+mXQjASlqoMFhClbOUzkSILi4W7NPiFF0aYgT7+kTSiaHf11V2YrItTdJn9
-	 Kzi30hThhlwvC5ngDjnpV7GqGF1T84TNunw0ksm1wtrOBq/C7gk4xt1q+OuauL+nUag==
+	t=1796253059;
+	b=LMt4WRygyIIdMrRtN4Rmijtig7O0gW9LYDAovWPy96a6Efj/sXlbrKcUEh5mis+8IlPb
+	 X32QXaQIChuPyPHdhQMH2Q2/hW+9w903ReHy8N0LIK7F2/xjJFj2ZTPjcEzRavg1Q1U43
+	 H7Npu0QNS4aeEMt+FZ6Ju7NntT98CbaSOWmECPE/0JAOd1p7ytG8zhuFm42a7mvUY5RnA
+	 EwdtDZWYN/kyxwRFu+w4rNBw2Af28oMHxI7v/pNDqYSAsNXWUJLOsXCRI1AG0U44qpLkG
+	 ESuNY5QtAbb/aus6CJUyE9QiYSQ9iSSWvFB4iAlMVfcLLKnQhsCLbIODo3JX45lFSjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252367;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=;
-	b=46WgJJGGkjnHJPkfoVLU+uEe1FyiylthRhBiTKMTN9GYK8okF2z7BWuz+RejMkgRpD8k
-	 u+7D0h0J0nAaLjeEEzwU/OkkUBucIFs+K8ShJM8ptiV7OjsCTFxcXqQuG24FqqhV3WHFJ
-	 5dQB6OB6HajgKr8JwlEtUB4H9hkaDg0a1BRJ0ic6za8vpwRDA1wlhV3HL44StrhmL9pvj
-	 ceurI7Irbie3mI7EHb5MFVNrgpYkwsT6WpXCY/dwU8aw2jO81ZKytPCet4TIcNDWodbz8
-	 isNIq/yFw7gnl/by7G2j2Tv8ASVZsdvVqhB7GXAAQuX17UzJG/n+/eWA/hCwNwXih/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253059;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=QX4JEuBPJX7tr72OVE/eKPkOPowppPZZwCsifOGJV0M=;
+	b=4lRUNGwWvhtW8EXhwfrU2zoGkZ4zVwmbOqphVWivA7PBiJV7kqdfDsvDHLKo0G1HI9NY
+	 zSmvbBbh8PGAFzDudm5NO0JsYi8iVe9QPsAj5O9Tkf7SJF4xR9iKYl8wOGFLDJymu8Lrd
+	 C3q0ZNI38EhR2iwvhvji+9ybic+rCH8ybbZ3wslvdRCXBvtVAV9k6H47oa52miCIwoxEy
+	 XVeotacMDGh7VX7loOOYhYss0LjN/dLl5QVSP2BjeLaFpGRMUeDqWjB1fCgBJ6lMVifkJ
+	 yRuFGoyHgonH6HOunRgCT3kLrkYs/eaCEKAuGPmjpN0gSzpCAbGHNBHjSmFTHOmemkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=y0XpkrPb;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAH0VxlF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38610606A69A;
-	Wed,  2 Dec 2026 22:59:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38610606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7012606A322;
+	Wed,  2 Dec 2026 23:10:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=y0XpkrPb
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=Fsud2Lfv9JtpSZrJB1riSCrWC0Z2cCSZyyj2BZeFMZ4=; t=1796252367; x=1797461967; 
-	b=y0XpkrPb5W9K75OIT1GDd/XGRLKnUkJAkTLCITIP3aT0m3u35j98GtecaWsvYlRDgxqCGB2+elE
-	/Fmmr2XWGv3Fn38GvvXRRQ0fjmi9SbBOLZArFKb7MYKe64d8cFXQdEFKwe+SCOD4X3xLkPIxi59Wz
-	ozdEHLN6hFA4J07l75V6iZ3dDu+4sRHrTDcQSZ+QrfdC/m/2cTbWEb2og1uQHfMB3R82q1Y4eJ17q
-	E+2UyvrFCE9ITq9FEHmk3xwny3XQ2McKiJZbboNpvi02ImiEAxzHreSzWlvK8fgJVsaTLWTBq91sx
-	tVNki9uigF6Zoi51Bt603+DAA2dDtsU5DA2Q==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Wed, 02 Dec 2026 23:57:39 +0100
-Subject: [PATCH v2 4/4] arm: mach-imx: enable shared gpios
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAH0VxlF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 257D41F000C1;
+	Wed,  2 Dec 2026 23:10:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796253059;
+	bh=QX4JEuBPJX7tr72OVE/eKPkOPowppPZZwCsifOGJV0M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EAH0VxlFbM3HJ5hlxhJ3PNvSkNjB0TzwCn1bBIz3+7kEwVoLWB0Qs+0aspL4mvEWr
+	 CLjx1A8UBBWyR1Wf2Dom4IbjXSMpGsddRSlJ20XOERAvQ/i7R17vzUxRSDRuUlDuft
+	 mYkimPiazvYiEuDM0qsBbKamTwk3GYOKhtiy5KZx/MRT1qfOHYlwFZHlmBqsdMlRX+
+	 WByM9BTEj7MnTdLsTiFAUK8YMr+YPkwMpGIgHlt2Bx7VdP/PecSwOtWr59AceMEwCh
+	 mna3rytk07IVPC4/X5zJ68JIJO8MZJPwAQFAq63mYW28dcjzLuwyiydzyidDGsy4+Q
+	 i25yV1TIRYwpQ==
+Message-ID: <sashiko-outbox-246704@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andreas Kemnade" <andreas@kemnade.info>
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, lee@kernel.org
+In-Reply-To: <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+ <20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 23:10:58 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -53,63 +59,214 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-bl-aw99703-upstr-v2-4-cc41570c0404@kemnade.info>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-In-Reply-To: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, 
- Jingoo Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>
-Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-fbdev@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=576; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=SZDDq+kT9+NwzxJD5Yfr3A1GtjR6B3ouiNUf4z6+W1o=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrEKKJg4kkIWG+zD2OnDSDrZFUVOLnasdHaZxRU
- OOG+dOrudGJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCaxCiiQAKCRCEYUX6QCjc
- 8bKtD/4gDEuIuK4D9zldCzEJxtE/M4hFMPiLPAo80I5f4PVStycvHWx8xWY6mL6umTSkJ20IrH+
- mSkJENilHBu7hOwIh9LxL+ARBu8g85mfV3flz3dAs/eYXlazf869WVhIKBlqxmpc3xp6mdRgQlM
- QA8QNXic138DBFLxN23HZcHMqd+OAmRp9Zx+EAZevnwDxCon4aW7iqH0IKAhPEQCjqJkhczoLts
- aKrsCdq9BlbK0ZcAH5DSzAE3aK5gmKczCI3bU5N91K2TDmM7yvmYOYEfGvd2/QtScle+V8BI2If
- Nu4PRfYhhnNR6YeCFvrHHugE/n2wiHJBVQkNye493iEFxjkPI+9XTl4kFYLxvsWKrHQ38zkt+wt
- DsyXgf5CvmE7Of+Nj/5FsNMODpuQmXgTC6+6B59KGQ7XB+21VkanNl358lXGrHI71jzHol7Tq+9
- egXpmJzapEmk9VZKBbe+AW2/ONRMkNju9K5G0f6x1nYjIiNmo4KQaVaDnHsyO4/1xgGj2ZmrB7G
- /+BWeGWZmt8FFHiNxFtNsVk1KWFuUpj6yuiJ6EK07/lUEY0ZULjVScHiwtybnLHgtuwLctZSYCK
- IWfvsgidthVqXiOnDlfoBd5OBY/T/ZbK8xKFKivMSKGzMDe9TlUTYhYLNnqDE2nKxEApgAcLtSM
- xMS3GzRgpgJ4zcA==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Backlights of Kobo Clara 2e use a shared enable.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] backlight: aw99703: default-brightness DT property ignored in
+  aw99703_probe()
+- [Medium] backlight: aw99703: regulator leak and state desync in
+  aw99703_set_brightness()
+- [Low] backlight: aw99703: unused struct aw99703_data fields and
+  TURNCFG macros
+--
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- arch/arm/mach-imx/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+commit 95c9396e9149f789acacb52aefc88017d878d71c
+Author: Andreas Kemnade <andreas@kemnade.info>
 
-diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
-index 3f0521c652cb0..67b1e9e4dd743 100644
---- a/arch/arm/mach-imx/Kconfig
-+++ b/arch/arm/mach-imx/Kconfig
-@@ -10,6 +10,7 @@ menuconfig ARCH_MXC
- 	select PM_OPP if PM
- 	select SOC_BUS
- 	select SRAM
-+        select HAVE_SHARED_GPIOS
- 	help
- 	  Support for Freescale MXC/iMX-based family of processors
- 
+video: backlight: Add Awinic AW99703
 
--- 
-2.47.3
+This commit adds a backlight driver for the Awinic AW99703 supporting
+brightness control over I2C.
 
+> diff --git a/drivers/video/backlight/aw99703.c b/drivers/video/backlight/=
+aw99703.c
+> new file mode 100644
+> index 0000000000000..ef310bda74513
+> --- /dev/null
+> +++ b/drivers/video/backlight/aw99703.c
+
+[ ... ]
+
+> +#define AW99703_REG_LEDLSB			0x06
+> +#define AW99703_REG_LEDMSB			0x07
+> +#define AW99703_REG_TURNCFG			0x09
+
+[ ... ]
+
+> +/* TURNCFG:0x09 */
+> +#define AW99703_TURNCFG_ON_TIM_MASK		GENMASK(7, 4)
+> +#define AW99703_TURNCFG_OFF_TIM_MASK		GENMASK(3, 0)
+> +
+> +#define MAX_BRIGHTNESS		(2047)
+> +
+> +struct aw99703_data {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct regulator *vin;
+> +	unsigned int brightness;
+> +	bool enable;
+> +	u8 pwm_cfg;
+> +	u8 full_scale_current;
+> +	struct gpio_desc *hwen_gpio;
+> +	const char *label;
+> +	u8 ovp_level;
+> +	u8 ocp_level;
+> +	u8 channel_mask;
+> +	u8 map_type;
+> +	u8 inductor;
+> +
+> +	struct backlight_device *bl_dev;
+> +};
+
+[Severity: Low]
+This isn't a bug, but pwm_cfg, bl_dev, and the AW99703_REG_TURNCFG
+definitions are unused, and drvdata->brightness is only written in
+aw99703_set_brightness() to check whether brt_val is zero on the next
+line.
+
+[ ... ]
+
+> +static int aw99703_powerdown(struct aw99703_data *drvdata)
+> +{
+> +	int ret;
+> +
+> +	ret =3D gpiod_set_value_cansleep(drvdata->hwen_gpio, 0);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	ret =3D regulator_disable(drvdata->vin);
+> +	if (ret < 0) {
+> +		gpiod_set_value_cansleep(drvdata->hwen_gpio, 1);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +
+> +static int aw99703_set_brightness(struct aw99703_data *drvdata, int brt_=
+val)
+> +{
+> +	int ret;
+> +
+> +	if (!drvdata->enable && brt_val > 0) {
+> +		ret =3D aw99703_powerup(drvdata);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret =3D aw99703_backlight_init(drvdata);
+> +		if (ret < 0) {
+> +			aw99703_powerdown(drvdata);
+> +			return ret;
+> +		}
+> +
+> +		drvdata->enable =3D true;
+> +	}
+> +
+> +	if (brt_val > 0) {
+> +		ret =3D regmap_write(drvdata->regmap,
+> +				   AW99703_REG_LEDLSB,
+> +				   brt_val & 0x07);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret =3D regmap_write(drvdata->regmap,
+> +				   AW99703_REG_LEDMSB,
+> +				   (brt_val >> 3) & 0xff);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		ret =3D aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_BACKLIGHT=
+);
+> +		if (ret < 0)
+> +			return ret;
+> +	} else if (drvdata->enable) {
+> +		ret =3D aw99703_set_work_mode(drvdata, AW99703_MODE_WORKMODE_STANDBY);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +
+> +	drvdata->brightness =3D brt_val;
+> +
+> +	if (drvdata->brightness =3D=3D 0) {
+> +		if (drvdata->enable) {
+> +			/*
+> +			 * do not report error, the backlight is off with a bit
+> +			 * more power consumption, turning it back on together
+> +			 * with an error is probably even worse.
+> +			 */
+> +			ret =3D aw99703_powerdown(drvdata);
+> +			if (ret < 0)
+> +				return 0;
+> +		}
+> +		drvdata->enable =3D false;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Can error paths in aw99703_set_brightness() and aw99703_powerdown() leak
+the vin regulator enable count or leave drvdata->enable out of sync with
+the hardware?
+
+When brt_val is 0 and aw99703_set_work_mode() fails over I2C,
+aw99703_set_brightness() returns before calling aw99703_powerdown().  If
+this happens during the devm cleanup callback aw99703_disable() on driver
+unbind, drvdata->vin is never disabled before devm releases it.
+
+Similarly, during power-up, drvdata->enable is set to true before writing
+AW99703_REG_LEDLSB, AW99703_REG_LEDMSB, and AW99703_MODE_WORKMODE_BACKLIGHT;
+if any of those writes fails, the function returns with drvdata->vin
+enabled, hwen_gpio asserted, and drvdata->enable set to true.
+
+In aw99703_powerdown(), pulling hwen_gpio low resets the chip's internal
+registers.  If gpiod_set_value_cansleep() fails, regulator_disable() is
+skipped; if regulator_disable() fails, hwen_gpio is re-asserted high and
+aw99703_set_brightness() returns early before clearing drvdata->enable,
+so later brightness updates will skip aw99703_backlight_init() and drive
+an unconfigured chip.
+
+[ ... ]
+
+> +static int aw99703_probe(struct i2c_client *client)
+> +{
+
+[ ... ]
+
+> +	props.type =3D BACKLIGHT_RAW;
+> +	props.scale =3D drvdata->map_type ? BACKLIGHT_SCALE_LINEAR :
+> +					  BACKLIGHT_SCALE_NON_LINEAR;
+> +	props.max_brightness =3D MAX_BRIGHTNESS;
+> +
+> +	ret =3D devm_add_action_or_reset(&client->dev, aw99703_disable, drvdata=
+);
+> +	if (ret)
+> +		return ret;
+> +
+> +	bl_dev =3D devm_backlight_device_register(&client->dev,
+> +						drvdata->label,
+> +						&client->dev, drvdata,
+> +						&aw99703_bl_ops, &props);
+> +	if (IS_ERR(bl_dev))
+> +		return dev_err_probe(&client->dev, PTR_ERR(bl_dev),
+> +				     "Failed to register backlight!\n");
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should aw99703_get_dt_data() and aw99703_probe() apply the
+default-brightness and max-brightness properties from the DT binding and
+call backlight_update_status(bl_dev)?
+
+The binding in Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
+703.yaml
+inherits common.yaml and uses default-brightness =3D <100> in its example,
+but the driver never parses default-brightness or max-brightness, leaves
+props.brightness at 0, and does not update the backlight status at probe
+time.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-bl-aw99703=
+-upstr-v2-0-cc41570c0404@kemnade.info?part=3D2
