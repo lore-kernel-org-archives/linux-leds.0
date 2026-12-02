@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221005;
-	b=gsd0cQ3qI3U6ySvMTRQzdCRQ9Zq9uWH18Pb41P/zylfc36zJzFFxKUsCVdJSicpwqdoo
-	 F36KjwVvgbeACz7Vb8UugTMoVN+ZO5JWsCAWHuvLyN5IWdkwntr9nqMYOcfL2sXLVCw61
-	 WbUqrRqdX4o0bu0jkhqnjPbFZzLkafWiDrKx5O36NI7osmLYDT3ISqfM5gR+5epsDcuEf
-	 HfyfRE3+4+CrN4oYqHSCRconkkXtdq+RZk5SIth7TFq1bzf9WU4oK8IiuqUeC+4uJ3AI1
-	 PtleGmXL1ZOGuVBePQ2lcDWL4zKLSWjJ6zKjsTFzgfkjfunaJgDAwYmbhtiwaLCqcVg==
+	t=1796222613;
+	b=vDv7GtBIfXu8MB37npcEaCJqDBddWqiKhnL3OWdna4IpnqMy8IlyXbUInyyyT3S+PvQw
+	 I3tfXrKX2TJ575lLkhsT/JEYAWGJjEVD6Eotb2J+gpni5+f7mA26CYUIg6+W9Pu2aCTDc
+	 nNeXMg/VwCGLXSnmTCpNz1Ew9rOZKkg98VHLrbmmPy95fuJEboBlIYQfFU595LkDrhaGb
+	 aL3YD20IH9EfPcVDpOp/r4r65p3iD9MhDUbnIR6gVtYpfceED641Rj4B4kbRjS3/+sQtI
+	 iY0qOKhbIoetCjRrPsuHeOrBzGPQXeT2U8bs+1IVmwY40oIQl172JLtdI9+hkrMM5tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221005;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=nwyS5uf3fye1EWmEdT3jodJraPQDTCsMg8HeD94+3o0=;
-	b=Lwkk3cWjLujx50hG4VBA++ZBty9WJDOpRUy0RvzFQHQnEw2bbtwQbY/a89IQ7YvpEXq1
-	 H4hgvXMEszcxfxmsckVSrwtCDQTn7fK6dgM8hVyo1muA1lTzz3pbnlwswD5n47AoNgu3P
-	 u/VOwuPnLRCrNkHbXudcTTeIOaMgrAC+X9HvxnDHO+cB9+YxBZa6HwLWjq1gFtoLqIoGJ
-	 BI5oZb5eMfylaSGfZ6DdsaAH5oeMBMkFPfckvIkvCQM6I491GH/8/9r7VlKkLjVeRdJL1
-	 J1XLulOJzLcKcWW3/u6zTNEjzaXj6DR4/NIkXBMp/WK0Q2muEH/8n6s5syPg3Zbwp5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222613;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kcFTVbBqMDCtqyA/UyXiRoJgagMSvKfHd/GcD0vSICY=;
+	b=vXEvAMBSuoYQwMWQJamc7eAJkKjUYSJVtQApPEwjB9v2X0jLeHvnUsDt7cnLJ+Wj+Kza
+	 1qRUmXvSY/w4AOks2ValmrQ2gwUX4sJcE3CR8qKIwkOuJd4veUlNIhAGeuUrRjx7Yi8TG
+	 wTZ1sYRmoWiTUOc4wPstLQ/VVlpbKan30yOEnpvTRXWnvbKSglXuMg8GUzMTODtgSjNK4
+	 VFZpq8dO1nH0hAUw+EHVC/X5U5O2b1IUB4das51VS4ANkczjrWM3ReOXVUjPvOfq6WDXu
+	 b5FCBIFUJQLMdUS03EsT/8BHqGG7Hq95p+NoCHPh+OJ/dcJCcEq7Pe6MmJ5fgSxghAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkZOHL+7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpDl3Xey;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8056606A332;
-	Wed,  2 Dec 2026 14:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6788D606A322
+	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 14:43:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6788D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkZOHL+7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D331F00929;
-	Wed,  2 Dec 2026 14:16:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221004;
-	bh=nwyS5uf3fye1EWmEdT3jodJraPQDTCsMg8HeD94+3o0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RkZOHL+745sLcT+E82DSppfjv4ikOYKuMvi9BU3XaDHOO6fMty1I4JD7qXJ8FPEKZ
-	 P5PHdUPdHMXIda8X1O378QFb2iS7zV7MtsGms6vC3Ro71LTbMyjzzcNUxeZMnb28uP
-	 ZOB0ZwtVCLCRVMqgy5r4JRyWB9APjq3SiqzxEU5DDIRaMvtJvQBMAMgiDDEZ0oiz6v
-	 Jn8qm35qtHfhuYwf01dyA8L4MwVCLebe6AWp3s55S6WPnOXOq1GGMKj/H9EvWXyoCv
-	 a6v0Dvxu/7DnqL8EILToGUUrKJTiGPdWmtkpMQfQ/YG6MU8bWPPVVRnkF5yPvqfsMO
-	 8QPeJJgLwNV/w==
-Date: Wed, 2 Dec 2026 14:16:40 +0000
-From: Lee Jones <lee@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: Pavel Machek <pavel@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Apitzsch <git@apitzsch.eu>,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] leds: rgb: ktd202x: allocate the LED array for the
- chip's LED count
-Message-ID: <179568526384.32537.11533501956407076839@kernel.org>
-References: <20261125125719.2565828-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MpDl3Xey
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so105324381fa.1
+        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 06:43:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796222612; x=1796827412; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kcFTVbBqMDCtqyA/UyXiRoJgagMSvKfHd/GcD0vSICY=;
+        b=MpDl3XeycEJhlZJLkFjOFuJdzgTIOQVWAxbKKPEHejYW+CLbllAfOAWgWH9VZNFdo0
+         isFPmZ/rwCvs3FC+VbRLKJZiMw2EevPHHvc8cC0PGsXrZI9uRS92r8h7AGjy75qtNzQX
+         IW7UQPYIMWgYmhrckwt+hJ6hdk4cyiRn3e0vjA+Rxh9IElBG59TOR9E/37RdZCcX7oQq
+         3A3Ht5wHxYIrXdRm3NriCRCiWc9uxC2QBVcKvpatSNyJniZmIqWOn3fYdARLk65rU9Cr
+         lHFcGnTPq1U5b2Y6Bim3bdCP/0w5AbK3nWqqyuwy07EIm+XYjaiNtV9aqgzWOAltiwYh
+         0KfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796222612; x=1796827412;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kcFTVbBqMDCtqyA/UyXiRoJgagMSvKfHd/GcD0vSICY=;
+        b=A8XfkubRNhnPLW3IJJYAx6YSDuPhj6IyGIZNj6Fel/skPcrX36CWl4C/2es10Iy6W+
+         OXx7nyxQQQfW7/iGlSgzefa/lfbziyYxJlcTJ75Q4tPOz89KwXijigr34Z8jzqFoJfKw
+         +nmvv51hgoK5jbYBgS/SCaD4e1LLmNz6N9l8iGQz6Pv9CJiSb0l/yG7Vnuh1XexRCNdq
+         UBxh8jtYbsVH6rSFfiTG0M9TBOjbub5i5oxUI4a02S0G9Sk7cQmZUMUqcmyNmfD8A0te
+         NrlPJLMS/sD5Fzd1OH1liCip7DEw/iaNNE4mnuVK9yEKOfn4edeq4Ahu2LK8i3hxzhEu
+         GVTA==
+X-Forwarded-Encrypted: i=1; AL+hErFGJ92fTMFrw0Y79wUhiIlxpMGfPb8OEkK4/Gdo27ls8QNOdzRVe/p973fGil4TD+WpLIO74BBLuBXs@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EwAbdUykfB/0VVun6mzLWU9dN/rRI/aNdxf2LqdpPZm+iPwim
+	0MKgWRoj4i3eXlZ1fl3eQGEwiizUIxcjPQSKjRIH2Idm1BWwwmGuk1TU
+X-Gm-Gg: AZFdTZe9QSHalnzQ0ytaMxBDJ0hM8Tf1xJzSLVnrAyD7a/rewn85AnhaRNQ/NPTsO38
+	y7PBt02lX+rHkBj2Ms0qApxmhxsGxyw56dsinb7/f9ZT5C/Ca6aXuJG2v6mYFaCiDio/yygYB20
+	/H9m2C41bnq4q+aSbUluX6MQL+Vzq1G40DpGwrEXFMvszVJ5IKoxOEk9bWeIYjruUL9KC2KVu9r
+	GVkg4E8issrXKCpj/IYuV88gLJ3X5fPArANIXwUIYmlX1Pj0sTu6kqnPHLUvGrIX7O+aGhDakJx
+	3P5Jb76fmjFSjJnfDkaX0tVXnGLehmIeoBCUx/OLulC4X1mKmceAc4D9EvmU2c6vPZ08kbcvZ4o
+	mkfU29Ve3r3wz1PJHUF8RizhZkLGHHCJknSxPNJtxE6BlfzyfWn48LQnsz8OTwYSD6Rh0DsfZCa
+	nYabpEFdkqHmPLnz3ZEWrWFhS1srn+OfhiaekUuM8cRORjmlYxlwIUhvEs0XqHtoqi+UFqxvZmV
+	pEvqFv0GY67Szsm+/VandikbYePbdupTHgMps9wXu1AOKFyvl84iE5SgqT02h05+qDzvdYBqpXl
+	LyQ7Xo9PGWEXgYVtZOPZz04k8/3qLUHhJtr9JcZtQz/S/CPFjwr4jTndtgKumlZCw6Lb
+X-Received: by 2002:a05:6512:401d:b0:5c3:38ba:937b with SMTP id 2adb3069b0e04-5c338ba94bamr6746625e87.36.1796222611408;
+        Wed, 02 Dec 2026 06:43:31 -0800 (PST)
+Received: from NB-6746.corp.yadro.com ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:43:31 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com,
+	pavel@ucw.cz
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v8 0/3] net: phy: dap8211r: add LED control support
+Date: Wed,  2 Dec 2026 17:43:23 +0300
+Message-ID: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,93 +108,136 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125125719.2565828-1-congnt264@gmail.com>
-X-AI-Review-Draft: <20261125125719.2565828-1-congnt264@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026, Cong Nguyen wrote:
+Hello,
 
-> ktd202x_probe() allocates chip->leds[] with one entry per LED child node.
-> The allocation helper sets chip->num_leds to that count, but probe then
-> overwrites it with the number of LEDs the chip supports (3 for KTD2026,
-> 4 for KTD2027).
->
-> If the firmware describes fewer LEDs than the chip supports,
-> ktd202x_chip_in_use() reads entries past the end of the allocation each
-> time a brightness is set.
->
-> Allocate the array with the number of LEDs the chip supports, and set
-> chip->num_leds right after the allocation, because the helper only sets
-> the counter on compilers that support __builtin_counted_by_ref. Entries
-> without a firmware node stay zeroed.
->
-> Fixes: 0ebdb7210943 ("leds: Add ktd202x driver")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
-> Changes in v2:
-> - Set chip->num_leds explicitly after the allocation. v1 relied on
->   devm_kzalloc_flex() to set it, but on compilers without a working
->   __builtin_counted_by_ref() the helper does not set the counter, so
->   num_leds stayed 0 and probe failed with -EINVAL.
->
-> v1: https://lore.kernel.org/r/20261124095707.3852724-1-congnt264@gmail.com
-> ---
->  drivers/leds/rgb/leds-ktd202x.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/leds/rgb/leds-ktd202x.c b/drivers/leds/rgb/leds-ktd202x.c
-> index f1822281c3e6..bfb28c38ba14 100644
-> --- a/drivers/leds/rgb/leds-ktd202x.c
-> +++ b/drivers/leds/rgb/leds-ktd202x.c
-> @@ -533,6 +533,7 @@ static int ktd202x_probe(struct i2c_client *client)
->  {
->  	struct device *dev = &client->dev;
->  	struct ktd202x *chip;
-> +	unsigned long num_leds;
->  	int count;
->  	int ret;
->
-> @@ -540,10 +541,14 @@ static int ktd202x_probe(struct i2c_client *client)
->  	if (!count || count > KTD202X_MAX_LEDS)
->  		return dev_err_probe(dev, -EINVAL, "Incorrect number of leds (%d)", count);
->
-> -	chip = devm_kzalloc_flex(dev, *chip, leds, count);
-> +	num_leds = (unsigned long)i2c_get_match_data(client);
-> +
-> +	chip = devm_kzalloc_flex(dev, *chip, leds, num_leds);
+This series adds support for LEDs on the DAP8211R
+Gigabit Ethernet PHY.
 
-Shouldn't the array only be as large as the number of LEDs actually
-defined in the firmware ('count'), rather than over-allocating for
-unused channels?  Looking at the driver, 'chip->num_leds' is used both
-as the hardware channel limit in ktd202x_add_led() and as the array
-bound in ktd202x_chip_in_use() and ktd202x_probe_fw().
+The first patch fixes mistakes in function comments about locking mdio.
+The second patch documents the optional "leds" node in the Device Tree
+binding. 
+The third patch introduces a small helper to write extended
+registers, since the LED registers are accessed indirectly via
+EXT_ADD/EXT_DATA and implements the three LED callbacks
+required by the PHY library.
 
-Why not keep 'chip->num_leds' as the actual number of allocated LEDs
-('count'), and check the hardware limit against
-i2c_get_match_data(client) during probe?
+$ make dt_binding_check DT_SCHEMA_FILES=Documentation/devicetree/bindings/net/dptel,dap8211r.yaml 
+  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
+  CHKDT   ./Documentation/devicetree/bindings
+  LINT    ./Documentation/devicetree/bindings
+  STYLE   ./Documentation/devicetree/bindings
+  DTEX    Documentation/devicetree/bindings/net/dptel,dap8211r.example.dts
+  DTC [C] Documentation/devicetree/bindings/net/dptel,dap8211r.example.dtb
+$ yamllint Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+$ grep -i "dap8211r" Documentation/devicetree/bindings/processed-schema.json
+    "http://devicetree.org/schemas/net/dptel,dap8211r.yaml": {
+        "$filename": "/home/a-shimko/patchwork/linux/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml",
+        "$id": "http://devicetree.org/schemas/net/dptel,dap8211r.yaml#",
+        "title": "DAPU Telecom DAP8211R(I) Gigabit Ethernet PHY",
 
->  	if (!chip)
->  		return -ENOMEM;
->
-> +	chip->num_leds = num_leds;
-> +
->  	chip->dev = dev;
->  	i2c_set_clientdata(client, chip);
->
-> @@ -558,8 +563,6 @@ static int ktd202x_probe(struct i2c_client *client)
->  	if (ret)
->  		return ret;
->
-> -	chip->num_leds = (unsigned long)i2c_get_match_data(client);
-> -
->  	chip->regulators[0].supply = "vin";
->  	chip->regulators[1].supply = "vio";
->  	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(chip->regulators), chip->regulators);
-> -- 
-> 2.25.1
->
->
+Required:
+CONFIG_NEW_LEDS=y
+    CONFIG_LEDS_CLASS=y
+    CONFIG_LEDS_TRIGGERS=y
+        CONFIG_LEDS_TRIGGER_NETDEV=y
+
+Testing:
+$ ip link set eth1 up
+$ ls /sys/class/leds/
+stmmac-1:01:amber:lan  stmmac-1:01:green:lan
+$ echo netdev > /sys/class/leds/stmmac-1:01:green:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:green:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:green:lan/link_1000
+$ cat /sys/class/leds/stmmac-1:01:green:lan/offloaded
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:amber:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ cat /sys/class/leds/stmmac-1:01:amber:lan/offloaded
+
+$ echo none > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/brightness
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+--
+Best regards,
+artem
+
+ChangeLog:
+  v8:
+    - Reference /schemas/leds/common.yaml#
+    - Add unevaluatedProperties: false
+    - Drop items under reg in the led@[0-2] subnode of dptel,dap8211r.yaml
+    - Link: https://lore.kernel.org/all/20261127063708.3074433-1-a.shimko.dev@gmail.com/T/#t
+  v7:
+    - Add clear LED_x_CON in the dap8211r_led_brightness_set() function so
+    that stale settings do not interfere with clearing the FORCE_EN bit in
+    hw_control_set() when switching back to the `netdev` trigger.
+  v6:
+    - Return -EOPNOTSUPP in dap8211r_led_hw_control_get() if DAP8211R_LED_ACT_BLINK
+    does not match the presence of DAP8211R_LED_RX or DAP8211R_LED_TX,
+    preventing incomplete rule reporting and register clobbering.
+    - Link: https://lore.kernel.org/all/CAOPX747OUSNbg2vqba3LL8r0chrTdpz6hOg1yf-n_wMX+fpQag@mail.gmail.com/T/#u
+  v5:
+    - Drop redundant $ref to common.yaml and inner unevaluatedProperties: false
+    from the led@[0-2] subnode, as they are already inherited from
+    ethernet-phy.yaml.
+    - Move write of LED_x_CON first and clear FORCE_EN afterwards in
+    dap8211r_led_hw_control_set().
+    - Report TRIGGER_NETDEV_LINK instead of individual speed flags in
+    dap8211r_led_hw_control_get() when all three link speed bits are set, as
+    netdev trigger rejects reporting them together. Based on [1].
+    - Add checking of DAP8211R_LED_ACT_BLINK alongside TX/RX bits in
+    dap8211r_led_hw_control_get().
+    - Add -EOPNOTSUPP in dap8211r_led_hw_control_get() if unsupported
+    hardware bits are set in LED_x_CON.
+    - Link: [1] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-September/1172246.html
+    - Link: https://lore.kernel.org/all/179560033613.3135.13122318439070700886@kernel.org/T/#u
+  v4:
+    - squash extended register write helper into the LED control patch to
+    fix netdev/build_32bit, netdev/build_allmodconfig_warn, netdev/build_clang
+    fails (patchwork.kernel.org)
+    - add andrew+netdev@lunn.ch to Cc of dt-bindings patch to fix
+    netdev/cc_maintainers warning (patchwork.kernel.org)
+  v3:
+    - fix kernel-doc comment for DAP8211R_LED_FORCE_MODE_ON and
+    DAP8211R_LED_FORCE_MODE_MASK
+    - use FIELD_PREP() for DAP8211R_LED_FORCE_MODE_ON 
+    - Link: https://lore.kernel.org/all/20261120081106.2919010-1-a.shimko.dev@gmail.com/T/#t
+  v2:
+    - add a commit fixing kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
+    - move LED child node down below tx-internal-delay-ps in dptel,dap8211r.yaml
+    - add blank lines in dptel,dap8211r.yaml
+    - restrict LED reg index to 0..2 and fix schema properties in dptel,dap8211r.yaml
+    - fix kernel-doc comment for dap8211r_write_ext()
+    - add LED brightness (force mode) support to driver
+    - remove rules == 0 statement
+    - add TRIGGER_NETDEV_LINK to DAP8211R_LED_SUPPORTED_TRG for dap8211r_led_hw_is_supported()
+    - clean up switch (index) statements
+    - Link: https://lore.kernel.org/all/CAOPX74709XiLXLoioDJStTSzzhstC2sHpM4GieAO=3-37E18pw@mail.gmail.com/T/#u
+  v1:
+    - Link: https://lore.kernel.org/all/20261113110546.173624-1-a.shimko.dev@gmail.com/T/#t
+
+Artem Shimko (3):
+  net: phy: dap8211r: fix kernel-doc comments for extended register
+    helpers
+  dt-bindings: net: dptel,dap8211r: add LED nodes
+  net: phy: dap8211r: add PHY LED control support
+
+ .../bindings/net/dptel,dap8211r.yaml          |  44 +++
+ drivers/net/phy/dap8211r.c                    | 272 +++++++++++++++++-
+ 2 files changed, 314 insertions(+), 2 deletions(-)
 
 -- 
-Lee Jones
+2.43.0
+
