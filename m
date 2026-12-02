@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796229528;
-	b=YZJZKQ2SZJ5bQxM0dciV2QLbJAGUIugGHktrqPnO/wldkCGL8YEby0ecdJvOZbwPW08E
-	 q/oaKGuWZ+cRLkeaonImDJMEqpjB2yCu+4iWTMNozRVj1jwDYhmZJARYkX99iegKq48N0
-	 v9HIC7mtmXwWtEKSDPDyoFsRGNk7/SaXivXL+HzluQ5frxcAqQ+5kwN1czQQ+9+LKKwL4
-	 HWRrnCor8YcFSvAkDC7NIZkfCOGz6+nKZin0+APd8aff46O3KjkflW9ffEjr5q/yaV18/
-	 DygraGM2vJUSI7Vhw5fPd0bXz5UkY55GzBrvcznHskn1gBRmbHqAnKm/Nx1GzYqLzCA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796230236;
+	b=ZmrNOZUuk7VN6TU0POuvKc86RiNJuT76YIqE0HsEEd4IRx+fVU6IuVkYfOtNJzE0il34
+	 +Br/Sf6f0xbEOcfR5QU8/FuTVLfpJXBJowXsLWaTMPmPhbjG0CkKOFuRP6nSFGLgKda81
+	 6XoL96g2MlA7d57RuwW4eAGD5Ooy+dV7ClUOS7Clx4+TwxRxi/GbKhpwK9I6326lYOC5o
+	 qwZY6KM+JG6wfEYD4kQhpb0HPM04Xbciay3MLrRswXwV44J8guAiAi7MA6GTWuxDVG3jW
+	 yVeo6o5VbD3/5Xg4dBfKBboBDCX85d7GUjcX0zysEm8WfcBLqzjwCNtH3ouCLbbIMvw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230236;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8nwDm7SJibo52PineH/SerLkBuuV7gQ5Y+6OGC6t1w8=;
-	b=jMJRm2UrzB+DW+hx0PElMv8wtfz46MzEnxsgVgkC/A/1ShHoSkkQJorUNz7sRySc0aXg
-	 9belx4YN7daZjMUhdnB2tTaCzrELjIiUSJ768/StRPPAVpK7nnU5et/mYK71ppcOzNJHd
-	 T//eGcNMo7Ie0I/XpO0NR5lT00qlCWMTE2NUbHP6HH04B7nVxSOSEiK+QDHQCEqQKik1n
-	 ZFepWnjLkLlUeBxaBzEzx9B27KTYGh2ebao3/8ukuqmuKUiivlbZ8sR50kKwMBTNXx8PQ
-	 bQ+Q1U2Gh/iF0NXuGaoi3pY8I1mGUg8w+RmoZjFnINSb1bEBNq+aqs9joYkTE7qhpZQ==
+	bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+	b=ofUBScczX6lz+MVDewJ+h7IevggRamJj6HBrpVOvInog3NEusr5B3DECQL7Rb0ejaGXW
+	 dQDjm1STGLhlng5H5P+CRyarqIIAEv6NXp2G0a0FhzD4yuRmyxvnPicljI4GXZm+VKvo6
+	 ebsMNU7MGR1ifPynA3TLTBMvB+Z9k92ky8rD2MX3qn5sEcaO4jnwiZ7sh68VBmlNFXlru
+	 QnsenrFitxm5Mv7MnkDSC7RWltb7G9yyuXWue+yWEPkdlNL+mmxrJVXuFFKqLHV3uSiSH
+	 9AzXlylC1ZA5gF8JflEh72Tr/l/hUlPR6FRtkW5pdWDPvGNo/4KAA+9sX8Pippr9hNg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9fTC0q9;
-	arc=fail smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5u9m7EZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54943606A334
-	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 16:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54943606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83246606A329
+	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 16:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83246606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L9fTC0q9
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38692f62b22so3306157eec.0
-        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 08:38:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229527; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5u9m7EZ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386b8f2f671so8215835eec.1
+        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 08:50:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796230235; cv=none;
         d=google.com; s=arc-20260327;
-        b=CNGN61ZkO4XHmZb/bM4yNeOAaeK3gdc+Ru6ABK40DO9+wI6U9sMSAPHZZX2Apz8n26
-         nWP38e2QyCKEzsS0M6iujJWelc27/ECnTjcee0VWB0lCObfhJcVl0Gq5TLpPYM6eVCxO
-         v28Bhodlacdn/cYNqUI+IEU/Zatd701KnJtDs3VO7jammh4DxlXz5yv0rfWua8DylbMs
-         9jAy2UhBv423GZwpmyRbzC1+lbag/rBtdfaEfpFekJZBP6ciszYXWP3oX2j2JjV+Ak3q
-         66pSVmH2mi/6T+q4EWtZGD923tyJ+TBe0/Gq+2pofqaM5UX271Hzi8KH1BoVHP98qOOK
-         bFMA==
+        b=ktRlbH5xa+DanYOI39kOZ5ly1Ls8ojyCoPpcp1CZcv/F1tIm5emb11QLwarbfteLgC
+         Y+1rRCgiw0SMnSAg97L0ey0N4vAm9CNZZ6R+yR3Aely3ZHiQ2YXkKId/oJPs7n6WUQ2A
+         VJRbszuJt/XvK7Ey+tIWcBRIk3U48WsaaAYtcctY97QJ5x2/NR7h3vibmU5PJkunfYoe
+         hU0GyJDbz1KofNdgJGKveJgp//1lcfuspmmfELCIqHA/Nv9bN1d0DphvaFlWRPhjzJHJ
+         qFmjFYDCvQz0/p1Paq5Pl37LScIfFXr7x/WiLCxlJP2ulZWgZ6zebvakvTB343pmDmI6
+         f/sA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=8nwDm7SJibo52PineH/SerLkBuuV7gQ5Y+6OGC6t1w8=;
-        fh=l66VDNBOxPMqwwdKcjCAKsDEuNiAVfdGLxto+ZfgO+U=;
-        b=YTHFwaR1jfggfT0vb8rsePBqlBurdwALEFVzCIbX34FxUaj/nbjWYkZWrXOeo704jG
-         L/GDgQlLh6o4/Q7H/PFZ3MIGL4Ntu/Tvph/9M6XcuMpmMUtTOOTVCjtihKFk4SlpvsTt
-         iBBX4So3WlaqA0AfvL5Uudvipnughz/ttOmfJAyXoHO3EPyoSo6AWAD8IrDFZT7jImot
-         nFkc84rOHPPqSG7EdQh2wftXGVQBgHHbgLZPh7YADppl4B6BCjPAKGyPHt6wLgUtJV1p
-         j8KrMUW97OWrdfxExCtcfbV6EC2hgSKXUhLhVoW4953fdgsjVrdKxEs2KzU1dwbVHJul
-         9u1A==;
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        fh=40o08m7m0a3WwictsBIDkJ/K5823g1M+D23oDE5dKqM=;
+        b=bUNFj5M6aeooP6RVQ48T6wN8JGpDEKWkhFb02CpizAjmI0HobCfdy+9QajvVQBcvS8
+         DYpghNjLqXbn/326oDdfoK8+z5BM/O4zJObKRV7/mXakEapo8XVFUvVXvjbYZw8Mhdgw
+         TuBbbJr+8XmkQLuE7yvcjHwsLFik++dI8vN8PGjsSnbEmhQiyfQzhl5nt7N+g+9sP/6H
+         ONGxtzdbIxFQAJjAi9TiLUMHGL1syp/7xu+nJuPfjHP9OR+b9/q0DOAcaWVNh6AT1KcF
+         pIVkK8mPdGInTUGV0NE9N3Hec7NraGPD0xuCZJTbwRmOEZ5eAokuDhQWzeu9/iHg6WV+
+         Cw0Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229527; x=1796834327; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796230235; x=1796835035; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=8nwDm7SJibo52PineH/SerLkBuuV7gQ5Y+6OGC6t1w8=;
-        b=L9fTC0q9SwrLpACbinv9KTV6pkalTgKh05WBYc4ZIBt2MTGOo3edCpCHeXEEvhhxqd
-         bX2DbBdT30nUE+9DD6tarOpagHHMr66rZ7qk+Edb9SxqKEN5nI5D2a7VKS9aGxIL9T4r
-         U4BfraYPgOzVQ2HoN3myD72Anwp4mW88OwUGrIPauoBuJwYUAfzVfUC49gmWMCuuRBds
-         76iByC6Ut4AdoL3hK0LLKDqLbe/rJtoSrhQ/+l8daCb13lqLkknIa7CPrI6m55UYvFY4
-         1HzRx9954Hir+ZkOYEVcA5X57svlUaCTWXnT6yipHoLqtRNqHOovzfu7zkGZdObHPGZa
-         6Zww==
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        b=l5u9m7EZaX7x2nEJRv1VsjuBW/fzvlAJh+JnRGZ4RJ2LY0bCBgTHDs22fH4KAc/MeS
+         LCXe87O5omnjYNnMfNOh4BaqjjiCHDZ6QUAC9C5gYQI1rWMlaygdVIUoAIgLzY0T7aiP
+         xc1cDi3AUgYvLLOAp7oU720uHb5ShmBBH/oWd0Zbk9e+X+ZICWtSEPYLDMRQGSSqC7dp
+         nOsGA5nz4TbuKhiqnl3Z+kxiTn820R4JriE10PSoae3AkBrl1ZaNan2q1eFOF4XEDvoQ
+         vBj3vWUOr0cheioEGY3C0X9/GY3He9Be/xs9aFwSXtMEhQfEsqhJ+aNgeDr/mNrx0pc/
+         +UoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229527; x=1796834327;
+        d=1e100.net; s=20260707; t=1796230235; x=1796835035;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8nwDm7SJibo52PineH/SerLkBuuV7gQ5Y+6OGC6t1w8=;
-        b=2EPPgJwRW2WTLaa5BuLSSRWNQgcX1cOiBgJoS4pN2weaQn6H70/mj7jy+Yob7icq1j
-         SNZwvT5v2OivMkQroDm8RH7iexC+ev7Ia+fOTM1GsVz78LNdQQnL+DQez0duhzJ8JNWj
-         NS42H+jvyW/FN9sxmyn23bdk0XOCJHhPVPXHbZkb4rhiUSbTloZRI52hOoOwZURrrlcN
-         vPgZvPmgtQ8ossIOB3MYzi6Wot1e51SOYFkAfg3r6FusL9eBOvu0uIGYQLsrVA0OUF0z
-         z103V54yXw3psxfFhn6+/hGrihFsMwOFC80PQf8kWUgveEhRNhVY10iAxn84QsGra+vM
-         t7QA==
-X-Forwarded-Encrypted: i=1; AL+hErF9Zv4M0hp+OpIDqH8HKNGsuKHUnBgnn0NtuLU3SN9fLY+1wsWUI/Ss7z7PbnZF9fwVJyJGqRQw5u9R@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3a/Qg1pvmIUDsGIKyS8ZCUjF4YbjvUtq7+SkM0GLYa5z9bQvL
-	NqsKMOCWoiXD29Xzwc7J+3Cv+LxoGwG6QCjxkKcVFqt8Qi9jEXDkeIqbDhOion3l/VEtqV9KiEx
-	BBycYeDyCd1ytr97gBq5VqnNk/ED9Qkk=
-X-Gm-Gg: AZFdTZc3n3bj93f6QqmSPhFITzBdHNVY1svqyGQkQnTxVseHSgwJRvQsSPQAJwFZ5xl
-	uJ9IbywztGjaPt6sY89HB6i1o1Gd4zuURoq6S+XAVr9AONK2YPpIPXsQeXg3lEEqEMiYa86MqYn
-	7Jn0m46M6I5jND2pB+q9jMteKVJVcVoOKxw+Lh0vw3TdVhZOmy/ZfQUPmKxxJUEpJa9F4oDBHKm
-	JT3wKdVITTpXbFmZrtCDmvx+aAtAOKmYKL+FXJQUp/ii0NSyyzu5a9kWWMccM4EMFlyl04+bcz7
-	BcNZiHRoJ+hNsBVTW8O9JEJCqTe0+EkEVMFO+TwkV1qc0duAKq2GzgFQfU27nBHU0l/dmMSZ6ty
-	tpRHXivP2d6wRE9EffsQyol7O8f0NPwgacADKrsv7JcLvQGXHhkZd8wmJKoEp4XVWrM+G6xFFuc
-	lckNaWxPPdsuhtG9Lybh5s3aN1GjBopw==
-X-Received: by 2002:a05:7301:4d0c:b0:376:a6d7:8f6f with SMTP id
- 5a478bee46e88-3856ec3ec8bmr43084768eec.17.1796229526938; Wed, 02 Dec 2026
- 08:38:46 -0800 (PST)
+        bh=IcgG5v4KgAlFbSpSvK1XtFvFupH0WwBc3zAI7w/XWKQ=;
+        b=doqeM9qtgFZCeRAdylaIy4zszGyeV1ma3sLi2iMMlix/8Rgj4BApQjz4Oxqns+Bgnx
+         pWPFjaF6kGOQlzoXsK3OGk5nDP4rFx2r2qAvo0EVBh8qa8k5RH1KSU6bZfqxRqpqTnqi
+         9QfuCF1QvJdaFLsAITW8sHEoZfF8LLHWeV8qmJaZvXlhhmLMhDBmRW9yG1Sy/CL7jA8H
+         qorLAnLCGHYSEgMePtHpjdjHXyvB0SY2NP055X+77STaI+2+HtqhYR03ppqm/3hQB4mz
+         jp2lTPE/vJjsz3JYvM96pEzpLdYAuChQzdiCgD4GTZsgu2tJXzwUUr9gH2c2qTGIqS2Q
+         FLoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHgEmW7VlJxpoeM8PCTclIPzzIVQW7/6sGH0GHWKU5BdRTBHM8l3dQYPH83GWzunb+o5kaXToxOUDw@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZIPaM2VaaBAcXS5XiNRKIu8cu9e85IQYWpQAkqeDuKJiYIHs5
+	5wsrhXOC/K5C+SsvFvkWWupvWFIFE7karSUVAB0vrO6maFbJhg7BfTnP6oUMyA3rHnMkD13Uzmr
+	aepVQIyg8/5Gpiu30s6AOHl1Nw28jFNI=
+X-Gm-Gg: AZFdTZdAiJnZbOiD00kKyHHcO3G01CuN0QBqoi8n8ikr42wzryzorDXKsEe8PDolAxL
+	wrDXhXJXrCurbPLeU4xmQnDAdakQFEjCeTGHIBlRJUGFMgd7byNHK7ab/NIA8zvDe6jHgYAArqw
+	qmmP/gkP1VT9CwMePvNB8/PelGGSmMgY7++HjZ50nJv+IIEQXcZszTQ4ba0sYlAj626UKtTPSk8
+	zHQjiTGyH2wopkfDvid5TelOrs3Na5Yx6NLRwhjslOmmZBmDCGAcmgiyQ7h1jVRL982EPb0sSCt
+	77dvWBJNyaSimymlaZXnZqewoXkoC2PPYVkfsK7k/5OYNLLINz36j43ZWXjtiZ3GYCF6fBjtGnn
+	pBQDV2tX4wCoH+57onLsTHnSr2SwQmM57w1Kr0KFIvokuWKZnTawplBqoviHkURiPmZnJL6NNTC
+	sx+zRQCYSDxDpUtcWRxs8/6rgf8bn1sbN42T24/wIFPdBh0TFirJg=
+X-Received: by 2002:a05:7301:6408:b0:383:1bfc:f1c0 with SMTP id
+ 5a478bee46e88-38570f27a56mr38022341eec.32.1796230235411; Wed, 02 Dec 2026
+ 08:50:35 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -105,184 +105,69 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115084347.70592-1-clamor95@gmail.com> <20261115084347.70592-2-clamor95@gmail.com>
- <179510287166.63755.11402400428284590628@kernel.org> <CAPVz0n32D79qTnhpVmMD5AHfVG+BRMKCkdDx1eDBLJQogr3bcw@mail.gmail.com>
- <20261202153309.GF43081@kernel.org>
-In-Reply-To: <20261202153309.GF43081@kernel.org>
+References: <20261115090520.102216-1-clamor95@gmail.com> <20261115090520.102216-2-clamor95@gmail.com>
+ <0670d537-0f9a-43dd-9d48-90272f04f1e2@sirena.org.uk> <20261126122936.GH38590@joneslee-macbookpro.roam.internal>
+ <c0bc9e91-fe8d-4c0c-a6c0-f7c8d4d086a9@sirena.org.uk> <CAPVz0n3tpcEteSfU+51_FeJaYYMwz522h968nWHSw2gz6+336g@mail.gmail.com>
+ <20261202161150.GH43081@kernel.org>
+In-Reply-To: <20261202161150.GH43081@kernel.org>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 2 Dec 2026 18:38:34 +0200
-X-Gm-Features: Aa3M54rpuwN0J7DFsqiZpfrtXnsLgd0ZMQxxvfbth1ZtLdkZ-NuT1nox00e9mBc
-Message-ID: <CAPVz0n3G9ApurueBwf56PRPGeV6AdfXJKB_PSLKQyXkG0oOEQQ@mail.gmail.com>
-Subject: Re: [PATCH v1 1/2] leds: lm3533: Clean up probe and use managed helpers
+Date: Wed, 2 Dec 2026 18:50:24 +0200
+X-Gm-Features: Aa3M54rWs7Cg8xQ9D6ZbkhsJfQDDY5emvCueqMX5YKSSjkoeq3-0E5nbN5mTltU
+Message-ID: <CAPVz0n3k=N4aZGQdQXU+Y=WYAJ4Gu4-saLVQ2EF72TCWN2eJmw@mail.gmail.com>
+Subject: Re: [PATCH v6 1/3] regulator: dt-bindings: maxim,max8907: Document
+ LED support
 To: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 17:33=
+=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:11=
  Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
 > On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
+>
 > > =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
-13:41 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+15:24 Mark Brown <broonie@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 > > >
-> > > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
+> > > On Thu, Nov 26, 2026 at 12:29:36PM +0000, Lee Jones wrote:
+> > > > On Sun, 15 Nov 2026, Mark Brown wrote:
+> > > >
+> > > > > On Sun, Nov 15, 2026 at 11:05:18AM +0200, Svyatoslav Ryhel wrote:
+> > > > > > The Maxim MAX8907 PMIC supports a single LED; document it.
+> > > > >
+> > > > > Acked-by: Mark Brown <broonie@kernel.org>
+> > > >
+> > > > You should just apply this, I think.
 > > >
-> > > > Clean up the lm3533 LED driver probe and remove routines by adoptin=
-g
-> > > > managed device helpers and modernizing error handling:
-> > > >
-> > > > - Introduce a local `struct device *dev` variable to clean up repea=
-ted
-> > > >   `&pdev->dev` references.
-> > > > - Use `dev_err_probe()` for cleaner error handling on invalid IDs a=
-nd
-> > > >   LED class registration failures.
-> > > > - Switch to `devm_led_classdev_register()` to automatically handle =
-LED
-> > > >   class device unregistration, removing the need for manual cleanup=
- in
-> > > >   error paths and the `remove` hook.
-> > > > - Remove redundant `dev_dbg()` statements and cleanup unused cleanu=
-p
-> > > >   labels.
-> > > >
-> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > ---
-> > > >  drivers/leds/leds-lm3533.c | 48 +++++++++++-----------------------=
-----
-> > > >  1 file changed, 14 insertions(+), 34 deletions(-)
-> > > >
-> > > > diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.=
-c
-> > > > index d5997cbd88dfc..7db1105bee5c2 100644
-> > > > --- a/drivers/leds/leds-lm3533.c
-> > > > +++ b/drivers/leds/leds-lm3533.c
-> > > > @@ -633,22 +633,19 @@ static int lm3533_led_setup(struct lm3533_led=
- *led)
-> > > >
-> > > >  static int lm3533_led_probe(struct platform_device *pdev)
-> > > >  {
-> > > > +     struct device *dev =3D &pdev->dev;
-> > > >       struct lm3533 *lm3533;
-> > > >       struct lm3533_led *led;
-> > > >       int ret;
-> > > >
-> > > > -     dev_dbg(&pdev->dev, "%s\n", __func__);
-> > > > -
-> > > > -     lm3533 =3D dev_get_drvdata(pdev->dev.parent);
-> > > > +     lm3533 =3D dev_get_drvdata(dev->parent);
-> > > >       if (!lm3533)
-> > > >               return -EINVAL;
-> > > >
-> > > > -     if (pdev->id < 0 || pdev->id >=3D LM3533_LVCTRLBANK_COUNT) {
-> > > > -             dev_err(&pdev->dev, "illegal LED id %d\n", pdev->id);
-> > > > -             return -EINVAL;
-> > > > -     }
-> > > > +     if (pdev->id < 0 || pdev->id >=3D LM3533_LVCTRLBANK_COUNT)
-> > > > +             return dev_err_probe(dev, -EINVAL, "Illegal LED id %d=
-\n", pdev->id);
-> > > >
-> > > > -     led =3D devm_kzalloc_obj(&pdev->dev, *led);
-> > > > +     led =3D devm_kzalloc_obj(dev, *led);
-> > > >       if (!led)
-> > > >               return -ENOMEM;
-> > > >
-> > > > @@ -662,14 +659,12 @@ static int lm3533_led_probe(struct platform_d=
-evice *pdev)
-> > > >       led->cdev.groups =3D lm3533_led_attribute_groups;
-> > > >       led->id =3D pdev->id;
-> > > >
-> > > > -     led->cdev.name =3D devm_kasprintf(&pdev->dev, GFP_KERNEL, "%s=
--%d",
-> > > > -                                     pdev->name, led->id);
-> > > > +     led->cdev.name =3D devm_kasprintf(dev, GFP_KERNEL, "%s-%d", p=
-dev->name, led->id);
-> > > >       if (!led->cdev.name)
-> > > >               return -ENOMEM;
-> > > >
-> > > >       led->cdev.default_trigger =3D "none";
-> > > > -     device_property_read_string(&pdev->dev, "linux,default-trigge=
-r",
-> > > > -                                 &led->cdev.default_trigger);
-> > > > +     device_property_read_string(dev, "linux,default-trigger", &le=
-d->cdev.default_trigger);
-> > > >
-> > > >       mutex_init(&led->mutex);
-> > > >
-> > > > @@ -683,45 +678,30 @@ static int lm3533_led_probe(struct platform_d=
-evice *pdev)
-> > > >
-> > > >       platform_set_drvdata(pdev, led);
-> > > >
-> > > > -     ret =3D led_classdev_register(&pdev->dev, &led->cdev);
-> > > > -     if (ret) {
-> > > > -             dev_err(&pdev->dev, "failed to register LED %d\n", pd=
-ev->id);
-> > > > -             return ret;
-> > > > -     }
-> > > > +     ret =3D devm_led_classdev_register(dev, &led->cdev);
-> > > > +     if (ret)
-> > > > +             return dev_err_probe(dev, ret, "Failed to register LE=
-D %d\n", pdev->id);
-> > >
-> > > Using devm_led_classdev_register() here while keeping lm3533_ctrlbank=
-_disable()
-> > > in remove() reverses the teardown order: on unbind, the control bank =
-will now be
-> > > disabled before the LED class device and its active triggers/sysfs at=
-tributes
-> > > are unregistered.
-> > >
+> > > Well, it doesn't apply so...  :/
 > >
-> > This is exactly the order which originally was: disable bank >
-> > unregister dev. I did not change it with this adjustment.
+> > Obviously, Lee did not pick up
+> > https://lore.kernel.org/lkml/20261123150224.199601-1-clamor95@gmail.com=
+/
 >
-> Yes, it was already that way in lm3533_led_remove().  However, mixing
-> manual teardown in remove() with devm_led_classdev_register() makes the
-> lifecycle harder to follow and leaves the LED class device exposed after
-> the bank has been disabled.
+> No, it's still in my review queue.
 >
-> Generally mixing managed and manual resource handling is a bad idea.
->
-
-I will wrap lm3533_ctrlbank_disable() in devm_add_action_or_reser(),
-would that be acceptable?
-
-> > > Also, shouldn't the hardware setup and lm3533_ctrlbank_enable() happe=
-n
-> > > before registering the LED class device (or be wrapped with
-> > > devm_add_action_or_reset() prior to registration) so that the teardow=
-n
-> > > order remains symmetric and the LED is ready as soon as it is exposed=
- to
-> > > userspace?
-> > >
-> >
-> > lm3533_ctrlbank_enable() requires led device to be passed to it so no.
->
-> 'led->cb.dev' is only used for dev_dbg() and dev_err() inside the ctrlban=
-k
-> helpers, and notice the comment and assignment just above
-> led_classdev_register():
->
->     /* The class framework makes a callback to get brightness during
->      * registration so use parent device (for error reporting) until
->      * registered.
->      */
->     led->cb.regmap =3D lm3533->regmap;
->     led->cb.id =3D lm3533_led_get_ctrlbank_id(led);
->     led->cb.dev =3D lm3533->dev;
->
-> So 'led->cb.dev' is already populated with a valid 'struct device *' (or =
-could
-> simply be set to 'dev') before registration.  There is no reason
-> lm3533_led_setup() and lm3533_ctrlbank_enable() cannot run before
-> devm_led_classdev_register().
+> Why are you sending patches based on other sets which haven't been merged=
+ yet?
 >
 
-Ok, fine.
+Because I don't have all the time of the Universe to wait till you
+check and return previous patchset. I am not hurrying you nor asking
+to accelerate, but mainlining of asus-ec for example took 10 month.
 
+I have clearly state that this series depends on
+https://lore.kernel.org/lkml/20261123150224.199601-1-clamor95@gmail.com/
+in the series description.
+
+All patches in this series and in ADC series for max8907 are built in
+a way that ADC and LEDs drivers can be applied independently, others
+should go via mfd. But you asked to apply schema separately hence all
+this discussion popped up.
+
+> Let's put this one on hold then.
+>
 > --
 > Lee Jones
