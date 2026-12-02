@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253896;
-	b=L4+g4K6i+7C4scibN+90Hk7n3iSOLFfkVRXam461+ZFpV48RCsOJQ1+GwwQIfalseWFL
-	 m96tH+N6HqWf9P0pXVd5/hfyddPd1W3jQJFR7cTIIbhUCSTAyylUtuG7vZloC+5tEepo3
-	 pJngTwVw80t6NnWFpZzE1uapxMAabwBv3JW7/svWPZmknYC2XOeY4WQOps4HKm8HZs8mT
-	 fLqFmP0l/q/hM7D280zckIk9lz2KbEfP9gzr9b3tmHR5Cw3ZbKr+Gakab8DTyWAd9xeZE
-	 DgCDJf7DMWHhY60406wa424cuHkW10inclVo4mMqwNkO2Fbz+ETm3Ysnq02al+sB5aA==
+	t=1796255127;
+	b=b5f5sBulWExtcSP55wvGsBCtj7pJDY6/+t5EJpOtui2CIkaYodGWw6W/eL6kXj0MAXOe
+	 lZzSAOVCLrAvw91yq1PPNc67pNJr/MeWJextlgtKN0TUXswCODij1P8vkz5Dp4G7UyANm
+	 Cjkz058OlDWlG8dHJvpcTnadxOyBzQ/tOjXMboxQA5830q2Urz2tWlYQzHOm1CpWpv1Os
+	 N8HuSg42uGsFFygggL3/Z5c1bIrWHYNKtwlbsU6tumTigowjVSwjKIPmLMgIU/x2jFqKL
+	 +nWUtWUF73UtqHvPELaqIUnXoK2RS++vKc99Abub2TGGWNHHqdIwx+cr/a4RJkRivCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253896;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pV9XVbB8lAI4W0fYQOE0Rq07E05ixJREli/57iVfwq4=;
-	b=Z94htfZSNKPFnUEp640zvRaGd+cLBeEQeac2jw886U6Y4fij+QsQW7qVkLifcL7QWAea
-	 Ji7Fs40xPZDgOYEbRs8+lKYQtOJITbJC7jum9XTNUo1FZUe/cuJ0mJ+0/q0z9NyRW9b+A
-	 I/NyygtsiCRZi/B9K/L8zETJ0mflq01qbV3OAU7k4tm0kCAycJmxh/bA27fY9yrfSUvC0
-	 2+ZcAhBiBriwZ+2wy3bFC1PT2iQy8bgOLzvowQS8f3tO4vgStm23b4u0Cpkm6uL0B/yec
-	 58II+hiF3JpzzPRv26lIr+AWLzUnO7iwB7qz5K3lOX+TpS9VMn4pzUeQd8FVw3HDZ3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255127;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=IMuyln4mhrV2oup5LI26A04wQz6Xw+76+Yxg6po7i64=;
+	b=0gqP6xemwandi424giExdvGU9bEgca0/34Zwb0tXOZuPelMyf43XqJgVWNsNN3sNVpAc
+	 5P2WIGwqYvAvwHvAPe1nsDBxkxPWUxmnGsONiC3fWgVTo7UMrbZbzePfwfrPCBcXTDRgG
+	 5lWrwaBeRq8YR6tmNM6Ah1kQjZeemWHSu2CNjRUQ1ygQeEb6tkJt66FVyJ5CM6kM7g79h
+	 RZgVYTMTyP76myAfOkVOwlWBfatY+EyxTYs4TiFlD5gK8o4opBzdIrbAgwnS8ndRSvNj2
+	 YFzxTIApwMZHJONIE550UfZOGhBfZocJLln95tftDe1YbHt9JxR+3xPrSY/lvyAddGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW5jjG5R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=DkuPfSaY;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112FB606A322
-	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 23:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E3E1606A32D;
+	Wed,  2 Dec 2026 23:45:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E3E1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZW5jjG5R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CAF1F00896;
-	Wed,  2 Dec 2026 23:24:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253895;
-	bh=pV9XVbB8lAI4W0fYQOE0Rq07E05ixJREli/57iVfwq4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZW5jjG5RaWFtK/qf7X5yvOd0pNvmvNmseS9Mggl0XkTfZoopyoBMtp+80MTwlsJuL
-	 BvJtOE61/68APulClHpqhP9jAwrTZEiVCfFUQ8tG3fCRk3PeI0vLzGAv7eejWoN2JQ
-	 inqtYUn+ufLyPRKkQPLBOtW55tsmigYq5Xj6y2eM4i836U6pSPxMnnSgsiHxPbRcbY
-	 WxpFtekSOvSy2JoE2hBXWp6rkcRhX3Ypwa+sA1Y5ju0REifxnl1O5w+hnTpUIHjpp8
-	 18EYwiMofK0s+Ig+Pgct2UN5gLLwKl7TE8/6tpWN8dE1/KQUMphl5ZRmlCegcI/Ubl
-	 E8iIemnBiGdvw==
-Message-ID: <sashiko-outbox-246711@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] leds: rgb: lp5860: Fix DOTONOFF register offsets
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter LaDow" <pladow@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
-References: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 23:24:55 +0000
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=DkuPfSaY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=IMuyln4mhrV2oup5LI26A04wQz6Xw+76+Yxg6po7i64=; b=DkuPfSaY1XJGftvB58+dKUsgQM
+	pypMw1Qfq0GUW1uXBDE/mn008XlRCgFtzfkv7t62pljygkpSMbgL4aUAA//tZ7ml/orL96/l8/SuO
+	Se88GXvwxNR7rhwofl2CPPXB3ujiK1pSQk+6fL1rodMFH9Gt5v6uzdcaK3GCF075FtoE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYu0R-002ubA-Sd; Thu, 03 Dec 2026 00:44:59 +0100
+Date: Thu, 3 Dec 2026 00:44:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net,
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com, pavel@ucw.cz,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org, netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch
+Subject: Re: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add
+ LED nodes
+Message-ID: <6bead654-3177-4326-909b-c7b52fa4a4ee@lunn.ch>
+References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
+ <20261202144329.3167956-3-a.shimko.dev@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -58,26 +67,52 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202144329.3167956-3-a.shimko.dev@gmail.com>
 
-> From: Peter LaDow <pladow@gmail.com>
->=20
-> In the TI LP5860, the 18 current sinks for each scan line are spread
-> across three 8-bit registers (Dot_onoff0..2 for L0, Dot_onoff3..5 for
-> L1, and so on, with bits [7:2] reserved in the third register of each
-> line). The current driver assumes the dot enable bits are tightly
-> packed across consecutive registers without padding, resulting in
-> incorrect register offsets and bitmasks for lines after L0.
->=20
-> Calculate the target scan line first to determine the base register
-> offset for that line, then compute the sub-register offset and bitmask
-> for the current sink.
->=20
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D222303
-> Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
-> Signed-off-by: Peter LaDow <pladow@gmail.com>
+On Wed, Dec 02, 2026 at 05:43:25PM +0300, Artem Shimko wrote:
+> Document the optional "leds" node supported by the DAP8211R PHY.
+> 
+> The PHY exposes three configurable LED outputs, each of which can be
+> assigned a color, a function and a default trigger.
 
-Sashiko has reviewed this patch and found no issues.
+It this needed?
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-fix-lp5860=
--dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com?part=3D1
+>    - $ref: ethernet-phy.yaml#
+
+contains:
+
+  leds:
+    type: object
+
+    properties:
+      '#address-cells':
+        const: 1
+
+      '#size-cells':
+        const: 0
+
+    patternProperties:
+      '^led@[a-f0-9]+$':
+        $ref: /schemas/leds/common.yaml#
+
+        properties:
+          reg:
+            maxItems: 1
+            description:
+              This defines the LED index in the PHY or the MAC. It's really
+              driver dependent and required for ports that define multiple
+              LED for the same port.
+
+        required:
+          - reg
+
+        unevaluatedProperties: false
+
+    additionalProperties: false
+
+It seems like you are just duplicating this.
+
+   Andrew
