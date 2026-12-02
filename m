@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222616;
-	b=vJP/iE5L1ljicyY0ERkby1hGaJTCB1HESk08eppT5v0JDqYF+4XBH8HSQcQo4jFjXd9l
-	 JgWjsYI1DFKzWKMHAGlNy3CpRlc0zrUbO6zv60HSeAUGZrkM5+bbhUdZmcLvA/jMX101T
-	 HmXpS9l+xKgLgenYB5b7fwUP/BN5CNgShDeFF9yfPsTUiZ3V+fHubjGhZFrTgYNDPy+DF
-	 CsPjRaQ0slls2i+c/eZGGkTbz/0K0xY8//aH2Scd/BaWV6vVEW2wR8DDymSxWrvnYPpE7
-	 UNX2Op6Br+uHTmdQsF09zDoS86U2GAGDzzyYl85E0Bp5oxPSuNo9WfWEJ9BW9aCF1gg==
+	t=1796222618;
+	b=ZHFAN/DQkicaZoKvrkw5X42berKke2/vgd+1CTsKjrIA0Tq1qBsK4ZnZGAVaHi3qovJv
+	 wNYtmL7dxN1r775F3tHdM29me0uF2+vNPNqcqar1thFBgFFv9tnL1GYr0Iw13Nf2hmZ5F
+	 RZ8mFVmvvNDKXZY17MrDxzYVJ8G9pvXV3H3vUDNAdHsHVLmspfn2nQzT4CFpt4Fi0Tz8i
+	 /sw/Kzlo6vB6tSNrxfYryf1gLaV5sEzNaa23xx0G+sDVAutF/zFGKIuNR3lgMwpYb/8UW
+	 t/a56dgBqh4vSJzpc1ZraP16AgnhhoWLX0dDf6PyZlbKGqJvU3Rs7ucRonZmh3/vPUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222618;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
-	b=OP1J79xwpuxbvyER7zc6AF89Os2SZCiobWjGwA7TOvW/A08zuWTRqG532fwc0+rQt4am
-	 9hEtDOULEcga8c7bKWLAtGzVQoAEw4RsZ0OhmGeQSSnuJQqYmMY1U2yBiEMH/yD++P5fP
-	 zAVMv/+9jxM/q2uYkAWWlWQI7YJfZySOlOLkyDapSRRshAohrTz9cQ6HxlcAq4xH/C899
-	 jmK/0DB61T2n2cvA23NsUXDZfoIHRcRtpc5w6glcfLrvZFvGiPGButqecXicZyc+KqTW0
-	 Ow7akOyWebi1ltIRKwmi5sR2ZF+Wv/Bi7zyqC6CCokyotAetqUuY/k7miU1n+faPALw==
+	bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
+	b=0Ai3a34s1ymaQHyhhiqb2c7jIHBa0TFGDzG3JCmTmRdZMba05QmDdm6d4T249onwpWo+
+	 qXrW9TzELLwvv1ZIaOjHVwrv+jtIOCi3Ey924r2VYrcxpH7WME/nNIaTli0gOoN/b3ian
+	 2OmoK+2ebAFc/WxTwPq0+hkW709of5Sh7xZ4IqQWJlbSWZVNVSAi8jYrYqA0MlBKyVQhR
+	 IiGm+24l91cUBlX+Qkaqy1GIV+msEsmPg+s4xXGhffHVzR2UnACPQzc6ZgaJJTH1DNXkJ
+	 na7lx9fCRgMuzbO8nzMmxrCFfG7VU24zrMGIzBy2uMGS50T6SPMUePQTdOEO3BT3wow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tcib6lBa;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESamB4DY;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E77EB606A333
-	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 14:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77EB606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D3B606A696
+	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 14:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D3B606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tcib6lBa
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c14f7768acso10704702e87.3
-        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 06:43:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ESamB4DY
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso9058660e87.0
+        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 06:43:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796222614; x=1796827414; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796222617; x=1796827417; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
-        b=Tcib6lBaKyNO55W3x2hRiYk44LJz63wBtfKfrzFkZ6BkaoGJLRKRli32oIXNyHvmR3
-         duVFYNxJqesRR7dDTfK3g2SK1dq7NHrvC+os7fzKaWK+ciXBVALOeYPC+ZxD/KLoZYpZ
-         YNqGl9uffZgNqJD7r02D3Oh0q2/dO8Ak1tM/k5LWHczsfDe+h7OTCV44NWa8fzEMYKfi
-         oXoRDsE3oB6BqRFPiDOziyiFy8hTZ0gPVBhMMWdGqjRne2Z7zQD1qPMt5U45CFUII7N8
-         fTAkUVeAO5FkESRvTrGYR8pXVLMpr99n5JjDzgq2Ugi4YDNL+//DvR6STFxoAI8jQGor
-         cnZQ==
+        bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
+        b=ESamB4DYfwUErwxoj3CsdR6/b+280C20yi4bgJlvuZjN8Dcxf+zT12KjHbMQV95oRI
+         HckVvHrty4OjP8YlFHmcnJpAVAhFyxY9ub/C1Keka8OmhzR5OLVGC23+c2+nI0TTE90I
+         2tGeoXzmPqohf1ST7ZU6+UEL/YJc5z/Y58tw9WhnzUsmvQAu7aQbrS7pmGwM4u6YBUT6
+         m35cqMaybRQ+bP3a3KjToL0j5pgB9vccELlBIn4XSqiMdOAJrPu4sfPlO6/rgqeD3pBZ
+         CZuvx4QzfCO4NcmC6ULRszj6N1t6l+n92Ub30eod2oiJ1dN7yKp7Q4oL2NpYgXeVjVDC
+         fuWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796222614; x=1796827414;
+        d=1e100.net; s=20260707; t=1796222617; x=1796827417;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bsh30DvD4dl6hdEqW7rttLHSnbuBwkW1mxeTuDyZlIY=;
-        b=MYYRzIlpmXcUnxUtQspqsjuAOGR75sEq1u4wcPh/i/nY1/LYYikvbQeLpI3FJKFY9Q
-         sHDx5yVAT/e9FCD74shshQ7gSkOD8yHlI2a0O1YX9fWfxnXIbN75+wE5LfMcOOhRI/Qp
-         PFtiQ8na9Qz5lm933C0oxk5widwFiiPVbL18EgZ+BnfdeHuHoM/nHJN4cpXiIZgHKFA7
-         WW3qG6ttcbiiez7/olLqIa3aw3GCQFUAZ9JsFH2jcijpNK0gJFEFNViY3MEdA5WgXo0L
-         apXnUcqMrzjEufMAiRdApBitwwC8GVazHOVH/RpgedW9x6FljegJmZZChnN+/FsdgDMh
-         PC5g==
-X-Forwarded-Encrypted: i=1; AL+hErEYuGVXrvsF4qP5MGDjuiX1PEr7nQ/Arzt4Soou8vqz+cpL9BxNWqm3O1+pFSPuL/qZxuPJBeZseJxf@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Oi+cD42ttxk8MeOnzKN4qOe5qdGDP43oPLGJK2/wkwgPiyq1u
-	MFmkXWKm8ocMU0HooYVGpki74Mv+6+RaR6lTe9XOe0EJkSp44oBVSYx8
-X-Gm-Gg: AZFdTZeWndwD/fnTlSEQWUoK5pOBmojK4nwAE9S+398YjQb4zPxDio0QRheTN8L9jLA
-	tkepPHA97zjPHeJi2f1IP2AghiIzOK4ZZbjzORGSYGQRH1iRxe09Hf4R5tREh7/Z9poAvPKEwYY
-	R9aeLJFhQaRWm3KncXkFDuieSLX4xtN5Jdi0hixqKNOdSdN2Y5Wun8A52GVRqO5Iy31wWMkilJr
-	ftMtHDixE+z3HjivWnBvLZoGaUh6iHqeckarcnLxktyWO8bp8Da9VqXmvLC+TK3nuBxDRDqFdPZ
-	FA2KwiXhATqxo24pFoho7YkSAdm0BiTSsqeqQYdMnWIipuVk2sEMIDaG1PvgPjVwrkGQM9cBWck
-	NAxSXoM2yvB9Cznsd/4iNFgd0vcx7mLq5DvcLwS23E2OQJ1l1LbnXK8kog/5eCRHhXPWDnLMTNv
-	206qX04XsQKG8m0OYRR91/HwXGKS9MQS+8mg4xWIeLkamqlmalLdALSsgMAGb5nHmLqXZTC84jd
-	knararG/FmoUEWVoz9SIWEK6K3iQK6UwIOxQs7S5TQJVP6Xw7n0iK/r3QoOjNcnHV9KRZUjxaq8
-	HgZoLz8+c0ciprHyGI8YP+2/pVXmnWRgBzGWn2rCLvUtXiA=
-X-Received: by 2002:a05:6512:3d10:b0:5bf:aa60:26ac with SMTP id 2adb3069b0e04-5c1bc86137amr11829662e87.67.1796222613972;
-        Wed, 02 Dec 2026 06:43:33 -0800 (PST)
+        bh=2q5rZ2pLb/h6wjidkLZuid95ttDVJZA6ShD+OLAarM8=;
+        b=DpVg/x66t4bunqPgTGhNwcHYr+QtoewxhndLuzlLdJxW6l+g0IMeDLFn31RyeMOebY
+         lmRmFbF8+q9txCDlk5anZ5JAbHHXZjqZQwk33gU/Gh/ceMBQ0bgbK9c9la+USEFfKDZo
+         PiZ5d64wuxnGYmsym0NbZ5juGZnQHu3zWqAUtma1RMRrKZ9epne9xBdehPIj3LdzJGPq
+         /H1G+PZlVz2NGhd5LKFUeifBXg7TJkrGiANXzqMgLc4w4W7RMBNABJKWxbgSI2kwl0Ax
+         6aSmd3N8J7mOGCEeAWQvtLnYcxT0l1AQmpTZDMGSMqoUMJkBs4HiQ/+G+boQb+KXtjtX
+         FLfA==
+X-Forwarded-Encrypted: i=1; AL+hErFUiHonxXDSvPi93jDRwoK8Da5Ge7f7lM8cqzFIoN8mb3BkAjE77BpHzqTD2fgNUVMqD/w7jWdsOTSd@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tF7abDmYzoT+YczRMePSmlXC8bXHJSsFdlCg0Nv6EtCgM9RIF
+	b2Fg6snZa49VCRsFaoz6W/gyU8XKSNzqxxHb4Yj/JQKp2ACAhPK/fObB
+X-Gm-Gg: AZFdTZdPyCdE76ByX7AV2zT7imxT3e4KbypuXmuSp05M4XijU61zvTe45ZWlPNc1ceM
+	mTfeR9W1Kj88LAnw1akPs7ZG7LpheIUIxltL8rit/MMMHZttTajRl7VOX9yjOytUYjelAnpcQxJ
+	tk8oUFLzCW28O/8fLA0c3yMj7z8/GJxGO1v23IwljuL9CVwuh3viGRWm7DFu5R+UswGC88NJ4DY
+	Wl1oy13RA60liCNBCKEj5KciOcM1hgxfdKvvNk0/VXaOjnIidX3wrTBQBbdFSFBrlp/uQKwhrhT
+	cmDhgdLTwmmv5KRmND75BFPj1NinMkEHi8vAZC5mCwBIi3Kfkxe5DPN74QGxf2/0owDnPZ2p077
+	3GNf0mOeBxPmmQTpGmBEj78RwEEzpaSL/gnv1/DtxRBykqtl3yRjoE3R2RhkgaX27FEIqEclqUo
+	Uwgsd5tApKyGhL0dt9111ZVrqBy8ct3pRgejgez3fg+6eqkoISbRF1GQWxq369RkYx8Oasa1LC6
+	xEpfdlk2HL+xtRIgne73Jbxyzzb6IaX6y+F/0kDlnRXLXETKL4/zA4YaC3noF7NnFum48hWgMWL
+	PbWPuN4NBzY8nMIJQEmuECLppPaCwsbU3tJyPH5m1oWoLH/KPmnodlPshhEj/hLfd2pp
+X-Received: by 2002:a05:6512:1084:b0:5c1:ace0:73f6 with SMTP id 2adb3069b0e04-5c1bc7c1fcbmr15356056e87.12.1796222616661;
+        Wed, 02 Dec 2026 06:43:36 -0800 (PST)
 Received: from NB-6746.corp.yadro.com ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.33
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:43:33 -0800 (PST)
+        Wed, 02 Dec 2026 06:43:36 -0800 (PST)
 From: Artem Shimko <a.shimko.dev@gmail.com>
 To: andrew@lunn.ch,
 	hkallweit1@gmail.com,
@@ -95,10 +95,11 @@ Cc: Artem Shimko <a.shimko.dev@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-leds@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next v8 1/3] net: phy: dap8211r: fix kernel-doc comments for extended register helpers
-Date: Wed,  2 Dec 2026 17:43:24 +0300
-Message-ID: <20261202144329.3167956-2-a.shimko.dev@gmail.com>
+	netdev@vger.kernel.org,
+	andrew+netdev@lunn.ch
+Subject: [PATCH net-next v8 2/3] dt-bindings: net: dptel,dap8211r: add LED nodes
+Date: Wed,  2 Dec 2026 17:43:25 +0300
+Message-ID: <20261202144329.3167956-3-a.shimko.dev@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
 References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
@@ -113,39 +114,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
-incorrectly state that the caller must hold the MDIO bus lock.
+Document the optional "leds" node supported by the DAP8211R PHY.
 
-Remove the misleading sentence from both comments since the functions
-lock MDIO internally by themselves.
+The PHY exposes three configurable LED outputs, each of which can be
+assigned a color, a function and a default trigger.
 
-Fixes: d90265e75584d ("net: phy: add DAPU Telecom DAP8211R(I) Gigabit Ethernet PHY driver")
 Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 ---
- drivers/net/phy/dap8211r.c | 2 --
- 1 file changed, 2 deletions(-)
+ .../bindings/net/dptel,dap8211r.yaml          | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
-index 0bf770f8ebbb..1fe20efd394d 100644
---- a/drivers/net/phy/dap8211r.c
-+++ b/drivers/net/phy/dap8211r.c
-@@ -69,7 +69,6 @@ static const int dap8211r_internal_delay[] = {0, 150, 300, 450, 600, 750, 900,
-  * @reg: Extended register address
-  *
-  * Reads a PHY extended register using the indirect access method.
-- * The caller must hold the MDIO bus lock.
-  *
-  * Return: Register value on success, or negative error code
-  */
-@@ -97,7 +96,6 @@ static int dap8211r_read_ext(struct phy_device *phydev, u16 reg)
-  *
-  * Modifies a PHY extended register using the indirect access method.
-  * New value = (old value & ~mask) | set.
-- * The caller must hold the MDIO bus lock.
-  *
-  * Return: 0 on success, or negative error code
-  */
+diff --git a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+index 4cd0f9730d95..fa379a6c515b 100644
+--- a/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
++++ b/Documentation/devicetree/bindings/net/dptel,dap8211r.yaml
+@@ -20,6 +20,7 @@ description: |
+     - IEEE 802.3az-2010 Energy Efficient Ethernet
+     - IEEE 1588 SyncE support
+     - Internal packet generator and checker for link diagnostics
++    - Three configurable LEDs (link, speed, duplex, TX/RX activity)
+ 
+ allOf:
+   - $ref: ethernet-phy.yaml#
+@@ -45,10 +46,34 @@ properties:
+     maximum: 2250
+     default: 1950
+ 
++  leds:
++    type: object
++
++    properties:
++      '#address-cells':
++        const: 1
++      '#size-cells':
++        const: 0
++
++    patternProperties:
++      '^led@[0-2]$':
++        type: object
++        $ref: /schemas/leds/common.yaml#
++
++        properties:
++          reg:
++            maximum: 2
++
++        unevaluatedProperties: false
++
++    additionalProperties: false
++
+ unevaluatedProperties: false
+ 
+ examples:
+   - |
++    #include <dt-bindings/leds/common.h>
++
+     mdio {
+         #address-cells = <1>;
+         #size-cells = <0>;
+@@ -58,5 +83,24 @@ examples:
+             reg = <1>;
+             rx-internal-delay-ps = <1950>;
+             tx-internal-delay-ps = <1950>;
++
++            leds {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@0 {
++                    reg = <0>;
++                    color = <LED_COLOR_ID_GREEN>;
++                    function = LED_FUNCTION_LAN;
++                    linux,default-trigger = "netdev";
++                };
++
++                led@1 {
++                    reg = <1>;
++                    color = <LED_COLOR_ID_AMBER>;
++                    function = LED_FUNCTION_LAN;
++                    linux,default-trigger = "netdev";
++                };
++            };
+         };
+     };
 -- 
 2.43.0
 
