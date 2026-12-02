@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223832;
-	b=EhusXQ+KIcM18RqtUXQHZfyIjnCk2xKh21xzopLZAnSoJHE607u5rdFEMuZnUCsYwVs6
-	 9U0nsAYG7h6SfwZX84BliIPZgNRu0H3OkC9pDIiSz4TpbQM2qjwXbhfdfq3qIwchvSTjK
-	 FzbznNCn9uRByLoRkqinT0hunacRdXqLiw8gHox/ciG3a2aIDN5bvfOS2T2BRvtjfZfgn
-	 /nuHJiX59InDzgGr/QA316jRJkAxOWwGUXp2o//qZPMJjnmCAUF2C8dQ5BH52Ioap9nP1
-	 2rWCPRcQ5807+zISy9Rznq1uMv/KyUFtSK/AjjClPAH58WyRZ8806LCp5DotSAu+kLQ==
+	t=1796223878;
+	b=vMoLG2r5p02jprnpA6Hd0FScxpYYGlyZhdV360whvAZU+odMWvVFSTLRPcqZB663+Bxc
+	 5m1dE+WFGbtiuPGSNlHbGilKyNWjFt5qF4eHWnCq6/8KyTkdfYSINnr81sGyywSIE5jll
+	 WsGa2qgIZiLTFd5+YgxC1c91qH+qlDkOp4Ziu6BS4e6HwFEWkZSMQ1YpPEtgHvtMFe1AZ
+	 a1Ct5+kUzyOObOo4pgfnxkS+AD0Au1/mWdXfLKaxiC2/gJ96y9T7LXzG2O+clHvi6NSHS
+	 7S7PsY5LFotPPw1/4hm7pAD7DGTxU9IJaKgytcm9MN3u7ajr3KgF00H5y/tUDxangmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223832;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=wuqNtYgJ8bCJ25Kb1Cx1zXKtYI4c1dD7WGh3Fd0Yt90=;
-	b=M1O1IyPdBEsYljnfcyuaogJXE65OXYkwuvwlaLvdexQeYeWRha1ln0dNYPwE6gIU7XxD
-	 4hZYq8ihjYfU/xJ5w/rq3b0f2LKDtR2wCVRIoDUs8PuiXIoPLqffhsBmUtoRNhHMf1WsS
-	 5XOL8GaWl9lYa9cKwsXnHt2WUI+kzLyk9+q5n1r5WFc1fpW5dwDtQ3nVSnEE6/RBDLRhe
-	 ULI60q/9GOWLyiyQz+Mr/a+fJEZikeVt5myxYpi0W9sxkPnMa59IVDY6CMWoicK7SbIsI
-	 TGycpjktReu7XNUrXonRv9zmkv8U5xcPd2spgk/FwCfNkIkM1wOxKCxlbyWnq2+4F3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GwNdv9cJBEkLrDRK4CbIapnfE31QypRITKO92oVmgJM=;
+	b=BvawGUnT6FSnkStEg/nHpkQr1Wbz59XE8yW1HgnkmOZJtl0pW3FjoyOi3OD0aYhW8Aze
+	 4lUlZUnBl7ei2My4vfImxKmaE83m9tzB+F5OH2ODXhcTlZoIh4z8fj7cL//KLAbeVrR0D
+	 E7C2UaF6bPdDswRX8a40wJcVOyt5hY1zYo5jo2IP5s8TN9U+RybsaGYOyDWC8/As3NpYv
+	 C3SV+Tm90pJr0+4593rhfVZLGQIu+oiQtQlZhwoh9pRrmotnZMMEPHd4BsGjjlZlB6APb
+	 BVeUIcsFL+QQVDKmGdX1x+IWoy8AdSRQprXPbBVs23FtY/1Ekmf0LcverqtLN0Whyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5U16toQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=embeddedlinux.blog;
+	spf=pass smtp.mailfrom=embeddedlinux.blog;
+	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=nZJgkLu9;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 564F1606A31A;
-	Wed,  2 Dec 2026 15:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A062606A322
+	for <linux-leds@vger.kernel.org>; Wed,  2 Dec 2026 15:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A062606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g5U16toQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC1E1F00896;
-	Wed,  2 Dec 2026 15:03:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223831;
-	bh=wuqNtYgJ8bCJ25Kb1Cx1zXKtYI4c1dD7WGh3Fd0Yt90=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g5U16toQU3W8AdDsytc0vcCzRpdTodoc2LN2gjiYVB3H4NcW7wyO6xsFGr8Pah3z4
-	 79uADI/zelfRJqXoRj4pE37klcWjhbd3IIDmeeJi5/7IQdtJfC0jxjP86dUn2MlLWJ
-	 cfZ6lzvBSrPwQvSOS3JOrbG+JzHN6ikTwanVvUG5NXKxYb9kib3t1i7TjIk47C7yrf
-	 tnXC6EB3rZUIAzPNdGZ961iNFgxBb4gIbyBnMhKbZA9HREbyoPSln2GHyOST7j43Iw
-	 BDYeq2WicztPflIoX7n36tEkA+Nu5DRMaGJpnYko8xjbWD0GDoO+FWsETUcc8zaD1R
-	 aNuuePKTji3kA==
-Date: Wed, 2 Dec 2026 15:03:48 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Pavel Machek <pavel@kernel.org>,
+	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=nZJgkLu9
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f11330e550so31450965ad.0
+        for <linux-leds@vger.kernel.org>; Wed, 02 Dec 2026 07:04:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=embeddedlinux.blog; s=google; t=1796223878; x=1796828678; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GwNdv9cJBEkLrDRK4CbIapnfE31QypRITKO92oVmgJM=;
+        b=nZJgkLu9oQ2sS9bBn11np28OlemaRq8PLi9e+zn/SugTxaqvgESa35giCFVIuKxO3q
+         uNNHaDrT4EE9YsAOkT71V0nS5DCU3RzAWZJTEkUxbhaY0nAGj1iOIC6Tcutys0NtyDx6
+         e+hCtCY/wwFjfeOEhSuIaA6BohLJtV0DPBPDXO+pKMF8ccQyxmhuIzk4Gnyiinbdyaay
+         DGmgJEKpZUNri3Z22JwR9ZXI0QoUmaagCSe/dvkx3bEIhDifbajFofi+wX9GeAuRCG4i
+         fMMEwSaLlVPXGT3EoZ4Wg8UtOv0d2Reu3Ex4/oaWYZAZjc+dQcOE2TE3hnOEbRF+ziFE
+         3mxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223878; x=1796828678;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GwNdv9cJBEkLrDRK4CbIapnfE31QypRITKO92oVmgJM=;
+        b=Q7QFB4oYGBvFrSEbH00Tjldenc2KfDS+FSj7xMuak7WFKd1a/eITX7Wtzb5SMRjer7
+         +rydQLy8wfBEdWUtkrPhwRidgUMkUqidEl1CIagEqqyaa85AloaJvZJIiRk6TPhEJUCa
+         mjj9rWitwWZ6wKYi6Qp5oc53YlXOrW8mEiloTUpU+jk5UBPkLten/rnqUhNBgfnJI+uF
+         oPID5vI5NJduvC+uFIQyzHYgjH5Y7C4xNsf2/G5647dr2O3bhv0mys6qp4tUCjojEAf/
+         ESGHxUk1SXmPA0vvz/PoGQMM0R7gMzRkQUbtzvpgeU/UqiTQtq2DdHzZQ0QJG3vCTeCZ
+         tljw==
+X-Forwarded-Encrypted: i=1; AL+hErFXi5gsH3RUtmTP30FK1dkMufzNthQbr8A0L8e9DENmtGcxfIzKLfATCPwu/8TCwuxPVEd09zgGTff2@vger.kernel.org
+X-Gm-Message-State: APuU4Z/vsnkn0SHa58P3ZgjIwZhPM8Wqmc9SZjkzuaqipYhb6X40Q/Sw
+	DcjN+gX+I/ZLd4BMH+Gm3a1f7SeRIlV8/TqTH7tEMgx7s9XtEPI6ja5P+MJUmM9LNfnZ
+X-Gm-Gg: AZFdTZf4Jo2Jxlo9fjlLK9AgXJU5IPg/QIM341X+xQcKk0lJELPgidFQvQl2t5ZeCH4
+	2uQ/zU1/zETfwD5g0tbBxfBxgwS7i4V0u/v3UqvaX84KQTy91dBjLefAa7biMP4cKOf5QEiR/4W
+	CUzQNwV9NSSMVcX7jxGqPh40PoM7k53Dre2d/qVh8R5MVPVlKCSfMeFV1MHDvhvUoH9iLa78yHV
+	O+/AC2kIwHr6Cg5/eMOKIHppHSp+y6ZyfU53kzG8jjFJBrfRLm0SgN+qUL3UB6yGdHDPJSOZEfn
+	h/uxw29NVwkFT4CrnRy49Q476Adw7RaSLJQTuYG4mBKRtgyc++EYl5zYC51nud/3s5IAn5mvvFg
+	l4xjS2dP+I8Uk23ebHM8j3zCG96WoHap2KryBbwkhc1E5ovW375bwQ12U/U+Jb/w/tNpe9p4MCq
+	vSaBl0/F4eope+a3hetz+LYNvDXigqk2+yUILdH45b+lxiE7uJDfxG8Xi4zHGWUncXVlbaca8gR
+	Cxvsf5YPw00ooBFf0N6fIn+DxFw1FLxQkdOwDeqab4dZLfzLiiGMm34l2EzAnMrvkfjuW1J21iN
+	9AlJwsNR4cxQUYZJm1IO1aG0dMZ0tOBjO98XnEg=
+X-Received: by 2002:a17:902:d54f:b0:2ef:ed25:5150 with SMTP id d9443c01a7336-2f03f1a458emr426056795ad.26.1796223874606;
+        Wed, 02 Dec 2026 07:04:34 -0800 (PST)
+Received: from ltu.. ([171.245.23.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f191464sm209171745ad.1.2026.12.02.07.04.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:04:34 -0800 (PST)
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
 	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 2/2] leds: lm3533: Support getting LED sources from DT
-Message-ID: <20261202150348.GE43081@kernel.org>
-References: <20261115084347.70592-1-clamor95@gmail.com>
- <20261115084347.70592-3-clamor95@gmail.com>
- <179510281165.63755.6096974058338821986@kernel.org>
- <CAPVz0n3abYU7BfjcXPb-tZOpw0UbsKS2WTVYqCZhrm_4biH3UA@mail.gmail.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH] dt-bindings: leds: sun50i-a100: Add Allwinner A733 compatible
+Date: Wed,  2 Dec 2026 22:04:26 +0700
+Message-Id: <20261202150426.174248-1-tien.nguyenminh@embeddedlinux.blog>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,166 +104,30 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n3abYU7BfjcXPb-tZOpw0UbsKS2WTVYqCZhrm_4biH3UA@mail.gmail.com>
 
-On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
-> чт, 26 лист. 2026 р. о 13:43 Lee Jones <lee@kernel.org> пише:
-> >
-> > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
-> >
-> > > Add support for the standard `led-sources` device tree property to
-> > > configure the mapping between control banks and physical low-voltage LED
-> > > (LVLED) outputs.
-> > >
-> > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > ---
-> > >  drivers/leds/leds-lm3533.c | 57 ++++++++++++++++++++++++++++++++++++++
-> > >  1 file changed, 57 insertions(+)
-> > >
-> > > diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.c
-> > > index 7db1105bee5c2..ad8bc3751e3e5 100644
-> > > --- a/drivers/leds/leds-lm3533.c
-> > > +++ b/drivers/leds/leds-lm3533.c
-> > > @@ -26,6 +26,14 @@
-> > >  #define LM3533_ALS_CHANNEL_LV_MIN    1
-> > >  #define LM3533_ALS_CHANNEL_LV_MAX    2
-> > >
-> > > +#define LM3533_REG_OUTPUT_CONF1                      0x10
-> > > +#define   OUTPUT_CONF1_SHIFT                 2
-> > > +#define   OUTPUT_LVLED_MASK                  0x3
-> > > +#define   OUTPUT_CONF1_PREP(x)                       (((x) << OUTPUT_CONF1_SHIFT) & 0xff)
-> > > +#define LM3533_REG_OUTPUT_CONF2                      0x11
-> > > +#define   OUTPUT_CONF2_SHIFT                 6
-> > > +#define   OUTPUT_CONF2_PREP(x)                       (((x) >> OUTPUT_CONF2_SHIFT) & 0xff)
-> > > +
-> > >  #define LM3533_REG_CTRLBANK_BCONF_BASE               0x1b
-> > >  #define LM3533_REG_PATTERN_ENABLE            0x28
-> > >  #define LM3533_REG_PATTERN_LOW_TIME_BASE     0x71
-> > > @@ -54,6 +62,9 @@ struct lm3533_led {
-> > >       u32 max_current;
-> > >       u32 pwm;
-> > >
-> > > +     int num_leds;
-> > > +     u32 leds[LM3533_LVCTRLBANK_MAX];
-> >
-> > Since LM3533_LVCTRLBANK_MAX is 5 (matching the maximum control bank ID)
-> > and there are 4 low-voltage LEDs, shouldn't this array size and the
-> > bounds checks below use LM3533_LVCTRLBANK_COUNT (4) instead?
-> >
-> 
-> No, leds are referring to number of LVLED, and there are 5 of those.
+The A733 LED controller shares the A523 register interface and can use
+the existing A100 driver. Add its compatible with the A100 fallback.
 
-Right, there are 5 LVLED outputs and 4 low-voltage control banks (C, D, E, F ==
-IDs 2..5).  Using LM3533_LVCTRLBANK_MAX here is a bit misleading though since
-that constant represents the highest control bank ID (5), not the LVLED output
-count.  Could we define a dedicated LM3533_LVLED_COUNT (or similar) so the
-distinction between control banks and physical LVLED outputs is clear?
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+---
+ .../devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml     | 1 +
+ 1 file changed, 1 insertion(+)
 
-> > Also, are 'num_leds' and 'leds' used anywhere after probe()?  If they
-> > are only consumed by lm3533_led_setup(), could they live on the stack
-> > instead of here?
-> >
-> 
-> and in lm3533_led_setup() which means that I have to pass there leds,
-> num_leds and lm3533_led itself
+diff --git a/Documentation/devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml b/Documentation/devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml
+index 0b73fe5b6..626bf9b2f 100644
+--- a/Documentation/devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml
++++ b/Documentation/devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml
+@@ -22,6 +22,7 @@ properties:
+               - allwinner,sun20i-d1-ledc
+               - allwinner,sun50i-r329-ledc
+               - allwinner,sun55i-a523-ledc
++              - allwinner,sun60i-a733-ledc
+           - const: allwinner,sun50i-a100-ledc
+ 
+   reg:
 
-Why doesn't the 'led-sources' parsing live inside lm3533_led_setup() (or a small
-helper called from probe()) where the stack array is directly consumed?  There
-is no need to keep probe-only configuration data around in 'struct lm3533_led'
-for the lifetime of the device.
-
-> > >       bool have_als;
-> > >  };
-> > >
-> > > @@ -622,8 +633,36 @@ static const struct attribute_group *lm3533_led_attribute_groups[] = {
-> > >
-> > >  static int lm3533_led_setup(struct lm3533_led *led)
-> > >  {
-> > > +     u32 output_cfg_shift = 0;
-> > > +     u32 output_cfg_val = 0;
-> > > +     u32 output_cfg_mask = 0;
-> > >       int ret;
-> > >
-> > > +     for (int i = 0; i < led->num_leds; i++) {
-> > > +             if (led->leds[i] >= LM3533_LVCTRLBANK_MAX)
-> > > +                     continue;
-> >
-> > If an out-of-range source index is provided in DeviceTree, shouldn't we
-> > fail probe() with -EINVAL rather than silently ignoring it?  Note that
-> > with LM3533_LVCTRLBANK_MAX (5), an index of 4 would pass this check and
-> > corrupt bits 4:5 (HVLED2) of LM3533_REG_OUTPUT_CONF2.
-> >
-> 
-> How index 4 will corrupt bits 4:5?
-
-Ignore the bit 4:5 part - as above, I had 4 LVLEDs in mind rather than 5 (LVLED5
-sits at bits 3:2 of LM3533_REG_OUTPUT_CONF2, which is fine).
-
-The main point still stands though: if the DT specifies an invalid source index
-(>= 5), shouldn't we reject it and fail probe() with -EINVAL rather than
-silently skipping it with 'continue'?
-
-> > > +
-> > > +             output_cfg_shift = led->leds[i] * 2;
-> > > +             output_cfg_val |= led->id << output_cfg_shift;
-> > > +             output_cfg_mask |= OUTPUT_LVLED_MASK << output_cfg_shift;
-> > > +     }
-> > > +
-> > > +     if (led->num_leds) {
-> > > +             /* LVLED1, LVLED2 and LVLED3 */
-> > > +             ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF1,
-> > > +                                      OUTPUT_CONF1_PREP(output_cfg_mask),
-> > > +                                      OUTPUT_CONF1_PREP(output_cfg_val));
-> > > +             if (ret)
-> > > +                     return ret;
-> > > +
-> > > +             /* LVLED4 and LVLED5 */
-> > > +             ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF2,
-> > > +                                      OUTPUT_CONF2_PREP(output_cfg_mask),
-> > > +                                      OUTPUT_CONF2_PREP(output_cfg_val));
-> > > +             if (ret)
-> > > +                     return ret;
-> > > +     }
-> > > +
-> > >       ret = lm3533_ctrlbank_set_max_current(&led->cb, led->max_current);
-> > >       if (ret)
-> > >               return ret;
-> > > @@ -690,6 +729,24 @@ static int lm3533_led_probe(struct platform_device *pdev)
-> > >
-> > >       device_property_read_u32(dev, "ti,pwm-config-mask", &led->pwm);
-> > >
-> > > +     /*
-> > > +      * If led-sources property is not set then either this Control Bank uses
-> > > +      * its default LVLED or is not linked to any LVLED at all.
-> > > +      */
-> > > +     led->num_leds = device_property_count_u32(dev, "led-sources");
-> > > +     if (led->num_leds > LM3533_LVCTRLBANK_MAX)
-> > > +             return dev_err_probe(dev, -EINVAL, "Number of LED sources exceeds max %d: %d\n",
-> > > +                                  LM3533_LVCTRLBANK_MAX, led->num_leds);
-> > > +
-> > > +     if (led->num_leds < 0)
-> > > +             led->num_leds = 0;
-> > > +
-> > > +     if (led->num_leds > 0) {
-> > > +             ret = device_property_read_u32_array(dev, "led-sources", led->leds, led->num_leds);
-> > > +             if (ret)
-> > > +                     return dev_err_probe(dev, ret, "Failed to get led-sources\n");
-> > > +     }
-> > > +
-> > >       ret = lm3533_led_setup(led);
-> > >       if (ret)
-> > >               return ret;
-> > > --
-> > > 2.53.0
-> > >
-> > >
-> >
-> > --
-> > Lee Jones
-> 
-
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
 -- 
-Lee Jones
+2.34.1
+
