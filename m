@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230812;
-	b=KYcMx6ffsElQJIr1cJenTSy2eR4ZWYTNHVYG9UwScEgVdwhWxfmOOluWQqgu4vZMYhrq
-	 y36+tVeYF//sjWQwl9xTDy9IyBwk5piUjHtgWN1+X2j3H9fr1gI4o5Ni7VP6iuFPZMDkI
-	 8x5WntJ0AhTQGbCEgP67ycLp/q7m3ND3N0s0pkMQyGS8HAud43byw4yFKUFQCHs7OiAGr
-	 QPKRlDuGVrn7fgKkInb8SWdjr2VT94VR3GBaFLPbPRLpmfM63wiWSw2OvlylyatyHHwgG
-	 6wNcdxM1FJZ1TrcLzuAwDjhMmhqEIcfijRjHFIn6aX28192uktzfLSmfTfSV0PRlzRg==
+	t=1796230817;
+	b=Vt5Tbdufuqc+AL4ljzpA3oH6cQ/EGn/FN2iuPbb2POudrkHXJTGqMLaRvPQyMbEhB41w
+	 3mZEaFsuy4ZqJGMyEe2vb4vV2bD1RpaPVQN3+UjtqoMyNexJOKyyc7oJ+pUkdyzSyW/3e
+	 uVOsxTB1sFwy0FUq3fqQGkCtond/R5pZh19OMVxrJtqJzPS7nZAu2uHht+bzBYxEPGhyl
+	 dipU+/z1U2tkp9007KLGj6xOmwSmegReCsiK88COJTUqnVZ7JDlkXs1UZc5nJfNpfYJsq
+	 i1/FH3L/Zl7wCeMYQ5u7t94TCe7Lm38+x0zL1alCdhw5W8SzTGsx3K3AMR//SMoOZlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230812;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Bm/5P3RRCAgrOTe2V5e8Jh5xL9CZ6MKlcg+kKBK0NdY=;
-	b=xDYfkG4DWmKAag32Rc0QCSlOp0yqizJqvCj3yi6N/0rF0E+IRY1139yYbWWh+9GAwCEl
-	 rhpmDnR3v+ATaM10SQi+neAVjOqR/A0Qa360sR3B/pO3FbMYrIKHsdmmI65GXw5lQ8tjC
-	 Hh5mIjrJT5E8dJhet+f4E7YFy6ViG2eNFpw5kHmGAyKuAPWwQuzwCBM89vTkf8UU1e4pe
-	 vpEtkNMQHyGYlmrO9UFQI9DOJtUxVJxuuv54aMpY/g7oKy6EIA6lNEdv/RVW1YqlWWPgk
-	 9/LT5vCNCnYUA9aJ0jMhIzmwy9hemXw9ofAf7G1TJSQoIzybhAbqk+Chbd99SPuUerQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230817;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qZBWkxF7WPntnDOZR8WSWuEjfRWk1/IIQfECgTSwB50=;
+	b=Sedl/f5DKsPeFfL0/IvHoCvDVovU4cJoK9AOnRrHhIxzYMFVZV2o+lLu1gD1uBHlpRP0
+	 uowkau7qH0jAdpVzPbDOkSuuAPo1XiI5XKIdqliMXrx3FQvWLcr1upcOwMFnH95afMZFy
+	 VWSA2zfc/c67q4n1ZehmOZINrPrfHLJYdTR86c3O1Tas06/Wt+zqpkooDkH+a4fqN5Pea
+	 JN+CX+BRAd4HC8BDn+u37iqF8zlhJjW2iapYacNb5TKkC+cPiUCVlt7Oi4JrVyf0MMtJl
+	 DDnGWtMgIo3YQsLTmmivQfqa8a+BLBmyi8EkW05c/YPLkIqG/I9UZBunY/qUn6DKV4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Mn24s2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llmNbQPI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77460606A33A;
-	Wed,  2 Dec 2026 17:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EAC606A336;
+	Wed,  2 Dec 2026 17:00:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Mn24s2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43281F00925;
-	Wed,  2 Dec 2026 17:00:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llmNbQPI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 311751F0089A;
+	Wed,  2 Dec 2026 17:00:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230812;
-	bh=Bm/5P3RRCAgrOTe2V5e8Jh5xL9CZ6MKlcg+kKBK0NdY=;
-	h=From:Subject:Date:To:Cc;
-	b=H1Mn24s2MKCnrTLn6F0xnExkBiIxBQ45urPJ5B0r0HFBS3ywRNreEg7D2rf7I0I81
-	 ryqtW/jPpnpudz+IRGKf2HZ8aaQOWSA9hSA6oZ5N2RvubKZd+Xgb+znN/0eMAOb1yb
-	 Y7oVmENlQzoJMHH+u6nbADns3JkP+GOoycWlVuk1895SkeFN5p8ztaaMnX/bPldrsM
-	 x/j8gumRf7tq+hvFKxEK1Ld7tioEAg0F5ynd34jxLh1nwdAfS0MQdlrChS3GhmpoRa
-	 T3B6VwHcQvzYhiVx1sTcTGFX5GL80cPad8rGQK3YgGMK2jaj+2CHMwVAhjEbbXuNlf
-	 680ZUCkFlrUWg==
+	s=k20260515; t=1796230816;
+	bh=qZBWkxF7WPntnDOZR8WSWuEjfRWk1/IIQfECgTSwB50=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=llmNbQPIMgUcL0frxiZFLWswGUivJO+pXRBN5JS1I6O4ij7YVzCFgNyC8PHRqUfLp
+	 PQCQMO1qX0H34nIF0Aadu23FTV8K6w/cVvf5ff4MnetxjfOI/05YotZmFmbUUrCh/F
+	 eiYqiWlIf7OM8c1Z0hRG2WHNzpQvpFPahyBs/ovw/YPP8b11ZSK6P6w29aT7OKw/Dh
+	 HnEmdNC21O+VYv8Toagc5gqIXm83UOYVPNDCcEirMWTubhH/WZFH8W3IzCVsqSP0uY
+	 keXrsKBpwxVoqf4agud3hjra9bIPttXBl4ZH7iRztS4kV9Jzz8pen3o1UswZ9hLfWq
+	 3jlzwQ6SLvx6g==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Subject: [PATCH 0/3] PMI632 flash/torch support
-Date: Wed, 02 Dec 2026 18:00:02 +0100
-Message-Id: <20261202-topic-pmi632_flash-v1-0-b4a092729377@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 18:00:03 +0100
+Subject: [PATCH 1/3] dt-bindings: leds: qcom,spmi-flash-led: add PMI632
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBCF4VeRWRswGciiryJSNJnRKV5CxpaC+
- O6NdXPgW5z/AKUspPCoDsj0EZVtLbB1BWHq15GMxGJwjfO2jNm3JMGkRTy6J8+9TgYb9siIluM
- A5ZgysXz/0ba7re/hRWG/SnCeP3jKUAB2AAAA
-X-Change-ID: 20261202-topic-pmi632_flash-30f63f331fdb
+Message-Id: <20261202-topic-pmi632_flash-v1-1-b4a092729377@oss.qualcomm.com>
+References: <20261202-topic-pmi632_flash-v1-0-b4a092729377@oss.qualcomm.com>
+In-Reply-To: <20261202-topic-pmi632_flash-v1-0-b4a092729377@oss.qualcomm.com>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -68,32 +66,41 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796230808; l=772;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796230808; l=1114;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=+VLxFVaAA/TO+MrZhr6wGRY2TjIRU1EFtFesUV3710E=;
- b=M+c2bmjr6ljqZERTsF0x4Uo7yIXk1Ab8lGkdMCLOMWghjs1uJ20iajeumHQ6Z5y7JAe0I9FWp
- y/vfGMKunYmAZ6Sb5YlQ4d93iUlqmW1yub3iZ3dSnG4cwRMAaNLSg5V
+ bh=ZcTfs7bv9OxVXDPLqhA/LiLfB2+nP+noeEUl1XoqmWA=;
+ b=q+z8Qk+PqkULtJOhF7/Tl080pNfj7UOiOUqWxs9QgjwJ9XFVU+kSlisFQokc4lJg5hZ3PfGPU
+ fIJ5quhXavHC74km0aIzG0Dcb00J/C6zCW5vJ1eWOW7X+vjuGXd7z8F
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-Just some boring plumbing, tested on a SM6115P Lenovo Tab P11.
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
+The PMI632 flash block is a two-channel variant of the PMI8998 layout.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
-Konrad Dybcio (3):
-      dt-bindings: leds: qcom,spmi-flash-led: add PMI632
-      leds: flash: qcom: add PMI632 flash subtype
-      arm64: dts: qcom: pmi632: add flash LED controller
-
- Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml | 1 +
- arch/arm64/boot/dts/qcom/pmi632.dtsi                            | 7 +++++++
- drivers/leds/flash/leds-qcom-flash.c                            | 8 ++++++++
- 3 files changed, 16 insertions(+)
+NOTE: there seems to be some connection to the charger in downstream,
+seemingly throttling both the charger and the flash under high load.
+Implementing this may impact bindings in the future, but doesn't seem
+necessary for the immediate functioning of the hw.
 ---
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261202-topic-pmi632_flash-30f63f331fdb
+ Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Best regards,
---  
-Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+index 3bfa24ff58cd..fe72588e0d24 100644
+--- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
++++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+@@ -30,6 +30,7 @@ properties:
+           - qcom,pm8350c-flash-led
+           - qcom,pm8550-flash-led
+           - qcom,pmh0101-flash-led
++          - qcom,pmi632-flash-led
+           - qcom,pmi8998-flash-led
+       - const: qcom,spmi-flash-led
+ 
+
+-- 
+2.56.1
 
