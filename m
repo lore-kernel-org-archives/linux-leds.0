@@ -1,55 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329919;
-	b=4cPyaILe2GjuaOfNMSbIX3arF4foq5ZR1klsEfo1PLbZ+2dF5LMN1/ANreyEwJmFUg/p
-	 mSCmgNmctD8WLQur5RdJORe0CleSKzRCfVjsbD3+mPcMtiYI8AHw+S3j3qdZhLj3Z3Q0y
-	 LS9+KEddQVbhnS5E4kOkCN1XFy4kuREsWyuo8OmcDGtvymF5LFFOUZJB0giqkHNzY/sox
-	 AlWk507q0AYnFhxhu+JKbvuHiHGmJGA2pQ2OCbhoAThKc1MbJreYNnF6oz/iJz6bdUWTi
-	 URWmxOl5pawIYhpv08liVHAcWfJaNG68kY+MmnLUbEONv0W5+L+05uoQIZofRy6i6Hw==
+	t=1796332879;
+	b=exNZXk6SqcVnm/AO2nDEy82WU59Y+I9cvlV1sLfEyhQGMOgSowAmId4w/2AoQKzbPL90
+	 c5wXQVSJS9OfMSjvIVuU12DoNnwU0S1K/o85arVttmQKXwSi0WvuvzIv48Q1Z04aN2dHK
+	 DcE/noQSboT5GtxmZJraDgQbRJFiQC7rH1Ai440g3x7Yu++Up7HXpcj8OxZZt0WMOe3DM
+	 Er25LDVhTIAdbS64gXhGO4XsoEC9SeM7dAaX0e0fLr9hOarSVo7JHS3LkCur0ZEdgtZHk
+	 X8VRNlEiQHVPGouiPMbewIvjw6glWYXDPDMkdAXkC75D7RvGBtL678iBM2xyIXyDqzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329919;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=qbiHhHWB+bLV0n+At3/N8q63TzM1KctCkQ3V4FurI0o=;
-	b=TIZil2e8fiQ56SLgDyFUcQZ1vzcraW5SLLtd9JhB/rSc8mqsgYew0mgg0fkstir3pX4i
-	 bnY1O72TZgj+p97DafI3IZvjS8LDJL43AAnsVGa5FzaLf2r++Yqg84/z+YcK5LaoZO7gT
-	 goU6rWxYYMWp4G1hZ86dbxfKil/7dTrDXXDkZ0acFgVPifherbHZRfzMdp1lPH2fOnvoK
-	 svKng4AkxZbC5Nl45lKktBLjUP1pG3UCrc/tYHJSqiEq1nWEaGhNEzA6kfaJkfnd/dcj0
-	 4xKy+3tHcy0768+p4SvF3Dzm2uQJ6Djfip0+LayBqrxMP/N6GZ1LmYLMX9LEwy/t49Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332879;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
+	b=SlipZOEuAKRTq8q0kptcLa5AwyTorENMc3pp/6Z67lsMR9JvVrasMtpHfHZloeQkZ9gD
+	 XMdhJgrTmDRdbpkAPGm3qivOYQyMIq/KEgFJ097hXbIO3cYoeaZ918AQZmuXNSWBwWc5S
+	 nHJsUZwM00TdXmv1fS6sS2I3YC4FmjhR3uaGYrb8bdyUvk1A1cqNiwnVP96Qfbh7UA8+v
+	 3td4i6dHgLK3sbyf24OdvG9T038pKm5F/l7nvcHX2EVdCuDL+2jEJ1Al5/fGUTCeRZh0U
+	 n5diqLPiu8WKjKJ/1t3vOzv+PkKq1mGRikYxHm0iq1hOO0W638Uzk/at3+xeisOzakA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfN6THT1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F097606A322
-	for <linux-leds@vger.kernel.org>; Thu,  3 Dec 2026 20:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D84606A330;
+	Thu,  3 Dec 2026 21:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D84606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfN6THT1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210BB1F000CE;
-	Thu,  3 Dec 2026 20:31:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329919;
-	bh=qbiHhHWB+bLV0n+At3/N8q63TzM1KctCkQ3V4FurI0o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mfN6THT1JRoejF3tlhqWkedFAGS+r/vnQQYjmpiO6qUqX4airdsdbQJhrA6Noaxe5
-	 Duu8oHrPyvwTuqhSdcfEmohnSz0a4piVwhJZXLzYA/DGLDzv9S0yOD1CyUX+J9gj2b
-	 iaXs5AP1GxCloFrgkrE0mmQzt5RgCtDK8TDZo7P7WKFpSyy8anHFFGxs9CGhzyvHMB
-	 2+X5JogjXLs/ino+8c4kKEM+5UyLDMu5yvIHERHEV+DI3neEmBuwbTlTNeJGUJdhu7
-	 E5Z1NUOz6VuOBcuRujlwVo4EjATpjvdos4cCr5O/oqJdq2A71ONftfKfaUZQ0vUSSq
-	 kuus7TMBBSu/A==
-Message-ID: <sashiko-outbox-248637@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] leds: rgb: lp5860: Add I2C interface support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter LaDow" <pladow@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261203-add-i2c-support-for-lp5860-v3-1-eb466df3300a@gmail.com>
-References: <20261203-add-i2c-support-for-lp5860-v3-1-eb466df3300a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 20:31:58 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=q3xlPRvM
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 787271A1926;
+	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2FAAA60767;
+	Thu,  3 Dec 2026 21:21:15 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 045DE11EA18E7;
+	Thu, 03 Dec 2026 22:20:28 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796332866; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=qN4tCiJahs4KDw4yaCEmaU7ocjCmQGQZ4KORP0ohgfM=;
+	b=q3xlPRvM4Fz2wVO9C7Mcvu7oJF9ymjNjHsy4qMEBJkM8NSvOM7a+nrv0tz+IaB+8rqiv2C
+	sjsdMrfd3RQxxMqESG01pstraqlac7IzufUURLioevwM6tjTsjtZkYFd5G//dCsLb54IQQ
+	zEVSuNgelKsQRpG4plIQw+fUjr0kFv+zFCuogk3e896ka4PNDtscUc3Oy3QjOfQJdk8Zzb
+	0wn6YePEm3BilLlnKq80hdiRc/0QZS+BS9+7ilKU0K5GOaA6je18ekBtQpFgHY+JBlKS8P
+	+02ko48axBbPVzsVE56BW3kKdnA+xihnrz4Zj41OK51nPrUSdPWN1qGiGl9CUg==
+Date: Thu, 3 Dec 2026 22:20:27 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek
+ <michal.simek@amd.com>, Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay
+ Shah <tanmay.shah@amd.com>, Tejas Patel <tejas.patel@xilinx.com>, Rajan
+ Vaja <rajan.vaja@xilinx.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Abhyuday Godhasara
+ <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, Palmer
+ Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre
+ Ghiti <alex@ghiti.fr>, Heinrich Schuchardt
+ <heinrich.schuchardt@canonical.com>, Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre
+ Torgue <alexandre.torgue@foss.st.com>, Chris Packham
+ <chris.packham@alliedtelesis.co.nz>, Markus Stockhausen
+ <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla
+ <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J.
+ Wysocki" <rafael@kernel.org>, Christian Loehle <christian.loehle@arm.com>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, Suzuki
+ K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, James
+ Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, Alexander
+ Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun
+ <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJu?=
+ =?UTF-8?B?IFTDtnBlbA==?= <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Etienne Carriere
+ <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>,
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian
+ Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han
+ <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger
+ <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Palmer
+ Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, Prasanna Kumar T S
+ M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <20261203222027.2f964fe6@bootlin.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+	<20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -58,82 +116,50 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] leds: lp5860: missing I2C interface and reg contract in DT
-  binding
-- [Low] leds: lp5860: duplicate core probe setup in lp5860_i2c_probe()
---
+Hi Srivatsa,
 
-commit 4d964912338fc686818afe035b061a2a5a66a794
-Author: Peter LaDow <pladow@gmail.com>
+On Fri, 04 Dec 2026 00:46:36 +0530
+"Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu> wrote:
 
-leds: rgb: lp5860: Add I2C interface support
+> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
+> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
+> Conversely, the Realtek Otto timer labels
+> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+> 
+> Use ':online' for the ONLINE states and ':starting' for the STARTING
+> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
+> makes the hotplug state names describe the actual callback execution
+> sections.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
+> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
+> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
+> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
+> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/clocksource/timer-econet-en751221.c |  6 +++---
+>  drivers/clocksource/timer-nxp-pit.c         |  6 +++---
+>  drivers/clocksource/timer-nxp-stm.c         |  6 +++---
+>  drivers/clocksource/timer-rtl-otto.c        |  2 +-
+>  drivers/clocksource/timer-rzn1.c            | 10 +++++-----
+>  5 files changed, 15 insertions(+), 15 deletions(-)
+> 
 
-This commit adds an I2C bus front-end driver for the TI LP5860 RGB LED matr=
-ix
-controller, mapping its 10-bit register space across four consecutive 7-bit
-I2C addresses via dummy clients and a custom regmap.
+Mainly for timer-rz1 but also for others:
 
-> diff --git a/drivers/leds/rgb/leds-lp5860-i2c.c b/drivers/leds/rgb/leds-l=
-p5860-i2c.c
-> new file mode 100644
-> index 0000000000000..1fd08691d2628
-> --- /dev/null
-> +++ b/drivers/leds/rgb/leds-lp5860-i2c.c
+Reviewed-by: Herve Codina <herve.codina@bootlin.com>
 
-[ ... ]
-
-> +static int lp5860_i2c_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev =3D &client->dev;
-> +	struct i2c_client **clients;
-> +	struct lp5860 *lp5860;
-> +	unsigned int multi_leds;
-> +	int ret;
-> +
-> +	if ((client->flags & I2C_CLIENT_TEN) || (client->addr & LP5860_I2C_PAGE=
-_MASK))
-> +		return dev_err_probe(dev, -EINVAL,
-> +				     "Invalid I2C address: must be a 7-bit page-zero base address.\n=
-");
-
-[Severity: Low]
-Should Documentation/devicetree/bindings/leds/leds-lp5860.yaml be updated
-alongside this driver to document I2C usage and the reg address contract?
-
-The binding currently includes spi-peripheral-props.yaml unconditionally and
-only has an SPI example.  Since lp5860_i2c_probe() requires a 4-aligned 7-b=
-it
-base address whereas sibling ti,lp5812.yaml uses a 5-bit shifted address, t=
-he
-I2C reg convention needs to be documented explicitly.
-
-[ ... ]
-
-> +	multi_leds =3D device_get_child_node_count(dev);
-> +	if (!multi_leds)
-> +		return dev_err_probe(dev, -ENODEV, "LEDs are not defined in Device Tre=
-e!\n");
-> +
-> +	if (multi_leds > LP5860_MAX_LED)
-> +		return dev_err_probe(dev, -EINVAL, "Too many LEDs specified.\n");
-> +
-> +	lp5860 =3D devm_kzalloc(dev, struct_size(lp5860, leds, multi_leds), GFP=
-_KERNEL);
-> +	if (!lp5860)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Could the child-node validation, struct lp5860 allocation, mutex setup,
-and drvdata assignment be consolidated into lp5860_device_init() instead
-of duplicating them from leds-lp5860-spi.c?
-
-Passing the initialized struct regmap * directly into
-lp5860_device_init(dev, regmap) in leds-lp5860-core.c would keep that
-setup in one place for both bus front-ends.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-add-i2c-su=
-pport-for-lp5860-v3-1-eb466df3300a@gmail.com?part=3D1
+Best regards,
+Hervé
