@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796302229;
-	b=WjEUHiDaUe5js4hVNZMO2omgmvJAL+4q5i+Du3hYrGcnzuHJvRp5xuu/59CCc5IodxeH
-	 9sWuntgoiHrgaBCdicXiwuCVFVuhT4DxqYYVQ9JUuAqFyGQVDwT/EJ8cjCpo9JGKu5N47
-	 +nXy2GCVjHpDrloTN5frv4w+Bp450+dwZUKZvGI1rI48ScG44U2Piwy75vfauVqL+exOB
-	 h8QtpYOYyNpbCxDh+bM7c6fX5osg2UqV6PPE0rlIWsMOGRsEZL97gS1XLTANqV9zw9mv9
-	 c2R6yAcKXFMCJkMWJ7DfYROwJOGlirQ1lxYTiJGOjIS0Rmmr/3ntuqg8TLtux3gwXLw==
+	b=Mz7bgowSTtPpi2BuG/6cYBN3KESCzdTBsA3ihhv6O0RDYS7ddedXvfoi+oVs9eKS5yj6
+	 /FD3WlLLCntD8bzbxRlRiGKNo3ws6aI+fA4ze2Ddc+1JcPvZFw9KmBR21IsCjr254Q+uf
+	 We0MKDbbLOHmoUqU504mr34s+nHg1G+bUdMlbmMAIqAzYw3cppMIy6p9t85JXK2K/opAi
+	 W8l7e3LUHxUx5EGRLPLw+40lkByepbh9VVbCFlIyxJHTlkAtuciGHGqAXftbKu28S9lYR
+	 3GJqzCTncQ8h/lyRdGIMuxkkXIr41kt0HsF+SzlvYAmUHGO/4QYuKL/nWG1hl5dGzSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796302229;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=rzpCQG59N5XR8DPAv9OAOqouOLZF7kNF00i2t42dY1U=;
-	b=VPN+l7lIqUS+2lq+C1HqI7WOK/LFpNT9ZtuX8UmQFdnc//AbgPeMkpaDfePY7E47a5Pz
-	 dC/zX94YYC16JDHGOhQA5Ux1xB73JJs8f5RE4sXJolrv+wpjXCynu+0gp4KOsMYSuE+ks
-	 gOJO5JhBqTgC/sMIFwFxlYW1pnX7RnAUkSQJu1CC915ICm2UYXc0smBLP4ADh6JwPG735
-	 Nlo8zNsal9SUVhajlWM1YgGq/9HyT2dZ97fRZ7BW2lb+2srCCe6LFJ23kZewtqEJzE1mc
-	 u1IIuhb2l3FDEwzBKu0/BAB5ELPc78RI780xmkPV4m9cgdhgfM6B+TOo+7r4xuFvkRA==
+	bh=dtxYTfxR2PLTqvbQd58nQ2r4pJibbMl3aEUFJtsNnkQ=;
+	b=zhLQ+hCWq20ebEqfB1Pcg2TKMskL6U6AbqzFEGstavf75g7oBqS0S/xkV+8WS5HAS4Ej
+	 7TKPOOj5EUZCYog3U52Tb6Chs7h7vrBSVn+OrTFJNgzHAAMAKdRBLPZzdqEXJrmtlMtjb
+	 Jf+RGVXugSdbui8gXZalaxp0w6udlmh2/K+BE8tk8xtcPvxAyUECuTkk2B6JzNtCEh/VT
+	 YkJVXtrUKJPHh3+aYsTEmlD576wgBVcgyqnbCdRmlbGyqfCIHJGkdW/sGKN+rXbDEHTE+
+	 r6mxMvSGA4jmyrhMUT3O4wSOY5yDSqDGZOCeOvAsr8Ehs8ao2teI1gPdMCeEHn2Y1aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrf4MtO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlN16geO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096D2606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA848606A32C
 	for <linux-leds@vger.kernel.org>; Thu,  3 Dec 2026 12:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrf4MtO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA50A1F000C1;
-	Thu,  3 Dec 2026 12:50:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlN16geO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58EE91F000C1;
+	Thu,  3 Dec 2026 12:50:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796302228;
-	bh=rzpCQG59N5XR8DPAv9OAOqouOLZF7kNF00i2t42dY1U=;
+	s=k20260515; t=1796302229;
+	bh=dtxYTfxR2PLTqvbQd58nQ2r4pJibbMl3aEUFJtsNnkQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JLrf4MtOmcuU/TeW9AUiZj3Z7CIq9GQxxp48M1H5ai5QTn8vm/qPBqijIPGNCsZd7
-	 p2xUVnch71bIkQ+BwwSIZCcgDTMRk9u4gJVnTxO67qdIi0iJn1DjcJ1dYkE4aDBYHV
-	 VQTgltgM64Q2Res1ZLuoH0h9H06MOnU9DPojA3Shfz6VIS6bJwk4IdNzHJKC7oDz2R
-	 I6v7b0DWVctVp/rALoM7rtSbnbIJRRazbdGjTkwZwXGvRh5uDib2tZxK3wQO0thoI4
-	 5PBm6hL7FFatObBxO1Kp6J3Pt4zbsLM4NSk5jxf9PIAd8aoKDO5FIEkYJ5JNThc9o/
-	 Tk3ZuQId7x1ug==
-Message-ID: <sashiko-outbox-247789@kernel.org>
+	b=QlN16geOZDNe0NUoNYGuQxISA2Q2vEJSO4ot8GZ5HsM5YKxxiKTE5T7g+NeiGi2a8
+	 yYTp2nQ5gYxQSXNvDEftanZclq+bjw0N7ZM8GcZqqkz+RQpHfiqLVGVva95WF7z/Jy
+	 rjnICllIVDHRGpi+bAZFC4Mjj9zl9BYvwmuzU4b5+IIeYpHN+g17dtKB4YN5Ymr56N
+	 bi2xW3bFMx3ciW1k7OBwu2ESKA9aU0iIDqBRWFzHDGXCn0r6qFzmZTSpb0zldkZYev
+	 wuz5WCBv/G2so99T08Iv7dOVJL3JFBb6m2UGCatQ6u73wvLWGJFv5QeqLzbGgQlp5t
+	 9G7enabY1/lpw==
+Message-ID: <sashiko-outbox-247790@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 4/6] platform/x86: thinkpad_acpi: Restore keyboard
- backlight level ourselves
+Subject: Re: [PATCH v6 6/6] platform/x86: thinkpad_acpi: Add a keyboard
+ backlight auto-mode trigger
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Qiling Zhu" <kmatzkaczor244@gmail.com>
 Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261203120704.41431-5-kmatzkaczor244@gmail.com>
+In-Reply-To: <20261203120704.41431-7-kmatzkaczor244@gmail.com>
 References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
- <20261203120704.41431-5-kmatzkaczor244@gmail.com>
+ <20261203120704.41431-7-kmatzkaczor244@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:50:28 +0000
+Date: Thu, 03 Dec 2026 12:50:29 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,151 +61,127 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] platform/x86: thinkpad_acpi: dropping kbdlight_suspend()
-  leaves backlight on
-- [Medium] platform/x86: thinkpad_acpi: kbdlight_resume() writes stale
-  cached EC level
-- [Medium] platform/x86: thinkpad_acpi: unquiesced kbdlight work during
-  sleep
-- [Low] platform/x86: thinkpad_acpi: HKEY notify can clobber
-  kbdlight_brightness
+- [Medium] platform/x86: thinkpad_acpi: kbdlight_auto_trigger_activate()
+  races EC state
+- [Medium] platform/x86: thinkpad_acpi: sysfs brightness write clobbered
+  by auto trigger
 --
 
-commit 0004fa8e5cc196a98da2ae4e21a488719717aed0
+commit 530265d2e67f80c165f57650f253fcb8bc085f3d
 Author: Qiling Zhu <kmatzkaczor244@gmail.com>
 
-platform/x86: thinkpad_acpi: Restore keyboard backlight level ourselves
+platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
 
-This commit drops kbdlight_suspend() so firmware handles turning off the
-keyboard backlight during sleep, changes kbdlight_brightness to track
-raw EC levels (0 to 3), and writes kbdlight_brightness directly back to
-the EC in kbdlight_resume().
+This commit exposes ThinkPad keyboard backlight auto mode (EC level 3) as a
+private LED trigger named "tpacpi-kbd-auto" and wires hardware transitions =
+to
+led_trigger_notify_hw_control_changed().
 
 > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platfo=
 rm/x86/lenovo/thinkpad_acpi.c
-> index 80601ed2cfc16..764b1efa66fa2 100644
+> index 8f73f87e929dc..af53117d554c6 100644
 > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
 > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> @@ -5218,6 +5218,27 @@ static bool kbdlight_is_supported(void)
+>  	return status & BIT(9);
+>  }
+> =20
+> +static struct led_hw_trigger_type kbdlight_auto_trigger_type;
+> +
+> +static int kbdlight_auto_trigger_activate(struct led_classdev *led_cdev)
+> +{
+> +	return kbdlight_set_level_and_update(TPACPI_KBD_LIGHT_AUTO_LEVEL);
+> +}
+
+[Severity: Medium]
+Can kbdlight_auto_trigger_activate() revert a newer hardware transition and
+desynchronize the trigger from the EC?
+
+When Fn+Space cycles rapidly past auto mode (level 2 -> 3 -> 0), the first
+kbdlight_notify_level(3) queues trigger_hw_changed_work with activate =3D t=
+rue.
+__led_trigger_set() then blocks in synchronize_rcu() before calling
+kbdlight_auto_trigger_activate(), opening a multi-millisecond window:
+
+kworker                            ACPI notify (Fn+Space)
+led_trigger_hw_control_changed_worker()
+  activate =3D true
+  __led_trigger_set(..., trig, true)
+    led_cdev->trigger =3D trig
+    synchronize_rcu()
+                                   kbdlight_notify_level(0)
+                                     led_trigger_notify_hw_control_changed(
+                                       ..., false)
+                                     kbdlight_brightness =3D 0
+    kbdlight_auto_trigger_activate()
+      MLCS(3); kbdlight_brightness =3D 3  <-- reverts EC to auto mode
+led_trigger_hw_control_changed_worker()
+  activate =3D false
+  __led_trigger_set(..., NULL, true)    <-- detaches trigger, EC stays at 3
+
+The resulting MLCS(3) EC echo is ignored by kbdlight_notify_level() because
+kbdlight_brightness is already 3, and __led_trigger_set(..., NULL, true)
+skips turning off the LED when hw_triggered is true.  The user's second
+Fn+Space press is reverted, leaving the EC and kbdlight_brightness stuck in
+auto mode while sysfs trigger reports [none] and brightness reports 0 inste=
+ad
+of -ENODATA.
+
+A concurrent sysfs trigger write to tpacpi-kbd-auto racing with a pending
+activate =3D false worker can similarly detach the trigger while leaving th=
+e EC
+in auto mode.
 
 [ ... ]
 
-> @@ -5343,31 +5351,19 @@ static int kbdlight_write(char *buf)
->  	return 0;
->  }
-> =20
-> -static void kbdlight_suspend(void)
-> -{
-> -	struct led_classdev *led_cdev;
-> -
-> -	if (!tp_features.kbdlight)
-> -		return;
-> -
-> -	led_cdev =3D &tpacpi_led_kbdlight.led_classdev;
-> -	led_update_brightness(led_cdev);
-> -	led_classdev_suspend(led_cdev);
-> -}
-> -
-
-[Severity: Medium]
-Can removing kbdlight_suspend() leave the keyboard backlight powered on
-during sleep on non-LPS0 ThinkPads?
-
-tpacpi_led_kbdlight.led_classdev does not set LED_CORE_SUSPENDRESUME, so
-thinkpad_acpi now relies entirely on firmware to turn the backlight off.
-
-On older S3-only ThinkPads, dual-mode models set to S3 in BIOS, or
-systems with acpi.sleep_no_lps0=3D1, acpi_s2idle_prepare_late_lps0()
-returns early without notifying firmware or the EC during s2idle.  The
-backlight then stays on and drains the battery for the whole sleep.
-
-Keeping kbdlight_suspend() to save the raw EC level and turn the
-backlight off without clobbering the saved level would preserve auto
-mode without regressing non-LPS0 s2idle or untested S3 models.
-
-[Severity: Medium]
-Does dropping led_classdev_suspend() leave set_brightness_work
-unquiesced across suspend and hibernation?
-
-tpacpi_led_kbdlight uses brightness_set_blocking, which runs
-set_brightness_work on leds_wq (allocated without WQ_FREEZABLE).
-Without LED_SUSPENDED gating and flush_work() from
-led_classdev_suspend(), pending writes or LED triggers keep running:
-
-CPU0                              kworker (leds_wq)
-acpi_pm_freeze()
-  acpi_ec_block_transactions()
-                                  set_brightness_delayed()
-                                    kbdlight_sysfs_set()
-                                      kbdlight_set_level_and_update()
-                                        kbdlight_set_level()  <-- -EIO
-
-Because kbdlight_set_level_and_update() returns early on error without
-updating kbdlight_brightness, the pre-suspend brightness change is lost
-on resume alongside ACPI and LED error logs.
-
-During s2idle, unquiesced work or an active LED trigger running after
-acpi_s2idle_prepare_late_lps0() can also turn the backlight back on
-after firmware turned it off.
-
->  static void kbdlight_resume(void)
->  {
->  	if (!tp_features.kbdlight)
+> @@ -5295,6 +5349,12 @@ static void kbdlight_notify_level(int level)
+>  	if (level =3D=3D kbdlight_brightness)
 >  		return;
 > =20
-> -	led_classdev_resume(&tpacpi_led_kbdlight.led_classdev);
-> +	guard(mutex)(&kbdlight_mutex);
-> +	kbdlight_set_level(kbdlight_brightness);
+> +	was_auto =3D kbdlight_brightness =3D=3D TPACPI_KBD_LIGHT_AUTO_LEVEL;
+> +	is_auto =3D level =3D=3D TPACPI_KBD_LIGHT_AUTO_LEVEL;
+> +
+> +	if (is_auto !=3D was_auto && led_cdev->hw_control_trigger)
+> +		led_trigger_notify_hw_control_changed(led_cdev, is_auto);
+> +
+>  	kbdlight_brightness =3D level;
+>  	led_classdev_notify_brightness_hw_changed(led_cdev, kbdlight_level_to_b=
+rightness(level));
 >  }
 
 [Severity: Medium]
-Can kbdlight_resume() overwrite the live EC level with a stale
-kbdlight_brightness now that kbdlight_suspend() no longer refreshes it?
+What happens if userspace writes a manual brightness to sysfs after
+kbdlight_notify_level(3) queues trigger_hw_changed_work (and wakes listeners
+via led_classdev_notify_brightness_hw_changed()), but before the worker
+attaches kbdlight_auto_trigger?
 
-Previously, led_update_brightness() read the live EC level before sleep.
-Without that refresh, kbdlight_brightness can drift: when
-TP_ACPI_HKEY_KBD_LIGHT_MASK is set in hotkey_source_mask,
-hotkey_notify_hotkey() drops TP_HKEY_EV_KBD_LIGHT events.
+userspace (sysfs brightness)      kworker
+brightness_store(state)
+  led_cdev->trigger =3D=3D NULL
+  led_set_brightness(..., state)
+                                  set_brightness_work:
+                                    kbdlight_sysfs_set(state)
+                                      kbdlight_set_level_and_update(state)
+                                  led_trigger_hw_control_changed_worker()
+                                    activate =3D true
+                                    __led_trigger_set(..., trig, true)
+                                      flush_work(&set_brightness_work)
+                                      kbdlight_auto_trigger_activate()
+                                        <-- overwrites EC back to level 3
 
-kbdlight_resume() then writes the stale cached level back to the EC,
-changing the backlight unexpectedly even on s2idle systems where the EC
-preserved the real pre-suspend level.
+Because led_cdev->trigger is still NULL during brightness_store(),
+led_trigger_remove() / led_trigger_remove_hw_control() is a no-op and does
+not clear trigger_hw_changed.  kbdlight_set_level_and_update() does not call
+led_trigger_notify_hw_control_changed(led_cdev, false) either, and the EC
+echo is ignored because level =3D=3D kbdlight_brightness.
 
-Refreshing kbdlight_brightness from kbdlight_get_level() under
-kbdlight_mutex during suspend would keep it accurate for all modes.
-
-[Severity: Low]
-Can an ACPI TP_HKEY_EV_KBD_LIGHT notification during sleep entry or
-early resume clobber kbdlight_brightness before kbdlight_resume() runs?
-
-Previously, kbdlight_suspend() saved the pre-sleep level in
-led_cdev->brightness, while kbdlight_notify_change() only updated
-kbdlight_brightness.  Now kbdlight_brightness is both the live hotkey
-cache and the saved pre-sleep state.
-
-kacpi_notify_wq is not WQ_FREEZABLE, and acpi_pm_finish() re-enables
-runtime GPEs and executes _WAK before dpm_resume() runs
-tpacpi_resume_handler() (where hotkey_resume() also runs before
-kbdlight_resume()):
-
-CPU0                              kworker (kacpi_notify_wq)
-acpi_pm_finish()
-  acpi_hw_legacy_wake()
-    acpi_hw_enable_all_runtime_gpes()
-                                  dispatch_acpi_notify()
-                                    kbdlight_notify_change()
-                                      kbdlight_get_level() -> 0
-                                      kbdlight_brightness =3D 0  <-- clobbe=
-rs
-dpm_resume()
-  kbdlight_resume()
-    kbdlight_set_level(0)
-
-If firmware emits TP_HKEY_EV_KBD_LIGHT while the backlight is 0 during
-sleep entry or early resume, kbdlight_resume() restores 0 instead of the
-pre-sleep level and emits a spurious brightness_hw_changed(0) event.
+When the worker runs, flush_work(&led_cdev->set_brightness_work) ensures the
+manual write completes first, and kbdlight_auto_trigger_activate() then
+silently overwrites the sysfs brightness write back to EC level 3 with
+tpacpi-kbd-auto attached.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120704.4143=
-1-1-kmatzkaczor244@gmail.com?part=3D4
+1-1-kmatzkaczor244@gmail.com?part=3D6
