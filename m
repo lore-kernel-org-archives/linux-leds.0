@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300100;
-	b=D0pVgNWw+fXp6nAT0UxSfO9WwRabz0DM6jtNDFVPSSRVrFkQxTsyFpK9nrE9vISWoWHF
-	 2tEyf7Gq/DDJUslxmD+iGKOfNvcfPliDXSh2MwLFg3RMthfzCEuQj0DeEKKJeaCfaY7Kj
-	 BQYH17xttR1ory/aXvucu6vXGHHctUMBhSotjX6NxL33xfyEv9nvgRMAuqO/IGPsmOG84
-	 uDZ7JL2NwqBjZJ7OTthzIuvUXGJ8Tdc9Yh8FrmDbaDrJC/sb70JZAXI4xRGHX2L5P0oka
-	 gtKn4rGWgBxwVGEmCxKtCdzwtRY1rD2/TAF9E8l8um106RRAliO/DPBn4VQbCY8NWqw==
+	t=1796302229;
+	b=WjEUHiDaUe5js4hVNZMO2omgmvJAL+4q5i+Du3hYrGcnzuHJvRp5xuu/59CCc5IodxeH
+	 9sWuntgoiHrgaBCdicXiwuCVFVuhT4DxqYYVQ9JUuAqFyGQVDwT/EJ8cjCpo9JGKu5N47
+	 +nXy2GCVjHpDrloTN5frv4w+Bp450+dwZUKZvGI1rI48ScG44U2Piwy75vfauVqL+exOB
+	 h8QtpYOYyNpbCxDh+bM7c6fX5osg2UqV6PPE0rlIWsMOGRsEZL97gS1XLTANqV9zw9mv9
+	 c2R6yAcKXFMCJkMWJ7DfYROwJOGlirQ1lxYTiJGOjIS0Rmmr/3ntuqg8TLtux3gwXLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300100;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-	b=WOvDzAhMN+U/nqL7XCo/rVK0cl53faksJQcBnMJWSkvzsz0hyxd/oTLRrFFKp/pE19WW
-	 VHGfe/UA/+IEVE6lcqmjmlso7gpLiM2yHvpGisfRZwzmAOcUJaNLaCnd9/W6g3kMbNtSm
-	 uKUx1Nt4vJHZWagzTzfrBO0C23y/yaIo2JwhxrM2VHKvshDhdKxml5YDuOv1YuSxB0MrT
-	 blP3/FTf/QbWGnDJp/IpnfbkxLvwFNobr8ciLQGuZbA6gR62dBtIMb50VnbhWb160VU1l
-	 QjPXjs9S1lsLBYlHb+mlp+eRZl3/lZgY5J7XF3NvWK1f3RPylCgJmnbxRYKWHWGRoDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302229;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=rzpCQG59N5XR8DPAv9OAOqouOLZF7kNF00i2t42dY1U=;
+	b=VPN+l7lIqUS+2lq+C1HqI7WOK/LFpNT9ZtuX8UmQFdnc//AbgPeMkpaDfePY7E47a5Pz
+	 dC/zX94YYC16JDHGOhQA5Ux1xB73JJs8f5RE4sXJolrv+wpjXCynu+0gp4KOsMYSuE+ks
+	 gOJO5JhBqTgC/sMIFwFxlYW1pnX7RnAUkSQJu1CC915ICm2UYXc0smBLP4ADh6JwPG735
+	 Nlo8zNsal9SUVhajlWM1YgGq/9HyT2dZ97fRZ7BW2lb+2srCCe6LFJ23kZewtqEJzE1mc
+	 u1IIuhb2l3FDEwzBKu0/BAB5ELPc78RI780xmkPV4m9cgdhgfM6B+TOo+7r4xuFvkRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0H4a5+J;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrf4MtO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A0F606A683
-	for <linux-leds@vger.kernel.org>; Thu,  3 Dec 2026 12:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A0F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 096D2606A32C
+	for <linux-leds@vger.kernel.org>; Thu,  3 Dec 2026 12:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0H4a5+J
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-384caecc2a3so1115661eec.1
-        for <linux-leds@vger.kernel.org>; Thu, 03 Dec 2026 04:14:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796300097; x=1796904897; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-        b=h0H4a5+JhwLdX06E3ntu6zfRIUROBafxJRss2X7eTBMeOXPiWo9mpQvKWcNhgRinOQ
-         ygb6EfZZxwRLQJAPyigIefGlzFUdsj+r3IrKk03hAz5zNJnaksqF+ORa0srkJ+QJyGNF
-         s73dW+0cEtWEw2akiF76D0cNikvJ2B9v7bwLoH6/95hK5DdzXEAftRWCWbx115LkAm4E
-         ml53Z/gdqizZv1Ss0mzaTPtEkJMXwkJc6XI2ATjy4pzloPx7hEJCTqqKSOpZRPLlmEWb
-         uCyc18Qnggt4Fu+xKBrYr2u+3fL84TZXjnaQUjnreseisdzV9W6FHiS5+x6dCcjpfuSv
-         BEVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796300097; x=1796904897;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GIeOqNb1dnPWzKbl6qkoDHF/aLIucnglGQVeXbD3xh4=;
-        b=Ce2JcEEAYS9ip31DJryaFphvJlWdyz86GSVRA3QPX5RASN3Y16Tax+UqwQNhLA7S2s
-         QmbJvUKbAmjF8OhcxoXbqd+iPplxLmLjlWzD7HU2BOA2r8YPSPTg+8wm+QajVtO21nsG
-         xA392sozsa63l2IjWk7Q9w/WInzn7AukUtt48pzQhrxmACsFv6hEwWDVEh8x7fy1al80
-         yD9zngkQvMdADUbu7gqC2e1AW8vk99LaoxXxXxzrcspT34ZuMaELcUSwBqwIaXukOH6x
-         9atCEllMsYlup/MDqZkYxVi2WwYzfp68NrDUTh+PvuWpEUPY5KdRlK5JOiX7wncmFTws
-         QvNA==
-X-Forwarded-Encrypted: i=1; AL+hErHGoAECxgKSu+VENWrafX8tDHPr2+NOGmtDcgRtOBGf2yo7YrhUuW0KEygItr0OLZGJ3S+1kAW7dDyJ@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8uIjb+rTQ6dCx2tW9cUUT08XhPIwqAuoBMRZi9OMQuHV5qMSH
-	VjK7oe7HBaajhbx+42sHwU9Df1KrV2g6Ar4odbagmrShKtiXe5X1IO7V
-X-Gm-Gg: AZFdTZf+7/Ji1liNBHLPQ1n5/SiYHSElHd2E/NJxjW9WlQFnSV72bKS18qva+aVd3aJ
-	VoJabJqlhP5W0t21jbmzGWgoAr8YlQiEDPzOvmjMKWcMx7Z/ZaW6EQO77BfDccAuK1dZHANQe/2
-	2uJtZ0Aqd6hU71GsYWKmaTnvCyy5L28PJvKg6neIGTP58nqKSWuWdf8HfoTAvYFUWdyo3IpdJyh
-	t6TwTHr5gYuiQmNRnAtlIEc4KTLQb+kQknS0+na1CCPmffDqdRQP1KcYvXms71V8gaX6r5HISTF
-	H9X+Hx1CRAtdhkVdlZZaGUh2P12qHTr9wz4PeoXiFi2r4OzTzw4md4iS+x62KClYETZZohXBl8V
-	0Vq1pTauPoAfgl5uXAdahTcNSkmlsYM5ce5812zanfwQIpKEIxQ+5Wg5QpZqSBJLJ6KiQX4ME5V
-	nWyyd7DBiawWGjVUb5K5YFRShBEk61/dthi3zzF+p2KDAYtnnl1uC/7vnIAzlrMMy1RrGZH1KCA
-	UQ02g/UZHzRtRRHO0D3w1JDeeW7pnljEEkzqfNllQIk7ymfu82WKmRRTqg7hfvKBsLWLHs4y95o
-	U4MkW/7Qw4YMAowyKU9YlbZHQh2fpACGcWfq7OeGzmAexnvAfQ==
-X-Received: by 2002:a05:701a:c972:b0:1b2:6b17:28e6 with SMTP id a92af1059eb24-1b5cec9404dmr1411539c88.9.1796300097249;
-        Thu, 03 Dec 2026 04:14:57 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm101600588c88.12.2026.12.03.04.14.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:14:57 -0800 (PST)
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	vishnuocv@gmail.com,
-	vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v6 6/6] platform/x86: thinkpad_acpi: Add a keyboard backlight auto-mode trigger
-Date: Thu,  3 Dec 2026 20:07:04 +0800
-Message-ID: <20261203120704.41431-7-kmatzkaczor244@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLrf4MtO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA50A1F000C1;
+	Thu,  3 Dec 2026 12:50:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796302228;
+	bh=rzpCQG59N5XR8DPAv9OAOqouOLZF7kNF00i2t42dY1U=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JLrf4MtOmcuU/TeW9AUiZj3Z7CIq9GQxxp48M1H5ai5QTn8vm/qPBqijIPGNCsZd7
+	 p2xUVnch71bIkQ+BwwSIZCcgDTMRk9u4gJVnTxO67qdIi0iJn1DjcJ1dYkE4aDBYHV
+	 VQTgltgM64Q2Res1ZLuoH0h9H06MOnU9DPojA3Shfz6VIS6bJwk4IdNzHJKC7oDz2R
+	 I6v7b0DWVctVp/rALoM7rtSbnbIJRRazbdGjTkwZwXGvRh5uDib2tZxK3wQO0thoI4
+	 5PBm6hL7FFatObBxO1Kp6J3Pt4zbsLM4NSk5jxf9PIAd8aoKDO5FIEkYJ5JNThc9o/
+	 Tk3ZuQId7x1ug==
+Message-ID: <sashiko-outbox-247789@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 4/6] platform/x86: thinkpad_acpi: Restore keyboard
+ backlight level ourselves
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qiling Zhu" <kmatzkaczor244@gmail.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261203120704.41431-5-kmatzkaczor244@gmail.com>
 References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+ <20261203120704.41431-5-kmatzkaczor244@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 12:50:28 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -109,147 +60,152 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On ThinkPads that advertise the auto mode in MLCG bit 20, expose EC
-level 3 as a private LED trigger named "tpacpi-kbd-auto".  Select
-LEDS_TRIGGERS so that the trigger is available in stripped-down
-configurations.  If registering the trigger fails, register the
-keyboard backlight LED as before.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] platform/x86: thinkpad_acpi: dropping kbdlight_suspend()
+  leaves backlight on
+- [Medium] platform/x86: thinkpad_acpi: kbdlight_resume() writes stale
+  cached EC level
+- [Medium] platform/x86: thinkpad_acpi: unquiesced kbdlight work during
+  sleep
+- [Low] platform/x86: thinkpad_acpi: HKEY notify can clobber
+  kbdlight_brightness
+--
 
-Activating the trigger writes EC level 3 and records it in the cached
-level; whether the LED is hardware-controlled is derived from that
-cached level, so reading brightness returns -ENODATA while the trigger
-is active and the EC is in auto mode.  If the EC is already in auto
-mode when the driver loads, make the trigger the default one, to
-reflect a selection made before the driver was loaded.
+commit 0004fa8e5cc196a98da2ae4e21a488719717aed0
+Author: Qiling Zhu <kmatzkaczor244@gmail.com>
 
-A sysfs brightness write leaves auto mode through the LED core's own
-trigger removal.  With CONFIG_LEDS_TRIGGERS_HW_CHANGED enabled, the LED
-core also switches between "none" and the trigger in response to
-Fn+Space, or to a procfs write that leaves auto mode.
+platform/x86: thinkpad_acpi: Restore keyboard backlight level ourselves
 
-Deliberately unchanged: max_brightness stays 2.
+This commit drops kbdlight_suspend() so firmware handles turning off the
+keyboard backlight during sleep, changes kbdlight_brightness to track
+raw EC levels (0 to 3), and writes kbdlight_brightness directly back to
+the EC in kbdlight_resume().
 
-Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
----
- drivers/platform/x86/lenovo/Kconfig         |  1 +
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 60 +++++++++++++++++++++
- 2 files changed, 61 insertions(+)
+> diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platfo=
+rm/x86/lenovo/thinkpad_acpi.c
+> index 80601ed2cfc16..764b1efa66fa2 100644
+> --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
 
-diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
-index 516594993..77d159a3a 100644
---- a/drivers/platform/x86/lenovo/Kconfig
-+++ b/drivers/platform/x86/lenovo/Kconfig
-@@ -83,6 +83,7 @@ config THINKPAD_ACPI
- 	select NVRAM
- 	select NEW_LEDS
- 	select LEDS_CLASS
-+	select LEDS_TRIGGERS
- 	select INPUT_SPARSEKMAP
- 	help
- 	  This is a driver for the IBM and Lenovo ThinkPad laptops. It adds
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 8f73f87e9..af53117d5 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -5218,6 +5218,27 @@ static bool kbdlight_is_supported(void)
- 	return status & BIT(9);
- }
- 
-+static struct led_hw_trigger_type kbdlight_auto_trigger_type;
-+
-+static int kbdlight_auto_trigger_activate(struct led_classdev *led_cdev)
-+{
-+	return kbdlight_set_level_and_update(TPACPI_KBD_LIGHT_AUTO_LEVEL);
-+}
-+
-+static bool kbdlight_auto_trigger_hw_offloaded(struct led_classdev *led_cdev)
-+{
-+	guard(mutex)(&kbdlight_mutex);
-+
-+	return kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+}
-+
-+static struct led_trigger kbdlight_auto_trigger = {
-+	.name		= "tpacpi-kbd-auto",
-+	.trigger_type	= &kbdlight_auto_trigger_type,
-+	.activate	= kbdlight_auto_trigger_activate,
-+	.hw_offloaded	= kbdlight_auto_trigger_hw_offloaded,
-+};
-+
- static int kbdlight_sysfs_set(struct led_classdev *led_cdev,
- 			enum led_brightness brightness)
- {
-@@ -5245,6 +5266,35 @@ static struct tpacpi_led_classdev tpacpi_led_kbdlight = {
- 	}
- };
- 
-+static void __init kbdlight_init_auto_trigger(void)
-+{
-+	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-+	int rc;
-+
-+	rc = devm_led_trigger_register(&tpacpi_pdev->dev, &kbdlight_auto_trigger);
-+	if (rc) {
-+		/*
-+		 * Auto-mode trigger unavailable; basic backlight
-+		 * control keeps working.
-+		 */
-+		dev_warn(&tpacpi_pdev->dev, "auto-mode trigger unavailable\n");
-+		return;
-+	}
-+
-+	led_cdev->flags |= LED_TRIG_HW_CHANGED;
-+	led_cdev->trigger_type = &kbdlight_auto_trigger_type;
-+	led_cdev->hw_control_trigger = kbdlight_auto_trigger.name;
-+
-+	/*
-+	 * The EC does not keep the level across boots, but it may already
-+	 * be in auto mode when the driver loads: Fn+Space works at the
-+	 * BIOS or disk-encryption prompt, and while the module is
-+	 * unloaded.  Sync the initial trigger state with the EC then.
-+	 */
-+	if (kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL)
-+		led_cdev->default_trigger = kbdlight_auto_trigger.name;
-+}
-+
- static int __init kbdlight_init(struct ibm_init_struct *iibm)
- {
- 	int rc;
-@@ -5265,6 +5315,9 @@ static int __init kbdlight_init(struct ibm_init_struct *iibm)
- 
- 	tp_features.kbdlight = 1;
- 
-+	if (tp_features.kbdlight_auto)
-+		kbdlight_init_auto_trigger();
-+
- 	rc = led_classdev_register(&tpacpi_pdev->dev,
- 				   &tpacpi_led_kbdlight.led_classdev);
- 	if (rc < 0) {
-@@ -5285,6 +5338,7 @@ static void kbdlight_exit(void)
- static void kbdlight_notify_level(int level)
- {
- 	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-+	bool was_auto, is_auto;
- 
- 	lockdep_assert_held(&kbdlight_mutex);
- 
-@@ -5295,6 +5349,12 @@ static void kbdlight_notify_level(int level)
- 	if (level == kbdlight_brightness)
- 		return;
- 
-+	was_auto = kbdlight_brightness == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+	is_auto = level == TPACPI_KBD_LIGHT_AUTO_LEVEL;
-+
-+	if (is_auto != was_auto && led_cdev->hw_control_trigger)
-+		led_trigger_notify_hw_control_changed(led_cdev, is_auto);
-+
- 	kbdlight_brightness = level;
- 	led_classdev_notify_brightness_hw_changed(led_cdev, kbdlight_level_to_brightness(level));
- }
--- 
-2.56.1
+[ ... ]
 
+> @@ -5343,31 +5351,19 @@ static int kbdlight_write(char *buf)
+>  	return 0;
+>  }
+> =20
+> -static void kbdlight_suspend(void)
+> -{
+> -	struct led_classdev *led_cdev;
+> -
+> -	if (!tp_features.kbdlight)
+> -		return;
+> -
+> -	led_cdev =3D &tpacpi_led_kbdlight.led_classdev;
+> -	led_update_brightness(led_cdev);
+> -	led_classdev_suspend(led_cdev);
+> -}
+> -
+
+[Severity: Medium]
+Can removing kbdlight_suspend() leave the keyboard backlight powered on
+during sleep on non-LPS0 ThinkPads?
+
+tpacpi_led_kbdlight.led_classdev does not set LED_CORE_SUSPENDRESUME, so
+thinkpad_acpi now relies entirely on firmware to turn the backlight off.
+
+On older S3-only ThinkPads, dual-mode models set to S3 in BIOS, or
+systems with acpi.sleep_no_lps0=3D1, acpi_s2idle_prepare_late_lps0()
+returns early without notifying firmware or the EC during s2idle.  The
+backlight then stays on and drains the battery for the whole sleep.
+
+Keeping kbdlight_suspend() to save the raw EC level and turn the
+backlight off without clobbering the saved level would preserve auto
+mode without regressing non-LPS0 s2idle or untested S3 models.
+
+[Severity: Medium]
+Does dropping led_classdev_suspend() leave set_brightness_work
+unquiesced across suspend and hibernation?
+
+tpacpi_led_kbdlight uses brightness_set_blocking, which runs
+set_brightness_work on leds_wq (allocated without WQ_FREEZABLE).
+Without LED_SUSPENDED gating and flush_work() from
+led_classdev_suspend(), pending writes or LED triggers keep running:
+
+CPU0                              kworker (leds_wq)
+acpi_pm_freeze()
+  acpi_ec_block_transactions()
+                                  set_brightness_delayed()
+                                    kbdlight_sysfs_set()
+                                      kbdlight_set_level_and_update()
+                                        kbdlight_set_level()  <-- -EIO
+
+Because kbdlight_set_level_and_update() returns early on error without
+updating kbdlight_brightness, the pre-suspend brightness change is lost
+on resume alongside ACPI and LED error logs.
+
+During s2idle, unquiesced work or an active LED trigger running after
+acpi_s2idle_prepare_late_lps0() can also turn the backlight back on
+after firmware turned it off.
+
+>  static void kbdlight_resume(void)
+>  {
+>  	if (!tp_features.kbdlight)
+>  		return;
+> =20
+> -	led_classdev_resume(&tpacpi_led_kbdlight.led_classdev);
+> +	guard(mutex)(&kbdlight_mutex);
+> +	kbdlight_set_level(kbdlight_brightness);
+>  }
+
+[Severity: Medium]
+Can kbdlight_resume() overwrite the live EC level with a stale
+kbdlight_brightness now that kbdlight_suspend() no longer refreshes it?
+
+Previously, led_update_brightness() read the live EC level before sleep.
+Without that refresh, kbdlight_brightness can drift: when
+TP_ACPI_HKEY_KBD_LIGHT_MASK is set in hotkey_source_mask,
+hotkey_notify_hotkey() drops TP_HKEY_EV_KBD_LIGHT events.
+
+kbdlight_resume() then writes the stale cached level back to the EC,
+changing the backlight unexpectedly even on s2idle systems where the EC
+preserved the real pre-suspend level.
+
+Refreshing kbdlight_brightness from kbdlight_get_level() under
+kbdlight_mutex during suspend would keep it accurate for all modes.
+
+[Severity: Low]
+Can an ACPI TP_HKEY_EV_KBD_LIGHT notification during sleep entry or
+early resume clobber kbdlight_brightness before kbdlight_resume() runs?
+
+Previously, kbdlight_suspend() saved the pre-sleep level in
+led_cdev->brightness, while kbdlight_notify_change() only updated
+kbdlight_brightness.  Now kbdlight_brightness is both the live hotkey
+cache and the saved pre-sleep state.
+
+kacpi_notify_wq is not WQ_FREEZABLE, and acpi_pm_finish() re-enables
+runtime GPEs and executes _WAK before dpm_resume() runs
+tpacpi_resume_handler() (where hotkey_resume() also runs before
+kbdlight_resume()):
+
+CPU0                              kworker (kacpi_notify_wq)
+acpi_pm_finish()
+  acpi_hw_legacy_wake()
+    acpi_hw_enable_all_runtime_gpes()
+                                  dispatch_acpi_notify()
+                                    kbdlight_notify_change()
+                                      kbdlight_get_level() -> 0
+                                      kbdlight_brightness =3D 0  <-- clobbe=
+rs
+dpm_resume()
+  kbdlight_resume()
+    kbdlight_set_level(0)
+
+If firmware emits TP_HKEY_EV_KBD_LIGHT while the backlight is 0 during
+sleep entry or early resume, kbdlight_resume() restores 0 instead of the
+pre-sleep level and emits a spurious brightness_hw_changed(0) event.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120704.4143=
+1-1-kmatzkaczor244@gmail.com?part=3D4
