@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364893;
-	b=q7svZnakxZ6G2U9rjwWjTC+Ashpw0zqi5BlWj+9wMCanP/wCSIOmsGaQEvKq2arDbJOd
-	 NpLQIa+oUSyQU4zxSM3ZHlrijQ8latUruC2Kql33W7JS4qNk5YFm0LjknLC5W37w1b5yD
-	 4d35DxTwbJoALVoeSMwCROD+QfGpGnRgL0nGUTl8Sao6oa06PiMxJ4hpsldC3SMalqwei
-	 cBA1/NPSi/WV7MYULFJeZiPgriyYqIqGhESqiRVUP/XTxKopz5ESiImDi8Ki/X78j0nBt
-	 TyB+8vx5JhpSKXGP9HFtahfB+F7ySv4KqqRbRjqyk76PS4pKy1dCXMngdOiEEwOrsvA==
+	t=1796365016;
+	b=yKwEC8f4PaPz9AXFy+6SuAudb90xQAUvnlj5sQpbG6Kqdt18xe8rn3JTucY6LGESiG51
+	 +AAtum9zfYRrLhTBfln5p4A5UwBXTl9T3G25XgqmZx1CzJrrsTAMHYf6VI+MRqWKCids8
+	 GmbVY0j5GMvm569MAR/koKxM5r3ygIoTi77UXKhCY8jyAOTA6i0LdfdB+7N1GS8FhCOlK
+	 aZrVVNPfRyWsDJNqey1cRr/i1XSc7nLqgJVtSa+jNGt266RKTj6Lixgtmbo6UMqZWQlFS
+	 FhemnerMkqA2TAqbXLjP6zzkof4bkZ0SLGH0qDLs7rxnpt/Xes8XKMplyMK6sTmDLDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364893;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pe7Kx5QSKoiGTW1qhyLEGXPxrXM4Lh0tJqHHI5SmUYE=;
-	b=XIO5iu6gezKcCwU02AQYJ3tcFaviC43dtKyuoGvFs6FqrjlEHvpukJjyDPxV55BkRQ/A
-	 7gTUk75hVMiDMPQdxjQgknsxu4Dk3D+Ue+LpZ7RnEYceMmcoi2+ijaVnzAZ91D8LtDzc5
-	 YGbz9iPqsIZyToz7jFe7FSsYEd1hZCY8WXciQnvwyoB/Elp55CUHPjWYteiJWXCA3Luue
-	 rYm72TBZ01Eud5bb+aVnLMWCNxFf4wc0Vb0Dm2c3IKJSMrm9htV5FKElJiuJHxZ9e97dc
-	 nKbYUIThIgi/vx3cV8oiDzfDPT2rNDab7pK1zf6GgoAP9LATV1nCJ1hbKDk1N7bFsPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365016;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DEF3O82+spFZnmyStNFODii7iiKhp//NI4/RhF7ulR4=;
+	b=afs7g4gnxZmGvdvBWz8xXPM3xa/9DGi4ZO4rkmEBD66/krLs1SXALaNtMB8/4RxUt6fc
+	 H9ZuB0IJjA5XhDEa570ZowfUgTkPlqwLrlf+0+qEBPYYdIbjt9J5JkYxJIyZP0Oys429s
+	 +eEVGpFR5HV2DC4CPtfDVHSKY6ZgiLUFwNHMcgvjWaGqzAUfdnmTV7XGcYE4Axl+AeQ0d
+	 bTAXo+5xlxeppeVy4uHgFLLUMRFe4j93k9Fu6a+HqU+hnf0lO9U/guFpPUyKN1h77H/+n
+	 tEjPKVepMdelySpplk6VRmu7dc9wczGhofCq8bZbQGkVMFaHEgRVpWkr77G/oD3Cncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJizLVQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2Hbj5fx;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363B9606A32D;
-	Fri,  4 Dec 2026 06:14:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFE3606A32C
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 06:16:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFE3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJizLVQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7105A1F000CE;
-	Fri,  4 Dec 2026 06:14:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796364892;
-	bh=pe7Kx5QSKoiGTW1qhyLEGXPxrXM4Lh0tJqHHI5SmUYE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dNJizLVQoR5Hn+EnQxctdl7U0bROIeA4DSAPU4anMfhR6u8H9oHGc45a1bS8rmwOU
-	 DdGeFFTT6q39QlDn9AuRShtLEVem3hH2pB8xyS7IH1PbRJwNKN0EocyvPunkAsVWz5
-	 efRuVW1iinp5PmIIe/ATi0gBEylSoBcphPAddH0Xfx3K0X7DrtRFobo6YJakxSsIpL
-	 QKQrM9tubr/qEqXnJMZcqa+i7TxNwz2wDFM0J11gO6uXl/VkiCyIbOtmBLLQ5xuth6
-	 t8tCqQS/Z/bVgOtFe5Sdt8YU7qXTd1AjL7gBoQMt3GtShnCpQKq27JEZAA75lnI4J6
-	 2Cwpg8cZjxU5Q==
-Message-ID: <sashiko-outbox-249199@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 1/4] dt-bindings: leds: Document Skyworks AAT2870
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204060605.20688-2-clamor95@gmail.com>
-References: <20261204060605.20688-1-clamor95@gmail.com>
- <20261204060605.20688-2-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:14:52 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U2Hbj5fx
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c08539c827so485124e87.2
+        for <linux-leds@vger.kernel.org>; Thu, 03 Dec 2026 22:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796365014; x=1796969814; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DEF3O82+spFZnmyStNFODii7iiKhp//NI4/RhF7ulR4=;
+        b=U2Hbj5fxq8OfUv7PYJLuRdEsyKLCTPV4pWhJVbX2qtIwq4ym5fHfHs7k0osuR8xh6H
+         F12XkotTQYKldjhO+dIxV0WTMGEuvoWSvvBKSLt+QtB26YPcXVo3FjRvwYhIuTNJRrJs
+         V1FNf1bUcZO5fS3uwNSPXl6myIC656GtjL7eEBhgECrjYLrVQMV4DekJLe48RLmLrU6F
+         s7BPVfkyfpB/KEi+67mbJbusnE30/yF5YSTu1y5gfq52HbpBA4O67/2UZT1CsL4sM3vc
+         /8uMjqmLwD91+GIhJA4cZ/B38Tqz4Ap6atANBT3KTsrkUL3zi9UqsdK2mbInlpE+2KsI
+         mAkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365014; x=1796969814;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DEF3O82+spFZnmyStNFODii7iiKhp//NI4/RhF7ulR4=;
+        b=HlvvK9usxP5xu9eDE6Z1mg0GLc+rP7OeCYBp6hZUf9oqPnm7e2NEfwjoAYqirDT1Bn
+         yD0QTxy/TpxKshwQSpP+h2nDulrE2clmMUCRvdBhnYxOOnvnCkvwIs3gDQDWOeEWkizS
+         RkWaBtWNpWfUVGiRYK4o1r8pctlWNLnykrXTDESxAKpAOgJot6haB+NJk6snCbynoaON
+         BJmmUHOARZALtDBN7I/LoNNOjd3QdXcUvY16Sa5j9uY0i3fKCrSsczBjTKDGSH32xBUA
+         mXT6HR7p7zVj9SsN2DUxvzN/WeY/PJCX65Jb01o9GKjOGXnceQSlbzZ/n+ae+meJ0+a7
+         Vzww==
+X-Gm-Message-State: APuU4Z+4E9JQCLuRKKBM0kTIYvSS6g+IcZVrA2IJvZHKpCqsAetlIJFT
+	4w1bszPEVguHjWqu6eLB1vJSCgrk+jGw9X8IaOVn1HtkRHdqfJ+b/3+h
+X-Gm-Gg: AZFdTZc9h1MHvEHMsLFPZIO0gPZPwMYSMOxPPtdjLMh7IMqwlGsGZyMzYjk6mAV9eKN
+	mKHa30shyP963+Jq3jqNH3fPoFDR37RipZ1PLhkqqzo3mq57WDBEovHEvs1JXO0xWy4sQGdhbYU
+	ZddgMNyoSs1e3fsOzzq51Fgeth0AAp97FKWaM2wpOuHMDt+mYsGGAH2gAftOFPWGIwMcAPvJB4C
+	4dhdus9ZwmQlbhbC3vduEbZHrPSNSY8GTgw5UBJbBJPZmB7DoWnvo/V50QcBGzjz+L6YwEqofxa
+	zn0D2mTcWgJ++iTBhLENaVWU7JualidOA5l3EfQVO4nmdvI5wB1soN/58gWYsREebEjz8xHWhin
+	FcmwEhFLMFhYy6xQ4kUFJn+fYUko4Q7McesfHl8dVniMV7nZIm9rWboEEJWAgaK1balgeua4LHP
+	dgiWlyihUS6aqg+Gd7T1grK6mDvgAdQOMhNI0s/1lsYq4dQbnCxQ54mdc0L1rTGRxX4QYK1rA5e
+	B9aTCG5F8nO0e98NtduqR0pRR/XHFbThr0aqaU2dr3r9JSTqy9n0SHk/tm/5p/G4Bzbb/ippuLf
+	HdKIrRcNqKuL0eznAAo0/twyxJE6xpERHYQDt9mYPWBA6d2fL/F3yoVq0fauhMDY3WOJ2Iy0eK8
+	3YjJRjIQKLw==
+X-Received: by 2002:a05:6512:3b86:b0:5c3:2695:e4be with SMTP id 2adb3069b0e04-5c385f34755mr198213e87.8.1796365014181;
+        Thu, 03 Dec 2026 22:16:54 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a91aa8sm358569e87.61.2026.12.03.22.16.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:16:53 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] leds: lm3533: cleanups and support getting LED sources from DT
+Date: Fri,  4 Dec 2026 08:16:40 +0200
+Message-ID: <20261204061642.40608-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,46 +95,30 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: leds: non-canonical property order in
-  skyworks,aat2870 example
---
+Refactor probe and switch do managed helpers, add support for configuring
+LED sources from DT.
 
-commit 159c4325297acf20ce4712dd9ff17ec116c71379
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
+This patchset was derived from
+https://lore.kernel.org/lkml/20261112081941.41363-1-clamor95@gmail.com/
 
-dt-bindings: leds: Document Skyworks AAT2870
+---
+Changes in v2:
+- lm3533_ctrlbank_enable() placed before devm_led_classdev_register() and
+  added devm_add_action_or_reset() to auto disable
+- dropped remove() callback from platform_driver
+- "led-sources" configuration consolidated in lm3533_led_setup()
+---
 
-This commit adds the Device Tree binding schema for the Skyworks AAT2870
-LED backlight driver and multiple LDO lighting management unit.
+Svyatoslav Ryhel (2):
+  leds: lm3533: Clean up probe and use managed helpers
+  leds: lm3533: Support getting LED sources from DT
 
-> diff --git a/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml=
- b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-> new file mode 100644
-> index 0000000000000..3f3f3058af52d
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
-> @@ -0,0 +1,124 @@
+ drivers/leds/leds-lm3533.c | 120 ++++++++++++++++++++++++++-----------
+ 1 file changed, 84 insertions(+), 36 deletions(-)
 
-[ ... ]
+-- 
+2.53.0
 
-> +            backlight {
-> +                compatible =3D "skyworks,aat2870-backlight";
-> +
-> +                skyworks,channels =3D /bits/ 8 <0xff>;
-> +                led-max-microamp =3D <27900>;
-> +            };
-
-[Severity: Low]
-Should led-max-microamp be listed before skyworks,channels here?
-
-Standard properties precede vendor-specific ones under
-Documentation/devicetree/bindings/dts-coding-style.rst (as in the schema's
-properties block above), and placing skyworks,channels first triggers a
-property-ordering warning from scripts/dtc/dt-check-style in strict mode.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.2068=
-8-1-clamor95@gmail.com?part=3D1
