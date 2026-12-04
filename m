@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387185;
-	b=UuYLepTAmt6cdB2NhqZUkKqA6rLWFs5faWZXF5Tx23E+/cP+Vz9lN4gMJNg84ehRv+V2
-	 lfXLh2T/mxXALhFzhAPPGvNA12JoTgU4BwB96KfKjc7d7g5R8UaXK29q+AwLr6x70WTxR
-	 cP+g1VJl1AHp9o8JU6Qn2xrRe0JrsDmsWbhCE+vmJqBTX3Xb2MiADsw4ZM1LuOqmi8lLJ
-	 qe3yABO6FH4oSPx8gzzTC1Mf3sfDo3pkbC5Jal5XeyBzFeDuGYxmC/ROQaELgTO+F5+qo
-	 CRIfoSuND971QzwPQpKzMqa4ozsc+UYpgp6oy4UnnTvmVJBQ9Rdm4MhWBbmrkmt1fMg==
+	t=1796387187;
+	b=QU/dYAHnke7807Spy5pkcUfbrTR5x2fizrTlyShPLVd0bI0LZ0WLLDXJg6SAUlIFm9/e
+	 D732S3yxdZx/HfDhFd9MrNdL7Mk+Wk+l2/ZTT0SWDPnUxadZPv3tJiwp26FoQPtaRa01i
+	 aC9Aa4DZ7sP5YRF3sZrTqoA1vPw8cB7EkWAL3o7xk7pf0gKM+W4ulWsjimuEh37XHf7xT
+	 iWV9DRBhwG6uCeqe0tWaf+dkseruzvbidUC/bcmS7oolO2FJwm2At0DRk+bnvuc7Nljn6
+	 gZBMm5z+Oksk7rW8oHERoU8Ty2Mzu3vlqmxg5syDJs3Jm7BAoKnPv3XBY7rnMjRahNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387185;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387187;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=zKD9RpS3FdmedrGrfK8WTUiZVn9KQzCLfVkHZ5y39UM=;
-	b=p/db5k6hpuRlKbk/07iYs8Q8YlEB6EFtQnMvngs4Jr04km8xrTG3X9DCQyn+TTlb2IPX
-	 9vO5IWFAt02HxN9RdEKjizJFn5IVXmCPWLnJpUQMi+AKnw3ItKC6XkSRfZMnamS34fzjJ
-	 InpxnhoWDtY6NWGDQxPcNyNHdAFUaMcEim+J79G4RU3EOEKY2jErfo8zySmsDLyTNtgFv
-	 DGM4TpSdCPgPKt3K8qu3v57Vv7J4BwRFCR7fvsBdz0aSfeFMybXW5PH26AmQwA6CG1VyR
-	 SvHWutFyUK8zse3o8e45klXM0KurKLSM0Kf78mClbQHftZFvFbuaBkv4+pctY6Xh6uA==
+	bh=livYzGWQXRAxwHHWfYtEMvPhCyYjUkzSDRT3YYcxboU=;
+	b=XAB4fgLJByvNjzhfnkmO28UDZc+edxL8cPc8/78i4mmO/PhC5SWph2K88nOp3mG2o2jX
+	 DODcW2hTlFRjthJve1f/k3k+HqaULrL+enRE3tHYVOtN2rglQpmHl83bfMCvYiNxXwbVS
+	 aTUqslV+TtTFSYSubK6xsXkAXhlxojq5Hxjzc44hZk2XiQP1MZEFd+7R5fXRLYVwzG0g9
+	 pQhvr2dNF+4dAIcCGcCApP4j7qnTh3h9qtHKNhmwwgEyp3SBr5Ih+4Q0Cs6KYAakdYigb
+	 dDgV5VmWRiaPqIV+LMgsyYQ2a5BYtgeEmhf22ddMtj7aJskOmNiJa+rcWl8LVbHnkTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=hOASfoQ5;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=MTpNa62H;
 	arc=none smtp.remote-ip=185.67.36.65
 Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CC9606A688
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CC9606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B242E606A689
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B242E606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=hOASfoQ5
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=MTpNa62H
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id E457C240029
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:26:16 +0100 (CET)
+	by mout01.posteo.de (Postfix) with ESMTPS id 019AD24002D
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:26:19 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796387176;
-	bh=zKD9RpS3FdmedrGrfK8WTUiZVn9KQzCLfVkHZ5y39UM=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
-	b=hOASfoQ5vyGsjWMHTPQ+GT0r5UYYg+UOZUAI1Sd1RVLFBZXx0LI7OMxjiO14+XNxO
-	 S+q1aVFjSUtmxxinIrO/kfSmHNB5+C7UgWg/2aSlF10hRLojBUNKq5jwKDVgSztOTi
-	 M60jyozHdTAZjl0qFBtn79DcWHzgA7h8ixoyvE5nqTCle0eYPR7HCLTcNryl2uF3r5
-	 s13+2JzVHRxJ1TbPS7tDG9VZ2GdEG8saTDP55JSTzHbU6S0r5XQP3vM+8AQIN7jliX
-	 mO4kuKNHn0w1M4L2ya2uyHhPPhjits8QYzOoUXITZ4A+0n+sNc6G1jE1dz8Rww9Yoh
-	 WITfoTLiVR+qA==
+	s=1984.8680eb; t=1796387179;
+	bh=livYzGWQXRAxwHHWfYtEMvPhCyYjUkzSDRT3YYcxboU=;
+	h=From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
+	b=MTpNa62H693GPHsF3LrTKSqFS4OQxGpF8Wsu7+25c0Jw9PEnOua36/H8/Yb7+FhF4
+	 COTmDax5AuoQi76FcwGkL9/vLNd9u/CwdiwgXYnhpzqlToMb7XcgrEr5fmmQjvc5nR
+	 nujSsKUah0lO4PeqnlttGFtdJetIZDmbYdrvtixA16y39U/IdikRNajgIiXg2d7Yow
+	 aBD/xVnDlftVb1pAHeInGcgPgK5gZ+S4gBTqB57wwiD3k08+vd5MxBX7PGRxZ/+uBF
+	 TN5W2WZYiq4bgP1IDqqM3zQbbg4Pq4Z7L+nZekl447nMHG2HJx/bJZVoU+dE5Gh6zz
+	 cFoiqp6nxPfIw==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrM82zXhz6v0b;
-	Fri,  4 Dec 2026 13:26:12 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgrMC3f0Zz6twR;
+	Fri,  4 Dec 2026 13:26:15 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Subject: [PATCH v19 0/2] Introduce Synology Microp driver
-Date: Fri, 04 Dec 2026 12:26:15 +0000
-Message-Id: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
+Date: Fri, 04 Dec 2026 12:26:17 +0000
+Subject: [PATCH v19 1/2] dt-bindings: embedded-controller: Add synology
+ microp devices
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -66,17 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43U226jMBCA4VeJuF4qjz0+TK72PVaryMcWKQ0pU
- LRRlXdfO72oFwTbSxB82MMPH80Yhy6OzfHw0Qxx7sauv+QDoB+Hxr/Yy3Nsu5BPNJxxxQRT7Xi
- 79Of++XZ67fzQX0/dpZs6e25Z0sF67TSSavLd1yGm7s+D/vX783iIb+/5CdPnyS//eMi6BABsh
- /dxOp1jGFtLkpL2POlEx5lTMZ0dY+v719duOh5m/ZSv97Ip+ks3Tv1we+xjhgf/3xXP0LI2+ZR
- iiArR+J/Xfpxi/xTiw5x57Zhth2eHhCFSIgnwcumIygGx7Yjs2KCsRyUsZ7B0sHI423YwOwy5C
- MEZ4S0uHVk7tO3I7HDtnWEuJEmr9agvB5ncdlRZj0khokanPC0dXTkA244uc7bCMsKo84iWjqm
- cvfmY7GhCZQk44npfVDs774uyg9ZIIZLRkemlA6yGcCfEPJ82GskDTyI6u1oRQC3pHak0TR5ck
- FZlK6wkXks7Lx9K1cgsk0wIrzhbSVXWUuyMGx5dW+4cealiWn1ngLW0EwCUskFoHZBLx9GtpCp
- ttbu70jY6EbRQ2mufVpL6rlTqVgwigUeKbD3xKm+9W0HpO+YfHnMYvFp3Cea7Uik8OZ6QErCo/
- ynzfr//BTegMgr3BQAA
-X-Change-ID: 20260306-synology_microp_initial-0f7dac7b7496
+Message-Id: <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
+References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
+In-Reply-To: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
 To: Hans de Goede <hansg@kernel.org>, 
  =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
  Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Lee Jones <lee@kernel.org>, 
@@ -97,21 +89,21 @@ Cc: platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  rust-for-linux@vger.kernel.org, Markus Probst <markus.probst@posteo.de>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7658;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4079;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=0olwztsinH+d15Rs0IPpZUvTr/L9Ev7cu0cvj8qNvpU=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErFjWhd4auqqAszPETqB0fzjSVTQHI/UIq7MT
- Wleo8S5zjCJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKxYxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9IE/w//TZ+2x/OUDCtnbXNtb+5kw0apdtGE9OP
- 2UPEg3AizK255gLa/81ZYFa2c84L2ReiaTvywPWImwtPULw4kyFNUKJaqgxBeEJ3+HvksgpAVQu
- zYAy20cCXY/XFBoCsPsmzSm7B7+k0dHfxdQt60hpIZj+s5lcHfZDUXpTFrbHlGRNuJRg39z2wrV
- onEn6+sznWHs54gA7GJsGubhc45uUgL7GOhlxwLQgW5oNwPzBSDGUwe8aNyrX+DXJFyO/oVKEA+
- xLA9XqBj8WUQT+aJ/AoekYWlnMVUiZoaybqvAc8n8uLzbvS+VWIcRrmXzf/H5+CFF84892WsEek
- 6o3EqPPGG9mziJXEYCPkm0On70Gnq1fXlzjf2ufHSD9BbZ9bxLZovcIFtLV0tzhwQcTrItcIDlF
- XmDelvZbDyL+WTSh9kbawmE7/staP3JqO1zopJOCKpNvaOU7LnXfuPMR7GYWLXgrTPAuJSBfmqg
- TPZr2eNel/HPV6BLjiPEcCt+Sd/G8p5DyaJszKh+UYWerL38a/g+PMthGD/B6U6tXmWIby+3avR
- 2Zge9qT6Brw67BgyATWfeTq1dzGkYYz5VDxtFugHJvFBJwx3cC+FyMFZqsXBRmogKNQ9mJuU7Pq
- yPoqYSXt1UrNwJ/HwqP46y4kZ3SRqmbotfA5us8b78qq/d+F2b4Q=
+ bh=2IsXoSqhrs/+RTsccgJjWErSYHUmiJbdJB5y0Nc3Ueo=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErFjt5L+HfJCmYkvGw2jPgxxJbUpvaJ7mqKO7
+ 3/YF8w9p7aJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKxYxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Jhsg//S0qVz9SYReByvWcq0PTosHsRDrK0fdL
+ r9r+ZHgi8vQHNc+YlXUBcRHcdJ+BwU00SbpLQwvvqyQQZYFPItygfHEr2cBmUj5R3IoM0innL/Q
+ J3gK6QJ2qu/HZkSvpGdRrYkW0P16aYvsb27AzDLyBnW7NDGmSCJzrIg68J/UbzntuKo3ZSAuxwH
+ G62Xm+WSQ9dX4sRqja7aS+0j50tAOsas6nvN0/IEcUf/TJr+rqRbaA2EwKI0LZclfePAzvNMx3j
+ zjBQYDET4/REZ02LE0lsH+WQgn9YzvXgDJqfZCwrvh/4wbZcfz0pIQNSP3j340MyML4wbbPlSCH
+ hsitIWsOaPHRSHc6x2mtXYyj9afH5tPmnRzePptzWucMJEXxIJPlszXEPcakDVG/ipleyH1Mua/
+ xTdD9NOcx+Xg7KvXlXSNxe0WHPWOArmmjX9mYe/S7Yds2nAF/urBNbiPPasw+0sya0Z1UeZeT6/
+ Dj3f+tR1J4wuFipNvCG737Tv86J4JgpoB0G5hBQhD+oi1rR34T+kE60GnEIwnoHPb+ercNy2/n/
+ kFA39lgBKqQXccbyVTXkgAls4MzSZ3lSransQ3jbWWzFH8XdeL+I2LLtRNGXBaRhNeMuXiV4B/H
+ sm5hEtnGJmZ+Mh4cvQnHqzS9I/s0vIYfhzqBAouBHFMfLa0XghJg=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -157,174 +149,132 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Synology uses a microcontroller in their NAS devices connected to a
-serial port to control certain LEDs, fan speeds, a beeper, to handle
-proper shutdown and restart, buttons and fan failures.
+Add the Synology Microp devicetree bindings. Those devices are
+microcontrollers found on Synology NAS devices. They are connected to a
+serial port on the host device.
 
-This patch series depends on the rust led abstraction [1] and the rust
-serdev abstraction [2]. The latter already being in driver-core.
+Those devices are used to control certain LEDs, fan speeds, a beeper, to
+handle buttons, fan failures and to properly shutdown and reboot the
+device.
 
-This is only a initial version of the driver able to control LEDs.
-The following rust abstractions would be required, to implement the
-remaining features:
-- hwmon (include/linux/hwmon.h)
-- input (include/linux/input.h)
-- sysoff handler (include/linux/reboot.h)
+The device has a different feature set depending on the Synology NAS
+model, like having different number of fans, buttons and leds. Depending
+on the architecture of the model, they also need a different system
+shutdown behaviour.
 
-[1] https://lore.kernel.org/rust-for-linux/20260716-rust_leds-v23-0-e91f5b608b56@posteo.de/
-[2] https://lore.kernel.org/rust-for-linux/20260718-rust_serdev-v16-0-5809384d2e1b@posteo.de/
-
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
-Changes in v19:
-- rebase onto v7.4-rc5
-- adapt to rust_leds v29
-- Link to v18: https://patch.msgid.link/20260724-synology_microp_initial-v18-0-fb2f49f10e77@posteo.de
+ .../synology,ds918p-microp.yaml                    | 100 +++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
 
-Changes in v18:
-- fix issues reported by Sashiko:
-  - fix hardware blink delays not reported if every subled has
-    intensity = 0
-- fix blink aborting if every subled has intensity = 0
-- Link to v17: https://patch.msgid.link/20260724-synology_microp_initial-v17-0-e2f70b4dc691@posteo.de
+diff --git a/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml b/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml
+new file mode 100644
+index 000000000000..a44101884322
+--- /dev/null
++++ b/Documentation/devicetree/bindings/embedded-controller/synology,ds918p-microp.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/embedded-controller/synology,ds918p-microp.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Synology NAS on-board Microcontroller
++
++maintainers:
++  - Markus Probst <markus.probst@posteo.de>
++
++description: |
++  Synology Microp is a microcontroller found in Synology NAS devices.
++  It is connected to a serial port on the host device.
++
++  It is necessary to properly shutdown and reboot the NAS device and
++  provides additional functionality such as led control, fan speed control,
++  a beeper and buttons on the NAS device.
++
++properties:
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - synology,rs1221rpp-microp
++              - synology,rs822p-microp
++              - synology,rs422p-microp
++          - const: synology,rs1221p-microp
++
++      - items:
++          - const: synology,ds1825p-microp
++          - const: synology,ds1823xsp-microp
++
++      - items:
++          - enum:
++              - synology,ds725p-microp
++              - synology,ds225p-microp
++              - synology,ds723p-microp
++              - synology,ds710p-microp
++          - const: synology,ds214play-microp
++
++      - items:
++          - enum:
++              - synology,ds425p-microp
++              - synology,ds1525p-microp
++              - synology,ds925p-microp
++              - synology,ds923p-microp
++              - synology,ds1522p-microp
++              - synology,ds1010p-microp
++              - synology,ds411p-microp
++          - const: synology,ds918p-microp
++
++      - items:
++          - enum:
++              - synology,ds124-microp
++              - synology,ds223j-microp
++              - synology,ds223-microp
++          - const: synology,ds118-microp
++
++      - enum:
++          - synology,ds118-microp
++          - synology,ds1823xsp-microp
++          - synology,rs1221p-microp
++          - synology,ds918p-microp
++          - synology,ds214play-microp
++
++  fan-failure-gpios:
++    description: GPIOs needed to determine which fans stopped working on a fan failure event.
++    minItems: 2
++    maxItems: 3
++
++required:
++  - compatible
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - synology,ds918p-microp
++              - synology,rs422p-microp
++    then:
++      required:
++        - fan-failure-gpios
++    else:
++      properties:
++        fan-failure-gpios: false
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    embedded-controller {
++      compatible = "synology,ds923p-microp", "synology,ds918p-microp";
++
++      fan-failure-gpios = <&gpio 68 GPIO_ACTIVE_HIGH>, <&gpio 69 GPIO_ACTIVE_HIGH>;
++    };
 
-Changes in v17:
-- adapted to rust serdev abstraction v16
-- Link to v16: https://patch.msgid.link/20260629-synology_microp_initial-v16-0-601e91c49e0d@posteo.de
-
-Changes in v16:
-- fix issues reported by Sashiko:
-  - fix typo in dt compatible
-  - fix not compilable as loadable module
-- Link to v15: https://patch.msgid.link/20260629-synology_microp_initial-v15-0-4b3d7367c7cf@posteo.de
-
-Changes in v15:
-- adapted to rust led abstractiopn v21
-- Link to v14: https://patch.msgid.link/20260531-synology_microp_initial-v14-0-1377d425b24b@posteo.de
-
-Changes in v14:
-- adapt to led abstraction v18 and serdev abstraction v11
-- Link to v13: https://patch.msgid.link/20260530-synology_microp_initial-v13-0-aa2bb9c56efc@posteo.de
-
-Changes in v13:
-- adapted to driver-lifetime v5 patch series.
-- set blink = false as initial power led state, as set_blink hasn't been
-  called yet (even though the led is blinking at startup)
-- Link to v12: https://patch.msgid.link/20260429-synology_microp_initial-v12-0-40a05033c620@posteo.de
-
-Changes in v12:
-- adapted to driver-lifetime patch series. The driver can't take
-  advantage of it, until class devices like led also make use of it.
-- Link to v11: https://patch.msgid.link/20260427-synology_microp_initial-v11-0-9c1bd5a6f3ed@posteo.de
-
-Changes in v11:
-- rebased on top of 7.1-rc1
-- add "synology" as devicename to led, like it is done in existing dts
-  files in the kernel
-- fix color for led being orange instead of amber. I personally can't
-  clearly tell them apart, but apparently its amber.
-- replaced MCU with EC in Kconfig help
-- Link to v10: https://patch.msgid.link/20260424-synology_microp_initial-v10-0-e852d2f3eba1@posteo.de
-
-Changes in v10:
-- resolved issues reported by Sashiko Bot:
-  - removed unneeded include from device tree
-  - fix typo in of device table
-  - fix blink not set to false, if delay_off or delay_on is 0
-- Link to v9: https://patch.msgid.link/20260423-synology_microp_initial-v9-0-4a8533f87e07@posteo.de
-
-Changes in v9:
-- separate fallback and front compatibles in dt schema
-- remove front compatibles from of id table, if all functionality is
-  by covered by the fallback
-- remove TODO file
-- add platform-driver-x86@vger.kernel.org to Maintainers file entry
-- use `Delta` type in `BLINK_DELAY` const
-- Link to v8: https://patch.msgid.link/20260420-synology_microp_initial-v8-0-7946a9124491@posteo.de
-
-Changes in v8:
-- removed unnecessary Copy and Clone derive
-- added `BLINK_DELAY` constant
-- added compatible id fallbacks
-- moved dt schema patch before the driver
-- added ds411p
-- Link to v7: https://lore.kernel.org/r/20260411-synology_microp_initial-v7-0-9a3a094e763a@posteo.de
-
-Changes in v7:
-- remove list of compatible ids from commit msg
-- explain what makes the different models not compatible in the commit msg
-- remove unnecessary examples
-- Link to v6: https://lore.kernel.org/r/20260405-synology_microp_initial-v6-0-08fde474b6c9@posteo.de
-
-Changes in v6:
-- moved devicetree bindings patch at the end of the set
-- remove several patches
-- move of id table from model.rs to synology_microp.rs
-- remove the model! macro
-- use if blocks in devicetree schema to narrow down the
-  fan-failure-gpios property
-- add multiple devicetree examples to test if blocks
-- Link to v5: https://lore.kernel.org/r/20260329-synology_microp_initial-v5-0-27cb80bdf591@posteo.de
-
-Changes in v5:
-- add esata led support
-- use different compatible for each model
-- add visibility modifier to of_device_table macro
-- fix match data missing when using PRP0001
-- Link to v4: https://lore.kernel.org/r/20260320-synology_microp_initial-v4-0-0423ddb83ca4@posteo.de
-
-Changes in v4:
-- convert to monolithic driver and moved it into drivers/platform
-- removed mfd rust abstraction
-- moved dt-bindings to embedded-controller
-- Link to v3: https://lore.kernel.org/r/20260313-synology_microp_initial-v3-0-ad6ac463a201@posteo.de
-
-Changes in v3:
-- remove `default n` from Kconfig entry, as n is the default already.
-- select RUST_SERIAL_DEV_BUS_ABSTRACTIONS in Kconfig
-- add mfd rust abstraction
-- split core and led parts into their own driver. It should now be considered a
-  MFD device.
-- split led part of dt binding into its own file
-- Link to v2: https://lore.kernel.org/r/20260308-synology_microp_initial-v2-0-9389963f31c5@posteo.de
-
-Changes in v2:
-- fix missing tabs in MAINTAINERS file
-- remove word binding from patch subject
-- add missing signed-off-by
-- add missing help entry in Kconfig
-- add missing spdx license headers
-- remove no-check{,-cpu}-fan properties from the dt-bindings and replace
-  them with the check_fan module parameter
-- use patternProperties for leds in dt-bindings
-- license dt-binding as GPL-2.0-only OR BSD-2-Clause
-- move driver from staging tree into mfd tree and mark it as work in
-  progress inside Kconfig
-- only register alert and usb led if fwnode is present
-- Link to v1: https://lore.kernel.org/r/20260306-synology_microp_initial-v1-0-fcffede6448c@posteo.de
-
----
-Markus Probst (2):
-      dt-bindings: embedded-controller: Add synology microp devices
-      platform: Add initial synology microp driver
-
- .../synology,ds918p-microp.yaml                    | 100 +++++++
- MAINTAINERS                                        |   7 +
- drivers/platform/Kconfig                           |   2 +
- drivers/platform/Makefile                          |   1 +
- drivers/platform/synology_microp/Kconfig           |  13 +
- drivers/platform/synology_microp/Makefile          |   5 +
- drivers/platform/synology_microp/command.rs        |  54 ++++
- drivers/platform/synology_microp/led.rs            | 300 +++++++++++++++++++++
- drivers/platform/synology_microp/model.rs          |  49 ++++
- .../platform/synology_microp/synology_microp.rs    |  90 +++++++
- 10 files changed, 621 insertions(+)
----
-base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
-change-id: 20260306-synology_microp_initial-0f7dac7b7496
-prerequisite-change-id: 20251114-rust_leds-a959f7c2f7f9:v29
-prerequisite-patch-id: 89aa72aea271e8b3d6dbaffe46d93c1bff4014a9
-prerequisite-patch-id: 9d6a38e90660f59652540ad258808c8bfa6c0d8c
-prerequisite-patch-id: 8c8dcfb3cca3fd63b704edc30737268d525d0b54
-prerequisite-patch-id: 9976190872fe26c2a980c66a4ebc050fd2bcaf71
+-- 
+2.56.1
 
