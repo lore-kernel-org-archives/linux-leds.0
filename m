@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391164;
-	b=ZH16uklZFyEWnZLAozDBbZMT5e9zA4KClPD6aDuD38q9vfWwotLITirw8gqoKIujxiFq
-	 yEm8K9tED7o073wAAf4VfZ04pkMalN/AXcB2tPB9PUjJYutMFfp/RFrjypk6088JVpaYY
-	 /U3R5u1f/XK9wAXZZ9KbegN6CoABoJpBf35XGVzRk9+44TgQY3QN5ub/ZXfcKzux2TXaQ
-	 felC/m+nv9SZ+cEd/8QPURxGktFFjcmOmRKD0VJNfzGZov8BbbDs9Ir2LN57xnylzdBjx
-	 hEiEwEbyK6GhimGxpaccgNQP7F4deOvdie9njigzwpLqckWOGWsoi6aYQlBLTB225BQ==
+	t=1796391296;
+	b=uMLzcKi619rMg8HSFcGsNfBtnWMBwhgbztLTeBDFsbuclJfDpAGDPkgnnmouEBHfXPj6
+	 BKSs4syQfAaLCuHcqhPjFbxLiZbECgqvpj4qE6SuYdxy934NWqn52C3ZtH8Fh/H77nfSV
+	 o98GU+WjPpGCAxmH33X+XviHHCehmfYoo8r1LrB3ys9Kefy6igoyI2hT7Sy82HcTop3of
+	 hC4IvftcWA4dqwaP4QQVL1JOhy1lQab4FMmQOVst9HhWA22+dMPaVe2svnAe3vUyvRYrT
+	 xN4VYDexY8JsBvBbwnhKuRHblNfYWFofAGz4nZX9zMftnzURJjIwWl0KGR/M+cL4xRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391296;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=mJSj0v5SgnM9pQ7+7eI6hsZyW9i97aPFBYUhBm/4LPY=;
-	b=Mh+VZAMjkOHsfS/rJ3O6zKCI+rw4szZ1p4e7tst1G3KFQxUHkuIhyqrQXS2ZDV/+KiKw
-	 aTaJyo7o2L8dwPbh5p/NeQD9r6d5gkGlCTUWnIL58wGYldmRzlA7HS942tWy7Nqa9OqYp
-	 hhuj5hQA6LgvWIzPdrMU7z/MvZo7Sa4wm2vY7hNz2WwyRIFJTDqofyp0Gg4d0daSPLMh1
-	 +a2M0XhwXNSfH7tPTitegFzOroXQm5x25+BOfQJhmQl7CnVUNJWkC7wk56CBzml9G3Rbj
-	 tvp5ZXXr2JLVJvBVJKVUBFLjq6Dw5wAV66zHa+vDtVWO6+OIv+Md+xtpWM59nB6Zy0Q==
+	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
+	b=ABUGVLIiVf+McwH+4hOkkpxFw9g0g9tdrRmEiTDB+UYpzG4CmaYEXN1t/eXV3Ut+6V6r
+	 Htdlp/WVBcoB8g6E5fboTkCAn/f479m6c6ofoPh47B02wBYyU6LuZ1iykQXpzv85FTKrs
+	 qi4EVtbUPynI8jbiZpDN+KG/SecapSo0TFHEdFSylBqkPUopePVHsOVrJ+Lqxt3Xzie0B
+	 SxzpBeOzQSPqt9hxfC5xUtXiErBiHaJddVxYWP/Gbtodd0YYoNEmuwe+vo0MvfAV9r2s9
+	 wN1XtPz5Fag8gyWANF6abLX3Fp+I2KOhSYEUMkkT8Y/XM+mci4/jSF/jBLnviN1oFeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZkp9F+A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/OpMH1u";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50560606A322;
-	Fri,  4 Dec 2026 13:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE08D606A681;
+	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZkp9F+A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BA41F000CE;
-	Fri,  4 Dec 2026 13:32:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/OpMH1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2717A1F00A08;
+	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391164;
-	bh=mJSj0v5SgnM9pQ7+7eI6hsZyW9i97aPFBYUhBm/4LPY=;
+	s=k20260515; t=1796391296;
+	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eZkp9F+AEHxtyVhAP7EPr/muG2O8wsV5SOCqIVHl8nQ8NX/C+sF3WJFedMuROkiBP
-	 R+MfvL4VFbyukmw43/uAXgTnP+7SkKfWfkRW2/94Mfu5fdYSO/Vk7Cpy6GZyHRKMHm
-	 gde7IIyCPrc2AiAZbt5jDkjzsC0lYZCqJi1qM/QFYuzWIkjTz/+WocdweGiyStdSUI
-	 JCm+qeQHvldE2z5K66GCmjfvtkDyVs4zVQ98JidoksP9uaGXRr03kojhuRgT8acC0s
-	 T5sjmwWx5uatiuySoeqOF4R/If3Fl3rT0jQcZhiYqzaEfpJZLI6OLTHTO3Uu7CJZrQ
-	 6DvgaOSqVPNvw==
-Message-ID: <sashiko-outbox-249876@kernel.org>
+	b=K/OpMH1uB90rQdLQQutSzGQIYlRFTd7aq5UCxgrSGsQHYP/nJn3Sahr4ueybxxMI+
+	 aC8DdnxkZbSidK8uksNhF5f7O7nXgt6jYnff7tz2qYtS1saPWbvc6YQKQBQIJsfBip
+	 TiT0m0wzjoQTROpqCWXMGRWXSL1nH7aZqULJeZeWFwLXDNvE4o/yfKoH9Gx0F7n8Wp
+	 ILiU4OueYs7K2FxMFgMmjRiP6k3+kkex96qjupn7sKbukYd+b/kJnWYd9ylIUgBRP7
+	 VFxNOSgeSH393u1hOS2qI0PwtOihZ4E4X6KaqIng9RniUE3wi9D93faaWMRwf/EcsX
+	 MmZaFBIMJM/jw==
+Message-ID: <sashiko-outbox-249879@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology
- devices
+Subject: Re: [PATCH v19 2/2] platform: Add initial synology microp driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Markus Probst" <markus.probst@posteo.de>
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+In-Reply-To: <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
+References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
+ <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:32:42 +0000
+Date: Fri, 04 Dec 2026 13:34:55 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,61 +60,248 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [High] leds: synology_disk: AB-BA deadlock and lockdep violation in
-  update_modes()
-- [Medium] leds: synology_disk: unused DIM1 register constants fail
-  CONFIG_WERROR builds
-- [Medium] leds: synology_disk: stale brightness after blink_set()
-  breaks multi_intensity
-- [Medium] leds: synology_disk: premature delay and blink state mutation
-  on SMBus error
-- [Low] leds: synology_disk: broken rustdoc link to nonexistent
-  LedAddress symbol
+- [High] platform: synology_microp: unbounded serdev wait in
+  Command::write()
+- [Medium] platform/synology_microp: Kconfig allows modular LEDS_CLASS
+  breaking Rust build
+- [Medium] platform/synology_microp: Command::write() ignores short
+  writes from write_all()
+- [Medium] platform/synology_microp: blink state and delays mutated
+  before write succeeds
+- [Medium] platform/synology_microp: multi_intensity turns off blinking
+  status LED
+- [Medium] rust: led: aliasing &mut usize in blink_set_callback() from
+  ledtrig-timer
+- [Low] platform/synology_microp: deprecated vendor prefix and
+  non-standard LED name
+- [Low] platform/synology_microp: commit message omits supported eSATA
+  LED
 --
 
-commit 060d1125420b5346ac2845d99faa8ee654c4996c
+commit 5e1e8cacbaf185da4acf3731fa20dd161b67fc7a
 Author: Markus Probst <markus.probst@posteo.de>
 
-leds: Add driver for disk leds in synology devices
+platform: Add initial synology microp driver
 
-This commit adds a Rust I2C multicolor LED driver for the ATmega1608 disk
-LED controller used in Synology NAS devices, along with Kconfig, Makefile,
-and MAINTAINERS entries.
+This commit adds an initial Rust serdev driver for the Synology NAS
+microcontroller, exposing its power, status, alert, USB, and eSATA LEDs
+through the kernel LED class abstractions.
 
-> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synol=
-ogy_disk.rs
-> new file mode 100644
-> index 0000000000000..6ae60bc89cac8
-> --- /dev/null
-> +++ b/drivers/leds/leds_synology_disk.rs
-
-[ ... ]
-
-> +//! The controller has 6 8-bit i2c registers for led modes. See [`LedAdd=
-ress`].
+> It currently only supports controlling of the power led, status led, alert
+> led and usb led.
 
 [Severity: Low]
-This rustdoc link points to LedAddress, which does not exist in this
-module and triggers a broken_intra_doc_links warning.  Should this
-reference Modes or LedAddressData instead?
+This isn't a bug, but the commit message omits the eSATA LED, which this
+patch also implements for synology,ds710p-microp.
 
 [ ... ]
 
-> +    DIM0_DELAY: u8 @ 0x02;
-> +    DIM0_BRIGHTNESS: u8 @ 0x03;
-> +    DIM1_DELAY: u8 @ 0x04;
-> +    DIM1_BRIGHTNESS: u8 @ 0x05;
+> diff --git a/drivers/platform/synology_microp/Kconfig b/drivers/platform/=
+synology_microp/Kconfig
+> new file mode 100644
+> index 0000000000000..8878cfb7bcddb
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/Kconfig
+> @@ -0,0 +1,13 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +
+> +config SYNOLOGY_MICROP
+> +	tristate "Synology Microp driver"
+> +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
 
 [Severity: Medium]
-Will DIM1_DELAY and DIM1_BRIGHTNESS break builds with CONFIG_WERROR=3Dy or
-W=3De?
+Can this break the build when CONFIG_LEDS_CLASS=3Dm or
+CONFIG_LEDS_CLASS_MULTICOLOR=3Dm with CONFIG_SYNOLOGY_MICROP=3Dm?
 
-The register! macro expands these into private const items without
-#[allow(dead_code)], and neither constant is referenced in the driver.
-Adding #[expect(dead_code)] (as done on LedMode::Dim1) or removing them
-would avoid dead_code warnings becoming build errors.
+Both LEDS_CLASS and LEDS_CLASS_MULTICOLOR are tristate, but
+rust/kernel/lib.rs gates pub mod led on CONFIG_LEDS_CLASS=3D"y" and
+rust/kernel/led.rs gates mod multicolor on
+CONFIG_LEDS_CLASS_MULTICOLOR=3D"y".  In modular configs such as
+allmodconfig, the driver fails to compile with unresolved kernel::led
+imports.
+
+Changing the dependency to LEDS_CLASS=3Dy && LEDS_CLASS_MULTICOLOR=3Dy
+prevents the broken configuration.
+
+[ ... ]
+
+> diff --git a/drivers/platform/synology_microp/command.rs b/drivers/platfo=
+rm/synology_microp/command.rs
+> new file mode 100644
+> index 0000000000000..490719490391c
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/command.rs
+> @@ -0,0 +1,54 @@
+
+[ ... ]
+
+> +impl Command {
+> +    pub(crate) fn write(self, dev: &serdev::Device<Bound>) -> Result {
+> +        dev.write_all(
+> +            match self {
+
+[ ... ]
+
+> +                Self::AlertLed(led::State::On) =3D> &[0x4C, 0x41, 0x31],
+> +                Self::AlertLed(led::State::Blink) =3D> &[0x4C, 0x41, 0x3=
+2],
+> +                Self::AlertLed(led::State::Off) =3D> &[0x4C, 0x41, 0x33],
+> +
+> +                Self::UsbLed(led::State::On) =3D> &[0x40],
+> +                Self::UsbLed(led::State::Blink) =3D> &[0x41],
+> +                Self::UsbLed(led::State::Off) =3D> &[0x42],
+> +
+> +                Self::EsataLed(led::State::On) =3D> &[0x4C, 0x45, 0x31],
+> +                Self::EsataLed(led::State::Blink) =3D> &[0x4C, 0x45, 0x3=
+2],
+> +                Self::EsataLed(led::State::Off) =3D> &[0x4C, 0x45, 0x33],
+> +            },
+> +            0,
+> +        )?;
+
+[Severity: Medium]
+Can Command::write() silently treat a short write of a 3-byte AlertLed
+or EsataLed command as success?
+
+serdev::Device::write_all() wraps serdev_device_write(), which returns
+the positive partial byte count as Ok(written) if a signal interrupts
+the wait after at least one byte is accepted.  Discarding that count
+leaves a truncated prefix on the serial line and releases
+serdev->write_lock, allowing subsequent LED commands to interleave and
+desynchronize the microcontroller parser.
+
+Checking that the returned count equals the slice length (and retrying
+or returning an error otherwise) avoids silent truncation.
+
+> +        dev.wait_until_sent(0);
+
+[Severity: High]
+Can passing timeout 0 to dev.write_all() and dev.wait_until_sent()
+deadlock the global leds_wq workqueue when the parent UART is unbound or
+removed?
+
+Timeout 0 is translated to MAX_SCHEDULE_TIMEOUT in both
+serdev_device_write() and tty_wait_until_sent().  During UART removal,
+serial_core_unregister_port() marks the port UPF_DEAD before
+unregistering the serdev child, and PrivateData::drop() drops
+SynologyMicropDriver before calling serdev_device_close():
+
+UART removal thread                   leds_wq kworker
+-------------------                   ---------------
+serial_core_unregister_port()
+  port->flags |=3D UPF_DEAD
+  serial_core_remove_one_port()
+    ... -> led_classdev_unregister()
+      led_set_brightness(LED_OFF)
+      flush_work(set_brightness_work)
+                                      set_brightness_delayed()
+                                        Command::write()
+                                          uart_write() -> kfifo_in()
+                                          __uart_start() (skips, UPF_DEAD)
+                                          tty_wait_until_sent(tty, 0)
+                                            <-- sleeps forever
+
+Because __uart_start() returns early on UPF_DEAD, the queued byte never
+drains and tty_wait_until_sent() sleeps indefinitely while the removal
+thread waits in flush_work(), wedging leds_wq and holding serial_core's
+port_mutex.  The same unbounded wait applies to dev.write_all(..., 0) if
+the FIFO fills, or if an LED trigger fires while the parent UART is
+suspended.
+
+Passing finite timeouts to both dev.write_all() and
+dev.wait_until_sent() prevents the permanent hang.
+
+> diff --git a/drivers/platform/synology_microp/led.rs b/drivers/platform/s=
+ynology_microp/led.rs
+> new file mode 100644
+> index 0000000000000..170e385548fc3
+> --- /dev/null
+> +++ b/drivers/platform/synology_microp/led.rs
+> @@ -0,0 +1,300 @@
+
+[ ... ]
+
+> +                status <- led::DeviceBuilder::new()
+> +                    .color(led::Color::Multi)
+> +                    .name(c"synology:multicolor:status")
+
+[ ... ]
+
+> +                                .name(c"synology:green:esata")
+
+[Severity: Low]
+Should these LED names drop the synology: vendor prefix and use a
+standard LED_FUNCTION_* name instead of esata?
+
+Documentation/leds/leds-class.rst deprecates vendor prefixes in LED
+device names and expects the function part to come from
+include/dt-bindings/leds/common.h, which does not define esata.  All
+five LEDs registered in Data::register() currently use the synology:
+prefix.
+
+[ ... ]
+
+> +    fn blink_set<'bound>(
+> +        self: &led::Device<'bound, Self>,
+> +        delay_on: &mut usize,
+> +        delay_off: &mut usize,
+> +    ) -> Result<()> {
+
+[Severity: Medium]
+Does implementing LedOps::blink_set() here expose aliasing &mut usize
+undefined behavior in rust/kernel/led/?
+
+This driver adds the first in-tree implementations of
+LedOps::blink_set() (in LedHandler and StatusLedHandler), instantiating
+Adapter::blink_set_callback() in rust/kernel/led/normal.rs and
+rust/kernel/led/multicolor.rs.  Both callbacks form
+unsafe { &mut *delay_on } and unsafe { &mut *delay_off } assuming
+exclusive access, but led_delay_on_store() and led_delay_off_store() in
+drivers/leds/trigger/ledtrig-timer.c pass &led_cdev->blink_delay_off and
+&led_cdev->blink_delay_on to led_blink_set() without locking.
+
+Two concurrent writes to delay_on (or a write racing with a sysfs read)
+create aliasing &mut usize references and data races on those fields
+before self.blink.lock() is acquired.
+
+> +        let mut blink =3D self.blink.lock();
+> +
+> +        (self.command)(if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> +            *blink =3D false;
+> +
+> +            State::Off
+> +        } else if *delay_on !=3D 0 && *delay_off =3D=3D 0 {
+> +            *blink =3D false;
+> +
+> +            State::On
+> +        } else {
+> +            *blink =3D true;
+> +            *delay_on =3D BLINK_DELAY.as_millis() as usize;
+> +            *delay_off =3D BLINK_DELAY.as_millis() as usize;
+> +
+> +            State::Blink
+> +        })
+> +        .write(self.dev)
+> +    }
+
+[Severity: Medium]
+Does mutating *blink, *delay_on, and *delay_off before .write(self.dev)
+succeeds corrupt software-blink fallback on write errors?
+
+If Command::write() fails (for example with -ERESTARTSYS),
+led_blink_setup() in drivers/leds/led-core.c falls back to
+led_set_software_blink() using the already-overwritten 167 ms delays
+instead of the requested or default delays.  Because *blink was already
+set to true, each software-blink ON tick then calls brightness_set(1)
+and sends State::Blink instead of State::On.
+
+StatusLedHandler::blink_set() has the same issue, and both
+LedHandler::brightness_set() and StatusLedHandler::brightness_set()
+clear *blink before .write(self.dev) succeeds.  Updating *blink and the
+delay out-parameters only after .write(self.dev)? returns Ok(()) keeps
+driver state in sync with the hardware.
 
 [ ... ]
 
@@ -124,176 +310,41 @@ would avoid dead_code warnings becoming build errors.
 > +        brightness: u32,
 > +    ) -> Result<()> {
 > +        let mut blink =3D self.blink.lock();
-> +
 > +        if brightness =3D=3D 0 {
 > +            *blink =3D false;
 > +        }
 > +
-> +        self.update_modes(|subled_info| {
-> +            if subled_info.brightness() =3D=3D 0 {
-> +                LedMode::Off
-> +            } else if *blink {
-> +                LedMode::Dim0
-> +            } else {
-> +                LedMode::On
-> +            }
-> +        })?;
-> +
-> +        Ok(())
-> +    }
-> +
+> +        let amber_brightness =3D self.subleds()[1].brightness();
+
+[ ... ]
+
 > +    fn blink_set<'bound>(
 > +        self: &led::MultiColorDevice<'bound, Self>,
 > +        delay_on: &mut usize,
 > +        delay_off: &mut usize,
 > +    ) -> Result<()> {
 > +        let mut blink =3D self.blink.lock();
-> +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> +            *blink =3D false;
-> +            self.update_modes(|_subled_info| LedMode::Off)?;
-> +            return Ok(());
-> +        }
-> +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
-> +            *blink =3D false;
-> +            self.update_modes(|subled_info| {
-> +                if subled_info.intensity() =3D=3D 0 {
-> +                    LedMode::Off
-> +                } else {
-> +                    LedMode::On
-> +                }
-> +            })?;
-> +            return Ok(());
-> +        }
 > +
-> +        *delay_on =3D 90;
-> +        *delay_off =3D 90;
+> +        let amber_intensity =3D self.subleds()[1].intensity();
 > +
-> +        self.update_modes(|subled_info| {
-> +            if subled_info.intensity() =3D=3D 0 {
-> +                LedMode::Off
-> +            } else {
-> +                LedMode::Dim0
-> +            }
-> +        })?;
-> +        *blink =3D true;
-> +
-> +        Ok(())
-> +    }
+> +        let (color, subled_intensity) =3D if amber_intensity =3D=3D 0 {
+> +            (StatusLedColor::Green, self.subleds()[0].intensity())
+> +        } else {
+> +            (StatusLedColor::Amber, amber_intensity)
+> +        };
 
 [Severity: Medium]
-Can writing multi_intensity cancel hardware blinking and turn the LED off
-when blinking starts from brightness 0?
+Does writing multi_intensity turn off the status LED when hardware
+blinking was started from brightness 0?
 
-After probe (or after switching triggers in __led_trigger_set()),
-led_cdev->brightness is 0.  When blink_set() enables hardware blinking and
-returns Ok(()), led_blink_setup() leaves LED_BLINK_SW clear and does not
-update led_cdev->brightness.  A later sysfs write to multi_intensity then
-re-applies that stale brightness:
-
-drivers/leds/led-class-multicolor.c:multi_intensity_store() {
-    ...
-	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
-		led_set_brightness(led_cdev, led_cdev->brightness);
-    ...
-}
-
-That calls brightness_set(0), which clears *blink and turns all subleds
-off.  The same desynchronization happens in the delay_on =3D=3D 0 and
-delay_off =3D=3D 0 branches above, since returning Ok(()) without updating
-led_cdev->brightness leaves subsequent multi_intensity writes replaying
-the old on/off state.
-
-[Severity: Medium]
-Should *delay_on and *delay_off in blink_set() only be overwritten after
-update_modes() succeeds?
-
-When blink_set() returns an error, led_blink_setup() falls back to
-led_set_software_blink(led_cdev, *delay_on, *delay_off).  Setting both to
-90 before the fallible SMBus write discards the caller's requested delays
-(and the 500 ms default when both were 0), driving a 90 ms software blink
-timer onto an already failing I2C bus.
-
-Similarly, clearing *blink =3D false before update_modes()? in
-brightness_set() and the two zero-delay branches of blink_set() leaves the
-cached blink flag out of sync with the hardware registers if the SMBus
-write fails.
-
-[ ... ]
-
-> +    fn update_modes<F: FnMut(&led::MultiColorSubLed) -> LedMode>(
-> +        self: &led::MultiColorDevice<'_, Self>,
-> +        mut func: F,
-> +    ) -> Result<()> {
-> +        let mut guards =3D core::array::from_fn::<_, LED_ADDRESSES, _>(|=
-_| None);
-> +
-> +        for (subled, subled_info) in self.subleds.iter().zip(self.subled=
-s()) {
-> +            let (_, goal, _) =3D guards[subled.addr.addr.index()].get_or=
-_insert_with(|| {
-> +                let guard =3D subled.addr.data.lock();
-> +                (subled.addr.addr, *guard, guard)
-> +            });
-> +            let mode =3D (func)(subled_info);
-> +
-> +            *goal =3D match *subled.id {
-> +                0 =3D> goal.with_led1(mode),
-> +                1 =3D> goal.with_led2(mode),
-> +                2 =3D> goal.with_led3(mode),
-> +                3 =3D> goal.with_led4(mode),
-> +                _ =3D> unreachable!(),
-> +            };
-> +        }
-> +
-> +        let io =3D self.client.smbus_io();
-> +        for (addr, goal, mut current) in guards.into_iter().flatten() {
-> +            if goal !=3D *current {
-> +                io.try_write(addr, goal).inspect_err(|err| {
-> +                    dev_err!(
-> +                        self.client.as_ref(),
-> +                        "failed to write {:#2x}: {err:?}\n",
-> +                        addr.offset()
-> +                    );
-> +                })?;
-> +                *current =3D goal;
-> +            }
-> +        }
-> +        Ok(())
-> +    }
-
-[Severity: High]
-Can update_modes() cause an ABBA deadlock and trigger a lockdep recursive
-locking splat when a multicolor LED spans two mode registers?
-
-probe() stores subleds in raw DT child order without sorting by register
-index, and update_modes() holds every acquired LedAddressData::data mutex
-simultaneously across the blocking SMBus writes.  Because LED callbacks can
-run concurrently (for example led_delay_on_store() calling led_blink_set()
-synchronously in sysfs context while leds_wq runs set_brightness_delayed()),
-two LEDs referencing the same two registers in opposite DT order deadlock:
-
-CPU0                              CPU1
-----                              ----
-lock(&addrs[0].data)
-                                  lock(&addrs[1].data)
-lock(&addrs[1].data)
-                                  lock(&addrs[0].data)
-
- *** DEADLOCK ***
-
-CPU0: led_delay_on_store() -> led_blink_set() -> update_modes()
-CPU1: set_brightness_delayed() -> brightness_set() -> update_modes()
-
-In addition, init() creates all six mutexes with a single new_mutex!()
-call in a loop, so they share one static lockdep class; even a single
-multicolor LED spanning two registers will trigger a lockdep recursive
-locking warning on the second lock().
-
-Since each register is written in an independent SMBus transfer, using a
-single shared Mutex<[Modes; LED_ADDRESSES]> (or locking and writing one
-register at a time) avoids the deadlock, the lockdep warning, and holding
-multiple register locks across blocking I/O.
+Data::register() leaves the status LED's initial brightness at 0 with
+Green intensity 1.  When the timer trigger starts hardware blinking,
+StatusLedHandler::blink_set() uses the subled intensities to start
+blinking while led_cdev->brightness stays 0.  If userspace then writes
+multi_intensity to switch the blinking color to amber,
+multi_intensity_store() calls led_set_brightness(led_cdev, 0), which
+runs brightness_set(0), clears *blink, and sends State::Off.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_d=
-isk_leds-v2-0-12815785ff8b@posteo.de?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
+icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D2
