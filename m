@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387743;
-	b=QYNAT7DdIcbiAPtfDziT+bwK6E+Pq8a6Qy2o8OKaEEnlt1shwrSjcX8/fFnGCBo4cjkw
-	 LIyQSCd8jLDgVH18m8AFJ1EDNxe32GjU/MpTB30clzDgHiqh+w87ieE6QVjvnGa3LZZZy
-	 UPEa86viiZ2a90F6nn7TPr5bl2+3angpcrsJ8oTMJSgz8TS139BMJEkuLO3TAgrZcmA2P
-	 FAF+tW63aEvsIGzT1c2BmBvNzlLpFou2nnTkENPSlpZkg63sgTW1qOUyz3NfoJ70xi9+V
-	 5tuvmB2OPDU59d57QPJB3299X3mtXKy8SBjyzRolNxMZITlRWDk0N18+/VXdy4riR6Q==
+	t=1796387845;
+	b=H+WJulZCnd4DmMDcMTjAV0GIR8RSrTPujrXSTmMvW6+maeYHQ3w7JNwZs9AJUYMajgRg
+	 FnqhYMjbvTv9vdig2ZMrHdxoG2Oj+RLcxIA5Enp5cVSGohdB5XvjGPxNLZ5uxT36w9oTK
+	 uwodPAV9ojOTpcFZfHixEGZ+gmt5ww9xvqORX/eWnH3nHkpH8PYeJMA1tvACbaVuzp5rZ
+	 r/yjCReilzi87jDxjvywnVKLy8ELHYcAEV9Vzrj8MMuLXvbJgxpf/Sj6Pc29STk0zhmcZ
+	 hYmN4a5p49zihaR7tLZfqznVJ5OVfxUCF39hgzjno8uNUXtTTERFMFVcxGX+WFILyjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387845;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=6AhtMD0uYsoalxn2z7FeXVpH9satWCs9CDlfy2KNX9k=;
-	b=Jxrrg7YJV/4Kjd+6TzfPyK+PigqzXob89RsZm5uLFCCOzgn7JHNOEgjYDld03qAkBK55
-	 O5Bl+qzeEKxMayEioGguTmn/rqRo7BHvUpAR5jK1C4om6e8mY5aqQ0oFbU/3uxin5x7E5
-	 CkYK+64sZm7H3NlS6nnoqpsEqL4WfUltJ0UYFdQoKrsgFtGA0uwHzE135jFUce+fmFXat
-	 4lITI8+1XB47mQJtmewD12KLu/6f0BnuSANzP8yFJ5OTPAkKXJdZ5pu0HAqg+tasjxWjs
-	 rb3zIfLNi1Ufz16d6zLNnvfVRxdeNqaGN+uLjd25MJ8OB4Cmc5GUsoFcuEHStAChKxQ==
+	bh=wN/li2bCcLXCI4LPuVjgefgoZMs3Kz+IcjQnk58tG9Y=;
+	b=Ide9aUmfqBwiNrTq52PXOTYKXr2cW1bUzatRISU6R/YTO9EDs5XbJCNiyAQKNlFRsSnw
+	 ZNDZzULmIOW2RlLSyziPZl4PgprxCsBVbvOlG6ER/pWhfNe3P/SnUeLYxkfg8/U0X04u2
+	 RTublsJUbOwP6+lofQMC97+JdEASkm5iswzo1mp2sInH8rKDBcq7GNOSCKaHVDfxnZ318
+	 CbVk0Dnoub3edyu6fCWlhrx2+EtBGg99X6eOp0j5ji8jBjHoU2xly0RnFcHKonflPczk5
+	 aZRWmvMRg6dXQqxVLS3xZjGQpP5x/DYiwW8qHHRbu6dgXh7olGpfkjq9/1vZwVdQN/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlwenoNY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jnk9o3/+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDC8606A32C;
-	Fri,  4 Dec 2026 12:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1D7606A322;
+	Fri,  4 Dec 2026 12:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PlwenoNY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575291F00897;
-	Fri,  4 Dec 2026 12:35:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnk9o3/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98281F00897;
+	Fri,  4 Dec 2026 12:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387743;
-	bh=6AhtMD0uYsoalxn2z7FeXVpH9satWCs9CDlfy2KNX9k=;
+	s=k20260515; t=1796387845;
+	bh=wN/li2bCcLXCI4LPuVjgefgoZMs3Kz+IcjQnk58tG9Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PlwenoNYQLLrTJWgXRG4on0QMxnMc3uThKXJ9ZwZvrSRz1FQUad+h3phXCrR1dopK
-	 vNOdVl82td2b8DcJgncEKNA934SlZUn5n8FN85Fmtf8kuenN2JK1qTyTBcOnERF6Eh
-	 GXpUq2LA2z8jayXUc2oLAnAj/tC4brAgvePFvlJ6si8fgGTJjvf0Eo5BbYJXQUUmec
-	 S2LyPALWxsAbRzPEsjVp/kCO1GW/rs5jP21B++15QuKtNP8rBoLgY2vEae6Pi/CvsB
-	 ChKJ3ln10Syy26lWR0bwExPCC/AkufV4SlBuVk3s9rchMKh2nNHXe0jELPOUNSUxA/
-	 mx5QnYUxTa9Iw==
-Message-ID: <sashiko-outbox-249813@kernel.org>
+	b=jnk9o3/+apad2xZlnlx/6/l0RtBvmPtMV3xnqelmJDZTz13km9gjFVrL1SQ3xf7fl
+	 zlrRUiNi3Dg2SGJR0Jzc7KpcLax07u3uNgOBTO/r4GqSCgrqcRdmTzJ0TaxK81VVd2
+	 Jiv92WkZnfPww7tJEwNPQdXaeug7h5XkPSVCV5uzgX5gWPIzbbYqAL7URYsnuYbKyi
+	 gsgCRm/v09IwpHj1V+xljaqlmYie3M4jd+zQaogvGINxDANKia6S2d+OV7/CGbUtgH
+	 lEqnsiAXqe9CQkKCrohB2A8CT7gg0Qs9w2oACaPndTWd+QoEcAzuNKovDOy4xgO4G7
+	 Sdbp2cq7F7ltw==
+Message-ID: <sashiko-outbox-249815@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: leds: Add synology disk led
- controller
+Subject: Re: [PATCH v19 1/2] dt-bindings: embedded-controller: Add synology
+ microp devices
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Markus Probst" <markus.probst@posteo.de>
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-1-12815785ff8b@posteo.de>
+In-Reply-To: <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
+References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
+ <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:35:43 +0000
+Date: Fri, 04 Dec 2026 12:37:24 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,97 +61,60 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dt-bindings: leds: disk-[0-9]+ pattern conflicts with
-  multicolor schema
-- [Low] dt-bindings: leds: sub-LED schema redefines color instead of
-  common.yaml
-- [Low] dt-bindings: leds: compatible string synology,disk-leds is
-  overly generic
+- [Low] dt-bindings: embedded-controller: missing parent serial node in
+  example
+- [Low] dt-bindings: embedded-controller: 2-space indent in DTS example
 --
 
-commit 8267366bd846e6cdfc61f3502ed024437f23e40c
+commit 8fe6bccc5e36d162abef34bba8a8edb8b0eef808
 Author: Markus Probst <markus.probst@posteo.de>
 
-dt-bindings: leds: Add synology disk led controller
+dt-bindings: embedded-controller: Add synology microp devices
 
-This commit adds a Devicetree binding schema for the Synology ATmega1608
-I2C disk LED controller.
+This commit adds the devicetree binding schema for Synology Microp
+serial-attached embedded controllers found on Synology NAS devices.
 
-> diff --git a/Documentation/devicetree/bindings/leds/synology,disk-leds.ya=
-ml b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+> diff --git a/Documentation/devicetree/bindings/embedded-controller/synolo=
+gy,ds918p-microp.yaml b/Documentation/devicetree/bindings/embedded-controll=
+er/synology,ds918p-microp.yaml
 > new file mode 100644
-> index 0000000000000..2c2e1e35c265b
+> index 0000000000000..a441018843224
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> @@ -0,0 +1,151 @@
+> +++ b/Documentation/devicetree/bindings/embedded-controller/synology,ds91=
+8p-microp.yaml
+> @@ -0,0 +1,100 @@
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: synology,disk-leds
+> +examples:
+> +  - |
+> +    #include <dt-bindings/gpio/gpio.h>
+> +
+> +    embedded-controller {
 
 [Severity: Low]
-Is synology,disk-leds too generic for a compatible string?
+Should this embedded-controller node be nested inside a parent serial { }
+node?
 
-Other Synology models already use different disk LED hardware, so an
-unqualified compatible risks ABI collisions across hardware generations
-or ATmega1608 firmware variants.  Should this identify a specific model
-or controller implementation (like cznic,turris-omnia-leds)?
+Documentation/devicetree/bindings/serial/serial.yaml requires
+serial-attached embedded-controller nodes to be children of the host UART
+node.  A top-level node will not probe via serdev and bypasses serial
+child-node validation in dt_binding_check.
 
+> +      compatible =3D "synology,ds923p-microp", "synology,ds918p-microp";
 > +
-> +  reg:
-> +    maxItems: 1
-> +
-> +patternProperties:
-> +  "^disk-[0-9]+$":
-> +    type: object
-> +    $ref: leds-class-multicolor.yaml#
-> +    unevaluatedProperties: false
-
-[Severity: Medium]
-Does the "^disk-[0-9]+$" node name pattern conflict with
-leds-class-multicolor.yaml#?
-
-leds-class-multicolor.yaml# requires $nodename to match
-"^multi-led(@[0-9a-f]|-[0-9]+)?$".  Because the two patterns are
-disjoint and the controller sets additionalProperties: false, make
-dt_binding_check fails on the examples and no DTS node can validate.
-
-Renaming the pattern and example nodes to match "^multi-led-[0-9]+$"
-would satisfy the multicolor schema, since function and
-function-enumerator already identify the disk slot.
-
-[ ... ]
-
-> +    patternProperties:
-> +      "^led@[0-9a-f]+$":
-> +        type: object
-> +        additionalProperties: false
-> +
-> +        properties:
-> +          reg:
-> +            description: Index of the LED.
-> +            minimum: 0
-> +            maximum: 23
-> +
-> +          color:
-> +            description: Color of the LED.
-> +            $ref: /schemas/types.yaml#/definitions/uint32
-> +            minimum: 0
-> +            maximum: 14
+> +      fan-failure-gpios =3D <&gpio 68 GPIO_ACTIVE_HIGH>, <&gpio 69 GPIO_=
+ACTIVE_HIGH>;
+> +    };
 
 [Severity: Low]
-Can "^led@[0-9a-f]+$" reference common.yaml# with unevaluatedProperties:
-false instead of redefining color inline?
-
-Hardcoding color with maximum: 14 duplicates common.yaml and will drift
-when new LED_COLOR_ID_* values are added.  Setting additionalProperties:
-false also prevents boards from specifying standard multicolor sub-LED
-properties from common.yaml such as default-intensity.
+Does this DTS example need 4-space indentation instead of 2 spaces?
+scripts/dtc/dt-check-style in strict mode rejects 2-space indentation in
+YAML examples.  Once re-indented (or nested under a serial node),
+fan-failure-gpios will also exceed 80 columns and need wrapping.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_d=
-isk_leds-v2-0-12815785ff8b@posteo.de?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
+icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D1
