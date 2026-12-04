@@ -1,95 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796415844;
-	b=CiYYIyuCh9aa2lAqS6hZbB3ActjO3tknjQJRB7uF/dxrw4z1RxGlwc74DKjDz0LpHt4N
-	 eN717QCP0Fcomw7qS9BOFXcwQOsi7bVy9CsrVV7aZ4F6taJNhHvAc94kKVKnAfMwYe4lN
-	 P+Ym+nhqut1tfBkwHpHbtoFpup2bXdVNH1NjrvEC9ESPaRrHCS6YV45xksBAaQiiPSn+S
-	 SSRaiKWGnx8Zo2wGDEjDJXgO1GaODCesVZETBK7bs9iG0QL769/nL0HDW16nwVcIb9SRx
-	 MZYyzSKvHO6JmKx1C8oGHSkyJ4x/5nHr0nqO9QLFH3j+dDtknXmJM5pF5P8pS4zA4Pg==
+	t=1796418107;
+	b=uL4B29Y8Kr1lZ6WdThNqbLqwwxGk+8/aeDw5Ah4xXTzAArtMoJ30PGSEJOB38w65flW9
+	 SSh3kepSVz4TEJWJQW1XlP13rJFIrBnkqDtxhD03mpKphVvvTD+F5SiaClJz7mIz0EWsK
+	 FEb6Xns/VcNprEfepJ417JZMI+rBg9TnoVBFM6NiyAzCfMSk054pCJB+qv1ueGnLrWgms
+	 8C6dFrZ6qWfb4QbMYYPg1PU/17UXObYUFkX/UwK8YVZGPdVU4sFu4YzyBeuxemFClj0X1
+	 qKwSz31cgPCXl1/pRrNamhVVypcU/L5Y9awi26AFz0fA5hBhSQrL8cgIr1wJwyw23cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796415844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796418107;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-	b=r2WHy5qqw2ZAS9jaZ0bl2xlSKU+6tLNFv2amjH0SPT23y39np3VlIaXMp66UL1IxWzrP
-	 8wq6qMcaXeT6pR6YnbZKTNIbPDNBwVx6InF37IE+KkhdK3DIMIQcgOD9bOa1szAra/1sd
-	 3a/mxMz7lCj0gMmh1mkNWJEJhLipeLW25eLE3sGz/3pHwfdL4mx/vyrb31XTCv9wVizjp
-	 of7aZVhfL6xAcz8qSzL6KNIpMIcHEaFg7iNCPIGkQ5tX1jjagXUgbEGTBplRjSE5ExXPj
-	 enMqxzetQNjajolr+3MnA9PduXSOgGbiUnxa1sYweRTUR89hNju1jhdtZVgNPNt+V/Q==
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=wySl/abc4R5+TjNq70bOxpwimy9aHr/Mod0xtSjSp/E=;
+	b=0oO2j7Bu2GsPuLfJh/BYGC26OsrJB+G8Y/4SYVJIGRG5ITMM7VIfIMzbj/N4NXMvmfYa
+	 s4AT2XRAvjfboetD99OqgnSwtD5e4nU1xPAI9THRsEw+q2WfoUghsbgOQvgKcbwI91m4k
+	 OksDHwa+/ZwMLHyw9os5Ezb0MMOR3bh8HyuMldMEtQTmTv2UPDcT9cl89A7CgVg+gnOVt
+	 7T5GfiXNdqyjN/MFfwMiZc/aXUmC+Kf79caZV5p+iZcqa+KirggbDsJE5OqWx9KhSRicr
+	 TTsMx/cVDDaaIdyzoVOczDuFlMci997vGUTA3wyyTl9GKHvPt9vVHvigBwfygg5sVWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jttkXFdM;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5307C606A32C;
-	Fri,  4 Dec 2026 20:24:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5307C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F823606A322;
+	Fri,  4 Dec 2026 21:01:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F823606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h5zH57Xo
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jttkXFdM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796415844; x=1827951844;
+  t=1796418107; x=1827954107;
   h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=51whCyTa/65KuvCo+uRaLLNlrWKKpqNkIRuCFoT4+G0=;
-  b=h5zH57XoRzbxe6Cs87YRg3/aoYhQnRLF5oiTkSVrE5D1K9Jy08isEaqM
-   Edz7zBjRTLuyB2LPjzzQF5AeFD28H95U1sUnF7W+Icb9FMKzX0roDCFAj
-   ExrYbkKwASWJZkYCHRCshoBZX6KDZ3V4mHi4ZbgiOAYbwcSfLbGdSLlmu
-   xAmBVfMoMcSc5wdA2bxI3hGrbKHBtlK9SK2NV8v7xBPr15nOJfxLzKu6i
-   vnwnuqVowgWSciwC9gtPtAroHkAq0Xa3inlRqS7tXTLHL13lWbPCAx++Y
-   YajySLLGApioo7ZRIKgPXxQD9blzemaHKMSmxNxOzqhEYAJtYIMoNcJAq
-   w==;
-X-CSE-ConnectionGUID: WGBVWasBTGKLywalrQEfMw==
-X-CSE-MsgGUID: rSeiO3lpTTSKN62nBWw9Yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5293523"
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=wySl/abc4R5+TjNq70bOxpwimy9aHr/Mod0xtSjSp/E=;
+  b=jttkXFdM5XHIQ6rpSsnla5bYkdwW5A2klDWJSFdeXkX2eD9zDO3TJZDS
+   RaRtjeC8bEpUZ0eLuXCC8GFZGPdVyspAHP+uwSqbNf+frptzL96fL8cx5
+   GjEeITjEW1e6EgNF0SdisZl0TgGdlH7CG8dfaxl1RiTD355sdBcz9yQIE
+   qE1Y4hNEQDRLskhiYJdNlrB/53sy3QWgResWLxjA3e+pfXUWwkhuy58k+
+   wphV7eoqToHeFiIp2npK34y7Lk99IaOFBh29P5lyOZaPmK//sPItBYiQj
+   gmiQx6nHptmj9ZpOFXfcF21LN0vtKZWvIX7eHb8iRzYjqpZesyKzyh+kV
+   A==;
+X-CSE-ConnectionGUID: rfImBNFSRmq4zNxLpmz8wA==
+X-CSE-MsgGUID: 58njWRcRRJmDRi2ZS1xnww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5428211"
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5293523"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:24:03 -0800
-X-CSE-ConnectionGUID: LJUu7G39TUa94pw6NujqVA==
-X-CSE-MsgGUID: 85YT5Rq0RW64O/8liq8jbw==
+   d="scan'208";a="5428211"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:01:46 -0800
+X-CSE-ConnectionGUID: 6jQtO8TbRlCfqnvyA2yCtg==
+X-CSE-MsgGUID: 0qiNt9Q8QTGq8w1ylkRDFg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14421976"
+   d="scan'208";a="14068837"
 Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:23:51 -0800
-Date: Fri, 4 Dec 2026 22:23:49 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 13:01:42 -0800
+Date: Fri, 4 Dec 2026 23:01:39 +0200
 From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: aditya.garg@linux.dev, alexandre.belloni@bootlin.com, andy@kernel.org,
-	asahi@lists.linux.dev, bhelgaas@google.com, bp@alien8.de,
-	brgl@kernel.org, dave.hansen@linux.intel.com, dlechner@baylibre.com,
-	dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
-	griffin@kroah.com, hansg@kernel.org, hpa@zytor.com,
-	ilpo.jarvinen@linux.intel.com, j@jannau.net, jarkko@kernel.org,
-	jic23@kernel.org, jmorris@namei.org, keyrings@vger.kernel.org,
-	lee@kernel.org, lenb@kernel.org, linusw@kernel.org,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-rtc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux@roeck-us.net,
-	mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
-	nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
-	platform-driver-x86@vger.kernel.org, pv4k@odayny.com,
-	rafael@kernel.org, roberto.sassu@huawei.com, serge@hallyn.com,
-	sidemantoine@gmail.com, sre@kernel.org, sven@kernel.org,
-	tglx@kernel.org, wim@linux-watchdog.org, x86@kernel.org,
-	zohar@linux.ibm.com
-Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
-Message-ID: <axMhVQ8seOE1nIVD@ashevche-desk.local>
-References: <axLL5X8wA-DULZgY@ashevche-desk.local>
- <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
+	linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
+	Werner Sembach <wse@tuxedocomputers.com>,
+	Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>,
+	Andy Shevchenko <andy@kernel.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
+ hid-lamparray helper
+Message-ID: <axMqM3u0nPJyk3A2@ashevche-desk.local>
+References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
+ <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
+ <CANiq72ne4Fs37BXwDM0qQvcHB+1k_Nzs1cAXsjPnPgADgOAOjw@mail.gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -99,51 +89,39 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CANiq72ne4Fs37BXwDM0qQvcHB+1k_Nzs1cAXsjPnPgADgOAOjw@mail.gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 04, 2026 at 02:57:44PM -0500, Atharva Tiwari wrote:
+On Tue, Dec 01, 2026 at 01:24:05PM +0100, Miguel Ojeda wrote:
+> On Tue, Dec 1, 2026 at 12:27 PM Aaron Erhardt <aer@tuxedocomputers.com> wrote:
+> > Am 20.10.26 um 11:51 schrieb Aaron Erhardt:
+> > > Add a new hid-lamparray helper module and integrate it with the
+> > > hid-generic driver.
+> >
+> > Since this has been sitting around for a while without any feedback by a
+> > maintainer I think it's valid to raise the question whether this will ever be
+> > merged or what changes would be required to get it merged.
+> >
+> > In particular, I would like to know whether this implementation is going into
+> > the right direction and what blockers there are. If the feedback is that
+> > LampArray should rather be handled by userspace, I'd be fine with that. Either
+> > way, I just want some clarity to move forward.
+> >
+> > +Cc: Miguel Ojeda, Hans de Goede, Pavel Machek and Werner Sembach who were part
+> > of the original LampArray discussion:
+> > https://lore.kernel.org/all/1fb08a74-62c7-4d0c-ba5d-648e23082dcb@tuxedocomputers.com/
 
-...
+Your reply there and HID approach sounds good to me. I briefly read the last
+several messages in that 2 y.o. discussion and I have nothing to add. Seems all
+people agreed on the LampArray approach.
 
-> > > +	bool has_interrupt;
-> > 
-> > Why? Isn't non-positive value means no interrupt?
+> Cc'ing Andy and Geert as well who take care of auxdisplay nowadays.
 
-> > > +	bool interrupt_enabled;
-> > 
-> > Why? Isn't IRQ core provides something for this?
-> 
-> Sorry if i was not clear, but basically
-> 
-> has_interrupt means that there is a interrupt line present in ACPI and
-> the driver should write to NTOK key.
-> 
-> interrupt_enabled means that interrupts are enabled (NTOK written successfully)
-> and interrupts can be used for reading and writing, thats why when a interrupt
-> is missed, the driver sets interrupt_enabled to 0:
-
-Okay, so this is the state of the communication with the remote side.
-
-> +	if (smc->interrupt_enabled) {
-> +		if (wait_for_completion_timeout(&smc->cmd_done,
-> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
-> +			return 0;
-> +
-> +		smc->interrupt_enabled = 0;
-> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
-> +	}
-> 
-> interrupt_enabled is not used anywhere else except in the resume code.
-> 
-> I will remove the has_interrupt variable, because you said non-positive irq
-> means no interrupt.
-
-This is usual interpretation of a value in IRQ (that's why in many places in
-the code it's signed; where it's unsigned 0 means NOIRQ).
+Thanks, Miguel!
 
 -- 
 With Best Regards,
