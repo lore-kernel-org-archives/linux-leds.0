@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421306;
-	b=PqsMX4j77MrhK51vMeHRm/j1AsfjcxfkrLHkKxrKnYmSJONhJTSE2D9NtdLhz2P5Gf9W
-	 b9u7blGimnVKe87O2qf10G8q2YARjxqG/GKOo/xse4hEaLRI1hsA5LcsOmwcCiicfVWfv
-	 4HKTdFRsh+2C4U+B4gAhSvLqS/C6EcV0x1rmcCIX+WSiVjo7KE5vlWS6P8LDnKDDfFbOy
-	 6/IGjF8BP2yO1VX4GBxPx9eaFQHLeAisld2VQp00pMWdwFX9j/aDxVQIctEefP12qK17q
-	 QxWlchlywFxRDs+f2PufjimpH5xmyHPPJjxpOrxf3v6dFCiIB5Q6RkObXRQM/4JG1lg==
+	t=1796421445;
+	b=trx3Xq96rsBiFTOeSQEtCsrkWHVG3A3QTB2KJhZ8yjg5GgZPfzsgp/S2GN8GVAnXEb9I
+	 e/1aNfaWRzdkMzywWVE5THq+MHkivDKh21AeAedAKvlKCfY0fMnnBZJUPQmVLjnpvp8dZ
+	 IOm5eCK6DRRVhALlIwc+BzheppVJfR4Ver0jb3uULRBbPPjTKg4ezuQp4gZiU2IyoDr1y
+	 c3oUjQ1hzAk5t8i0nO0L6L9rcLs6/qYvz3H+sQl/vuVDkXLamla1UCOZ6+3TFJB0sk7x+
+	 s9GL1q7DSDcm+lZOhXsjOClMF6qPqf9UbIClnVmbWFmRwDU9Rd+YdQq3eB0xZTkiBHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421445;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eR9zXn96/dIabfyFXYvvT8HG6BqPMsMwjJcigeiEjIY=;
-	b=K1wpqHQvTcLlu6K91j6na3ok7BVZM/HiEzg84qNFrHngKcY6YuQnGYvvdxZmBMII5tff
-	 KihKYZLgYl+XSVu5q4uzWY60KvMTDUNHCXlQNATQR5XQ4ST/jV0EAum3ca+oy8Y8q3PnN
-	 M904jCGpERu95QwSXlLtnf1ncLQKs9CuMmbhq16ngUM996P3fMjmO48s+DaDDiCtA3WkO
-	 l2hqyLNynU+5J3KEbSKo7XrcNg8mBqyhHR8vq/kAtb5aGs++bjfZnyClMLc3xZt/F41Y4
-	 yrcLa3q1R0rGNN+0iPBsZhaWR5PmrZXDg5x9iYqOJZcrGkep33s+vOsIbKAtFF4XZkw==
+	bh=tVDY46GsCbEuyicdgLiVggzpjCKtNcPoEkp/qRsK/YI=;
+	b=Pog98kbh1hl+jIT2UHNY8CCKBOTlh2AmwMgZzUIK0RdAIh50XB7czXOSQRfDxMH3Fz8G
+	 +kpQ4VVmg5jT4p47+3W2JnD0sNN7ZSoH4DGC1Ta2AiHrZzXONCAaK/s1c8j25JsToxiWi
+	 viDBp5qcnMhQCnYzWddBUC91TlAH58sH5jGIGQb0yEjlJdRaLP1eF2lptZPJVPGaLFXP9
+	 RcOtzD747NN1zX4XqZa04SfrV9pvOMT/xoAOSG3FhqPJT9/m1adFpRWO1uGLfVpU/llCY
+	 SOjGt9j+lp/Sd+wACmYlTrcmv08Xqte3BkJQiDwKxmA5yl5bmPqBNOt3hl14yowWOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SQ/r6u13";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1C3f9fT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20469606A322;
-	Fri,  4 Dec 2026 21:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9526A606A692;
+	Fri,  4 Dec 2026 21:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQ/r6u13
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724571F00936;
-	Fri,  4 Dec 2026 21:55:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N1C3f9fT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0B91F00A18;
+	Fri,  4 Dec 2026 21:57:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796421305;
-	bh=eR9zXn96/dIabfyFXYvvT8HG6BqPMsMwjJcigeiEjIY=;
+	s=k20260515; t=1796421445;
+	bh=tVDY46GsCbEuyicdgLiVggzpjCKtNcPoEkp/qRsK/YI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SQ/r6u13Fdfri6u/nd/hsKbdyyEQed2WM3OXT8NLqNFzKnhrYbsC6K9Vz+xPZVsGW
-	 g/VTBTWVdCaPBKILYZaHyoZNwp7gug8ZAkj03yVqEBCOpdnlfczt+FloMeCzOCO2Ly
-	 LBHeFp7shrnQPVysWWwh7Qr+FW+qFcWhy+Tl1BzJewkKP0CZKvF+NjPT5AR4cS3lJy
-	 bscKq7fy2O/RowVrk1alwXfu2p5Cjq49aHqpjHBnGJ42D6fCVgWlW8y2PmKJIoPU33
-	 nGRZbvsC09WTGRa50UlSMzc2fmjJ4cVVPqsVP3btfrZ/OIxs0od83C7R3N9isIiJt/
-	 kMtfRMjhVi6gQ==
-Message-ID: <sashiko-outbox-250711@kernel.org>
+	b=N1C3f9fT7l0hzaluzPqbZI2WjVn8IjOmprcVF87hZ7nVCMIL/+IG2UstYwGNvErVu
+	 TrkFvDYGt3X4RLmBGNiByUed6fjPLExhPZpIQRkWSIah8NRMBLam1Rf+k/ubJcZdrh
+	 vX6O84Mfj179GEcpERJdYkkaGx7ih+EQuyUKtW6lmRwMlnQTOar0UUIXAXmDKbE1tu
+	 yR8fbXZkl4vZ7iGeflhdVIqCMIHKwIq3PiOcOOdh2VJAvqMNk6x9nNvxIudPQ5hjKZ
+	 mHJNJ07paY/IvcQgzOkFhehH0CgX91lML5pfDwVoexbeDU0c1QJfwZR6dDgSNhb23v
+	 ca0/M1nAi+v2w==
+Message-ID: <sashiko-outbox-250714@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/4] arm: mach-imx: enable shared gpios
+Subject: Re: [PATCH v3 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Andreas Kemnade" <andreas@kemnade.info>
 Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, lee@kernel.org
-In-Reply-To: <20261204-bl-aw99703-upstr-v3-4-b98b78720ac2@kemnade.info>
+In-Reply-To: <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
 References: <20261204-bl-aw99703-upstr-v3-0-b98b78720ac2@kemnade.info>
- <20261204-bl-aw99703-upstr-v3-4-b98b78720ac2@kemnade.info>
+ <20261204-bl-aw99703-upstr-v3-1-b98b78720ac2@kemnade.info>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 21:55:05 +0000
+Date: Fri, 04 Dec 2026 21:57:24 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,36 +61,63 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] ARM: imx: Kconfig select HAVE_SHARED_GPIOS uses spaces and
-  breaks sorting
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: awinic,aw99703: unevaluatedProperties: false
+  without $ref
+- [Low] dt-bindings: awinic,aw99703: channel-mask allows 0 and lacks bit
+  mapping
 --
 
-commit e5a71f1f9ef86044b7dfd070df26f58e89b1325d
+commit 389bb9f0bd518f7433efdc6d02944088dd335402
 Author: Andreas Kemnade <andreas@kemnade.info>
 
-arm: mach-imx: enable shared gpios
+dt-bindings: leds: backlight: Add Awinic AW99703 backlight
 
-This commit selects HAVE_SHARED_GPIOS under ARCH_MXC to support the shared
-backlight enable GPIO on the Kobo Clara 2e.
+This commit adds the Device Tree binding schema for the Awinic AW99703
+3-channel backlight driver.
 
-> diff --git a/arch/arm/mach-imx/Kconfig b/arch/arm/mach-imx/Kconfig
-> index 3f0521c652cb0..67b1e9e4dd743 100644
-> --- a/arch/arm/mach-imx/Kconfig
-> +++ b/arch/arm/mach-imx/Kconfig
-> @@ -10,6 +10,7 @@ menuconfig ARCH_MXC
->  	select PM_OPP if PM
->  	select SOC_BUS
->  	select SRAM
-> +        select HAVE_SHARED_GPIOS
+> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
+703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.=
+yaml
+> new file mode 100644
+> index 0000000000000..ae2820f7c6040
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+> @@ -0,0 +1,94 @@
+
+[ ... ]
+
+> +  awinic,channel-mask:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    description: Mask of channels to use
+> +    minimum: 0
+> +    maximum: 7
+> +    default: 7
 
 [Severity: Low]
-This line is indented with spaces instead of a tab, and appending it after
-select SRAM breaks the alphabetical ordering of the select list in
-ARCH_MXC.  Should it be tab-indented and placed between select GPIOLIB and
-select PINCTRL?
+Can awinic,channel-mask reuse the standard led-sources property from
+Documentation/devicetree/bindings/leds/common.yaml instead of introducing
+a custom vendor bitmask?
+
+If a bitmask is kept, minimum: 0 allows enabling zero channels (sibling
+bindings like richtek,rt4831-backlight.yaml require minimum: 1).  The
+description also omits the bit-to-channel mapping, leaving values such as
+5 ambiguous.
+
+[ ... ]
+
+> +unevaluatedProperties: false
+
+[Severity: Low]
+Should this schema either reference common.yaml# via allOf or use
+additionalProperties: false instead of unevaluatedProperties: false?
+
+Per Documentation/devicetree/bindings/writing-schema.rst,
+unevaluatedProperties: false is only for bindings that reference another
+schema.  Without referencing common.yaml# (as awinic,aw99706.yaml does),
+standard backlight properties like default-brightness fail dtbs_check.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-bl-aw99703=
--upstr-v3-0-b98b78720ac2@kemnade.info?part=3D4
+-upstr-v3-0-b98b78720ac2@kemnade.info?part=3D1
