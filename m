@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796344500;
-	b=i9VppAIBVmqE8sm58MkMwL7ZVT6WaN9RcCgYlxG5Y07vnow45NWgN+eoEscbo7yJSCRJ
-	 EtI/+Igc/Oqvu5m+9m25eACUJczZTKMhvnisgjl6UEdB6AQnYZAXCwEi/15+YAnUTpHv3
-	 B1fysodFd/ls76L0naSFNPQC3jugAWuqyz/BOWea0e9+xs4piCV+g8EfiWJWTjneWw+1R
-	 G3+GtkyRfqvXUAkIovETXxCl7Qtdb5ooDLFGAbKxPD47bsLHyQ7jYfZUeI0XDRBxt1xg6
-	 WEj3bYxsD3oPz32+mrsPZab4agJuBl6EHNRWetAIE+/9CjtvEqDXu84sLLmL0FkL/aA==
+	t=1796344501;
+	b=oxOLndMwRbKIpQj1u/WoMBRPenFggLAJypAK1ZlukI46mokpF0Dtbc7wUSiUCCtbgTVB
+	 /gub/j7J5Z0uxIWDUcJ1mdr24teeNO1C/vMLOC8552Clasp5C9mMAlRDFBHoain8Xo7sc
+	 Z3YkEZyI3h4wS7EV9hZLUgSxkOvT7XgLLXvpsgzMEvmU0a8xeuvXnAjVWR4ZN7HzIr+iC
+	 IRWZkn6dyM6CubzaE7v3l+XJb/H3n5czIhJLvykXtqJjDkCRXb1+yb4h7ej3gu9jQLrXt
+	 SiyWsLvwcKTK8r5mUBooeN+iehm/TivdWbN87qS82occoAQ6CsK5RO1pGwZDxCuCocw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344501;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Avo2wb8afTu5znCGjqoVHKCxylpFO15kk3Cjxzn2hpU=;
-	b=O4IO+8+MJbadfUtTPY+gB70uT3JtGi1N1Ob6/7+sf2y5z4Lv2lDlBzrREK3wxbeaZ6/Z
-	 Z48rPONwttNFWSiQK36y+ovD3uhInD4gVPCpCxtRRiaiHm5TyvMfGwVMZyC8n2uB9XOVQ
-	 rIQHgM84Qpew1bqODAF9pFjacHFQjpRgbp1rkW3OPT7BwcHmpt8QRSlDNfBmoyY1r5Viy
-	 bJOZSODHgHsHQMpQYexu66Ef1ETAXwGE26P2dWfRCIt/6jLKgBH8IKFDePf25hSlCFju/
-	 nq+dZY5wHxX6sdOmC9MQI+wXM2lZotpWQ1JYjNIjY9nOCF20uEdDHhI6c7KC/p+//vw==
+	bh=GOyd22oRB4PLrt/CrcPAgWqPY7x8/m3kxUGoiVZdrO0=;
+	b=5RnP4coTqTBEx047FtxhWvgiZuzDEq//DEO9fruu70ae+PHop57LWLiCHsBe4RZYCMR4
+	 dCPAp7cfy6LOPwAnmve5WahNz1qY3F44T78yxW+TNTQ7RIWGC7owkhRyDqQloTN8KC9OC
+	 cBlgfqUiC4YO5WRE0AFTsWUeuOMX0sQj5SrXxjYqJ/W0vkbiT6uLrQ+oN6d8XykbvQHxq
+	 8HQ6syLiL73q7Mk0DNsjiUHns1nM/ipac4ZVLQ3wqItApbMRBLZBx7ex+YjGoLCyFABku
+	 vgBaEZ+P+Dth/qxB3+OkfIci4WOn4d+F0v7qlLP8ptgx2de0SNq5ofBvJB/D9QltBdw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSNFzlEi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6aPCHPE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF6C606A32D;
-	Fri,  4 Dec 2026 00:35:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F031606A33F;
+	Fri,  4 Dec 2026 00:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSNFzlEi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6aPCHPE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796344500;
-	b=clujM4Jc/7y8fnKGvIh50ODgJbGAcH9GnD1IU2vJwqep6ZO5QYVd9GMsSiBn8v0DLjpP
-	 7CeZmTOMJcoUz/muLkLsZtBH5Gz6xY8BiFcgnb9jHVO+lEeGO74ce5S2kOf9/dNK1qF0E
-	 B2w3+tkd1p1H0IJ1dXqe155orjdzwt+tvGlaFEDsqTJcb1EcuEgAeDMjjNhGXXUe6h4n3
-	 TlAgPnqtu48Ka2IMX3W1/t1WudEMZWWYgnIy96fj2OYRtOux4CS5/9/FVWg8bjMwSzHMV
-	 jjIO1Fur49L8qI86fMQ+rNrA4Bgx3RmpiOprMPAHeb7nkjSo4Foaoudse0tRvQtdP2Q==
+	b=LOzhf1BtBWx7yaLBc9SwDGiUNX7alDPq1UOj74TrVh3RC4V/gU39Q2R+hpALXEe3mBjA
+	 h4VaPlh3IuNBehWclsuqoKenhHdA+ecxEfEIEIPp6db4sXQkcEdvmF1Q/DomXZYqJAaD1
+	 NHunjMcTHz5rvd09JCscOfP1XTVJpxw3EQo9FNOdqWwheZAeWfsE8IWNsrsiB+/HepHKo
+	 sr7DdM1z06uiqn0u3vv7ArVrCrAfsXow5qib+G8zOG80PgZVKShhhxbnzeFyelKDPEJdU
+	 F6oAg9Tz7K+Iwim7fZ5ihtGHQ10ZcQYmvoZ+eFrjzPdqtYYEHhmwdtCx1xOYe09ks4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796344500;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Avo2wb8afTu5znCGjqoVHKCxylpFO15kk3Cjxzn2hpU=;
-	b=lAeWYrY+rT0aEUHMTqnR9a8fnHUHthN3o9zLgR3d/a8xFA04/zVjQZpi4ViTQwW0kHpH
-	 ohZ+vCDZif7etwsEIuzBFWJ6viV8lyDK7atc4yBPccow22KY5XdzyTn2szYDiFO9JcXc+
-	 7T36VAqejvM0LLNhHXW4zky2vLX1Rs+sitvCG6I8Pe6M8ZomuVg+q/FDjz3Nc9Iq5BgE0
-	 VgWpgTgC1crr3o+ZzkWl/7i98rmbBQeD267IOtA8KaMJky44F7yMJYTYD4u/bNEDRBkRu
-	 /jdZB2rPpqKYoVLH6h/9EltW9DXQFVByk3Z5DZy2Rx10rKB/gLFHbeEu3KO0fS9j1Dg==
+	bh=GOyd22oRB4PLrt/CrcPAgWqPY7x8/m3kxUGoiVZdrO0=;
+	b=uasgZQhvW81J/ZYnzir3l8akEHSqH/uC/ft3zeZ8Gklc8SYaLzlOM2LC6HQO80MQaDLn
+	 U7KqEGa7DYfSkVmgGm3e801Fm8lHqPzfRAmCfBUP1oECRPsR29Is1gLVqoutEqEIIl9yO
+	 O2gYf34nJbwSwp3mIj/vFTYeXMhWmNZ/dXsNyVR9DS+lvqJ4bmc44A96yZvCCnCRHVA0I
+	 YDDI3Pq2wAFvm8eRo7VYm3HsbFMiiX3pwplyCO1eMv2BwkOkUrNMO9CJD04ug/U2As3sv
+	 Gxei8regUyWfLb8KtdkK1KzocWMj/Dl5EJ5X9CGYDucPXv4wRGpyHbGKjNO/jndsQYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E8831F00931;
+	by smtp.kernel.org (Postfix) with ESMTPS id A1BF91F000CE;
 	Fri,  4 Dec 2026 00:34:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796344500;
-	bh=Avo2wb8afTu5znCGjqoVHKCxylpFO15kk3Cjxzn2hpU=;
+	bh=GOyd22oRB4PLrt/CrcPAgWqPY7x8/m3kxUGoiVZdrO0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bSNFzlEiXrrb6XX+E7i/qn7s96cSTp9fzflsd46xbDvJm5VF5RMFrwJj4E39KX81W
-	 QCPT+a9OQLsfXdWM+IT9RhC5HF7Io2fnquOd1J8t8HBv1c3/aF7UKWEyleV5pZrdA8
-	 lvu3zfzsFU1UcemFhHASzDQ/Xd4c5QnGrGPaqPAH34XaRfM4GhdpSZaj38ebErlc9b
-	 hyEQ9zkaJ0y3g2YrMpabrhm4MJomfW5VIKW2pT0NlyQObEEw47pYQ+zTuxba8gClKS
-	 +UITmgqxSV9cTb4SwAIuVyW6P11FzbEXDN+h5He4aY1ahsKL+LhE34H2JCGVVIPfVd
-	 rpPog8Uy0ZbYw==
+	b=g6aPCHPEZq2NurSQSQ2UxL+T2LN+iWc9UXzU/rDlJ4cA6Rtw4F1YTP0WuarwAK4Wt
+	 TUHz/krEQu00Cl+ahH6DHEKKZ6ik8EWgMiJ21HVosDyo4+Q7sprQ+Y3aJiKvHwl/w1
+	 vZpgDsf6kR2j635d3Xs8stra9gMw9TdZWS3uF0ShfIh9CV1WDZ6RliEucFduSd4gfD
+	 X8fnUhRc1DxMMnEhoRmPUDKuibD6tWWMwNT+h0++QxcfeCz07ADK7xS5sMhpyJYwkQ
+	 +sW+DIWAcoxFf/s+E6D1vz0FEwmxSK4X0JKyNH8oXO2IsnqS0hpzWZk3n3Q8SEAjZx
+	 3u1ARzcuYqUpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 097D9417FE;
+	by lkml.kernel.org (Postfix) with ESMTP id 2F29141802;
 	Fri,  4 Dec 2026 00:34:59 +0000 (UTC)
 From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 16:34:48 -0800
-Subject: [PATCH v4 2/3] leds: rgb: lp5860: Consolidate common probe setup
- in lp5860_device_init()
+Date: Thu, 03 Dec 2026 16:34:49 -0800
+Subject: [PATCH v4 3/3] leds: rgb: lp5860: Add I2C interface support
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-i2c-support-for-lp5860-v4-2-dd84962336b1@gmail.com>
+Message-Id: <20261203-add-i2c-support-for-lp5860-v4-3-dd84962336b1@gmail.com>
 References: <20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com>
 In-Reply-To: <20261203-add-i2c-support-for-lp5860-v4-0-dd84962336b1@gmail.com>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -95,11 +94,11 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: Peter LaDow <pladow@gmail.com>, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344498; l=4422;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344498; l=7198;
  i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
- bh=+HukWpVFLyoFLM9KxPZr2+rJ7CcNNUt3WsncrTBlAxQ=;
- b=YeriOESOvv/FoXpP2Ws3tPtyTaLp1k5Q/1jCOseMz6B6GRrQYhUVo5R5DYVGBI3/h+SQkwJzL
- 7JXkTTEN4zyBMgTx4v8meTq9PYs4CLwz4zZIoGSxq0uqwH1m2IkQXC1
+ bh=jvdtjVDEm7ynCZwbLlevLSfMrKQWyd3D/RQv7bwqn6Y=;
+ b=hvBpwkiUyHiHE/26FrzW5gAsctoJfqNrFiBd5N8ERgDDrIYCVDDbneT3UvBn/6PbiDm/laebZ
+ 0Z8N+EYxDazAe81Fbelfh7O0afNqMnxQyDdSvMTQFQ9k/pGqewvKggy
 X-Developer-Key: i=pladow@gmail.com; a=ed25519;
  pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
 X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
@@ -110,146 +109,212 @@ Content-Transfer-Encoding: 7bit
 
 From: Peter LaDow <pladow@gmail.com>
 
-Pass the initialized struct regmap pointer into lp5860_device_init() and
-move child-node validation, struct lp5860 allocation, mutex setup, and
-driver data assignment into the core initialization helper.
+The Texas Instruments LP5860 RGB LED matrix driver supports both SPI and
+I2C communication buses depending on the IFS pin state, but the
+existing driver only implements the SPI bus interface.
 
-This avoids duplicating common probe boilerplate across bus front-ends in
-preparation for adding I2C interface support.
+Add an I2C bus front-end driver (leds-lp5860-i2c) that reserves the
+four consecutive 7-bit I2C addresses used by the LP5860 to map its
+10-bit register space across dummy I2C clients, initializes a custom
+regmap, and delegates device setup to lp5860_device_init(). Update
+Kconfig and Makefile so I2C and SPI support can be built independently
+or together.
 
-Tested on ZynqMP (ZU3) via the I2C bus front-end; SPI changes were
-compile-tested only.
+Tested on ZynqMP (ZU3) with an LP5860 connected over an AXI IIC at
+base address 0x40 (A1=0, A0=0) at 400 kHz.
 
 Signed-off-by: Peter LaDow <pladow@gmail.com>
 ---
- drivers/leds/rgb/leds-lp5860-core.c | 26 +++++++++++++++++++++++--
- drivers/leds/rgb/leds-lp5860-spi.c  | 39 ++++++++-----------------------------
- drivers/leds/rgb/leds-lp5860.h      |  2 +-
- 3 files changed, 33 insertions(+), 34 deletions(-)
+ drivers/leds/rgb/Kconfig            |  12 ++++
+ drivers/leds/rgb/Makefile           |   1 +
+ drivers/leds/rgb/leds-lp5860-core.c |   4 +-
+ drivers/leds/rgb/leds-lp5860-i2c.c  | 121 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 136 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
+index c27d7ed516ac..ea86c27e3cd9 100644
+--- a/drivers/leds/rgb/Kconfig
++++ b/drivers/leds/rgb/Kconfig
+@@ -79,6 +79,18 @@ config LEDS_LP5860_SPI
+ 	  To compile this driver as a module, choose M here: the
+ 	  module will be called leds-lp5860-spi.
+ 
++config LEDS_LP5860_I2C
++	tristate "LED Support for TI LP5860 I2C LED driver chip"
++	depends on I2C
++	depends on OF
++	select LEDS_LP5860_CORE
++	help
++	  If you say yes here you get support for the Texas Instruments
++	  LP5860 LED driver for I2C bus connections.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called leds-lp5860-i2c.
++
+ config LEDS_NCP5623
+ 	tristate "LED support for NCP5623"
+ 	depends on I2C
+diff --git a/drivers/leds/rgb/Makefile b/drivers/leds/rgb/Makefile
+index a59c13396a22..0e35bf16d615 100644
+--- a/drivers/leds/rgb/Makefile
++++ b/drivers/leds/rgb/Makefile
+@@ -6,6 +6,7 @@ obj-$(CONFIG_LEDS_KTD202X)		+= leds-ktd202x.o
+ obj-$(CONFIG_LEDS_LP5812)		+= leds-lp5812.o
+ obj-$(CONFIG_LEDS_LP5860_CORE)		+= leds-lp5860-core.o
+ obj-$(CONFIG_LEDS_LP5860_SPI)		+= leds-lp5860-spi.o
++obj-$(CONFIG_LEDS_LP5860_I2C)		+= leds-lp5860-i2c.o
+ obj-$(CONFIG_LEDS_NCP5623)		+= leds-ncp5623.o
+ obj-$(CONFIG_LEDS_PWM_MULTICOLOR)	+= leds-pwm-multicolor.o
+ obj-$(CONFIG_LEDS_QCOM_LPG)		+= leds-qcom-lpg.o
 diff --git a/drivers/leds/rgb/leds-lp5860-core.c b/drivers/leds/rgb/leds-lp5860-core.c
-index e21d5f2302be..84eb4635dafb 100644
+index 84eb4635dafb..132ada3ea4b9 100644
 --- a/drivers/leds/rgb/leds-lp5860-core.c
 +++ b/drivers/leds/rgb/leds-lp5860-core.c
-@@ -9,6 +9,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/of_platform.h>
-+#include <linux/overflow.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
+@@ -25,7 +25,7 @@ static int lp5860_set_dot_onoff(struct lp5860_led *led, unsigned int dot, bool e
+ 	unsigned int offset = dot / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
+ 	unsigned int mask = BIT(dot % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
  
-@@ -188,11 +189,32 @@ static int lp5860_init_dt(struct lp5860 *lp)
- 	return 0;
- }
+-	if (dot > LP5860_MAX_LED)
++	if (dot >= LP5860_MAX_LED)
+ 		return -EINVAL;
  
--int lp5860_device_init(struct device *dev)
-+int lp5860_device_init(struct device *dev, struct regmap *regmap)
- {
--	struct lp5860 *lp = dev_get_drvdata(dev);
-+	struct lp5860 *lp;
-+	unsigned int multi_leds;
- 	int ret;
+ 	return regmap_update_bits(led->chip->regmap,
+@@ -115,7 +115,7 @@ static int lp5860_iterate_subleds(struct lp5860_led *led, struct led_init_data *
+ 		}
  
-+	multi_leds = device_get_child_node_count(dev);
-+	if (!multi_leds)
-+		return dev_err_probe(dev, -ENODEV, "LEDs are not defined in Device Tree!\n");
+ 		ret = fwnode_property_read_u32(led_node, "reg", &channel);
+-		if (ret < 0 || channel > LP5860_MAX_LED) {
++		if (ret < 0 || channel >= LP5860_MAX_LED) {
+ 			dev_err_probe(led->chip->dev, ret,
+ 				      "%pfwP: 'reg' property is missing. Skipping.\n", led_node);
+ 			fwnode_handle_put(led_node);
+diff --git a/drivers/leds/rgb/leds-lp5860-i2c.c b/drivers/leds/rgb/leds-lp5860-i2c.c
+new file mode 100644
+index 000000000000..adb61201cfb0
+--- /dev/null
++++ b/drivers/leds/rgb/leds-lp5860-i2c.c
+@@ -0,0 +1,121 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +
-+	if (multi_leds > LP5860_MAX_LED)
-+		return dev_err_probe(dev, -EINVAL, "Too many LEDs specified.\n");
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
 +
-+	lp = devm_kzalloc(dev, struct_size(lp, leds, multi_leds), GFP_KERNEL);
-+	if (!lp)
-+		return -ENOMEM;
++#include "leds-lp5860.h"
 +
-+	lp->dev = dev;
-+	lp->regmap = regmap;
++#define LP5860_I2C_NUM_PAGES	4
++#define LP5860_I2C_PAGE_SHIFT	8
++#define LP5860_I2C_PAGE_MASK	0x03
++#define LP5860_I2C_REG_MASK	0xff
 +
-+	ret = devm_mutex_init(dev, &lp->lock);
-+	if (ret)
++static int lp5860_i2c_reg_read(void *context, unsigned int reg, unsigned int *val)
++{
++	struct i2c_client **clients = context;
++	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
++	int ret;
++
++	if (page >= LP5860_I2C_NUM_PAGES)
++		return -EINVAL;
++
++	ret = i2c_smbus_read_byte_data(clients[page], reg & LP5860_I2C_REG_MASK);
++	if (ret < 0)
 +		return ret;
 +
-+	dev_set_drvdata(dev, lp);
++	*val = ret;
++	return 0;
++}
 +
- 	ret = lp5860_chip_enable(lp, LP5860_CHIP_ENABLE);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/leds/rgb/leds-lp5860-spi.c b/drivers/leds/rgb/leds-lp5860-spi.c
-index 6bf6a625c28a..94b645556c32 100644
---- a/drivers/leds/rgb/leds-lp5860-spi.c
-+++ b/drivers/leds/rgb/leds-lp5860-spi.c
-@@ -7,9 +7,7 @@
- 
- #include <linux/init.h>
- #include <linux/module.h>
--#include <linux/mutex.h>
- #include <linux/of.h>
--#include <linux/platform_device.h>
- #include <linux/regmap.h>
- #include <linux/spi/spi.h>
- 
-@@ -36,40 +34,19 @@ static const struct regmap_config lp5860_regmap_config = {
- static int lp5860_probe(struct spi_device *spi)
- {
- 	struct device *dev = &spi->dev;
--	struct lp5860 *lp5860;
--	unsigned int multi_leds;
++static int lp5860_i2c_reg_write(void *context, unsigned int reg, unsigned int val)
++{
++	struct i2c_client **clients = context;
++	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
++
++	if (page >= LP5860_I2C_NUM_PAGES)
++		return -EINVAL;
++
++	return i2c_smbus_write_byte_data(clients[page], reg & LP5860_I2C_REG_MASK, val);
++}
++
++static const struct regmap_config lp5860_i2c_regmap_config = {
++	.name = "lp5860",
++	.reg_bits = 10,
++	.val_bits = 8,
++	.max_register = LP5860_MAX_REG,
++	.reg_read = lp5860_i2c_reg_read,
++	.reg_write = lp5860_i2c_reg_write,
++};
++
++static int lp5860_i2c_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct i2c_client **clients;
 +	struct regmap *regmap;
- 	int ret;
- 
--	multi_leds = device_get_child_node_count(dev);
--	if (!multi_leds) {
--		dev_err(dev, "LEDs are not defined in Device Tree!");
--		return -ENODEV;
--	}
--
--	if (multi_leds > LP5860_MAX_LED) {
--		dev_err(dev, "Too many LEDs specified.\n");
--		return -EINVAL;
--	}
--
--	lp5860 = devm_kzalloc(dev, struct_size(lp5860, leds, multi_leds),
--			      GFP_KERNEL);
--	if (!lp5860)
--		return -ENOMEM;
--
--	lp5860->regmap = devm_regmap_init_spi(spi, &lp5860_regmap_config);
--	if (IS_ERR(lp5860->regmap))
--		return dev_err_probe(&spi->dev, PTR_ERR(lp5860->regmap),
--				     "Failed to initialise Regmap.\n");
--
--	lp5860->dev = dev;
--
--	ret = devm_mutex_init(dev, &lp5860->lock);
-+	ret = spi_setup(spi);
- 	if (ret)
--		return ret;
-+		return dev_err_probe(dev, ret, "Failed to setup SPI.\n");
- 
--	spi_set_drvdata(spi, lp5860);
-+	regmap = devm_regmap_init_spi(spi, &lp5860_regmap_config);
++
++	if ((client->flags & I2C_CLIENT_TEN) || (client->addr & LP5860_I2C_PAGE_MASK))
++		return dev_err_probe(dev, -EINVAL,
++				     "Invalid I2C address: must be a 7-bit page-zero base address.\n");
++
++	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_BYTE_DATA))
++		return dev_err_probe(dev, -EOPNOTSUPP,
++				     "SMBus byte-data transactions are not supported.\n");
++
++	clients = devm_kcalloc(dev, LP5860_I2C_NUM_PAGES, sizeof(*clients), GFP_KERNEL);
++	if (!clients)
++		return -ENOMEM;
++
++	/*
++	 * The LP5860 encodes the upper two bits of its 10-bit register address
++	 * in the two least-significant bits of the 7-bit I2C slave address.
++	 * Reserve the three consecutive dummy addresses for register pages 1..3.
++	 */
++	clients[0] = client;
++	for (unsigned int page = 1; page < LP5860_I2C_NUM_PAGES; page++) {
++		clients[page] = devm_i2c_new_dummy_device(dev, client->adapter,
++							  client->addr | page);
++		if (IS_ERR(clients[page]))
++			return dev_err_probe(dev, PTR_ERR(clients[page]),
++					     "Failed to reserve I2C register page %u.\n", page);
++	}
++
++	regmap = devm_regmap_init(dev, NULL, clients, &lp5860_i2c_regmap_config);
 +	if (IS_ERR(regmap))
 +		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "Failed to initialize regmap.\n");
- 
--	return lp5860_device_init(dev);
++				     "Failed to initialise Regmap.\n");
++
 +	return lp5860_device_init(dev, regmap);
- }
- 
- static void lp5860_remove(struct spi_device *spi)
-diff --git a/drivers/leds/rgb/leds-lp5860.h b/drivers/leds/rgb/leds-lp5860.h
-index 940be0c6e8da..85f6a4d0f167 100644
---- a/drivers/leds/rgb/leds-lp5860.h
-+++ b/drivers/leds/rgb/leds-lp5860.h
-@@ -262,7 +262,7 @@ struct lp5860 {
- 	DECLARE_FLEX_ARRAY(struct lp5860_led, leds);
- };
- 
--int lp5860_device_init(struct device *dev);
-+int lp5860_device_init(struct device *dev, struct regmap *regmap);
- void lp5860_device_remove(struct device *dev);
- 
- #endif /* _DRIVERS_LEDS_RGB_LP5860_H */
++}
++
++static void lp5860_i2c_remove(struct i2c_client *client)
++{
++	lp5860_device_remove(&client->dev);
++}
++
++static const struct of_device_id lp5860_i2c_of_match[] = {
++	{ .compatible = "ti,lp5860" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, lp5860_i2c_of_match);
++
++static const struct i2c_device_id lp5860_i2c_ids[] = {
++	{ .name = "lp5860" },
++	{}
++};
++MODULE_DEVICE_TABLE(i2c, lp5860_i2c_ids);
++
++static struct i2c_driver lp5860_i2c_driver = {
++	.driver = {
++		.name = "lp5860-i2c",
++		.of_match_table = lp5860_i2c_of_match,
++	},
++	.probe = lp5860_i2c_probe,
++	.remove = lp5860_i2c_remove,
++	.id_table = lp5860_i2c_ids,
++};
++module_i2c_driver(lp5860_i2c_driver);
++
++MODULE_DESCRIPTION("TI LP5860 RGB LED I2C driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.43.0
