@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391296;
-	b=uMLzcKi619rMg8HSFcGsNfBtnWMBwhgbztLTeBDFsbuclJfDpAGDPkgnnmouEBHfXPj6
-	 BKSs4syQfAaLCuHcqhPjFbxLiZbECgqvpj4qE6SuYdxy934NWqn52C3ZtH8Fh/H77nfSV
-	 o98GU+WjPpGCAxmH33X+XviHHCehmfYoo8r1LrB3ys9Kefy6igoyI2hT7Sy82HcTop3of
-	 hC4IvftcWA4dqwaP4QQVL1JOhy1lQab4FMmQOVst9HhWA22+dMPaVe2svnAe3vUyvRYrT
-	 xN4VYDexY8JsBvBbwnhKuRHblNfYWFofAGz4nZX9zMftnzURJjIwWl0KGR/M+cL4xRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391296;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
-	b=ABUGVLIiVf+McwH+4hOkkpxFw9g0g9tdrRmEiTDB+UYpzG4CmaYEXN1t/eXV3Ut+6V6r
-	 Htdlp/WVBcoB8g6E5fboTkCAn/f479m6c6ofoPh47B02wBYyU6LuZ1iykQXpzv85FTKrs
-	 qi4EVtbUPynI8jbiZpDN+KG/SecapSo0TFHEdFSylBqkPUopePVHsOVrJ+Lqxt3Xzie0B
-	 SxzpBeOzQSPqt9hxfC5xUtXiErBiHaJddVxYWP/Gbtodd0YYoNEmuwe+vo0MvfAV9r2s9
-	 wN1XtPz5Fag8gyWANF6abLX3Fp+I2KOhSYEUMkkT8Y/XM+mci4/jSF/jBLnviN1oFeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/OpMH1u";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796391525;
+	b=RlIwoYlxmBt6h6vhr7Ne4AWa1ngB/AMKlinSxnml9Yi7day7VwyktH85dhXZqBcffQHg
+	 zN+0bgNb8mek4lrYTO+PIerP5W8RQqn4fgkvHrZsAkcE/MQK2L4Js4QQGqyJFxPG8+OXp
+	 YpjR+cPBhf9WKcL1OJQiak/n966LgziNvz5XZW9LJOP3HEBA+mL1195RJNbnT5mqhrpKq
+	 JWZL7FlFcrmwmI0MTZQLEs2EHPNuy6AAW1A9HawMznuBxhVkjt345Rn+QPsDNALJxa9Ue
+	 6xzIj64uOtfyRrsg6jo4qZAoUaPmz0SMsh4yGInZBD704Of93cv0MohQggGS+TUcHeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796391525;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+	b=Ojl4i/5UHgINEYdzalkpm4kWzuciOkWINIrKwoEyGT78eVQ3pUsZwId6wG212dja5f2a
+	 m+kciTnXrmBEO0WoQ+YLX2WmIvURqbV5WVk4TT1GfA/0He5Vq1fXVZOvf/6ncsezT3cFF
+	 Fi6+HlfrCekjP6KMlMFT51ryG1FC7e9lJknyaOuTG8gptHJU7EZF0qUK7kOZNer62OStj
+	 r4Hn9jdlpKhGRG6XYiWxxc5n1rEUKDvgS3mt5/mRwjD1Y394jUPbkr8pvZwsUnjZ7A1QU
+	 iYIyECK7RbkCGXjLE1UOc6Wp9Msu6W515rH3MRhX/dmuUEu/+bhEZSJIgDrJqY5+8fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.90
+Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020090.outbound.protection.outlook.com [52.101.195.90])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE08D606A681;
-	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED64606A32C;
+	Fri,  4 Dec 2026 13:38:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED64606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/OpMH1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2717A1F00A08;
-	Fri,  4 Dec 2026 13:34:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796391296;
-	bh=3eywzUbkedQCkPpoMWon2adCecjsAI6euTjQ4EbhUn4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K/OpMH1uB90rQdLQQutSzGQIYlRFTd7aq5UCxgrSGsQHYP/nJn3Sahr4ueybxxMI+
-	 aC8DdnxkZbSidK8uksNhF5f7O7nXgt6jYnff7tz2qYtS1saPWbvc6YQKQBQIJsfBip
-	 TiT0m0wzjoQTROpqCWXMGRWXSL1nH7aZqULJeZeWFwLXDNvE4o/yfKoH9Gx0F7n8Wp
-	 ILiU4OueYs7K2FxMFgMmjRiP6k3+kkex96qjupn7sKbukYd+b/kJnWYd9ylIUgBRP7
-	 VFxNOSgeSH393u1hOS2qI0PwtOihZ4E4X6KaqIng9RniUE3wi9D93faaWMRwf/EcsX
-	 MmZaFBIMJM/jw==
-Message-ID: <sashiko-outbox-249879@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 2/2] platform: Add initial synology microp driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
-References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
- <20261204-synology_microp_initial-v19-2-33fd992bf049@posteo.de>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=oEp5wdt3
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LX0zUXXVNYpLVVN0gpb4GsCIqaNKWemtEgBso2q6QjU5tFDf+v4REcP9eEWj72fOFOGwercUbsHc2jUa54d80E5/7WmXfiO40TiyX9VVrOBuNF2ieoeBd8iwYJJxS0A+0+T/GCiqk+6KfsMfoGXJDIbbTlU9p+7xt9U93pXekkj+VyaA7nzL+PP1igJ7Sl5Q3bcQ0OoSKDBSi4RxfOdPiQFZaWTp8hU9wUI7FP+FuM2kuDGzu0pY6QrOMP1STZ21k97PLCcF4M9E3lJNt/90HyeTYcH3XMetZNxfMUvseiLipD9SLcrOntA0rJ1xNoakPNw91zuYKhJ5mfb4yDEY/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+ b=LdORwNTYlc4dk3AAI9eVJqGBwOr19WcQePPQH97vlprAmfrf3CxRPtAJJSc87i/hPF8ws4fAV5mhke5eyxDqTGpDyjElSFgzqmTzWCZLYTB9BOQ3jWvYpm7PwF9SMTjDUGZciCkyga1Q39p2mexP6N23YgtTtPd0XZ5mPLpJU03kxCHH9wqdXkTU0LEWYX4ArvT3HdWE5PLDG/fRA7G9tyggaQwW9YJfmitP+4K7rsQKQg+PMfvLGAhVN2et8eNH9I2I5YaPfYwRhAUnBBCvQq8T/V+RUDlbTM3Ytvf9/PBaUCasSmfkFZTVaccKfGwzlwK7sF+oqT1P7cSzD2g/OA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IXs449Xi8sqnkaBm/mfZ5hxuv5ZlVy0NgvKN6GSEcRs=;
+ b=oEp5wdt3BDii6eyPTVC6HhHPa+JOO3M5RIi9j04Jxd8upxQD4E/Jw+upnaocHmcKNNX2kkNf338vxcRLnakZl0tIYNbvJ6c3OK+gRf9PAffFK/NmPH12bfXR4vlwsKp2v8RHq28IACFlJEUj313r2J9oNb53z9fYJol9SWHJSik=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by CWLP265MB6135.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:187::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 13:38:38 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 13:38:38 +0000
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 13:34:55 +0000
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 04 Dec 2026 13:38:37 +0000
+Message-Id: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
+Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
+From: "Gary Guo" <gary@garyguo.net>
+To: "Markus Probst" <markus.probst@posteo.de>, "Lee Jones" <lee@kernel.org>,
+ "Pavel Machek" <pavel@kernel.org>, "Griffin Kroah-Hartman"
+ <griffin@kroah.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Miguel Ojeda"
+ <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>, "Tamir Duberstein"
+ <tamird@kernel.org>, "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: <linux-leds@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <driver-core@lists.linux.dev>
+X-Mailer: aerc 0.22.0
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+In-Reply-To: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
+X-ClientProxiedBy: LO4P123CA0059.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:153::10) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,292 +108,107 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CWLP265MB6135:EE_
+X-MS-Office365-Filtering-Correlation-Id: f944d22b-441f-471e-3439-08df520be6b6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|921020|10067099003|56012099006|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	nV/BoeuioQ4xly7m24eOhmytamBwPDkagFUYTIGo+UFsM9LodUmcQw6fMYKxcaQqcYwOooEXA9Wl7dlKpLG5lanVKnHbb0kmzNZZ2uB39rhO4korJOLJwqFly6oNGWeC+TWVOGGMaFZVVQCd5XCVa9P2fnHWm3UA/CHyltmWw8gxpAonrlRZuIgqSE7S+YTIeoprMp18qHqVBDZd1UDZv7u2KUJak6pQERud3Qv/LY632xEcCwUEOYHc+Bu8mizjhEkNVFItMwz/AS6UgZypfRwifcixZh3fF0CdOrmWgNZFuQRBfWx30Bv3wnzm52opvyFs4Y/RXdAscaCDsdny7ox13YvM1gUBJ4DgWMliEz6I4KiaJrc+65fJN7tZnq+glNu8G0XwJZUDTCFFZ6aMCA7YPtpbkdYLRFPYZvAygncu5zZOw3a70A50izNeAn5hph8iKFUc/qVfq0OIsr3okIywhPxpFCi1JzCcmhvWBxhfc7y/o0IVjF3rs+/+gJwvbJFNGU6AnqG8vuL1RAl6mqtmSSqJiAWRzeOHS6g9BGdn8G5fJBxXZb6zbIl1VdBxLtsYQEJcm26Cx3/AYosGSbMCgAHkYxCvtttDhGDQ/cc07bxZylMEZxgSx142jn3D+375jeRzX+9ULYL9gIDMq25GX4azSTUEd0WcpXcsq3MZYv74FNQGx/mMKFvQ7r4aEmJF+HFO6JypsyMAsW5k6w==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SlY0bVBGZFdURFlYZ21RNElWbTFsalJpa0s1ZE1kMi94aGlreXNxSFJZMVNS?=
+ =?utf-8?B?RDJZUHd5WTFPSC9SVm82L0liaDBvcEU4S2hIV1RSaTRKMFNBMHRUaEN5K1Zw?=
+ =?utf-8?B?UWw5STR0bVM2UTBMajhVY3ExN21meHEzelY3Yk1Cb1BBQUhSUDM0VTFEeEpi?=
+ =?utf-8?B?TGdSN29Ka0ZzZjRSSU90a002cENleXNQWnp6SGhPaW1YTXF5UWxHbVJCK1BB?=
+ =?utf-8?B?UzhqK1FjOUl5RHpiSDBURlh0R3U0bVZYalYvSGhUOFRmL3prQXE4UU95b2p4?=
+ =?utf-8?B?ODZtcVZSL1Bsa2ltaXlWbHN1a1RmajRoNkNydlM4QmNLMVFhTm5lVUNrSThW?=
+ =?utf-8?B?bzIwNG9zSmJRa0R4NUVTdjZBVGRlUFF3SmdsNkd2NW9BYzkzcmx1bDhtY0VP?=
+ =?utf-8?B?YTk0MTAyUmlHcm1CZFNIVE5jWEN2UDY4QnJTaGE3VTZROEEvV2Z1NXFRa3FS?=
+ =?utf-8?B?VUxtbWxCTktoV0haN29YYSszRS9KYVlZRVQzaXRrYnB0bnB2czI0TitkVFh4?=
+ =?utf-8?B?Z0FwUlgxYTZIdXVpM0tCWHVaR3BjcVk0MUt0bm0yYUhhZ0ZrUnNjVXgrOVJT?=
+ =?utf-8?B?cklnK1ZKSityQTdxWUkxRkJybGdoMEZtOXJXU1MvcFhkQmFMcDVBREE1QldU?=
+ =?utf-8?B?emY0Ym5STGtHRENGWjRYZDlRWFVDNm9QNjlIWTQyODRBNVNxb204MWFyQ1Ja?=
+ =?utf-8?B?MVZRNHZLMTUwUUdsb0NacTFHaUFqUTJSVzNFdFdFbnBvS1IzYkYxaEpPMmU0?=
+ =?utf-8?B?czYwakhBeU1lSE9STXYrYXJEVWEvcmg3MUtCNURlV3FTK1ZUK05HS2FFR2Fo?=
+ =?utf-8?B?dkEwbUNERjFSSmF0WjNqdkNBSUQ4c2I1Q3drU3NZTElwWXdWcGRGUmdaWUhZ?=
+ =?utf-8?B?UkRjcnYrWnIzVmxkZnAzc09EWEFSaXdSTldNR0pCMGl2UWo2ZUJXT3BXL3h1?=
+ =?utf-8?B?T2VWbnNUMHdPdWlCTTFaWHhlVDJCVDN5aldLek1DWmV6d0lqS0hDWWZHQVNy?=
+ =?utf-8?B?QWRXYzgvS0daeUdRdW1ZTnJpaURSVjRjVHJITjNMU0NNd1NMNjZMWG9kV3k4?=
+ =?utf-8?B?YWNNODVaREdLVUVQbk1haXpNK3dERWpVK2xlWHZDcDVLbUVkUHplT3IrbjBD?=
+ =?utf-8?B?M3F5dmlpcFhrZ0kvMEd2WjZSb0l3by9MaDdweExDMVY2NDQ3bnloeWVlZERO?=
+ =?utf-8?B?OGdXM3VKbnhPVmtqNHlFSXRia0ovbXE4K0crNUZ6ZGNCMzlQYVorUHU1SUdw?=
+ =?utf-8?B?b3ZELzhvckdpcWsxRHdBTkpHZ1dDZklzckRneUt3UkFnK29lS1RoUEdVY3I4?=
+ =?utf-8?B?YWc4Y2VqcEd2KzBGWEdVeXBxMWZocDBUZXlWNTljVngxM1FDckFRYjhiODh2?=
+ =?utf-8?B?MzN4N2JFbUlmQTl4Nm0xcENxMjIwV2NGdmxKblhBcmx3MFBMSGlQVjhKT2Uz?=
+ =?utf-8?B?eXFHSGdWUUVaOUN0YzIzZGtVSlNVTUtnN0ZmOVVmZ0w2M0xhcHNxS1k0bWt1?=
+ =?utf-8?B?Z3c5Q2lNTXFuSGpkYzM3eUJiZ05WeGVFbzJHWU4rbjlkWllRL3k0Rk92V2Nh?=
+ =?utf-8?B?c3JOb2NjK1REM3FDdHdYWXJoeGJCTnZ1TXIvbXU4WVJaVVcwdC9hQ1RjMXFB?=
+ =?utf-8?B?eXFCaTJFSHhPQXhJMTdIWlN3djBQdm1RcWN1Z0RwVjJBRDJKdzk3bnJOa3A1?=
+ =?utf-8?B?bm5tYU9VaFcxcXpCYTdEd3A5eHdOK0l0MlF6djhNNHVsKzJzTXFFN09QcXZR?=
+ =?utf-8?B?K1ljK200SUVRV1JOOVlQS3JpUTN0Tjh6S3djcWdyRWhnU3BvdVpISkRpenhX?=
+ =?utf-8?B?M2NJTVlIcVhPUzd5WDJFc2h5bVErNXp4VXF6N3BOaG56ZWZrdzhSMW1KUWxS?=
+ =?utf-8?B?Sm0wU3JIVXdUMEQ2eUJieDJGb2cwZEd3d2pxT0dDeXZrNFE3M2hRMVVaZHVi?=
+ =?utf-8?B?bWY2RmlsejFqVFdieHlvU3MrRGFzWmd3TUVWVmtWY3NabFVQdmFTZWlXR1dR?=
+ =?utf-8?B?QjFlQU8yV2ttN1BDSjRqMjdRWGtuVUdVUDd2Y3phdDRQay9lTzhaUUlRSStr?=
+ =?utf-8?B?M1J0d3JCdXpMSGl2Tm1qMU81dVFMdi9CUFN1QXJZUkRFVDlwMXRDTDQyZHhN?=
+ =?utf-8?B?N0pYNXpvbEttb1VQT2pSNlFDeVFSLyt3MFYzQVJ5VmlTU1Q2MFk5TUJBc2ta?=
+ =?utf-8?B?LzFtMEhWWDZySmNIN0tiU2M5N1Yzamk1K1hyWWlZOGowemVQNE5XY0xSZmJi?=
+ =?utf-8?B?djJBOElvOWs0MVRyV0JxenZnbEl3cFRYRVNVcXZSUWQ3VkVjZmh6Ylpad0dE?=
+ =?utf-8?B?aXBIY3FJN0p3Y0c2RU9vMGttTG9TRFFtbWxNYW1xcmxlS0RXQnRWdz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: f944d22b-441f-471e-3439-08df520be6b6
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 13:38:37.9967
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zeQvC1t94ym1S6I89c9TSpDXQkZ8zQjH48E4O06lIKZ6YXkt1KSlCyyojzLmM1tiUxNgeBLaVxOuE37sZ/O5/g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB6135
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] platform: synology_microp: unbounded serdev wait in
-  Command::write()
-- [Medium] platform/synology_microp: Kconfig allows modular LEDS_CLASS
-  breaking Rust build
-- [Medium] platform/synology_microp: Command::write() ignores short
-  writes from write_all()
-- [Medium] platform/synology_microp: blink state and delays mutated
-  before write succeeds
-- [Medium] platform/synology_microp: multi_intensity turns off blinking
-  status LED
-- [Medium] rust: led: aliasing &mut usize in blink_set_callback() from
-  ledtrig-timer
-- [Low] platform/synology_microp: deprecated vendor prefix and
-  non-standard LED name
-- [Low] platform/synology_microp: commit message omits supported eSATA
-  LED
---
+On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
+> This allows storing `RegisterArrayLoc` and using it multiple times.
+>
+> Derive is not possible, as it would introduce the unnecessary `T: Copy`
+> bound.
+>
+> Signed-off-by: Markus Probst <markus.probst@posteo.de>
 
-commit 5e1e8cacbaf185da4acf3731fa20dd161b67fc7a
-Author: Markus Probst <markus.probst@posteo.de>
+It's already in linux-next but I think it's via drm-rust-next tree.
 
-platform: Add initial synology microp driver
+Best,
+Gary
 
-This commit adds an initial Rust serdev driver for the Synology NAS
-microcontroller, exposing its power, status, alert, USB, and eSATA LEDs
-through the kernel LED class abstractions.
-
-> It currently only supports controlling of the power led, status led, alert
-> led and usb led.
-
-[Severity: Low]
-This isn't a bug, but the commit message omits the eSATA LED, which this
-patch also implements for synology,ds710p-microp.
-
-[ ... ]
-
-> diff --git a/drivers/platform/synology_microp/Kconfig b/drivers/platform/=
-synology_microp/Kconfig
-> new file mode 100644
-> index 0000000000000..8878cfb7bcddb
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/Kconfig
-> @@ -0,0 +1,13 @@
-> +# SPDX-License-Identifier: GPL-2.0
+> ---
+>  rust/kernel/io/register.rs | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
+> index c4f7be770dcb..6381c52bd397 100644
+> --- a/rust/kernel/io/register.rs
+> +++ b/rust/kernel/io/register.rs
+> @@ -209,6 +209,14 @@ fn offset(self) -> usize {
+>      }
+>  }
+> =20
+> +impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
 > +
-> +config SYNOLOGY_MICROP
-> +	tristate "Synology Microp driver"
-> +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
-
-[Severity: Medium]
-Can this break the build when CONFIG_LEDS_CLASS=3Dm or
-CONFIG_LEDS_CLASS_MULTICOLOR=3Dm with CONFIG_SYNOLOGY_MICROP=3Dm?
-
-Both LEDS_CLASS and LEDS_CLASS_MULTICOLOR are tristate, but
-rust/kernel/lib.rs gates pub mod led on CONFIG_LEDS_CLASS=3D"y" and
-rust/kernel/led.rs gates mod multicolor on
-CONFIG_LEDS_CLASS_MULTICOLOR=3D"y".  In modular configs such as
-allmodconfig, the driver fails to compile with unresolved kernel::led
-imports.
-
-Changing the dependency to LEDS_CLASS=3Dy && LEDS_CLASS_MULTICOLOR=3Dy
-prevents the broken configuration.
-
-[ ... ]
-
-> diff --git a/drivers/platform/synology_microp/command.rs b/drivers/platfo=
-rm/synology_microp/command.rs
-> new file mode 100644
-> index 0000000000000..490719490391c
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/command.rs
-> @@ -0,0 +1,54 @@
-
-[ ... ]
-
-> +impl Command {
-> +    pub(crate) fn write(self, dev: &serdev::Device<Bound>) -> Result {
-> +        dev.write_all(
-> +            match self {
-
-[ ... ]
-
-> +                Self::AlertLed(led::State::On) =3D> &[0x4C, 0x41, 0x31],
-> +                Self::AlertLed(led::State::Blink) =3D> &[0x4C, 0x41, 0x3=
-2],
-> +                Self::AlertLed(led::State::Off) =3D> &[0x4C, 0x41, 0x33],
-> +
-> +                Self::UsbLed(led::State::On) =3D> &[0x40],
-> +                Self::UsbLed(led::State::Blink) =3D> &[0x41],
-> +                Self::UsbLed(led::State::Off) =3D> &[0x42],
-> +
-> +                Self::EsataLed(led::State::On) =3D> &[0x4C, 0x45, 0x31],
-> +                Self::EsataLed(led::State::Blink) =3D> &[0x4C, 0x45, 0x3=
-2],
-> +                Self::EsataLed(led::State::Off) =3D> &[0x4C, 0x45, 0x33],
-> +            },
-> +            0,
-> +        )?;
-
-[Severity: Medium]
-Can Command::write() silently treat a short write of a 3-byte AlertLed
-or EsataLed command as success?
-
-serdev::Device::write_all() wraps serdev_device_write(), which returns
-the positive partial byte count as Ok(written) if a signal interrupts
-the wait after at least one byte is accepted.  Discarding that count
-leaves a truncated prefix on the serial line and releases
-serdev->write_lock, allowing subsequent LED commands to interleave and
-desynchronize the microcontroller parser.
-
-Checking that the returned count equals the slice length (and retrying
-or returning an error otherwise) avoids silent truncation.
-
-> +        dev.wait_until_sent(0);
-
-[Severity: High]
-Can passing timeout 0 to dev.write_all() and dev.wait_until_sent()
-deadlock the global leds_wq workqueue when the parent UART is unbound or
-removed?
-
-Timeout 0 is translated to MAX_SCHEDULE_TIMEOUT in both
-serdev_device_write() and tty_wait_until_sent().  During UART removal,
-serial_core_unregister_port() marks the port UPF_DEAD before
-unregistering the serdev child, and PrivateData::drop() drops
-SynologyMicropDriver before calling serdev_device_close():
-
-UART removal thread                   leds_wq kworker
--------------------                   ---------------
-serial_core_unregister_port()
-  port->flags |=3D UPF_DEAD
-  serial_core_remove_one_port()
-    ... -> led_classdev_unregister()
-      led_set_brightness(LED_OFF)
-      flush_work(set_brightness_work)
-                                      set_brightness_delayed()
-                                        Command::write()
-                                          uart_write() -> kfifo_in()
-                                          __uart_start() (skips, UPF_DEAD)
-                                          tty_wait_until_sent(tty, 0)
-                                            <-- sleeps forever
-
-Because __uart_start() returns early on UPF_DEAD, the queued byte never
-drains and tty_wait_until_sent() sleeps indefinitely while the removal
-thread waits in flush_work(), wedging leds_wq and holding serial_core's
-port_mutex.  The same unbounded wait applies to dev.write_all(..., 0) if
-the FIFO fills, or if an LED trigger fires while the parent UART is
-suspended.
-
-Passing finite timeouts to both dev.write_all() and
-dev.wait_until_sent() prevents the permanent hang.
-
-> diff --git a/drivers/platform/synology_microp/led.rs b/drivers/platform/s=
-ynology_microp/led.rs
-> new file mode 100644
-> index 0000000000000..170e385548fc3
-> --- /dev/null
-> +++ b/drivers/platform/synology_microp/led.rs
-> @@ -0,0 +1,300 @@
-
-[ ... ]
-
-> +                status <- led::DeviceBuilder::new()
-> +                    .color(led::Color::Multi)
-> +                    .name(c"synology:multicolor:status")
-
-[ ... ]
-
-> +                                .name(c"synology:green:esata")
-
-[Severity: Low]
-Should these LED names drop the synology: vendor prefix and use a
-standard LED_FUNCTION_* name instead of esata?
-
-Documentation/leds/leds-class.rst deprecates vendor prefixes in LED
-device names and expects the function part to come from
-include/dt-bindings/leds/common.h, which does not define esata.  All
-five LEDs registered in Data::register() currently use the synology:
-prefix.
-
-[ ... ]
-
-> +    fn blink_set<'bound>(
-> +        self: &led::Device<'bound, Self>,
-> +        delay_on: &mut usize,
-> +        delay_off: &mut usize,
-> +    ) -> Result<()> {
-
-[Severity: Medium]
-Does implementing LedOps::blink_set() here expose aliasing &mut usize
-undefined behavior in rust/kernel/led/?
-
-This driver adds the first in-tree implementations of
-LedOps::blink_set() (in LedHandler and StatusLedHandler), instantiating
-Adapter::blink_set_callback() in rust/kernel/led/normal.rs and
-rust/kernel/led/multicolor.rs.  Both callbacks form
-unsafe { &mut *delay_on } and unsafe { &mut *delay_off } assuming
-exclusive access, but led_delay_on_store() and led_delay_off_store() in
-drivers/leds/trigger/ledtrig-timer.c pass &led_cdev->blink_delay_off and
-&led_cdev->blink_delay_on to led_blink_set() without locking.
-
-Two concurrent writes to delay_on (or a write racing with a sysfs read)
-create aliasing &mut usize references and data races on those fields
-before self.blink.lock() is acquired.
-
-> +        let mut blink =3D self.blink.lock();
-> +
-> +        (self.command)(if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> +            *blink =3D false;
-> +
-> +            State::Off
-> +        } else if *delay_on !=3D 0 && *delay_off =3D=3D 0 {
-> +            *blink =3D false;
-> +
-> +            State::On
-> +        } else {
-> +            *blink =3D true;
-> +            *delay_on =3D BLINK_DELAY.as_millis() as usize;
-> +            *delay_off =3D BLINK_DELAY.as_millis() as usize;
-> +
-> +            State::Blink
-> +        })
-> +        .write(self.dev)
+> +impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
+> +    fn clone(&self) -> Self {
+> +        *self
 > +    }
-
-[Severity: Medium]
-Does mutating *blink, *delay_on, and *delay_off before .write(self.dev)
-succeeds corrupt software-blink fallback on write errors?
-
-If Command::write() fails (for example with -ERESTARTSYS),
-led_blink_setup() in drivers/leds/led-core.c falls back to
-led_set_software_blink() using the already-overwritten 167 ms delays
-instead of the requested or default delays.  Because *blink was already
-set to true, each software-blink ON tick then calls brightness_set(1)
-and sends State::Blink instead of State::On.
-
-StatusLedHandler::blink_set() has the same issue, and both
-LedHandler::brightness_set() and StatusLedHandler::brightness_set()
-clear *blink before .write(self.dev) succeeds.  Updating *blink and the
-delay out-parameters only after .write(self.dev)? returns Ok(()) keeps
-driver state in sync with the hardware.
-
-[ ... ]
-
-> +    fn brightness_set<'bound>(
-> +        self: &led::MultiColorDevice<'bound, Self>,
-> +        brightness: u32,
-> +    ) -> Result<()> {
-> +        let mut blink =3D self.blink.lock();
-> +        if brightness =3D=3D 0 {
-> +            *blink =3D false;
-> +        }
+> +}
 > +
-> +        let amber_brightness =3D self.subleds()[1].brightness();
+>  /// Trait providing location builders for [`RegisterArray`]s.
+>  pub trait Array {
+>      /// Returns the location of the register at position `idx`, with bui=
+ld-time validation.
 
-[ ... ]
 
-> +    fn blink_set<'bound>(
-> +        self: &led::MultiColorDevice<'bound, Self>,
-> +        delay_on: &mut usize,
-> +        delay_off: &mut usize,
-> +    ) -> Result<()> {
-> +        let mut blink =3D self.blink.lock();
-> +
-> +        let amber_intensity =3D self.subleds()[1].intensity();
-> +
-> +        let (color, subled_intensity) =3D if amber_intensity =3D=3D 0 {
-> +            (StatusLedColor::Green, self.subleds()[0].intensity())
-> +        } else {
-> +            (StatusLedColor::Amber, amber_intensity)
-> +        };
-
-[Severity: Medium]
-Does writing multi_intensity turn off the status LED when hardware
-blinking was started from brightness 0?
-
-Data::register() leaves the status LED's initial brightness at 0 with
-Green intensity 1.  When the timer trigger starts hardware blinking,
-StatusLedHandler::blink_set() uses the subled intensities to start
-blinking while led_cdev->brightness stays 0.  If userspace then writes
-multi_intensity to switch the blinking color to amber,
-multi_intensity_store() calls led_set_brightness(led_cdev, 0), which
-runs brightness_set(0), clears *blink, and sends State::Off.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
-icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D2
