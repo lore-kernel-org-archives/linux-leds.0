@@ -1,81 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373076;
-	b=uLp1pQBIYHpdW7rmIlflUw7M7rPvHMTmnwKc3jY8Zy4W9y3BzAIdmSOJFTmhnsGXYjO6
-	 yuSPrb3XSXLnYsgxrxrNCUojTWpoDTxK/1UDGaWCkSBnn1t6QiYpC+O4ZWTkJad9OtV++
-	 OMZopLhOQ0qy0YC1rYsJlSGZqYpxs3cuNAXkBg8u8x6zdDQ0tCVgrCajIOKoTBj2MQKMp
-	 TjiR5GC7PS7NElFnDCGxF7uRtBDWxgyACaDMhhKfI9UgCBD5jho0HK1mKWxRCcbY8IyJb
-	 vSu5byG85DqW3EOc30GAt9QWEg7bmNt5oed0pAI/9USYzDCPt0Us84mCAzT6ZlwieXA==
+	t=1796386922;
+	b=Me4str2aHwz0eq0jhNdMCdJQHWEjJrsfZBWWPsMsOMww6oqMtXZcE97FyGvLhUkhiSa0
+	 ySXCArN23Ku6v5rcn6lDxPAdmfXk1/E4gpXKSMN32EPo9M0CyjjsSpq5gw+6wIEhHsBck
+	 vef/iStzn+hsA0o33oaG9RIeE7QhAPS0Bp/1yrKL+wdXKjDZwXmY8IivAhbJDyABWpMoT
+	 Rj8SipXz0nvhEvFCFvlxTU6jQG6NcInQd6Ii70zUtNMeR2/MkaFwlipQr79S4/XhFvAmo
+	 d8NWApAI4uewiGtxheghN5XT0A0whRrfI3aRTB/lhQyE0U9xoqMM3UEd5VhLxaHgiCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373076;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZAfarVvUSWYtioqP3IlswdbCouAicv32HVTYmrDFgr4=;
-	b=oA2iD78QhNlLtC37tfdnqsVGcyOICbpNlEVFqlwS+zlIt3V+hHIt4D+I4OapJobTTKt7
-	 P18UPiSD57vSt9g37mMeP3XLans/RjbH9uWaHmfeDC246IFdjgdcCAqTpQbbOOEP6fAYP
-	 2MdxkUwW0uDGbRVvxFKxPWLlxDgwrAdh6VJjt9unvSg+K0ZUepGZrMblGA7X1WQH95O/3
-	 8yTEiIsVP5EGOFmnFaARgYodQ3w+VhSn+mrBlDy8Ne4g11+mTp5Qhx5OrxLhju0kyUDgn
-	 x0OSFJw3av9KdBfbExOoP4Nu2ij6ct/NkCpbGw8ErWQqkQC9KWHrQ6Qf1OOJFKZmzxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386922;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 Autocrypt:OpenPGP;
+	bh=4ojDPJUlSP1KCAjnjJT/TwIxgLcURdE72c1iVFTvhVs=;
+	b=EfnN5y5mCcN7VriMrdJBRQpVqpzry4limaZJxVz8eGVcJkHyWCu7d50qs8CJEMoWvpfv
+	 Ou7/ypwRnXnjjhs+QsHOiO14fTpeIhGAYWGMX9P6VD2cL3Pf4fZxWBqCKvn/tIdLBk6Zu
+	 XSU7M9ApAI0YCj+iOn+7qFn4GyfX+ejSRlGjDY1LHxkqsys9arHt9tDwojTl5xIi33Mul
+	 uX0OTlNcc7ywEyIuRAWpr8uREoCvt23N4GBRG/XKVluS9gwOyGU9GldBCAIkornCHbSeP
+	 8C1Dkn+OA/WLKK52ASt9tVHhNxRJFnHwnI9VDGC2AOW5Bzc0k4dtKnJ4f+Xz1hd4PPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RKyjiSka;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FtuUEfIu;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3448E606A322;
-	Fri,  4 Dec 2026 08:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3448E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B924E606A332
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B924E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=RKyjiSka
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45YrR93834101;
-	Fri, 4 Dec 2026 08:30:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=ZAfarV
-	vUSWYtioqP3IlswdbCouAicv32HVTYmrDFgr4=; b=RKyjiSka+Yu362rB1CfMG9
-	g9VydK/h+nRZM1fD1Tm6UCMeEoic+hj0INnS/l9Ib8FTnmw5A0HZ4IC12wfEs9Dl
-	lLPw/YR/iQeS2tK3edOiqb5MoUdQd8+pgQ9Scu+N7+T7RuuBjukE2eOWi/+oyMkt
-	yDHIWDUDdP5PWcePclvFyiHSdrkhV+W2l3GJ+dp1ZoCxvEjBwq1mlNRex+IgZWZF
-	MKDFbaWReddQA1opaiZcdCMnxK/ou0zqnG/p/DGLr3fQHPX8Heoti/Lzx9a5kP99
-	2ChaEfNre2ghdPl0biI9xw7TPsUSNHYwMpVFlGQff7WCuj2/JVxSQioNfihcHFLw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqgcrh9g-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:30:36 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46Froh1249738;
-	Fri, 4 Dec 2026 08:30:35 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1mdpu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 08:30:35 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B48UYSJ27722242
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 4 Dec 2026 08:30:34 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5846958060;
-	Fri,  4 Dec 2026 08:30:34 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ABE6758055;
-	Fri,  4 Dec 2026 08:30:19 +0000 (GMT)
-Received: from [9.111.20.126] (unknown [9.111.20.126])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Fri,  4 Dec 2026 08:30:19 +0000 (GMT)
-Message-ID: <e971a0ed-1012-4bc8-bb21-360a6c5a5e4a@linux.ibm.com>
-Date: Fri, 4 Dec 2026 09:30:18 +0100
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=FtuUEfIu
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 6DBD7240101
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:21:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796386913;
+	bh=4ojDPJUlSP1KCAjnjJT/TwIxgLcURdE72c1iVFTvhVs=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
+	b=FtuUEfIuDf0vX0JfejnzXGmcZwIB6vJa2WprTMgyrn0qgxYstqNFCPioud4FkTsZy
+	 LsgdZS8f3A3o55iC6pGK99A62cG6Fd9eyyP5C3lnH+juM9ksmEySyNRJvGPEF3Ei6r
+	 foiPszPPVlGHXvOmb1cXPWCFs0YIbaR8/wlCfKtk/9pmPSal8LUPVLnyMwui2q4+Hd
+	 ikfPa0LGCL4YwU3QXVPneM+swW8twVZ8tPUQKXtsunRqRr7VwEMUompn+AOZoRzK11
+	 JIRFf/rL3TD1X+ETYFYgLGBh07HGZ690MUyvgQSEa/mqW58jN9clkS6mz8ZPVa8Yn6
+	 1kJQPNJCqadBQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgrG55S8vz9rxK;
+	Fri,  4 Dec 2026 13:21:49 +0100 (CET)
+From: Markus Probst <markus.probst@posteo.de>
+Subject: [PATCH v2 0/4] leds: Add driver for disk leds in synology devices
+Date: Fri, 04 Dec 2026 12:21:52 +0000
+Message-Id: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -85,126 +64,147 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Michal Simek <michal.simek@amd.com>,
-        Saeed Nowshadi <saeed.nowshadi@amd.com>,
-        Tanmay Shah <tanmay.shah@amd.com>,
-        Tejas Patel <tejas.patel@xilinx.com>,
-        Rajan Vaja <rajan.vaja@xilinx.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
-        Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-        Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-        Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-        Anup Patel <apatel@ventanamicro.com>,
-        Conor Dooley <conor.dooley@microchip.com>,
-        Caleb James DeLisle
- <cjd@cjdns.fr>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Thomas Gleixner <tglx@kernel.org>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Herve Codina <herve.codina@bootlin.com>,
-        Chris Packham <chris.packham@alliedtelesis.co.nz>,
-        Markus Stockhausen <markus.stockhausen@gmx.de>,
-        Sander Vanheule <sander@svanheule.net>,
-        Lorenzo Pieralisi <lpieralisi@kernel.org>,
-        Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Christian Loehle <christian.loehle@arm.com>,
-        Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-        Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>,
-        Leo Yan <leo.yan@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-        =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
-        Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
-        Sumit Garg <sumit.garg@kernel.org>,
-        Etienne Carriere <etienne.carriere@linaro.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Zqiang
- <qiang.zhang@windriver.com>,
-        Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Arnaldo Carvalho de Melo <acme@kernel.org>,
-        Namhyung Kim <namhyung@kernel.org>,
-        Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-        Ian Rogers <irogers@google.com>,
-        Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
-        Mao Han <han_mao@c-sky.com>, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
-        linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-        linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-        coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-        op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-        linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-        Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-        Saurabh Sengar <ssengar@linux.microsoft.com>,
-        Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: F-QW53u-jaUglxpHLNgYsi78MsCLM4aO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMiBTYWx0ZWRfX+B7UIYXl+8cY
- 07LPTGS3qxRxOHTMVS8X4bFLMlvXyOyyIn0lGZahulqyHdhHhKvhrwMZkna09ii1f6rINkI6JwV
- 3CbKkQiooCVOHjh6PCPvBTr0bSlMhov9OE7WeACA4CNQyF/JfzQo0I7F3poSAtwOmDuNNEoA0op
- hFQS3dvbh2ArvMzWQybLURcqmLXOTheyc7tf3AEDY4P81i4LmMvL4Z+cQGixRYDvCfAFbEfgRlT
- NCky0mQ056zRPLW+DGZpd79VUNWOfhN6j5kHIRCO8GSKVYIa+BviUOB2klwQ/97UTUCJH4iVc9J
- +6du1zmKvFr8kzrqUhmyHQwpQmlj/JXE1tJng7NE4v4tf/CXp3SVp8bfDsjMYgMBZbBAFaasyPx
- DWknifOvAdTvBuNjvhqwgmGNzG7NsM1WX+8mF/9dBUFoS9pNqMsv4xaBPPK+E4JPtVKZAjlf4De
- 88EHz2fom/j5NiqQ9Gw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMiBTYWx0ZWRfX6/YpSlsXO00d
- MNDJnMQ0GCObr3vhzsJGyTe4P1BUqHRMG69D+0r2Z5Hl0ZiXu8UeROpOcFL6aKwZlqbJD2qwbnJ
- q2QveHfQgEL5TS/HmyzJ8NnNd/uCqRM=
-X-Authority-Analysis: v=2.4 cv=AdkkjHXG c=1 sm=1 tr=0 ts=6b127a2c cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VnNF1IyMAAAA:8
- a=Q-ArD5_JQ_jLdoKUl0kA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: F-QW53u-jaUglxpHLNgYsi78MsCLM4aO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- suspectscore=0 clxscore=1011 impostorscore=0 spamscore=0 phishscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040032
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22QQW6DMBBFrxJ5XSN7wIBZ5R5VFBlsiFuMEw/Qo
+ oi710CkbLqbL828N/pPgiZYg6Q6PUkws0Xrhxjg40Samxo6Q62OmQCDnHMAisvge98tV23x+9o
+ bjZSXoFUGdSkZkHh4D6a1vzv083JknOov04wb6bURzGOKtvFYe8uim4HgnGc0TDgeBiWFbIsG2
+ qKV1QxyYziDqN4nOQfGeS4EK5NUpmlOOXVTxDqlG2/D1KvhR4Vz55Ttk8a7jVErNDTOzo7VaS6
+ S6GwE2X6+WRx9WPZeZr6/+JL8W8HMKaMihUy2OlWg9PnucTQ+0YZc1nX9A31Ke9BoAQAA
+X-Change-ID: 20261122-synology_disk_leds-182da42b8902
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2577;
+ i=markus.probst@posteo.de; h=from:subject:message-id;
+ bh=1kABItDE1g8HiGuyh/ww5Qxq3vu6Fq3Pg8Om80Kcdqw=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBc551Rz79cQOSwv/R7UJzoQbAIoB0DVcRJB
+ HxFi2onCSeJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9Lfgg/+MM478sHjf/PSBAEGf30CL5Q3jsl1OAz
+ wFWuBQ4gka0F7GtcOxKvLNqbtL0lsvfaIlU1liNQ4w8iYidEXZ4J4zA+gmyQSBC9Ku2zL1x2aGm
+ m8iuiRR1AfHhYb8XWZtDVZ7qDCSpDmuGQQHWqIMiksZT1e1GTUjeaSKYnW2L18yCfRE3crf114V
+ XowFAwvDC9RlFpFCj6Ucbk08m7QSzie4tGaL6FZvNraJK09rtCYeDI4OeOvl6KOwEUp+CdVYUGQ
+ nyG5W1foOV6y24WSrKGGWRhIriPkietewPXyV36F8hWlfHVj/yDqe/QS6e7QM2PWE4sUnSMU5hM
+ /woFU42mv4sRr4V/dElZnhk+B+BU1qiUNRQIqkICgwug/8LHAD+ywTHY6uF1aVVZ8blykIYr/sH
+ 04iVAhhgMgVpOxyiztFjWMfY35TUeIRp2Ztiwt7PMGFyHiAcrlPv2WxaqlKmbJp0j1+wElKVzkf
+ OazXsrXb+5pfE4Xdnlq/r2y+WUCoAO8KXUMKb6Z/HFRiZ6XSrHfpgYg9se3feIQQN+3A9xzuEFc
+ U6f2LZN+bh7sTzyOPp044LTtNAWerj/dbMurZpS6tvYmiH1k41cs00HRiiRD6Sd7ciwg3Bv4Iue
+ nTHkKEOtLtH6w5F1/AFVyyi+tyGzb2EJxX07/S/zyJVQG5QhTR5s=
+X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
+ fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+  keydata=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
+  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-On 03/12/2026 20:16, Srivatsa S. Bhat (Microsoft) wrote:
-> The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-> which belongs to the ONLINE section. However, its dead suffix suggests
-> that it runs in the PREPARE section on a control CPU, rather than in the
-> ONLINE section on the hotplugged CPU.
-> 
-> Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-> the section where it runs.
-> 
-> No functional change intended.
-> 
-> Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
-Thank you for the patch, feel free to pick my r-b.
+Yet another user for the rust led abstractions.
 
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+This adds a driver to control the disk leds on synology devices.
+
+Dependencies:
+- LED Rust Abstraction [1]
+- Rust I2C SMBus IO backend implementation [2]
+
+[1] https://lore.kernel.org/rust-for-linux/20261113-rust_leds-v28-0-b8cf2f74fa57@posteo.de/
+[2]
+https://lore.kernel.org/rust-for-linux/20261201165508.39336-1-muchamadcoirulanwar@gmail.com/
+(patch 1+2)
+
+Signed-off-by: Markus Probst <markus.probst@posteo.de>
+---
+Changes in v2:
+- fixed issues reported by Sashiko:
+  - add missing I2C=y dependency in Kconfig
+  - remove register clean in unbind
+  - clear led modes on probe
+  - sort Makefile
+  - capitalize subject line
+  - dt binding rejecting hexadecimal numbers in unit name
+- use () as type for IdInfo
+- add missing LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y dependency in
+  Kconfig
+- refactored to use register! (2 additional patches required)
+- move initialization code into own init function
+- move unbind() code into Drop
+- adapt to rust_leds v29
+- Link to v1: https://patch.msgid.link/20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de
+
+---
+Markus Probst (4):
+      dt-bindings: leds: Add synology disk led controller
+      rust: io: Add `RegisterArrayLoc::index`
+      rust: io: Implement Copy for RegisterArrayLoc
+      leds: Add driver for disk leds in synology devices
+
+ .../bindings/leds/synology,disk-leds.yaml          | 151 +++++++
+ MAINTAINERS                                        |   7 +
+ drivers/leds/Kconfig                               |   9 +
+ drivers/leds/Makefile                              |   1 +
+ drivers/leds/leds_synology_disk.rs                 | 453 +++++++++++++++++++++
+ rust/kernel/io/register.rs                         |  13 +
+ 6 files changed, 634 insertions(+)
+---
+base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
+change-id: 20261122-synology_disk_leds-182da42b8902
+prerequisite-change-id: 20251114-rust_leds-a959f7c2f7f9:v29
+prerequisite-patch-id: 89aa72aea271e8b3d6dbaffe46d93c1bff4014a9
+prerequisite-patch-id: 9d6a38e90660f59652540ad258808c8bfa6c0d8c
+prerequisite-patch-id: 8c8dcfb3cca3fd63b704edc30737268d525d0b54
+prerequisite-patch-id: 9976190872fe26c2a980c66a4ebc050fd2bcaf71
+prerequisite-message-id: 20261201165508.39336-1-muchamadcoirulanwar@gmail.com
+prerequisite-patch-id: 8741958d13c628fd7b19b96c3b3dcbbd30ddfb48
+prerequisite-patch-id: 13b003555af95fc3e45de60a39e9a0ff8aabd1bd
+prerequisite-patch-id: f28d13f870e227b99920bc10f9990d8f713f8c00
+prerequisite-patch-id: 5ede68001055ff3faddde5d3173f84ebce2f3e92
+
