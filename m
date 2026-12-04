@@ -1,123 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391771;
-	b=IAHQStbJkDjxjRlaaNF56kpE+p5HFHTbyhWQ8fvgboaO8TG4N9AxUIxL1cKr04rGTkcl
-	 NkkiJeVCpEXiKv2TMRt4qedjU2IlrOLMUvsrHtGy6x/17FOOZJpA87LhOaGyIzPOuTEHl
-	 MHxKmVFhkHgca4z+4gmyweRQ0rh/NDSR1tcEcFrbXKd6Dw+pWG0/VrVYiCmDr40WUH4ik
-	 r3zZrsvbx8bvEogrnRxoYCWQ1aG7gPhjVj02ZOWmycwUd9RAC634uwQwMtwa3o2Souo3N
-	 7ZBie2i2Hn7HvkrRcC2ArztI/cb67u4zmjFnKcpnluKNBRG0mnE3KUCOXaqw5mTjCbg==
+	t=1796392025;
+	b=ywVREVicA4WqPkg8p0vSrnv5MxJpWl29jw/axKR2V7FvLy/Wc9eN3xAHxwm67ecMqslz
+	 cJwt5+qF7+AVVZdpXeSQEGepybipTw2XdS8JvVtCZn7O0IMF0reW0KqpLAE/4Y6Yq4rLY
+	 RFRKd6c4IlZVZC9bJM//yIq9v145b9GTxRHIrHCvY7v5ntiwhK2pkgVDTyGdi0DUM21C8
+	 RrihYIMPXKOXtTvvkYlQtfhu4BvvkXTmqPEEEoe2nZbmP1xQ3A8xvrqw3nFo+JGP+ynUd
+	 dI6gzIZxqHjKe9bmb9i9xUmvQpRbInlX9csfucO3Ly/pPLZViWfUQ809eEjHhTbJL6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391771;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
-	b=31eFv2jWf1llKSS7LlRmPvpik3pg0Dz4piy5urtOJot6lv526uc6QFtpAzTJMQIW3ttL
-	 ntzLmyWR8ZmJ3a2wa03tZDEICkaDQdIkc0lwR/d/XvRArVgh9CndzoJf2rmyt4iHgptU6
-	 P1N81sClW6JAUtXuTsg2CejnBtYDYkS9nx0jAx+ZGHFUuXVLX2uqzx6e9ILRDvxiBTleB
-	 NMoqp+uQTvcCYYOoFipyDkR1S8AnBy16d613MLG/AaEbkp6ElMjHihxbo+PmzgMz3U1bU
-	 Kv7Jxsnojwm21Vpsn+qzCRapTDI/EnLEg/jEkyUXh6RnqbaVhoqFz/qdlpMr2qjRjJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392025;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=jSk0ycLREsj78qYSIQjroH+2EfDHVXKdwoLTlJr1cnQ=;
+	b=cFvQvZV5yBoFmXD/nrXmqkF0Nik3SUYkiqH5d17lOOCep3mA9Z+xGFv7UQmomg1OkhL+
+	 30CtV2vgxDlXf/I6eZdZzU1QNhP+FbHUrnp5sRrZmq44TfW7XDuaMo+wMFIaW+KHfBJuf
+	 iFcYN0dF9pAktMQBdfAfEckrSvIOVY+8bznJ7B/Z6QX3TA55vfIWA8tkHSa28sYzdFuSr
+	 MwfqqRRI5rDzVluvTibg76kv4IU1SNtohuXe6EH8Ge5vO7cHnjt24eiyGu/livUvjA3d+
+	 B4xrFMVQcJYf2cA+JuqWnb222RTfDfAtajp0B2yhGAf8HlKkvgW0DTKMi+7G1poXHOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChdIr8yE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6084A606A32C
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:42:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6084A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39F9606A322;
+	Fri,  4 Dec 2026 13:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=C3C8UMAF
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 9415B240103
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 14:42:48 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796391768;
-	bh=g3qFtlKMe/QqsvJSMTDSD5ocr/qpK4AMJO2zoY68RMY=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=C3C8UMAF4IAqt6aqDT+kDbpTRWFRjHr09dj7gF7WoKOWHBSBT9Z9QuMlcbpAU4vBz
-	 oV+26tZd/NvPXliYHzZd30TK80Y9wqQoJs13y9ZJHEWkGsR2Hx5RD+pbmyo73F5PPy
-	 7iVFedk98XaBkp1VGvWJkjcghkIq+Ak11XUjTBtmojVnzWL1uMnPTaZqf5XI4oBWty
-	 xaIVd4eWhJCs/tGOr3sPMh1IJNrteIXp1WiAhgE2C7RHRzG1tiCxV1WS5CQRpTqOFK
-	 OfositKQlzu5NQHI7eO0SnjSBzKWU/ROlxycKO86vOOfzcDYPlVNFrVehPMYMYozNX
-	 6cNghCK7+w7aA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgt3T1Xvbz6twP;
-	Fri,  4 Dec 2026 14:42:45 +0100 (CET)
-Message-ID: <f5071a8c84dc809d69f40de9d89aa53bc1b62982.camel@posteo.de>
-Subject: Re: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
-From: Markus Probst <markus.probst@posteo.de>
-To: Gary Guo <gary@garyguo.net>, Lee Jones <lee@kernel.org>, Pavel Machek	
- <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng	
- <boqun@kernel.org>, =?ISO-8859-1?Q?Bj=F6rn?= Roy Baron	
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Andreas
- Hindborg	 <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross	 <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>,
- Daniel Almeida	 <daniel.almeida@collabora.com>, Tamir Duberstein
- <tamird@kernel.org>,  Alexandre Courbot <acourbot@nvidia.com>, Onur
- =?ISO-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
-	driver-core@lists.linux.dev
-Date: Fri, 04 Dec 2026 13:42:47 +0000
-In-Reply-To: <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
-	 <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
-	 <DNBZNA8SMG01.238PO153HCTZ6@garyguo.net>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
- qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
- m76Ww+/pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt
- 9k5JARhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbm
- fAjaoT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwT
- jRQxBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1
- J+FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN
- 6OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
- 8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJCX
- CeMe4BO4iaxUQARAQABtCdNYXJrdXMgUHJvYnN0IDxtYXJrdXMucHJvYnN0QHBvc3Rlby5kZT6JAl
- QEEwEIAD4CGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AWIQSCdBjE9KxY53IwxHM0dh/4561
- D0gUCaIZ9HQIZAQAKCRA0dh/4561D0pKmD/92zsCfbD+SrvBpNWtbit7J9wFBNr9qSFFm2n/65qen
- NNWKDrCzDsjRbALMHSO8nigMWzjofbVjj8Nf7SDcdapRjrMCnidS0DuW3pZBo6W0sZqV/fLx+AzgQ
- 7PAr6jtBbUoKW/GCGHLLtb6Hv+zjL17KGVO0DdQeoHEXMa48mJh8rS7VlUzVtpbxsWbb1wRZJTD88
- ALDOLTWGqMbCTFDKFfGcqBLdUT13vx706Q29wrDiogmQhLGYKc6fQzpHhCLNhHTl8ZVLuKVY3wTT+
- f9TzW1BDzFTAe3ZXsKhrzF+ud7vr6ff9p1Zl+Nujz94EDYHi/5Yrtp//+N/ZjDGDmqZOEA86/Gybu
- 6XE/v4S85ls0cAe37WTqsMCJjVRMP52r7Y1AuOONJDe3sIsDge++XFhwfGPbZwBnwd4gEVcdrKhnO
- ntuP9TvBMFWeTvtLqlWJUt7n8f/ELCcGoO5acai1iZ59GC81GLl2izObOLNjyv3G6hia/w50Mw9MU
- dAdZQ2MxM6k+x4L5XeysdcR/2AydVLtu2LGFOrKyEe0M9XmlE6OvziWXvVVwomvTN3LaNUmaINhr7
- pHTFwDiZCSWKnwnvD2+jA1trKq1xKUQY1uGW9XgSj98pKyixHWoeEpydr+alSTB43c3m0351/9rYT
- TTi4KSk73wtapPKtaoIR3rOFHLQXbWFya3VzLnByb2JzdEBwb3N0ZW8uZGWJAlEEEwEIADsWIQSCd
- BjE9KxY53IwxHM0dh/4561D0gUCaIO9eAIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCR
- A0dh/4561D0oHZEACEmk5Ng9+OXoVxJJ+c9slBI2lYxyBO84qkWjoJ/0GpwoHk1IpyL+i+kF1Bb7y
- Hx9Tiz8ENYX7xIPTZzS8hXs1ksuo76FQUyD6onA/69xZIrYZ0NSA5HUo62qzzMSZL7od5e12R6OPR
- lR0PIuc4ecOGCEq3BLRPfZSYrL54tiase8HubXsvb6EBQ8jPI8ZUlr96ZqFEwrQZF/3ihyV6LILLk
- geExgwlTzo5Wv3piOXPTITBuzuFhBJqEnT25q2j8OumGQ+ri8oVeAzx24g1kc11pwpR0sowfa5MvZ
- WrrBcaIL7uJfR/ig7FyGnTQ1nS3btf3p0v8A3fc4eUu/K2No3l2huJp3+LHhCmpmeykOhSB63Mj3s
- 3Q87LD0HE0HBkTEMwp+sD97ZRpO67H5shzJRanUaDTb/mREfzpJmRT1uuec0X2zItL7a6itgMJvYI
- KG29aJLX3fTzzVzFGPgzVZYEdhu4y53p0qEGrrC1JtKR6DRPE1hb/OdWOkjmJ75+PPLD9U5IuRd6y
- sHJWsEBR1F0wkMPkEofWsvMYJzWXx/rvTWO8N4D6HigTgBXAXNgbc3IHpHlkvKoBJptv6DRVRtIrz
- 0G0cfBY0Sm7he4N2IYDWWdGnPBZ3rlLSdj5EiBU2YWgIgtLrb8ZNJ3ZlhYluGnBJDGRqy2jC9s1jY
- 66sLA9rQZMHhJTzMyIDwweGlvMzJAcG9zdGVvLmV1PokCbQQTAQgAVxYhBIJ0GMT0rFjncjDEczR2
- H/jnrUPSBQJpa71VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjExLDIsMgIbAwULCQgHAgIiAgYVCgkIC
- wIEFgIDAQIeBwIXgAAKCRA0dh/4561D0gKJD/9uOQKYlsDoQX65Gd0LiMT0C+5vXgr3VI0PHDOwcv
- 51fJ3A1vNyPZRFPGrz8+mDEXUQOF/INfnz5Tu1QHwf+iYcWcTGAN/FHgVR6ET6VBNU2hJaKhu+Ggo
- kjYyJTOvyX+3yNRUfSny0GjTjIPuPTErjqmHF+BtjXslpgwqnNMznf3lRIuUjRORupos6p3k1DndE
- 5vzUTmXSvMyXyOD2KhBl/kL76k0bHYyAQytZPag12pltrtFbA/r2phDGN2si8PooDT99bSTJjaM45
- MTAAHbHKJfvgfK41bNFD5mMtpWpL195XRtS0Nrxdg3PaYBxN5gtTG0RyZfpYRlkdEhm+jj/8RxuSG
- i/qdhRdbiI7K2IELWeQVHSNDi9JabR/UzlR4NSnhfAjRIVlRM+eFbUl8XwxwVrAkojF5IraH2qRvg
- VCmuFsHUW07FUlrDrzpjXsD73cKppoFGDCdDR0BHJepXbFLS9+AqkT+guRJlnCTg2p+TQtnbwPgKp
- Vj98JixovCl99zRYTsL2bRNU5+q8iET65VMJ1ydyNanvLd5vI/NqDkXhlXLsGmdaDTtu4R21PkToX
- dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-WVlb4opRq7kJnddc2PNU"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChdIr8yE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93EB61F000CE;
+	Fri,  4 Dec 2026 13:47:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796392025;
+	bh=jSk0ycLREsj78qYSIQjroH+2EfDHVXKdwoLTlJr1cnQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ChdIr8yEhdwQfLVVTnY8T2jTtdgQ5zWCcfX6f6gbvev8PGleEJcESKuEO1KFDIgza
+	 kSi7fnTU1+Kt2Vq3gZK4cZ5rB65BBBKvN6QHWwFnhOrBf35U31BdJ+47mwrKKtIReo
+	 yuHTde4gvdzpgus4O73UOWQZRq+OBg3oqlGBhQ5+MyFZM8CfIathQUjCDWlC0qNaYy
+	 GbP1JoTqUMGrNXXiXx1BIQlsESkxd9lzd7Ae8JOEs3Ay8D/MCATlcd3ckvytOYLks9
+	 r8ByOfsOK4J5V8GKsj92wavfZalAXfOiU1lH3PaNW5//PBmbL8rXr3Dc5/2he5mmo1
+	 gDMiOkcj+DFzA==
+Message-ID: <sashiko-outbox-249895@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Bjorn
+ Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 13:47:03 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -126,53 +76,197 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] iio: light: notifier registered before
+  devm_iio_device_register() causes UAF
+- [Medium] iio: light: unconditional RIGHT_LIGHT channel and missing
+  ALV1 validation
+- [Medium] iio: light: macsmc-light exposes unitless raw SMC counts as
+  IIO_LIGHT
+- [Low] iio: light: Kconfig module name mismatch and MACSMC_ACPI
+  dependency
+- [Low] mfd: macsmc: literal -1 passed to devm_mfd_add_devices() for
+  light cell
+--
 
---=-WVlb4opRq7kJnddc2PNU
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+commit e9ed4cb9e8bdd5a53203bb98eb77007e4876b53e
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-On Fri, 2026-12-04 at 13:38 +0000, Gary Guo wrote:
-> On Fri Dec 4, 2026 at 12:21 PM GMT, Markus Probst wrote:
-> > This allows storing `RegisterArrayLoc` and using it multiple times.
-> >=20
-> > Derive is not possible, as it would introduce the unnecessary `T: Copy`
-> > bound.
-> >=20
-> > Signed-off-by: Markus Probst <markus.probst@posteo.de>
->=20
-> It's already in linux-next but I think it's via drm-rust-next tree.
->=20
-> Best,
-> Gary
-Thanks for the info.
-I will drop the patch.
+iio/light: add new driver for macsmc
 
-Thanks
-- Markus Probst
+This commit adds an IIO ambient light sensor driver for Apple SMC
+(macsmc-light) exposing left and right channels, and registers its MFD
+cell from macsmc-core when the ALV0 key is present.
 
---=-WVlb4opRq7kJnddc2PNU
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+> diff --git a/drivers/iio/light/Kconfig b/drivers/iio/light/Kconfig
+> index 462fff1ddef20..f84707edc6772 100644
+> --- a/drivers/iio/light/Kconfig
+> +++ b/drivers/iio/light/Kconfig
+> @@ -457,6 +457,17 @@ config LV0104CS
+>  	  To compile this driver as a module, choose M here:
+>  	  the module will be called lv0104cs.
+> =20
+> +config MACSMC_LIGHT
+> +	tristate "Apple SMC Light Sensor"
+> +	depends on MACSMC_ACPI
+> +	help
+> +	  Say Y here if you have a Intel-based Mac. and you
+> +	  want support for light sensors.
+> +
+> +	  To compile this driver as a module, choose M here:
+> +	  the module will be called macsmc_light
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+The Makefile builds macsmc-light.o, so the help text should say
+macsmc-light (with a hyphen and trailing period) rather than
+macsmc_light.
 
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsSw1QbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSKgQP/3Jt3goC4o/MBYVWOmuF
-jJrZRurhdYCcafo4fzDr6DbnkqQ0xGf9JIuFMlFwsBocW4CgFFMw5+MRdhLmbOQH
-hsVLVneO6n3M6GT/mWeX1F6z78X7I0A+VDCoWDtpVgnmIjCyfyNYpvxQ2hfnxnor
-TYIyDZ06kzRCdm/eoSM2KuWR28MyeowE/Bf7xdQo6EXzUfsLu5gs1Em/JLNyDVfD
-ZNI3rM9WUeP9MsRHhvxGawKHy/kFETudsazqg7mQP8w4wH2+6sTW2WFFVSPNrLkG
-9VZHB4mhUC9ScQxJaqQrPjcQYTK/d7RLmd7wKraszGFMDdO8yLWpP0l9XrzVugJw
-ELNf1TZrxXY8Llqp7ilhLWQeW2ABzoYRBp/HbfSR+7TjHD9KRUXle0kJE7Z8CFtG
-mMQxlJc2+iGepEYvJ6QsYQ7myoc+CkfZ2rN/X58aj3R/QVpOrF3zvlvzkYxSxUOD
-ri+QI4Rcj9Y5yo+vy6jCxEYlyIJG/S0Gp358qGnrwLOEn1xlk6X53L1tyLLB3A+S
-uthlonYMbcaWw20elzF5GcOMxDS5JrJJAgTVLo9ZIfR8uZHiNuVew6Umbjw8m7IE
-xuK5mdX/b4HwurHro8Dnb8+PaSNSYIjC3I5lsBbMSEsNgeJo5NL7l1nwPvoYK+cv
-QDIorlNMi7t2FFvV6VWd7tmF
-=s1WB
------END PGP SIGNATURE-----
+Also, macsmc-light only uses architecture-independent interfaces from
+MFD_MACSMC_CORE.  Should this depend on MFD_MACSMC_CORE (or MACSMC_ACPI
+|| (MFD_MACSMC_CORE && COMPILE_TEST)) like the sibling macsmc drivers so
+it can be compile-tested on non-x86 builds?
 
---=-WVlb4opRq7kJnddc2PNU--
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-=
+light.c
+> new file mode 100644
+> index 0000000000000..12d88035ad746
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
+
+[ ... ]
+
+> +static const struct iio_chan_spec macsmc_light_channels[] =3D {
+> +	{
+> +		.type =3D IIO_LIGHT,
+> +		.channel =3D LEFT_LIGHT,
+> +		.indexed =3D 1,
+> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
+> +		.event_spec =3D macsmc_light_events,
+> +		.num_event_specs =3D ARRAY_SIZE(macsmc_light_events),
+> +	},
+> +	{
+> +		.type =3D IIO_LIGHT,
+> +		.channel =3D RIGHT_LIGHT,
+> +		.indexed =3D 1,
+> +		.info_mask_separate =3D BIT(IIO_CHAN_INFO_RAW),
+> +		.event_spec =3D macsmc_light_events,
+> +		.num_event_specs =3D ARRAY_SIZE(macsmc_light_events),
+> +	},
+> +};
+
+[Severity: Medium]
+Should these channels use IIO_INTENSITY instead of IIO_LIGHT?
+
+Per Documentation/ABI/testing/sysfs-bus-iio, IIO_LIGHT
+(in_illuminanceY_raw) must report illuminance in lux after scale and
+offset.  macsmc_light_read_raw() instead returns uncalibrated, unit-less
+raw SMC counts with no scale attribute.
+
+Exposing unit-less counts under in_illuminanceY_raw locks in wrong units
+for userspace.  Without a lux conversion or scale factor, IIO_INTENSITY
+(in_intensityY_raw) is the documented type for unit-less light readings.
+
+[ ... ]
+
+> +	ret =3D apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
+> +
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
+> +
+> +	drv->size =3D info.size;
+> +	drv->single_sensor =3D info.size =3D=3D 10;
+
+[Severity: Medium]
+Does macsmc_light_probe() need to check ALV1 separately and register
+only one channel when a single sensor is present?
+
+On single-sensor Macs (10-byte ALV0), registering both channels exposes
+a nonexistent right channel that always returns 0 and never emits
+events.
+
+When ALV0 is 3 to 9 bytes on hardware without a matching-length ALV1,
+reading RIGHT_LIGHT with drv->size fails or reads past ALV1 while
+macsmc_light_event() still pushes RIGHT_LIGHT events.  Querying ALV1 in
+probe and sizing indio_dev->num_channels accordingly would avoid both.
+
+> +	drv->indio_dev =3D indio_dev;
+> +	drv->nb.notifier_call =3D macsmc_light_event;
+> +	ret =3D blocking_notifier_chain_register(drv->smc->event_handlers, &drv=
+->nb);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, macsmc_light_unregister_notifier,=
+ drv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name =3D "macsmc-light";
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +	indio_dev->info =3D &macsmc_light_info;
+> +	indio_dev->channels =3D macsmc_light_channels;
+> +	indio_dev->num_channels =3D ARRAY_SIZE(macsmc_light_channels);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+
+[Severity: Medium]
+Can registering the SMC notifier before devm_iio_device_register() cause
+a use-after-free on probe failure and inverted teardown on unbind?
+
+apple_smc_acpi_probe() enables SMC interrupts before adding MFD
+children, so SMC_INT_ALS_CHANGE can invoke macsmc_light_event() while
+devm_iio_device_register() is still running or unwinding:
+
+CPU0                                CPU1
+macsmc_light_probe()
+  blocking_notifier_chain_register()
+  devm_iio_device_register()
+    iio_device_register_eventset()
+      event_interface =3D ev_int
+    ... (cdev_device_add() fails)
+    iio_device_unregister_eventset()
+                                    apple_smc_acpi_notifier_work()
+                                      macsmc_light_event()
+                                        iio_push_event()
+                                          ev_int =3D ...->event_interface
+      kfree(ev_int)
+      event_interface =3D NULL
+                                          iio_event_enabled(ev_int)
+                                            <-- use-after-free
+
+On normal unbind, devres LIFO order also runs iio_device_unregister()
+before macsmc_light_unregister_notifier(), leaving the notifier pushing
+events after the IIO device is torn down.  Registering the notifier
+after devm_iio_device_register() succeeds fixes both.
+
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index 1c14698285456..6014df4fe1c0a 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+[ ... ]
+
+> @@ -158,6 +162,13 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  				return ret;
+>  		}
+> =20
+> +		if (apple_smc_key_exists(smc, SMC_KEY(ALV0))) {
+> +			ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_light,
+> +				ARRAY_SIZE(apple_smc_acpi_light), NULL, 0, NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +		}
+
+[Severity: Low]
+This isn't a bug, but devm_mfd_add_devices() here passes a literal -1
+instead of PLATFORM_DEVID_AUTO (or PLATFORM_DEVID_NONE if a fixed
+single-instance name is required).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D4
