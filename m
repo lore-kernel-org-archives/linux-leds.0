@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796395989;
-	b=l6kgb1ju/lj9LvGC4bOnhOPsb32BK3doCXrw+WvWqhIx4YRybe1cXt1RRuKrEg7EjIkz
-	 LQUy+PEI3k1RJi0sZ5yH2VM4R2+kz/4w/J0+GQ08pnHrIP9TEGrA5YWSQZf078ys0iISu
-	 73TWkSikBAFInzhAAQ7WT9JDEdiWOryqtnNLpxa5EjtbH0mMmt0VqsE73ZWs+kXArEuHo
-	 hyn9k/kADr3IME01+AQvZL/v14NC9Yc+y8XScAWBMeinR8FHn3XY98q28cZR0c+3rBYyo
-	 XZ02HBrnoq3bieSy9qIRJkJ4n2M0GZThpeqUwnfQmdKGpy49vbytLPZGPZaLl4nK9yg==
+	t=1796395990;
+	b=jOVD7YthcTb6e8/4P5QB7yFo/2Puztsgq4xAO2FcKQNNGlUgoFCXbwH6tMvRRafC7msx
+	 hlrcUR8FDFHa3PM3DLtmVQNELpPflv38Uop8sZ6TDPk0FG33mQnoq9cAj/+vDl5UOjJ7K
+	 u0vD6vEbuhqtaSIFsQwkcZ37SKQr2lBl9woCBEsvC8JoHd6gDLEMB/QDa+v6TEbn6x9z4
+	 oE1mEnQKOdgc4yoRhUJ0+HKyMKq4J2cQ40ImQC48iLDdDjA1S377m4D0xCUjFP1eWUmGZ
+	 YZE8E3M3JbspVW0pp7aWGF/eKivT3hwA1ewVoleQOwLeICgXNzBTxSEfyk661RO9MHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395989;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZNX50rBZetas5BmrDPtuHVtf9fCBm7gBM45+Ea0DKh0=;
-	b=giMZP3/WpF7lZFlf5lh5DDyMqAUSmCesUZNlMDgMqh1HpNkd+rEoRmXEYsd558chYTX3
-	 psznlnHGlv9uSbJnwdHe8bmmrBJQXTx/IQPyCqrMBZkVHyF8Lh/JDueeM/4xx7vwWKFXO
-	 DMm+8Lc/ivll8eKH3DrGRz8ZZ6aRlMHKFOmqipF7yRpt3p+X8/UFoCDCs6r3icJsyTEWc
-	 PwIL9PbJ9OPmJiZzpI20lXg63kY263Pwt6QUC6dIxuMCHsqgh38IcwDVFQwO2LelbFj9A
-	 O3w7lO2f+n6je/Al69tin4Bhr3AdHkz9Js6DKMH08zva5yX0vlW7WbfA5zpWn7AN9Qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395990;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kH/dbWCrakeqVX06xJBhPg5IpeQUUYoGGzxay+EdEcM=;
+	b=it8PMi41BWMp8c2YZAPU2W2Z750kwiBl0dkGsaI7cqPrgGuCTehxqq1lVh8CxtwX6+ar
+	 Xs6MvrYBWFJVb0311U8EGQ5ElzYmvoDwMX0jsuF5G8S4G7WKUg2d/YhtuVLpQEin4CJPq
+	 BntJ+WBqEgumA08Fz6QTzwT9P4PkVV9a2yZCTOG+cpdRXJH+6aY8KudLG+uWb34X/TqtA
+	 idKqHl2TJ1BEHPK/34qPXfnBkirU52u9200J229R0i1Didb+69l0cLDugJXHVHKB2X02a
+	 WScArQTdizQv0ZHAtMpkYg9wAzadFFqkPE5cwg5thSdGOJ98Ry5i1h5P2IdTe3mCXiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hszTF4v4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ;
+	arc=none smtp.remote-ip=95.215.58.120
+Received: from mta1.migadu.com (out-120.mta1.migadu.com [95.215.58.120])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43A6606A322;
-	Fri,  4 Dec 2026 14:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A33606A33A
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 14:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A33606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hszTF4v4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CA51F0092C;
-	Fri,  4 Dec 2026 14:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395988;
-	bh=ZNX50rBZetas5BmrDPtuHVtf9fCBm7gBM45+Ea0DKh0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hszTF4v4zpxTr5LICaFCVXBUHHw1X0IaXxc4ng2KczXo/Z5vJj+bqMpoBKkoSk+CQ
-	 eiOCBk17JdmaziAeuJiqBCjg7WVAS2/9GXN11uK2aQwS9/pSgyDnnFweBh3y4QxKJN
-	 f9lB1F1gYcYMLPAt6xm43UkLex3QluSvKPYrOEMAGL2+mFypfgWQj5d/p3jlLgqSA3
-	 BKqOIdEW6fPajSn8JIXYDpn7ttyB5hClXTp2UizqsiehRR5EyhLZAF9HDsoyGuMYdf
-	 jGybDl2vqOVjKLX731uTW5zIXXj3XNss2dYL8D0p5jDKBjMOHcCT6qG7V2C3sQZPKF
-	 68XRE5RwanMIQ==
-Message-ID: <sashiko-outbox-250026@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/4] leds: rgb: lp5860: Fix off-by-one bounds checks
- for LED channels
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Peter LaDow" <pladow@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261204-add-i2c-support-for-lp5860-v5-1-4cba58fe3c5b@gmail.com>
-References: <20261204-add-i2c-support-for-lp5860-v5-0-4cba58fe3c5b@gmail.com>
- <20261204-add-i2c-support-for-lp5860-v5-1-4cba58fe3c5b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 14:53:07 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BeFn1AlQ
+X-Envelope-To: linux-leds@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=MIG8YcjHCLQBuk6VgecKKkBaIQEm9/HcxTp6w6RNq5g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796395987; v=1; x=1797000787;
+ b=BeFn1AlQHvqahOnkHccpLBjnLVvoSEqGjYMkNL5Mt+/pbDyCO7K3R5H/xvlR6D0JH2DOlNrH
+ xePhJTGdCjjSnOH7gJcmZHomXf0L8cgLQBMHLTkxCObZUL4lJxJrha9wgxX3WFvW/Gh8hVlU7YP
+ jBZ/SrHkJU4ki19PuEvUJFp4=
+X-Envelope-To: linux-leds@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 369927dc8ea3368c;
+	Fri, 04 Dec 2026 14:53:07 +0000
+X-Mizu-Trace-ID: 369927dc8ea3368c
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+Date: Fri, 4 Dec 2026 20:22:52 +0530
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,61 +57,212 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>,
+ Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] leds: lp5860: use-after-put of led_node in
-  lp5860_iterate_subleds()
---
 
-commit 696d051ec392f261597165c340e7a4ddf246af4e
-Author: Peter LaDow <pladow@gmail.com>
 
-leds: rgb: lp5860: Fix off-by-one bounds checks for LED channels
+On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
+>> Add a backend that talks to the SMC on Intel Macs over ACPI.
+>> It supports the old I/O port interface, and also MMIO and
+>> interrupt-driven completion, which applesmc doesn't have.
+>> If an interrupt is missed it falls back to polling.
+>>
+>> This is the base that lets the macsmc drivers replace
+>> applesmc.
+> 
+> ...
+> 
+>> +#include <linux/acpi.h>
+>> +#include <linux/bits.h>
+> 
+>> +#include <linux/byteorder/generic.h>
+> 
+> Wrong, the asm/byteorder.h has to be used.
+> 
+>> +#include <linux/cleanup.h>
+>> +#include <linux/compiler.h>
+>> +#include <linux/completion.h>
+>> +#include <linux/device.h>
+>> +#include <linux/devm-helpers.h>
+>> +#include <linux/interrupt.h>
+>> +#include <linux/io.h>
+> 
+>> +#include <linux/ioport.h>
+> 
+>> +#include <linux/iopoll.h>
+> 
+> With this, io.h is not required.
+> 
+>> +#include <linux/kfifo.h>
+>> +#include <linux/mfd/macsmc.h>
+>> +#include <linux/module.h>
+>> +#include <linux/mutex.h>
+>> +#include <linux/platform_device.h>
+>> +#include <linux/pm.h>
+>> +#include <linux/reboot.h>
+>> +#include <linux/spinlock.h>
+>> +#include <linux/time.h>
+>> +#include <linux/types.h>
+>> +#include <linux/unaligned.h>
+>> +#include <linux/workqueue.h>
+> 
+> ...
+> 
+>> +#define SMC_TIMEOUT_MS			1000
+> 
+> Why not (1 * MSEC_PER_SEC) here ?
+> 
+> ...
+> 
+>> +struct apple_smc_acpi {
+>> +	struct device *dev;
+>> +
+>> +	u8 __iomem *iomem_base;
+>> +	u32 iomem_base_addr, iomem_base_size;
+>> +	bool is_mmio;
+>> +
+>> +	u16 port_base;
+>> +	bool has_port;
+>> +
+>> +	int irq;
+> 
+>> +	bool has_interrupt;
+> 
+> Why? Isn't non-positive value means no interrupt?
+> 
+>> +	bool interrupt_enabled;
+> 
+> Why? Isn't IRQ core provides something for this?
+> 
+>> +	struct completion cmd_done;
+>> +
+>> +	struct blocking_notifier_head event_handlers;
+>> +	struct work_struct shutdown_work;
+>> +	struct work_struct notifier_work;
+>> +
+>> +	DECLARE_KFIFO(event_fifo, u8, 64);
+>> +	/* Protects event_fifo, shared between the IRQ handler and notifier_work */
+>> +	spinlock_t event_lock;
+>> +};
+>> +
+>> +
+> 
+> Why double blank line?
+> 
+>> +static int apple_smc_acpi_port_wait(struct apple_smc_acpi *smc, u8 val, u8 mask)
+>> +{
+>> +	u8 status;
+>> +	int ret;
+>> +
+>> +	if (smc->interrupt_enabled) {
+>> +		reinit_completion(&smc->cmd_done);
+>> +		if (wait_for_completion_timeout(&smc->cmd_done,
+>> +					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
+>> +			return 0;
+>> +
+>> +		smc->interrupt_enabled = 0;
+>> +		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
+>> +	}
+>> +
+>> +	ret = read_poll_timeout(inb, status, (status & mask) == val,
+>> +				USEC_PER_MSEC, SMC_TIMEOUT_MS * USEC_PER_MSEC,
+>> +				false, smc->port_base + SMC_IO_CMD_PORT);
+>> +	if (ret)
+>> +		dev_dbg(smc->dev, "port/wait: timeout value:%u, mask:%u\n", val, mask);
+>> +
+>> +	return ret;
+>> +}
+> 
+> ...
+> 
+>> +static int apple_smc_acpi_port_write_key(struct apple_smc_acpi *smc, smc_key key)
+>> +{
+>> +	int i;
+>> +
+>> +	for (i = 3; i >= 0; i--) {
+>> +		if (apple_smc_acpi_port_write_byte(smc, (key >> (i * 8)) & 0xff))
+>> +			return -EIO;
+>> +	}
+> 
+> Missing blank line.
+> 
+>> +	return 0;
+> 
+> This should use proper __be32 type instead.
+> 
+>> +}
+>> +
+>> +static int apple_smc_acpi_port_valid(struct apple_smc_acpi *smc)
+>> +{
+>> +	int ret;
+> 
+>> +	ret = apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+>> +	if (!ret)
+> 
+> Huh?! This is way non-standard. Don't do that.
+> This is a semantic mistake.
+> 
+>> +		return ret;
+>> +
+>> +	ret = apple_smc_acpi_port_write_cmd(smc, SMC_MSG_READ_KEY);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	return apple_smc_acpi_port_wait(smc, 0, SMC_IO_STATUS_BUSY);
+>> +}
+> 
+> ...
+> 
+>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>> +	{"APP0001", 0},
+>> +	{}
+>> +};
+> 
+> Where have you been last half a year?
 
-This commit fixes off-by-one bounds checks for LP5860 dot indices and LED
-channel numbers, and separates the out-of-range channel check in
-lp5860_iterate_subleds() so it returns -EINVAL.
-
-> diff --git a/drivers/leds/rgb/leds-lp5860-core.c b/drivers/leds/rgb/leds-=
-lp5860-core.c
-> index e21d5f2302be0..0ad99d11dfdf2 100644
-> --- a/drivers/leds/rgb/leds-lp5860-core.c
-> +++ b/drivers/leds/rgb/leds-lp5860-core.c
-
-[ ... ]
-
-> @@ -114,11 +114,18 @@ static int lp5860_iterate_subleds(struct lp5860_led=
- *led, struct led_init_data *
->  		}
-> =20
->  		ret =3D fwnode_property_read_u32(led_node, "reg", &channel);
-> -		if (ret < 0 || channel > LP5860_MAX_LED) {
-> -			dev_err_probe(led->chip->dev, ret,
-> -				      "%pfwP: 'reg' property is missing. Skipping.\n", led_node);
-> +		if (ret < 0) {
->  			fwnode_handle_put(led_node);
-> -			return ret;
-> +			return dev_err_probe(led->chip->dev, ret,
-> +					     "%pfwP: 'reg' property is missing. Skipping.\n",
-> +					     led_node);
-> +		}
-> +
-> +		if (channel >=3D LP5860_MAX_LED) {
-> +			fwnode_handle_put(led_node);
-> +			return dev_err_probe(led->chip->dev, -EINVAL,
-> +					     "%pfwP: invalid 'reg' channel %u\n",
-> +					     led_node, channel);
->  		}
-
-[Severity: Medium]
-Can both error paths pass a freed led_node to dev_err_probe()?
-
-fwnode_handle_put(led_node) drops the loop reference before dev_err_probe()
-formats %pfwP, which dereferences led_node via fwnode_get_name().  If
-led_node is dynamically refcounted (such as under CONFIG_OF_DYNAMIC or
-software nodes), freeing it before formatting causes a use-after-free.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-add-i2c-su=
-pport-for-lp5860-v5-0-4cba58fe3c5b@gmail.com?part=3D1
+He is a new kernel dev. Not your fault for assuming he is a seasoned one. Can the maintainers be friendly and point out code errors rather than the RTFM thing for LKML as well? Or atleast point out some examples rather than just ranting.
