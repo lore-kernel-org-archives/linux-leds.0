@@ -1,55 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796388068;
-	b=CKgcpSw2IZ8XQpKKz+m8dUID7UuHlovZSqOk9eXiPc7nHdYBq6zmAEKo7ZLqmz5rLBfg
-	 H1msLSsw45OpPA37ovOxilJN7CLO3EzcHat0uVuuBLBRQSBGmGQ9aA+tkV98Y0pT53EgT
-	 wfWgmp24r5jlvH/ty2w+O6GsvQvLk3/voSHHJPBZ0/5S2YEF2PVLZLs6fw44RfMPni+Hd
-	 iN+zfjZ3kBYKVFzQFmdz/ttRVzvcRyqslDZ1hOsdR863r40ORnPVBNBqYP6aa8dLNb3TH
-	 /wUMaxtdYunwe+ucz/aPHbotMPZjJEgvrlfaEYi+Zeqgsqf10UwzMkwaWoWeiMWyAsA==
+	t=1796390306;
+	b=n7HaR1+hBizKILbMjTK8Sb6fIVxcWNxJY1Fp3P8HiA7X10mppro3P/J2okO2/chhKMBX
+	 9t/Bifysg+2C3JDM8P+xcx8Oj4g84yp+JnEuxQGb+DwyVuExQaolfeqR6AZDCydsTlOVl
+	 Ka4Dtkathahj5RsbnTelOGItZVUuCxVcLEUbI9ekq9HUOMWBD+vnLrNTbNLkBpmt2hTAZ
+	 wJaJWrkj9DO2/AjbKZfpBjhReoR2WWybc6gwe+W4IzGUSI40+4V2Z1FnDJszioRmQBcfE
+	 /LX/rD1Lt+Y26RDHcqDntlcMxNwC64lFZC2lrzs2sz88UrWqJRPAIS2/HEHQS9rj5Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	b=JiLR23hygHDr0fj+u/uPNZHYNUcpEWm2BdbY+KvnEN7tE2g+C2WaMQXDCJCg2MgGEiX+
-	 50t8/CqPtkoxeGYKYKZhlkoJlKeBPuLz4z6Ay11Q6QgpfX9kPXXma2/oCqAcnM/L0puFv
-	 qtN4a8XMWMU1XMFOVso0oM/YJfZjZzziuQ3qJyhNp8uoKuWZQERQkEdKOCq/qRV4cKjCO
-	 e9y8VT2tDsgaDEvUsDQ8kdLrAaB5fcgfOPvKrcBG42RcfPYgcsLPTf6RPdT8ZHOMVhNKB
-	 5nSby/OMuRaSpR4AnNldZiOazKawirZV7OyqEGeapg4YXk347AnWYS4VWOsv49FL6TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=eerCJpq3gELX4CLYKE+6lwl7dp0Z8p3sLLj+R6kQ6TyariNNC18/bKkMWhW+ddQvdIe/
+	 ofvB7gVFKyj/WZY1rq7DbjY2odG4cTwORDJ5wa7hg34MNev/VY+MqBvZBB+8Kw6vQZA+O
+	 8YLXVBfslyVa+X1dHSrmb92BmzLrS3rSypf2KZDU8oMvo91WeiQXqybgjLN6E2/88sknD
+	 VY+Ok9doYhmIi4OfPUkrvoogviVf/XX+JhnEKzGI8KyZYRYKAZZZ1ApZrwW0vpOyBmS2e
+	 0qu+zORuf/y4vnCEirVzrLqPhNNobapNZv2DdRigzq9bnYxIhyc1J0cYG43vZ/OcXKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC6D606A333
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9B3606A333
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9B3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3541F00933
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796388068;
-	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=a8AEYKzjA6l2UQS6IF4O1qQsI7pt8tfTmZrfOhI2cgtYlWnPJRJb5GjkTbgL5cZPE
-	 vHmB9+pURkJG7WcqvxYNjX9c7JP8VFS8VQM+wMEYjbPJ4cQRBZj+ARJgCdknL3sZNC
-	 tnqYXAWkx+nA4eIIsJFAaX7VYzNbNCynnCx35tjLx8GG2EjPj9AoKazSaUh0rxNtLH
-	 fRLy4xcu9OSBssDMaZUHpzpU4Cl03dMvGOdvQeVOKHpHiEYLOeyyaOFRmbxI/UPcd3
-	 X3cChoyt1cDMg6AO39C+fzw/5T0Qi9DigtSEq20mOkSR7Db8et1lDJzsSeGW3mW2ed
-	 uMxvp3qPIF6GA==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c126f80426so821356e87.1
-        for <linux-leds@vger.kernel.org>; Fri, 04 Dec 2026 04:41:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFCeLW/B45ythNmAj3HEbyan69lUua3Ejyxpa/Y49OnyqXnEuRl5tfaApOfJyFyAwpXU+3lBXBoKXcl@vger.kernel.org
-X-Gm-Message-State: APuU4Z92w6IlBVQ3OmkrVpvnHXhQtkRjPpNHEA3QR0lZBfmIGd7DT9RB
-	FOGzNUaCfoPU0LkY1ztfwxC1OvkIyQGOE9uVmJxScH8VJCnbOOi8wzoYBRBRg1Fr4ymkTcwYXUD
-	H7QM4GtGxQFXkRs2N4FptYWUt+wikl98=
-X-Received: by 2002:a05:6512:3d0d:b0:5c0:3996:4cef with SMTP id
- 2adb3069b0e04-5c38615b2c6mr481253e87.19.1796388066847; Fri, 04 Dec 2026
- 04:41:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386ab9ab619so1491863eec.1
+        for <linux-leds@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=n7/y9tx25rqM1P39rBGZanwaM53DYYf6rJ8JVD2cvHfvINXPitQCAv08sNiSNQp4zB
+         Bv7mCzdvg0bZ/1IMX/ztiaHJ+5Ob4qCDv8Q/KrBtHIdLHwmlglkzpil/fxLIHf3m4Lsg
+         hPQVmwHhDF499N28DwzCpUGWthE5tc3S37i5oBBs2ABKOH+XC+U3Zm+EubXowO/nM6wN
+         BtgNpRyFRjfnyr9zpuIDdUqLfq0ZQC7pcWHrkK5rAErPkqHjlGBu0yenYh0UX5g1zybi
+         xwO3KAI36T9EA2zQiqpZKxy0K18sIPGAI6HKVSGKH/DJxz+OYwwywHpKIXlSyiaTR/YN
+         nUPQ==
+X-Forwarded-Encrypted: i=1; AL+hErH1+PVAR6x4Nakhn91xQlAGt/ZqffiJ32LRF3JQTKEUEW4DRwyY7Ypawj0rH5rdxN0uy5k1Tgw1eCix@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSyl+ER7KJPCFduYqP8aKB8cPBjiTpinZrAs1HTpeSKtkgXop0
+	/Ku/qsB/zPY65/Djn89lR2G80nGBNXxr3DDtOuC5r9rppBtYwwZsqjs=
+X-Gm-Gg: AZFdTZfTfPD5eUu49ePBCIm8JMI0Sbo67zq2b/OcW5me3XSlCuj+JMW4cLclm6WsYrq
+	PUsxj3fzrgZupxXMU2Rm0CShv4GvNuNV96vEZEjAeaWa8og+0tw+XhqH06jT/bIMCQG+CP8b0WE
+	uFaBPJAjmLigCUEo0XgP/7FofN/tTrPF+pFrskidYTrLMR/pTuJCW/J+UMLLDyV5mQrE7QP7bwB
+	4RtqWd5iEER50Q4hVDydnxelbHJGsTzhx0xK9+MCCYg0jqJqF4vUsprebTDm4PXdfgLkCt1Fc1f
+	CMaEmOPqIe6QNhutcrLn4oBei43j5BHO0YC/vl2ne7reSaAV6d5L0CPNkET4lkHXn3IgDaxvbWA
+	4lC4+JWqIDkz72KpmIl9lDsnwCT3SQWBvrmyAL6NelsUfxhUsCntaY5zeKz6x9rVw1wYfKo4yGc
+	X9zQrPw3+/XbcUgIel4XZuZDmz/JiAMXvIh0b2kieHdqxQvsUAxQPxrvgpuE7A3fsxnD2HCc2k0
+	cAVBVuzjG74kGaXVjhd9GkefIHn3VKwkkOFw4IllaDuHJhW8POZpSYzeQ94RfOW1JRikDfUqlMa
+	AGsiWhsinzPbAqlT2knC/jgg69wEpmyYAD4g8yBu7KLau1/xeXvCzM/PK0Xf9g==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,115 +145,117 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 13:40:54 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgWOtQQ21c-GgqHLx8BNK6iSc_JwycCWEEaT_jh45R3qjBln2cKvpTcAg
-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
-Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
- to match the hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
-	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
-	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
-	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
-	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
-	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
-	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
-	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
-	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
-	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
-	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
-	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
-	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 8:20=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
-<srivatsa@csail.mit.edu> wrote:
->
-> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
-> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
-> is misleading because the 'offline' suffix denotes the (teardown-only
-> state within the) ONLINE section, and not the PREPARE section where this
-> callback actually runs.
->
-> Rename it to "dtpm_cpu:dead", following the naming convention documented
-> in Documentation/core-api/cpu_hotplug.rst.
->
-> Also, rename the registered CPU hotplug teardown callback to match the
-> state that it is associated with.
->
-> No functional change intended,
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
 
-So Fixes: is not applicable AFAICS.
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
 
-> except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
->
-> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the co=
-de")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/powercap/dtpm_cpu.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
-> index 21355db6419d..39dd07bf0380 100644
-> --- a/drivers/powercap/dtpm_cpu.c
-> +++ b/drivers/powercap/dtpm_cpu.c
-> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops =3D {
->         .release         =3D pd_release,
->  };
->
-> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
-> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
->  {
->         struct dtpm_cpu *dtpm_cpu;
->
-> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
->          * callbacks at different moments when the CPU online mask is
->          * consistent with the power numbers we want to update.
->          */
-> -       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offli=
-ne",
-> -                               NULL, cpuhp_dtpm_cpu_offline);
-> +       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead"=
-,
-> +                               NULL, cpuhp_dtpm_cpu_dead);
->         if (ret < 0)
->                 return ret;
->
->
-> --
-> 2.43.0
->
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
+
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
+
+
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
+
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
+
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
+
+-- 
+2.55.0
+
