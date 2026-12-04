@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387845;
-	b=H+WJulZCnd4DmMDcMTjAV0GIR8RSrTPujrXSTmMvW6+maeYHQ3w7JNwZs9AJUYMajgRg
-	 FnqhYMjbvTv9vdig2ZMrHdxoG2Oj+RLcxIA5Enp5cVSGohdB5XvjGPxNLZ5uxT36w9oTK
-	 uwodPAV9ojOTpcFZfHixEGZ+gmt5ww9xvqORX/eWnH3nHkpH8PYeJMA1tvACbaVuzp5rZ
-	 r/yjCReilzi87jDxjvywnVKLy8ELHYcAEV9Vzrj8MMuLXvbJgxpf/Sj6Pc29STk0zhmcZ
-	 hYmN4a5p49zihaR7tLZfqznVJ5OVfxUCF39hgzjno8uNUXtTTERFMFVcxGX+WFILyjg==
+	t=1796387994;
+	b=HFTjYjCWbUaWfQFfkgPdWZohEMko1NvYTiXtj+0bgU3rrstlHwi6ZglGSEbVuRwwImWr
+	 wYddSmYUTujIqyDQYJRt1QDcaEAetNlKGA/JkmKOo95WLere6rw5AZ5UZUQVzcxwe7uDi
+	 Fu9JCc61asjWZ+hTbW79QcnXt3U5yS5uIfo/yynn7AUyehQ/aMeINUsUyKJFuCxvB13c7
+	 Ca8TJiKUF6FmNGCHoh/93i9/H6ULBGBBPdqy++QYew8wwD8cIluZOkKXLmnTO/V8l/PPB
+	 q+l5rE2sV10yNj7pRGSkySGgdvdXzimlXeMM3aLe84+wKNJ8HMbwvxxpetWRByEIn+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387845;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=wN/li2bCcLXCI4LPuVjgefgoZMs3Kz+IcjQnk58tG9Y=;
-	b=Ide9aUmfqBwiNrTq52PXOTYKXr2cW1bUzatRISU6R/YTO9EDs5XbJCNiyAQKNlFRsSnw
-	 ZNDZzULmIOW2RlLSyziPZl4PgprxCsBVbvOlG6ER/pWhfNe3P/SnUeLYxkfg8/U0X04u2
-	 RTublsJUbOwP6+lofQMC97+JdEASkm5iswzo1mp2sInH8rKDBcq7GNOSCKaHVDfxnZ318
-	 CbVk0Dnoub3edyu6fCWlhrx2+EtBGg99X6eOp0j5ji8jBjHoU2xly0RnFcHKonflPczk5
-	 aZRWmvMRg6dXQqxVLS3xZjGQpP5x/DYiwW8qHHRbu6dgXh7olGpfkjq9/1vZwVdQN/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387994;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	b=nF23mtBLcIwtg3cZqsSTvgD/lgCRdxtjnQVVDSXsW/sIUJeHHTjsir3BWzF8j/t1eXF2
+	 /pC6UPo1KedNf5QWmMAfszj2SF62uK1yRLZewR2+woeHX7kNCrWmz1XY2jDTk83E/3tcU
+	 C/vGE2HZLMhYuQXpfLvRbaSbpHNTIMaIxALnDbD9vxv3D+fma5Bj3jmzuKLPjpFJAdjTb
+	 a6OdbDzsPfzLl28o4n5EdIFVgHuvPdNo93GgmjxjTH2HPiIf0VPvRW4tCaNU1U9sfcOwJ
+	 oSP2bbrfFYYYYQnzlnR5wBHOHJw89DpxDW3L4fr9tNtE9KdAOWyyw548XK68x3kHUMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jnk9o3/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1D7606A322;
-	Fri,  4 Dec 2026 12:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD4F4606A32F
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnk9o3/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B98281F00897;
-	Fri,  4 Dec 2026 12:37:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91CBD1F0093B
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387845;
-	bh=wN/li2bCcLXCI4LPuVjgefgoZMs3Kz+IcjQnk58tG9Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jnk9o3/+apad2xZlnlx/6/l0RtBvmPtMV3xnqelmJDZTz13km9gjFVrL1SQ3xf7fl
-	 zlrRUiNi3Dg2SGJR0Jzc7KpcLax07u3uNgOBTO/r4GqSCgrqcRdmTzJ0TaxK81VVd2
-	 Jiv92WkZnfPww7tJEwNPQdXaeug7h5XkPSVCV5uzgX5gWPIzbbYqAL7URYsnuYbKyi
-	 gsgCRm/v09IwpHj1V+xljaqlmYie3M4jd+zQaogvGINxDANKia6S2d+OV7/CGbUtgH
-	 lEqnsiAXqe9CQkKCrohB2A8CT7gg0Qs9w2oACaPndTWd+QoEcAzuNKovDOy4xgO4G7
-	 Sdbp2cq7F7ltw==
-Message-ID: <sashiko-outbox-249815@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19 1/2] dt-bindings: embedded-controller: Add synology
- microp devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Markus Probst" <markus.probst@posteo.de>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-In-Reply-To: <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
-References: <20261204-synology_microp_initial-v19-0-33fd992bf049@posteo.de>
- <20261204-synology_microp_initial-v19-1-33fd992bf049@posteo.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 12:37:24 +0000
+	s=k20260515; t=1796387994;
+	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ZGY7tK6rrwgrw3RtbJCp5D1133CsBu5egqVCpHoO1Ipn/R5lphxK++TycomIpfNtW
+	 I3WJjrE9Vse2mSStP63E/V2BVS6fEl79AI7UAo59NsNuVID8ijpL2H9DVCFNMIQcgy
+	 0QBnpo0EfUM/8VbZZgGYvgciSaKUTCQbOeSuHzGV4iP+ltjrhZu7P+K5qmIz5jc/5i
+	 B/BSTSt6hAprpWFpMEy+PalElTTbNMBWEodlBHQsxrlxYeLYvnWYs7ilKBy2cCoZex
+	 NviWvfztUQz8mY5aoxOGxN9SqJEU+kwHSu3jiNdsE/j3UkNSxrENy1SOoUA7GIx2O6
+	 ILwGZPWOqd2Tw==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso5338201fa.3
+        for <linux-leds@vger.kernel.org>; Fri, 04 Dec 2026 04:39:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFjAZRPHRzANr75jBnJJluzxZKHBalEFaVTX5z/pkaxZ3BM5cFELnBCrROu0HwVFqRN/PHGfvwhggoz@vger.kernel.org
+X-Gm-Message-State: APuU4Z96EQ1PtVbVXm8uPBLuvPHww2+aogKl3CNPfKX+4WWVXTq/uqrA
+	90K4rYQ2n/NENvK+LtDSg4vCh7btNEqg75xaDiior4Swc3WprIQzaFkKHoQ3EhZsDT6Tiep8Vdi
+	0Yzj6HDmmvgXAoA7gU7dG5tPbi2XQDW4=
+X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
+ 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
+ 04:39:52 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,61 +58,166 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 4 Dec 2026 13:39:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
+Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
+Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+	Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Anup Patel <anup@brainfault.org>, 
+	Atish Patra <atishp@rivosinc.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Etienne Carriere <etienne.carriere@linaro.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
+	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: embedded-controller: missing parent serial node in
-  example
-- [Low] dt-bindings: embedded-controller: 2-space indent in DTS example
---
+On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+<srivatsa@csail.mit.edu> wrote:
+>
+> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
+> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
+> This state belongs to the STARTING section, whose callbacks run with
+> interrupts disabled, not to the ONLINE section.
+>
+> Change both suffixes to ':starting', following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+>
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+>
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+>
+> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
+ical model")
+> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
 
-commit 8fe6bccc5e36d162abef34bba8a8edb8b0eef808
-Author: Markus Probst <markus.probst@posteo.de>
+These two drivers are maintained by different people, so it would be
+good to send separate patches for them unless you want the series to
+be routed together.
 
-dt-bindings: embedded-controller: Add synology microp devices
-
-This commit adds the devicetree binding schema for Synology Microp
-serial-attached embedded controllers found on Synology NAS devices.
-
-> diff --git a/Documentation/devicetree/bindings/embedded-controller/synolo=
-gy,ds918p-microp.yaml b/Documentation/devicetree/bindings/embedded-controll=
-er/synology,ds918p-microp.yaml
-> new file mode 100644
-> index 0000000000000..a441018843224
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/embedded-controller/synology,ds91=
-8p-microp.yaml
-> @@ -0,0 +1,100 @@
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    embedded-controller {
-
-[Severity: Low]
-Should this embedded-controller node be nested inside a parent serial { }
-node?
-
-Documentation/devicetree/bindings/serial/serial.yaml requires
-serial-attached embedded-controller nodes to be children of the host UART
-node.  A top-level node will not probe via serdev and bypasses serial
-child-node validation in dt_binding_check.
-
-> +      compatible =3D "synology,ds923p-microp", "synology,ds918p-microp";
-> +
-> +      fan-failure-gpios =3D <&gpio 68 GPIO_ACTIVE_HIGH>, <&gpio 69 GPIO_=
-ACTIVE_HIGH>;
-> +    };
-
-[Severity: Low]
-Does this DTS example need 4-space indentation instead of 2 spaces?
-scripts/dtc/dt-check-style in strict mode rejects 2-space indentation in
-YAML examples.  Once re-indented (or nested under a serial node),
-fan-failure-gpios will also exceed 80 columns and need wrapping.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-synology_m=
-icrop_initial-v19-0-33fd992bf049@posteo.de?part=3D1
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
+>  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
+>  2 files changed, 10 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
+i.c
+> index 3c48876aef85..fbb349a53591 100644
+> --- a/drivers/cpuidle/cpuidle-psci.c
+> +++ b/drivers/cpuidle/cpuidle-psci.c
+> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
+ cpuidle_device *dev,
+>         return __psci_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int psci_idle_cpuhp_up(unsigned int cpu)
+> +static int psci_idle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int psci_idle_cpuhp_down(unsigned int cpu)
+> +static int psci_idle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>
+> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
+>         int err;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/psci:online",
+> -                                       psci_idle_cpuhp_up,
+> -                                       psci_idle_cpuhp_down);
+> +                                       "cpuidle/psci:starting",
+> +                                       psci_idle_cpu_starting,
+> +                                       psci_idle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
+e-riscv-sbi.c
+> index eacffd4c02fe..94e9c54ebdd6 100644
+> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
+> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
+> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
+cpuidle_device *dev,
+>         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
+>         return 0;
+>  }
+>
+> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
+> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
+>  {
+>         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
+>
+> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
+>                 return;
+>
+>         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
+> -                                       "cpuidle/sbi:online",
+> -                                       sbi_cpuidle_cpuhp_up,
+> -                                       sbi_cpuidle_cpuhp_down);
+> +                                       "cpuidle/sbi:starting",
+> +                                       sbi_cpuidle_cpu_starting,
+> +                                       sbi_cpuidle_cpu_dying);
+>         if (err)
+>                 pr_warn("Failed %d while setup cpuhp state\n", err);
+>  }
+>
+> --
+> 2.43.0
+>
