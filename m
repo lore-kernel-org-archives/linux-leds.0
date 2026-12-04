@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365814;
-	b=TdZl8GgBlJv9J83wCmZeMZyuAt6tY205C+z+vo+QmNQ2PJ8IUPpUeHFsMPZG1sUoK20S
-	 Sfe7BcgKAOon0TBAicra1hZIkMuIUenMR5ltdGSC5l1//bCI7k3IDzE47z+7jbYKgeFN+
-	 mRvWhzFpbj6yZTZ3u6t+ez8PoSKNB7c7YuBLw19HnRSGQGKogFgYkTVL0YqZSDwEz8M6/
-	 E5KM91ZsatUAxr8zhaGmMSeKnTJ3AiWnx63gbTYpjW8GndyqySbiryT41KHl8JUJdv/jo
-	 edjpNRFFlqVSACbJmMMPdFgCIH6v0kKgr2A7GMdML8HakPKhezzhNuHm4h6t02F2byA==
+	t=1796366204;
+	b=vN2IYoNw5zCxf9PeuyW2Ta/k47h2XK7UVNf2vqW80Bf5Me1GUDpYjjp21F2j+NamOWNy
+	 iO2DZ5JwRUTG/tUSW0qO5GGF7gsII0gSlyOWtu3bG0l784rRvrnqGACu8Xkg7Fe3wXzlJ
+	 EALsA2xg4nfBP5hNVyQ4tqVUd6eJb2zFqYEZxTGz384UsSLevQCguqglXyIB1eY/BxMSl
+	 CaCmgH0eXVGpmtzXWEWrBvHkjHv0Z8TfhGyLZ96nrg20bycrDrONw7rNzPAGxoGX3t6CV
+	 UfMQkLCkVogSVgMNBYP1vklOexn1lX749OOgBiQEGlXjBn1ayN7bUBd8eO0meE3vcHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365814;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=eDp80hbaqKro6XLKogPsa87ejidOtWZuR72MJtsKDHk=;
-	b=CPb3Y6cpbRmlfXY83BvSvwTA3TLUMQ/0I2G6Ukg3/x/1tzHv8UuKpb9FiicrAF1hrlR7
-	 EWZsrNkydNWV2rWfOqDAc1UJHG+rKpOc/QTChxcGaEAjzTVRUAtUnuzQz+WuTyFxZpZEr
-	 WP5B1ZAJjlxwOMxBDkVrQ4U8xzylJPkbrQ29CA5MikMugkDzwi0cw/5fIP63OiGb7CXyl
-	 jzGeN+UF76SejI+rybiZOM0H7EDr13qJtArikHfKUh72bxkl/LRBE0ten2nIQuqA510i5
-	 cvjbqUcSL5olFbCFePTRk+h3ZrZ5ipcpczx8RD3Bj+L0Ets4Kr7aEPoPW4ZQkkzz8rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366204;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=AdwAbrXu9k8IxzuC37lLJZp5RHtFlX0YXxDFBjwSgPQ=;
+	b=rwAx9/vRxWQ2u1psPG8ivjc7zoczXBxjC3eRkdTY3duYvlj2Wl5pEFKOny+LSHLAbReH
+	 0EUiFAiyaka4yKNGVW46Oe7j7U4OWVobWiY0X7TiFoLiJvVB91n8lbAt/YiVGGLgqI3uQ
+	 7iarIzL3ktF5JMWTSASrbTCUSmZdHlHFHbky/1tIlGhLUq3ljvkT7qhUFcthTh10M5oS3
+	 GLXZKqa67aVKXMo7id1pcsT6KdIYYzcNtIOdwYzerNuMo2WIXLofPjnUhsIyg9TdWsojA
+	 b1YYTTTZgAMo6uClz2saY6nuGnxmYgrAAbKInjY1lLC4CsaC/L6VFUhJom+WjqaMXiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZ4brCcu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7529D606A32D
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 06:30:14 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DCFC606A32C;
+	Fri,  4 Dec 2026 06:36:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCFC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZ4brCcu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397051F00933;
-	Fri,  4 Dec 2026 06:30:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796365814;
-	bh=eDp80hbaqKro6XLKogPsa87ejidOtWZuR72MJtsKDHk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dZ4brCcuMUSeNv2DrbnVTW2C+ennmxftCih+AOi8pnldkoEi6VAym/GMlAyI8p8DS
-	 u4nE2AKOUJfTObkD8qB0Ow3a+BpE+cPjulqWiOJs/Vlyx37FEdY1bJ5ohjnk+iuTW2
-	 yZa3IhQ9qFbaWvJZ1MyEDHCiFp9946op2WazEzCR0D4KAfu0nfTzjVZIxB58u/64w9
-	 /9SqUA0yj52x8VXWRDjiyge+9kC915/uNQ4Lv1DXxC8Iq9nnYp00/6GxLMAfXIrb9v
-	 gVbGunPrWL6T/UXam0SL5qxWQHSfxDiMSCRAH0f4idW+XDFMJirGQ2eIBt85th/SBB
-	 6ngXDs8tLM6vg==
-Message-ID: <sashiko-outbox-249229@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] leds: lm3533: Support getting LED sources from
- DT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Svyatoslav Ryhel" <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261204061642.40608-3-clamor95@gmail.com>
-References: <20261204061642.40608-1-clamor95@gmail.com>
- <20261204061642.40608-3-clamor95@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 06:30:13 +0000
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=TKFsOZ4f
+Received: from [10.94.176.68] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 12A4C20B7169;
+	Thu,  3 Dec 2026 22:36:21 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 12A4C20B7169
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796366202;
+	bh=AdwAbrXu9k8IxzuC37lLJZp5RHtFlX0YXxDFBjwSgPQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=TKFsOZ4fWnDBkGog0upPkKS4bjMjGib1uJNTtkBjtxWB6Q26mBhbkiCZ9AVukSGix
+	 QHPg5T+Utw87Fq55f/1HOiY10rJpSL40ULuDvNamAIYjPBZyvnd86wemY4BUy+VCTm
+	 U/wlFdcr363G2dm5k6J/CmmrUeFNZw1qW9Cr8I3w=
+Message-ID: <ac7f8117-fcf8-486f-be6e-2bb52128c7ff@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 12:06:19 +0530
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,108 +52,227 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 04/14] clocksource/drivers, hotplug: Update name &
+ callbacks to match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>,
+ Etienne Carriere <etienne.carriere@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Zqiang
+ <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-4-32e62361ce1d@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] leds: lm3533: lm3533_led_setup() reads led-sources from parent
-  MFD device
-- [High] leds: lm3533: use-after-free of led->cb.dev in
-  lm3533_disable_ctrlbank()
-- [Low] leds: lm3533: lm3533_led_setup() formats unsigned u32 leds[i]
-  with %d
---
 
-commit ec80b3ed37ca724fa304228edf3fde088c418ee7
-Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-leds: lm3533: Support getting LED sources from DT
+On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> The EcoNet, NXP PIT, NXP STM and Renesas RZ/N1 timer drivers register
+> CPUHP_AP_ONLINE_DYN states but name them using the ':starting' suffix.
+> Conversely, the Realtek Otto timer labels
+> CPUHP_AP_REALTEK_TIMER_STARTING with an ':online' suffix.
+> 
+> Use ':online' for the ONLINE states and ':starting' for the STARTING
+> state, as documented in Documentation/core-api/cpu_hotplug.rst. This
+> makes the hotplug state names describe the actual callback execution
+> sections.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 3b4c33ac87d0 ("clocksource/drivers: Add EcoNet Timer HPT driver")
+> Fixes: bee33f22d7c3 ("clocksource/drivers/nxp-pit: Add NXP Automotive s32g2 / s32g3 support")
+> Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System Timer Module for the s32gx platforms")
+> Fixes: 4bdc3eaa102b ("clocksource/drivers/realtek: Add timer driver for rtl-otto platforms")
+> Fixes: 435167b4f301 ("clocksource/drivers: Add support for the Renesas RZ/N1 timers")
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   drivers/clocksource/timer-econet-en751221.c |  6 +++---
+>   drivers/clocksource/timer-nxp-pit.c         |  6 +++---
+>   drivers/clocksource/timer-nxp-stm.c         |  6 +++---
+>   drivers/clocksource/timer-rtl-otto.c        |  2 +-
+>   drivers/clocksource/timer-rzn1.c            | 10 +++++-----
+>   5 files changed, 15 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/clocksource/timer-econet-en751221.c b/drivers/clocksource/timer-econet-en751221.c
+> index 1859335345b5..9faa54becba2 100644
+> --- a/drivers/clocksource/timer-econet-en751221.c
+> +++ b/drivers/clocksource/timer-econet-en751221.c
+> @@ -93,7 +93,7 @@ static int cevt_set_next_event(ulong delta, struct clock_event_device *dev)
+>   	return 0;
+>   }
+>   
+> -static int cevt_init_cpu(uint cpu)
+> +static int cevt_cpu_online(uint cpu)
+>   {
+>   	struct clock_event_device *cd = &per_cpu(econet_timer_pcpu, cpu);
+>   	u32 reg;
+> @@ -159,8 +159,8 @@ static int __init cevt_init(struct device_node *np)
+>   	}
+>   
+>   	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -			  "clockevents/econet/timer:starting",
+> -			  cevt_init_cpu, NULL);
+> +			  "clockevents/econet/timer:online",
+> +			  cevt_cpu_online, NULL);
+>   	return 0;
+>   
+>   err_unmap_irq:
+> diff --git a/drivers/clocksource/timer-nxp-pit.c b/drivers/clocksource/timer-nxp-pit.c
+> index 2f70d1d5e21b..e446f5fe691e 100644
+> --- a/drivers/clocksource/timer-nxp-pit.c
+> +++ b/drivers/clocksource/timer-nxp-pit.c
+> @@ -240,7 +240,7 @@ static void pit_clockevent_per_cpu_exit(struct pit_timer *pit, unsigned int cpu)
+>   	per_cpu(pit_timers, cpu) = NULL;
+>   }
+>   
+> -static int pit_clockevent_starting_cpu(unsigned int cpu)
+> +static int pit_clockevent_cpu_online(unsigned int cpu)
+>   {
+>   	struct pit_timer *pit = per_cpu(pit_timers, cpu);
+>   	int ret;
+> @@ -326,8 +326,8 @@ static int pit_timer_init(struct device_node *np)
+>   	pit_instances++;
+>   
+>   	if (pit_instances == max_pit_instances) {
+> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:starting",
+> -					pit_clockevent_starting_cpu, NULL);
+> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "PIT timer:online",
+> +					pit_clockevent_cpu_online, NULL);
+>   		if (ret < 0) {
+>   			pit_clockevent_per_cpu_exit(pit, pit_instances);
+>   			goto out_pit_clocksource_unregister;
+> diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksource/timer-nxp-stm.c
+> index ca6c0df0e548..043c0dfec021 100644
+> --- a/drivers/clocksource/timer-nxp-stm.c
+> +++ b/drivers/clocksource/timer-nxp-stm.c
+> @@ -324,7 +324,7 @@ static int nxp_stm_clockevent_per_cpu_init(struct device *dev, struct stm_timer
+>   	return 0;
+>   }
+>   
+> -static int nxp_stm_clockevent_starting_cpu(unsigned int cpu)
+> +static int nxp_stm_clockevent_cpu_online(unsigned int cpu)
+>   {
+>   	struct stm_timer *stm_timer = per_cpu(stm_timers, cpu);
+>   	int ret;
+> @@ -467,8 +467,8 @@ static int nxp_stm_timer_probe(struct platform_device *pdev)
+>   	 * initialization by registering the clockevents
+>   	 */
+>   	if (stm_instances == num_possible_cpus()) {
+> -		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:starting",
+> -					nxp_stm_clockevent_starting_cpu, NULL);
+> +		ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "STM timer:online",
+> +					nxp_stm_clockevent_cpu_online, NULL);
+>   		if (ret < 0)
+>   			return ret;
+>   	}
+> diff --git a/drivers/clocksource/timer-rtl-otto.c b/drivers/clocksource/timer-rtl-otto.c
+> index 0d1b9a01a94c..6522f548de07 100644
+> --- a/drivers/clocksource/timer-rtl-otto.c
+> +++ b/drivers/clocksource/timer-rtl-otto.c
+> @@ -286,7 +286,7 @@ static int __init rttm_probe(struct device_node *np)
+>   		pr_err(" setup of timer %d as clocksource failed", clkidx);
+>   
+>   	return cpuhp_setup_state(CPUHP_AP_REALTEK_TIMER_STARTING,
+> -				"timer/realtek:online",
+> +				"timer/realtek:starting",
+>   				rttm_cpu_starting, NULL);
+>   rollback:
+>   	pr_err("timer registration failed\n");
+> diff --git a/drivers/clocksource/timer-rzn1.c b/drivers/clocksource/timer-rzn1.c
+> index 918e80ce5c62..1f6ad647c7aa 100644
+> --- a/drivers/clocksource/timer-rzn1.c
+> +++ b/drivers/clocksource/timer-rzn1.c
+> @@ -176,7 +176,7 @@ static struct clocksource rzn1_clocksource = {
+>   /* Timers table where 16-bit timers will be assigned per-cpu */
+>   static struct rzn1_timer *rzn1_tab_timers;
+>   
+> -static int rzn1_local_timer_starting_cpu(unsigned int cpu)
+> +static int rzn1_local_timer_cpu_online(unsigned int cpu)
+>   {
+>   	struct rzn1_timer *timer;
+>   
+> @@ -200,7 +200,7 @@ static int rzn1_local_timer_starting_cpu(unsigned int cpu)
+>   	return 0;
+>   }
+>   
+> -static int rzn1_local_timer_dying_cpu(unsigned int cpu)
+> +static int rzn1_local_timer_cpu_offline(unsigned int cpu)
+>   {
+>   	struct rzn1_timer *timer;
+>   
+> @@ -366,9 +366,9 @@ static int rzn1_timer_probe_first(struct platform_device *pdev,
+>   	 */
+>   	rzn1_tab_timers = tab_timers;
+>   	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+> -				"clockevents/rzn1/global_timer:starting",
+> -				rzn1_local_timer_starting_cpu,
+> -				rzn1_local_timer_dying_cpu);
+> +				"clockevents/rzn1/global_timer:online",
+> +				rzn1_local_timer_cpu_online,
+> +				rzn1_local_timer_cpu_offline);
+>   	if (ret < 0)
+>   		return dev_err_probe(dev, ret, "Setup CPU hotplug state failed\n");
+>   
+> 
 
-This commit adds support for reading the led-sources device tree property
-in lm3533_led_setup() to configure the control bank to LVLED output
-mapping in LM3533_REG_OUTPUT_CONF1 and LM3533_REG_OUTPUT_CONF2.
+Looks good to me.
 
-> diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.c
-> index 25b2a9225af9e..90fd9a331e2b2 100644
-> --- a/drivers/leds/leds-lm3533.c
-> +++ b/drivers/leds/leds-lm3533.c
-
-[ ... ]
-
-> @@ -622,8 +632,60 @@ static const struct attribute_group *lm3533_led_attr=
-ibute_groups[] =3D {
-> =20
->  static int lm3533_led_setup(struct lm3533_led *led)
->  {
-> +	struct device *dev =3D led->cb.dev;
-> +	u32 leds[LM3533_LVLED_COUNT] =3D { };
-> +	u32 output_cfg_shift =3D 0;
-> +	u32 output_cfg_val =3D 0;
-> +	u32 output_cfg_mask =3D 0;
-> +	int num_leds;
->  	int ret;
-> =20
-> +	/*
-> +	 * If led-sources property is not set then either this Control Bank uses
-> +	 * its default LVLED or is not linked to any LVLED at all.
-> +	 */
-> +	num_leds =3D device_property_count_u32(dev, "led-sources");
-
-[Severity: High]
-Does this query led-sources on the parent MFD device instead of the LED
-child platform device?
-
-lm3533_led_probe() sets led->cb.dev to lm3533->dev (the parent I2C device)
-before calling lm3533_led_setup(), whereas led-sources belongs on the child
-ti,lm3533-leds node attached to &pdev->dev.
-
-On valid device trees, device_property_count_u32() fails, num_leds is
-clamped to 0, and LM3533_REG_OUTPUT_CONF1 and LM3533_REG_OUTPUT_CONF2 are
-never updated; dev_err_probe() also logs against the parent I2C device.
-Passing &pdev->dev into lm3533_led_setup() would fix this.
-
-[ ... ]
-
-> +	for (int i =3D 0; i < num_leds; i++) {
-> +		if (leds[i] > LM3533_LVLED_INDEX_MAX)
-> +			return dev_err_probe(dev, -EINVAL,
-> +					     "LVLED index exceeds maximum %d: %d\n",
-> +					     LM3533_LVLED_INDEX_MAX, leds[i]);
-
-[Severity: Low]
-Should the second format specifier be %u instead of %d since leds[i] is a
-u32?  Values at or above 0x80000000 would otherwise be printed as negative
-numbers.
-
-[Severity: High]
-Can lm3533_disable_ctrlbank() cause a use-after-free of led->cb.dev on
-unbind or MFD removal?
-
-In commit "leds: lm3533: Clean up probe and use managed helpers",
-lm3533_led_probe() registers lm3533_disable_ctrlbank before
-devm_led_classdev_register() and then aliases led->cb.dev to led->cdev.dev:
-
-drivers/leds/leds-lm3533.c:lm3533_led_probe() {
-	...
-	ret =3D devm_add_action_or_reset(dev, lm3533_disable_ctrlbank, &led->cb);
-	if (ret)
-		return ret;
-
-	ret =3D devm_led_classdev_register(dev, &led->cdev);
-	if (ret)
-		return dev_err_probe(dev, ret, "Failed to register LED %d\n", pdev->id);
-
-	led->cb.dev =3D led->cdev.dev;
-	...
-}
-
-Because devres runs in LIFO order, devm_led_classdev_release() calls
-led_classdev_unregister() -> device_unregister(led_cdev->dev) and frees
-led->cdev.dev first.  lm3533_disable_ctrlbank() -> lm3533_ctrlbank_disable()
-then dereferences the freed cb->dev in dev_dbg() and dev_err().
-
-Keeping led->cb.dev pointing to &pdev->dev, or registering
-lm3533_disable_ctrlbank after devm_led_classdev_register(), avoids this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204061642.4060=
-8-1-clamor95@gmail.com?part=3D2
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
