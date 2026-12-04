@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365022;
-	b=yi2OqS1GeG00mWZeoE+VJReWc2C4Wij6bLwxorWCy7Z8RW1nmdzthz+BPzXw8J9A0Orz
-	 iU9pK+uRA6XoZBM+NJeIE0lAVLqV2q2uMdSSc3A4llrlz0uo/d63kJMywFmZAcbqpip3R
-	 XpD/SoQ/INfRlmnYwSB40RfnTkQ8DSpSZHUoJevzQND3OhqV0CSjUmkhPhWqNoA60nrGi
-	 RpWcKjbPw9Zp7XfKH/4coQJYZo4zSHUt8mCB93CwW/zjA8llK4qzO8j+CJR+FAZnFXSyf
-	 3GyvnlY89mQkYoIvLjSOzfH+XwPsUbYbCHGy6ZPimxa133eqLsdEQ5fCQISZIn7T4dQ==
+	t=1796365194;
+	b=X23XGkKOxdIwPGJQlv+8LpNim0nQX3s/Nx+EhoUEjJg+IpzL14wvMh1IRvHpi/IHSE+g
+	 IUYmHP82Y6OL0dF2tzaH1H7nsBo5KRMvmiQLeVXit1HXyxBphKgiw6X7dyQ6OFhUhEsb/
+	 DbHTC9TIAe3cLrKJGsqbmqFokPz60EFMXpDKx6e15aB4M6admuuFcQvkPdd+Y9QeZimlP
+	 7i9jd14J2cJBR6923yVBBqW/h64q3JBE46Ar0MRGRjlnjDYcCA3I6JYSyz9B/n8dmY8wJ
+	 uhSNfv1pxg4XFC16/0kN9NeYkm/cfYKn5FgYSmWgYzPBNYGMR2H4HFsslfO3acNH2YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365022;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gyt5llSTZGxojpQoWqSug5jot2tOIRqKp6QiwMUphcs=;
-	b=VDnnDJwTVEVYc32uJerxao6BRAdm/a1cwrEjPKghoChEEndfBD9yg3UTjRA/+LTwTKWw
-	 G33Er4CDmae6a2z8py4Ow8Y11SG7fTzXx89lrTtxKR31UN6/GqVFiVAOVwg7oFf775SQM
-	 /LxIP8Yo7nb7zjMtTzo5J0qV0tqVYN7bicD22TBTraHIiKYABVQg2kpBxWNpLbo2eMbLj
-	 J84KjnzLyfyuQiD0RN/hQ8A2Mc8yPKWMr9i93fArjBfSz87IKyp2VI7YdY6/m33ZkyIW0
-	 PAPWoALKuVJQl1dMw6dmj2aGjv9vdtB8J7qyQMRRYw/tGpQMtWlRJwyhOli82GydjUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365194;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BZ8Q4mXBF/YSiv1ghdwpPm3+KRgRnnrAN+ATw5IGE9A=;
+	b=qqKUF/Aqnw90vT2k3xJ2dvFdPoDhppsIcnh49sFroiiHETnb4qAXPA6M9W5WaSj++Wh0
+	 eJL73kvSBHo7bHD0+EY2rPvtVu2ABE4Y9i/MKRm7c7orQDw9nigZgXd+puy772jxEjV2e
+	 sV0bY8KYfIZ9ftMPnpJ8HsXucR5/Gqox5k8vj9TXUgb7fvHFqE7LmhxcySZmY+Txq7UCJ
+	 GHspfTPjTwag7Ot+nR5Kiq1u47XTip7xRwrGqimcKCoExfi9/LrMfLcaMjJh4ZyvXXU5t
+	 R6QjlDkAaLUIn7m/HH1TQnBvEPUYl5B4j9l0800l/wJEHECmnMTrNTKo74CZT1YuaYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qHjDrqLU;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKvQG7hs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A33606A33E
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 06:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A33606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E40D606A322;
+	Fri,  4 Dec 2026 06:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qHjDrqLU
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c126f80426so513106e87.1
-        for <linux-leds@vger.kernel.org>; Thu, 03 Dec 2026 22:17:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796365020; x=1796969820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gyt5llSTZGxojpQoWqSug5jot2tOIRqKp6QiwMUphcs=;
-        b=qHjDrqLU5dXQ2xattMyuOEjL7mLzoDn/QXUjsnoUp7zqltc77LsFaWl4JocqvxFh3o
-         kwDQE/vNnCFNmuWcTqevgsajTVOX7tewRNugCca8ZwstLNxTSloBTjBgQOtrH7mKivbI
-         XZkYniIrol1XG/1L2TEVz73EhvEikaPaCfZd2j1zUvWN1Pq0A3f4Wrca+ElnEy4pZtK0
-         +ge5PUCQDMVGOpsMXjP5fywLjsaSkXdE8xudH2IRWGehV29fWQnoiMPobmg0sIYSd/hy
-         yrPeeQ8xMyFoH6xWiy3gpamnC9PEg/+0dfGl+qkQH4C82qSxvm0kB3UFyowp90gSd4gT
-         KIkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796365020; x=1796969820;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gyt5llSTZGxojpQoWqSug5jot2tOIRqKp6QiwMUphcs=;
-        b=II5XXNU5BXWjdY7dsF/tZaHvVcyzk91NcH7PNAb509yGI+Rwk6gm9l088nAywmZEa2
-         LxtqYjssJqfFQ87ddZhTFwjzSdF+GY49Q6I8MJA3QUz/1AClxmm1WcymYUwGMFaYWDwz
-         tAHjR7qmrhzBkcfK30L6zU8Jx30/3XJ4Ft/ItWXOlNAkCmLZO3NKakQIbPvnI1IzTXa3
-         H/D5DRy7tZQ/uThVDVxZhP3LH+TY6DyF0foysv6QwzBeTYu0QJPpj7wgV4P+EwBgq+RI
-         vF2oS7kYqdyxQQ/Q+QFYciiEGFb8OKXM5/6EwHt1bL9Fd9yHvYMQWTd9/0CkMaS+V95x
-         FywA==
-X-Gm-Message-State: APuU4Z9P547VTGjQ1LSJYXHvCZAUfvlmy0zmwjnfQv9hhnIFg2xC4jsG
-	zsSbvtQRXnf7aL4UNS8qhYEAuWXsAk2zO3ASzsdiS9wMFQDYh7b8gdaXvck+rA==
-X-Gm-Gg: AZFdTZdkx4BWYNwINcbYyLp0zppnqbVnyzZM+Uu5YfXRoDaNBAnt8ApFMMZcGyJgB5A
-	WQetfa7FTWalNsT08b609QW9eo4GPTPte2yvSemvjksA5CEkzT/wowvlYVses+oT6n3tm15wp45
-	Crv+3eNlfdcmZLzkZD2D43HUxaT9O4mLJKHHvM0pN5Hk1Mb+LfQ4dx4m5Bx1D4Mv5ECPe3R1wRT
-	Fc1i3aP8zT93ElKAxTdAxz8ekelZBBD/6170QShrCcPQu+t9AR35mOF6foxSgRRpXoCE6zL2MHU
-	SEwgYrvV43Y0yxjJGwZme3hqYXtOc3SZqVDLSk0/GRza2yh9Yn3qB3aQhF16XFBrXRKZtK/ll1S
-	lrzWwRzJIlEvo1Bd89KDcjHjsV0gUsSGJ8ByZFt4SHNrBb0UQLoZqPh0o39+Cri2NiU/MNHt7q+
-	p6Q/WyF4l3aL/+XTj8MZtaSq/x7V5PvVUXwJOgIjXH1NSbCXyEogpZx+qWUeUDxAxR3aZrKDfO9
-	4wmhI5NRg9DuAJA4DcQdJdd7StfunKdBUexsuiS8PY3w4RSraa8mGBzKh9EI78U1dxg5Y2o9zkm
-	J5xjQw2s8rdVuFREZ3aOKg3vtFwvWBcjmSiYfWY1Gnz3mxw6/QjRWe2Pt36NCeH5+DLnnEkcq3M
-	Hqdepf3efLxSLlEqhp51ofs6giYdA81I=
-X-Received: by 2002:a05:6512:1591:b0:5c3:2330:d723 with SMTP id 2adb3069b0e04-5c38615b3e6mr239792e87.15.1796365020101;
-        Thu, 03 Dec 2026 22:17:00 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384a91aa8sm358569e87.61.2026.12.03.22.16.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 22:16:59 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] leds: lm3533: Support getting LED sources from DT
-Date: Fri,  4 Dec 2026 08:16:42 +0200
-Message-ID: <20261204061642.40608-3-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204061642.40608-1-clamor95@gmail.com>
-References: <20261204061642.40608-1-clamor95@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKvQG7hs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 038581F000CE;
+	Fri,  4 Dec 2026 06:19:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796365194;
+	bh=BZ8Q4mXBF/YSiv1ghdwpPm3+KRgRnnrAN+ATw5IGE9A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WKvQG7hs4dmlK2qNEczPkndikMq1b8rTTR5e8L3O4ZIK6aANhIBBleN2Hg1/6H4Ky
+	 qeoUUgmL4WtUNb7zq7NkT7tKFgZj/vH/FlzzhUP4H0Cog3KhxySHFt0nyajyUeWBzI
+	 gvNb44Pt/UvTl7bbP+jaPIZ10DJzXx+aHrCHvbfYEWFzIEJDv3Xr8nlIBQRk92HkUF
+	 mbFBsvS3HIQ4xn4bo2BvFJ0/0jybsNeKM0yQpag/L9ygQpAd+6hQuhDQNzg5xEHKxY
+	 qUugsdiUgTEpqOg2snwjjEr4APGV4twvQbj4/C6eLLXH37g08vhHE0EET6BzsdFF0B
+	 tHfh1Q7x/vy8A==
+Message-ID: <sashiko-outbox-249205@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 4/4] mfd: aat2870: Add support for VIN and IN-LDO
+ power supplies
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Svyatoslav Ryhel" <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, mfd@lists.linux.dev, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261204060605.20688-5-clamor95@gmail.com>
+References: <20261204060605.20688-1-clamor95@gmail.com>
+ <20261204060605.20688-5-clamor95@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 06:19:53 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -99,104 +60,70 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Add support for the standard `led-sources` device tree property to
-configure the mapping between control banks and physical low-voltage LED
-(LVLED) outputs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mfd: aat2870: combines MFD and regulator supply changes in one
+  commit
+--
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/leds/leds-lm3533.c | 62 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
+commit 2458ac83db273f6f53662923eee50f2fd8a3f3f6
+Author: Svyatoslav Ryhel <clamor95@gmail.com>
 
-diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.c
-index 25b2a9225af9e..90fd9a331e2b2 100644
---- a/drivers/leds/leds-lm3533.c
-+++ b/drivers/leds/leds-lm3533.c
-@@ -22,10 +22,20 @@
- #define LM3533_LVCTRLBANK_MIN		2
- #define LM3533_LVCTRLBANK_MAX		5
- #define LM3533_LVCTRLBANK_COUNT		4
-+#define LM3533_LVLED_COUNT		5
-+#define LM3533_LVLED_INDEX_MAX		4
- #define LM3533_RISEFALLTIME_MAX		7
- #define LM3533_ALS_CHANNEL_LV_MIN	1
- #define LM3533_ALS_CHANNEL_LV_MAX	2
- 
-+#define LM3533_REG_OUTPUT_CONF1			0x10
-+#define   OUTPUT_CONF1_SHIFT			2
-+#define   OUTPUT_LVLED_MASK			0x3
-+#define   OUTPUT_CONF1_PREP(x)			(((x) << OUTPUT_CONF1_SHIFT) & 0xff)
-+#define LM3533_REG_OUTPUT_CONF2			0x11
-+#define   OUTPUT_CONF2_SHIFT			6
-+#define   OUTPUT_CONF2_PREP(x)			(((x) >> OUTPUT_CONF2_SHIFT) & 0xff)
-+
- #define LM3533_REG_CTRLBANK_BCONF_BASE		0x1b
- #define LM3533_REG_PATTERN_ENABLE		0x28
- #define LM3533_REG_PATTERN_LOW_TIME_BASE	0x71
-@@ -622,8 +632,60 @@ static const struct attribute_group *lm3533_led_attribute_groups[] = {
- 
- static int lm3533_led_setup(struct lm3533_led *led)
- {
-+	struct device *dev = led->cb.dev;
-+	u32 leds[LM3533_LVLED_COUNT] = { };
-+	u32 output_cfg_shift = 0;
-+	u32 output_cfg_val = 0;
-+	u32 output_cfg_mask = 0;
-+	int num_leds;
- 	int ret;
- 
-+	/*
-+	 * If led-sources property is not set then either this Control Bank uses
-+	 * its default LVLED or is not linked to any LVLED at all.
-+	 */
-+	num_leds = device_property_count_u32(dev, "led-sources");
-+	if (num_leds > LM3533_LVLED_COUNT)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Number of LED sources exceeds maximum %d: %d\n",
-+				     LM3533_LVLED_COUNT, num_leds);
-+
-+	if (num_leds < 0)
-+		num_leds = 0;
-+
-+	if (num_leds > 0) {
-+		ret = device_property_read_u32_array(dev, "led-sources", leds, num_leds);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to get led-sources\n");
-+	}
-+
-+	for (int i = 0; i < num_leds; i++) {
-+		if (leds[i] > LM3533_LVLED_INDEX_MAX)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "LVLED index exceeds maximum %d: %d\n",
-+					     LM3533_LVLED_INDEX_MAX, leds[i]);
-+
-+		output_cfg_shift = leds[i] * 2;
-+		output_cfg_val |= led->id << output_cfg_shift;
-+		output_cfg_mask |= OUTPUT_LVLED_MASK << output_cfg_shift;
-+	}
-+
-+	if (num_leds) {
-+		/* LVLED1, LVLED2 and LVLED3 */
-+		ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF1,
-+					 OUTPUT_CONF1_PREP(output_cfg_mask),
-+					 OUTPUT_CONF1_PREP(output_cfg_val));
-+		if (ret)
-+			return ret;
-+
-+		/* LVLED4 and LVLED5 */
-+		ret = regmap_update_bits(led->regmap, LM3533_REG_OUTPUT_CONF2,
-+					 OUTPUT_CONF2_PREP(output_cfg_mask),
-+					 OUTPUT_CONF2_PREP(output_cfg_val));
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = lm3533_ctrlbank_set_max_current(&led->cb, led->max_current);
- 	if (ret)
- 		return ret;
--- 
-2.53.0
+mfd: aat2870: Add support for VIN and IN-LDO power supplies
 
+This commit enables the vin supply in the AAT2870 MFD core driver and
+wires up the in-ldo supply for the AAT2870 LDO regulators.
+
+> diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> index f5409dd91efb3..9017960ee73b1 100644
+> --- a/drivers/mfd/aat2870-core.c
+> +++ b/drivers/mfd/aat2870-core.c
+
+[ ... ]
+
+> @@ -307,6 +308,10 @@ static int aat2870_i2c_probe(struct i2c_client *clie=
+nt)
+> =20
+>  	aat2870->reg_cache =3D aat2870_regs;
+> =20
+> +	ret =3D devm_regulator_get_enable(&client->dev, "vin");
+> +	if (ret)
+> +		return dev_err_probe(&client->dev, ret, "Failed to enable regulator\n"=
+);
+> +
+>  	aat2870->en_pin =3D devm_gpiod_get_optional(&client->dev, "enable",
+>  						  GPIOD_OUT_HIGH);
+>  	if (IS_ERR(aat2870->en_pin))
+> diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/aa=
+t2870-regulator.c
+> index c2d67f99498e5..aea9a5526a110 100644
+> --- a/drivers/regulator/aat2870-regulator.c
+> +++ b/drivers/regulator/aat2870-regulator.c
+> @@ -105,6 +105,7 @@ static const unsigned int aat2870_ldo_voltages[] =3D {
+>  #define AAT2870_LDO(ids, match, vsel, vmask) {		\
+>  	.name =3D #ids,					\
+>  	.of_match =3D (match),				\
+> +	.supply_name =3D "in-ldo",			\
+>  	.id =3D AAT2870_ID_##ids,				\
+>  	.n_voltages =3D ARRAY_SIZE(aat2870_ldo_voltages),	\
+>  	.volt_table =3D aat2870_ldo_voltages,		\
+
+[Severity: Low]
+As reported by Lee Jones on v7 [1], should this commit be split into
+separate MFD and regulator patches?
+
+The vin-supply lookup in aat2870_i2c_probe() and the in-ldo .supply_name
+entry in AAT2870_LDO have no build or functional dependency on each
+other.
+
+Even though the regulator hunk depends on commit "mfd: aat2870: Convert
+to use OF bindings", splitting them lets the MFD and regulator
+maintainers review and take the changes independently.
+
+[1] https://lore.kernel.org/r/20261126124719.GJ38590@joneslee-macbookpro.ro=
+am.internal
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.2068=
+8-1-clamor95@gmail.com?part=3D4
