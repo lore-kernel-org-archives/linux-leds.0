@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364017;
-	b=ItnqmFdNrRcKzl2LK3wjvQVPiWSjJplvybsiRMJAef0RKu+Ph1NGCeMHqOfcn0hme/e0
-	 mlx47qVCSkXCXyWPGSqCUKZLw2Tv9OFzT0AJPRjjdGedn0MMukLuQbRfqx5euryb2iwRL
-	 EqTg1xOY3IHFQ7aQ1C2FOA6U90ClbNuH3mCXz9GKfSRrSmsFgiYqSdpqYzt+AC/CsnbDD
-	 wFG+Azy1a7jb3Bo0Egm/OldZSGyNFgXSRhZR0SW+uWRYEjCgi0raiuYahHKX9wKsAOyl4
-	 ngqFoP1gZ50bCKqVw0jO2WH2P/zVCBOtdRh5JEFju5kEUB4t0rUb3+b4uNmP4C2PVyQ==
+	t=1796364388;
+	b=wFUQlq5r+7/Xa7Hj/eAwpVGEN1mkHk5yQsOsZOUW73Xn2ZwPNQ/wR7yizatkbTcvgqwu
+	 /OjypTNqDmFnKaw/cG7tqug9xsY1G1Rc0dic8sTkmiCO4LVWLoTCOuVv+Sko/mlovp/uz
+	 xWa+wZ4NIatahNIWPDyerdBC5L0UbC2GgxiqTz4SXxSwTbiC4stl6g3NCi/7ulkrhvC0H
+	 hW6w2zoRTX+XNp88VaR/nURBLdwNSyPn2NxcC5skKJfclLC5H88N1P1FmTgpsT6St4ta7
+	 Kd8Co22we7UKjlTWQo2Hfvko/HprS+ceCzBEdqjc80w+1y3GLX0VHlnj7q74CkqzQug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364017;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=/QP7oTMyqQygHQ8Y1KZiHqWD+b8l0mPh2eF7f253GUM=;
-	b=qNbIGdMfkBUd5OaeEywZo6zaGwqsQd1tKnG0xqs5ljLqR+3XWjOWwaZ/u1KZjXM8YmQ5
-	 mHuySQfWEpcRHY0l3+9IFjA99EGOdMR2xgdvQkJLtrQgSNETbdU1v5vAdZiiVpkKwzX1W
-	 f5WDXOmg9MvGNdWkoQi58RSQw5XzeqiLO+ve1jC5pow2IG3NiY5H3qXGwp3fy75WoCe4W
-	 timO1bNKxmavTVuEyfi/JIhaG5ESQ68J3J0FUJSH4oCYY4Dk3q1GezWR3kZPeNgOrbnvW
-	 Q4wxTl1th8hQAE2IGL5ikJO91LYDBB4UXf/XP7xExzDhgREEYRXlxfbcgC0zmgXFJwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796364388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+	b=xRIDz3nb2mPZ9kxFmLLa096F5mlYAfvOtyWks7H/0arxOA06gCzVRA+XEr9wKhRyrI5m
+	 Y9yYmIorpMHOVQ9A9yyA77WEL/I+ZuHsuhi8F3kmAFO9re7nC7eBCV7LXRrausw35uhOI
+	 0/V4xTwLAOiipl5QGVaSZr4blv1P8oN0N3yM5Xp3XVGjRrRSprcS41h4ClZVZT77FbMHY
+	 5SoO2DqchVFqt1Pfg1IZ1WIy5H0ekMHxwr4Zh4wwxvEAtxcZ/8qsfi819hhlslVXwLnNv
+	 yWezhwPylWKmiaiLZ/m8Djc5p+NGSQyZzanZAlnhSXOyt8cN5QDtpYQcKHO14nKn6gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 33C67606A32D;
-	Fri,  4 Dec 2026 06:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33C67606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/qzJjVo";
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6AB606A32F
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 06:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6AB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=DpOj70J2
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6DAA520B7168;
-	Thu,  3 Dec 2026 21:59:56 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6DAA520B7168
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796364016;
-	bh=/QP7oTMyqQygHQ8Y1KZiHqWD+b8l0mPh2eF7f253GUM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=DpOj70J2CWOuPksRBhNETjI1pLVKRgHYCwf300bGj6Tv5A6JywwnEK0SaFWA928mZ
-	 xdK7+/B8LRQv2AHkilQ+3K2bf+pFLjE1/BpNYpSALirPGB2tKioMVl+9fue9ShdkCq
-	 DlEX8NNdXHfBTkPVoi2uosP7QNIKlgXwcBKQkbFo=
-Message-ID: <cb99fa9e-9d49-48a3-9862-2da85cc6981a@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 11:29:54 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/qzJjVo
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso389894e87.1
+        for <linux-leds@vger.kernel.org>; Thu, 03 Dec 2026 22:06:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796364386; x=1796969186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+        b=b/qzJjVo26U8WGc5E9WJkA6OcU0pByhDmGiTBKG1EvhrLr4ALmtRsJlw5qiBYrLhbE
+         3MFvRl2B+xgU+5MF3q+m8h/d1gRlHgfWsGjcybpptMmvrieFeONf8d9xot5nPGTO23eT
+         6QsXnIliy6okMTnudMpIuHKXm3iJzir0WIezoygRxL5JPni8UzqB19v2R77D4pRac5Si
+         h26bvgd16BkIoa5rGPRHJFgasmLEP8ZvTa+F5uDbXRH0ntv5AgTpdVjh8JiyDADHhysK
+         RYuCYk+Wwt874U/D08aPgNMCR2lLkfex8ZCRN1w/FRybdp7HUW5hKGb/aIGj5kTt+6Zz
+         EvGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796364386; x=1796969186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mTOsy4eZlBWwASL42QAqLXlsd9Rb887ffp7FN2DUMMA=;
+        b=N1Q9sgcOE696i8pQ9hXKFhSD30edJyswYd4WryJYqSsewP9ClcPKzVISHprPMO2xdm
+         KLyJe8SMdDGnY/APpB0ga+Kv0QBYh1MnOeyH18CkWBf/JHkY2h1Z3JGgLVZlb5Pk4Dcj
+         Yc4KTSqgCDLuVz3az+jMt5ixsQp0DhFEeqb5fGvekeElb5I1e5rzFXOuPMKQNdySzk3J
+         fpwng6tMsIla6XiSVWungEPjOyj9v8CM7Eydb4c5IlQa0Qe3a6JRqKy7T3hNyJGYRA3u
+         ndzO8XnvZOItTCaZM2XLHlcXKH09XRQRBb8XSB+VK/0L8vHEdnCbV1IrvQQnIQMQT+3C
+         9Nsg==
+X-Gm-Message-State: APuU4Z9r7VhraEu/Chz+jZ94DbPK4tSUOG67MsxfgdDIdhh/kI7B7wGV
+	GVz1mt492uAqz9XTbdYfbgAFHUUJXj99GTd6MQ8+BJolzrN+Yaz8agkq
+X-Gm-Gg: AZFdTZeFkDiKT3CNN19tUeQCiHTjp/2BouuAuZjPcqziwLvAkciZQbMJ3sOH0ClMtMI
+	bH9LaKqMT115zVGOXm1+DMt/0l5f7Agww53PbOD5w6CZdCpAVyX4TICP4XqG8Gmu1mPuc3GlQac
+	nzCg/KpmA+oYZ82XA2xVFCgxIdl3CH9DE7njRSDnm7vo3B71a0QJV904RNBQGjfclAKnofNkDR7
+	UOLWueH/hQCnZERLSRya0QXREqhmjrppjRSRxuSEj+n7FwlGwSiAy0uFUwTUjS8ApsbK2hhpUyU
+	BgS6Q7rZ6yWZkg6dJQPidWUZVWjdN0v80gL3SQkaFtW6tJkTIGIBXbEC22oLuIRqUbi7Sbloncq
+	Qni3SrN8adj1qyCkZya/obRwBb+bJshMZzq+4lly60Uxj6ayT1M6vz8navjQIsRxgfUdA/htwmv
+	MPWbwjCo9G16RVa/0UO+xEvF+IAZbuyMGKIjoM1K4Y0Lb76VHwN6rhsY37Bi0D6CO+/nUmexcg9
+	HZ6+Db3qS7bAiPEBT7+FGkSaLVUycUfIVYNgKnqg20iEjLUkO44iADRt5UIkL5mRLf64spZZOpz
+	qHDIa/A5U0uxH6mmrmjxxAR8Hs3H9Gl/Qvs4aI3wb8ruieeuZ+rIR3PG8DeYj86KSNJkbdvlsvk
+	uGLtEoERenA==
+X-Received: by 2002:a05:6512:b9a:b0:5c3:3776:a345 with SMTP id 2adb3069b0e04-5c3861cd7eamr212788e87.61.1796364386084;
+        Thu, 03 Dec 2026 22:06:26 -0800 (PST)
+Received: from xeon ([188.163.112.54])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384aa35a4sm340857e87.69.2026.12.03.22.06.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:06:24 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Daniel Thompson <danielt@kernel.org>,
+	Jingoo Han <jingoohan1@gmail.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH v8 0/4] mfd: aat2870: Convert to use OF bindings
+Date: Fri,  4 Dec 2026 08:06:01 +0200
+Message-ID: <20261204060605.20688-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -53,120 +106,62 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/14] riscv, cpu/hotplug: Update name & callbacks to
- match their hotplug states
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-3-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Document Skyworks AAT2870 into schema, convert existing driver to
+use OF bindings and remove platform data, add support for
+in-supplies.
 
+---
+Changes in v2:
+- fixed led-max-microamp scaling
+- fixed max_brightness parsing
+- fixed regulator init_data and of_node passing
+- of_platform_populate > devm_of_platform_populate
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The cpuinfo CPU hotplug callback is registered at CPUHP_AP_ONLINE_DYN,
-> but its state name is "riscv/cpuinfo:starting". This is misleading
-> because the 'starting' suffix denotes the earlier, interrupts-disabled
-> STARTING section, and not the ONLINE section.
-> 
-> Rename it to "riscv/cpuinfo:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Fixes: 3baca1a4d490 ("RISC-V: Add mvendorid, marchid, and mimpid to /proc/cpuinfo output")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   arch/riscv/kernel/cpu.c | 6 +++---
->   1 file changed, 3 insertions(+), 3 deletions(-)
-> 
-> diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
-> index af84b97af3a1..2eb4bd346f30 100644
-> --- a/arch/riscv/kernel/cpu.c
-> +++ b/arch/riscv/kernel/cpu.c
-> @@ -192,7 +192,7 @@ unsigned long riscv_cached_mimpid(unsigned int cpu_id)
->   }
->   EXPORT_SYMBOL(riscv_cached_mimpid);
->   
-> -static int riscv_cpuinfo_starting(unsigned int cpu)
-> +static int riscv_cpuinfo_cpu_online(unsigned int cpu)
->   {
->   	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
->   
-> @@ -221,8 +221,8 @@ static int __init riscv_cpuinfo_init(void)
->   {
->   	int ret;
->   
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:starting",
-> -				riscv_cpuinfo_starting, NULL);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:online",
-> +				riscv_cpuinfo_cpu_online, NULL);
->   	if (ret < 0) {
->   		pr_err("cpuinfo: failed to register hotplug callbacks.\n");
->   		return ret;
-> 
+Changes in v3:
+- removed max-brightness property
+- switched from dedicated max_brightness property to dynamically
+  calculating brightness steps
+- update regulator registration to use mostly core regulator framework
 
-Looks good to me.
+Changes in v4:
+- set max_brightness form aat2870_bl->max_current instead pdata->max_current
+- switch gpiod_set_value() > gpiod_set_value_cansleep()
+- constify aat2870_regulators
+- max_current in bl switched from int to u32
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Changes in v5:
+- drop max_current from aat2870_bl_driver_data entirely
+- remove legacy gpio and mfd core headers
+- headers in aat2870 sorted alphabetically
+
+Changes in v6:
+- led current set to default matching driver behavior
+- max_current initialized with same default value as pre conversion
+
+Changes in v7:
+- rebased to be applicable on top of devm_kzalloc_obj conversion
+
+Changes in v8:
+- removed GPIOLIB_LEGACY dependency
+---
+
+Svyatoslav Ryhel (4):
+  dt-bindings: leds: Document Skyworks AAT2870
+  backlight: aat2870: Derive brightness steps from max current
+  mfd: aat2870: Convert to use OF bindings
+  mfd: aat2870: Add support for VIN and IN-LDO power supplies
+
+ .../bindings/leds/skyworks,aat2870.yaml       | 124 ++++++++++++++
+ drivers/mfd/Kconfig                           |   1 -
+ drivers/mfd/aat2870-core.c                    | 133 ++++-----------
+ drivers/regulator/aat2870-regulator.c         | 160 ++++++++----------
+ drivers/video/backlight/aat2870_bl.c          |  78 ++++-----
+ include/linux/mfd/aat2870.h                   |  95 +----------
+ 6 files changed, 264 insertions(+), 327 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/leds/skyworks,aat2870.yaml
+
+-- 
+2.53.0
+
