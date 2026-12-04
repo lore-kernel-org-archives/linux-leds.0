@@ -1,78 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796395243;
-	b=FUrHrLxRXsq33yroQHvuI30uEqUYeo8fpir/Haqs0MEdgGNLlUUxxacxaIqXtYipBRLA
-	 k2re5J+qeriGlptmWvEivv4HSZG7P+tUTQ8adR7B9Z4upiv+EoUiF1OzsxX/Uh9pq82kD
-	 QrhOQQvTS9WlsLAfvf5muQ372YBqlye02RSFEIUsTnL9S7Th/2mgtssfoK5k1O7ynzPW4
-	 Y6dlwb7ZiJOH2bS8gP3czDF8OyseYvnB6qWtwQRU/WhnVIfx8jSU27Z3TmJMvPT479ri7
-	 dyEZmdbWbhzKnr9Ag10kvTSA0l74yNNIcuQgtKyVz6rrfW2oRPq6TZtscVVO3qgrv1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796395243;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YUGR1CuiqO9QDfv0V8O4mRqtgUzlGxieYYq8nJQlufY=;
-	b=kdogxcXUL8YXfVme26eWBo7vb0a5yJxBp19JobBmRWo3WkmodtIp9JH4CGxYyCZ6gsmu
-	 yCOWX5WNbaKSK4/IVlAgJ9QTB4AnW5i+wtl0WSqwh3IzkmwC89w0wvlfbPZRh7Y0q6tJL
-	 JUGLasSQqeL7HL6SKnPm+owpiJPBGMuPLPJTWXtM/RL8Us08zge5v+JRxCZOJpLQGSno/
-	 aI9yMRQp1xvUQxWQOwL22oOGA5XfxzowgC0/2NFx6PgSPvkCTimbXSQNbn4qXKh7FqAKE
-	 espKUAZdV9dVaDR3a8b68yAb4Ra+VnXGZts+g6Xpzn6r5BUEGfnh+7HqOK5dm4QWTWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InU2ijpX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796395731;
+	b=slVet1kF/2I5zbrtwO8rTDIyn8hmtHiXpjjBlUxTkl/DsS1FourXANsYwFlJS9Eo/v12
+	 exyNZ7rPlxgSCtEzKnrQ786bKnNSlUqscbvcFiGdI0YEFr3Qo/dj8W6TXUcxXUqv1oaGr
+	 wG73+QgjgC44ga5fPEySAPJCa/u7niLfYoprX0xlcZhEFZtZZwaCDDSFyCRXFcUBxXNNt
+	 0RBCJG/M8QVoUeN0BtheL/3rXmTyKg2turqNc4251KaD2F9AsddHQ7ueefsbHnxuIZ5wq
+	 aSnKEHxxESapJztoud8msc/BKBAWaTghutnjwUPEKqMoNvIpmgjvO2gTTjRtczqHH4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395731;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
+	b=fq+fSXucz6ory7bgGwjBQON3KK0u0pXTPPoGAPjuugV//lWCngqSwc+XJ/Gkg4CjWQL/
+	 NteeP3EORXx5CmO8H/svZ8IzSgta6bb8Q7VMS9NwN0KOVLPQj8xI/f5hvkNGFq3wLuAAu
+	 dszSDvM4m5bsPXV1R3MrmtFuXf3h5OV1CtQeJGkkgmMV+wRF6UYaychii3+WZUfmdtvHo
+	 hEs0MRKYYD4oGFNMomNKTlF+Oo4f5mL0oLghzEhkAYZIGfhXu7EdTBr+fQ4PcEjh+7TyW
+	 Iy8rDhcnJ/WcbBu/VDssSKtJUV++CBuB+volyZY1Kz18IZIJMNrzxHjyzRApdz1Qo1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3225606A68C;
-	Fri,  4 Dec 2026 14:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737FF606A322;
+	Fri,  4 Dec 2026 14:48:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InU2ijpX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796395243;
-	b=t4cQnr48GUyZd0ghGwc+Wvv4Eu85v3WIHBSIvznc2agwCOHafnT5Kh8i9GmU4KjEhGFf
-	 EOGbGaPNlj4tI3LF7TqCUx20x/U/sTDC/cDoh9LloVUauYeRQhMSPuW8izwwhr/cUracQ
-	 GFNU94cYwn/YhJj+tyrqHc/w8Yf9AFEdLfco8DQhK3atYi8U0cVH3+J0Li2Iz37Rp96O+
-	 DzK4ssduvyWShc3D445Z1c17pLeMQwPrBGMfDiDZQg+qheCmQPhkiotp4J314Vvmlrqne
-	 0PV7DBUpbCC8QLKGtwB9FJJXVSNPgnbAaQVu/RfNcB/uWIgozEWOKtSItPlobImTn2A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796395243;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YUGR1CuiqO9QDfv0V8O4mRqtgUzlGxieYYq8nJQlufY=;
-	b=q8cFnzZ/8W22QbuJOwM9bGvYTatij9Y6i8zW5nNUVXatg3QcdQv+fDL60SC0zYb5f4dn
-	 f89gwuwLRyHvHCJfo6DLo0w1aWQDX+ViVaSM55j49jHtIb6HeOvIgPdmp2wWWAtCTTtII
-	 FSuwqqtOGTO37gACgieupHX7mhufwkH8jmR+9lMRC4IM1byPhr8dXUyrkDdYyu8cImAwy
-	 usc74TLwsmx9b1xIxHaU9ozN0GW/3ByUj7s+5mbeAHPxwW53vuQdjrR8EwRRDg1IvRTmM
-	 C8inaw+QxZrrwX8EcWyIX9ukgJ6cWe0fPvDwwZZ4VQLlrK4TOeEu6fadJf5UOdT8vBw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF6FC1F00939;
-	Fri,  4 Dec 2026 14:40:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Xf3DSS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AAF01F000C2;
+	Fri,  4 Dec 2026 14:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796395243;
-	bh=YUGR1CuiqO9QDfv0V8O4mRqtgUzlGxieYYq8nJQlufY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=InU2ijpXXQ0fi44Ka0FmZrNDeV3FdJcJENRPU4sUtAk0x8xa1nafOoZqf6UmoyP74
-	 hpu3zkmXEf+zAyiBdvOEbcRFn/+pNEQCxRWQThDx6OHsN+fEPBqhxyG1Lpcc1XmJjY
-	 MXxjMuK93TzkQ382LUZk9lGQ+c3YiNeIim7flY4MHUoquhNFdhQZaivFXwy2ErIjxo
-	 VOQ91I5eaumIVIHvBGnGfBFcg2ZT1DKC2M4A6WFedwUj7xmp4/W9i8x/BcwciBYhJh
-	 06SoEENFoiYqmO9zJHK1JztHm8FHTA77Mpt+gtPRkXE2bUvdqWtVK5QYnnXnbJ8B3L
-	 O/INT2xdLOi3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6AF9E4DB6C;
-	Fri,  4 Dec 2026 14:40:41 +0000 (UTC)
-From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
-Date: Fri, 04 Dec 2026 06:40:39 -0800
-Subject: [PATCH v5 4/4] leds: rgb: lp5860: Add I2C interface support
+	s=k20260515; t=1796395731;
+	bh=P45RPifaTZPHinPUf4AW6j6t2I5UebcW1W9Jehatdr4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k2Xf3DSSyJoKMmzxuxHDbHG9iMSECVBoUg3pDIet9BMaw9MV72qVFm9SaWrDkBw2D
+	 UZChlXE8SQqdRujHckf5PnTUKnjHnUWwxNfZaMVVthsdqM0IHzZhVqk7r/2O2EOUFG
+	 DjOsv57s1ODAA7y939hhigM/aqS3rIXWzk/OYOq3UdAqe1/3c6/b3QydIAVEKqWIym
+	 yM/Rt5HiH4nWAtyka7+Bbnxki/i9kFPBhkXrIbp+TUozuaJO2BP6bIJer3tl7jHEVg
+	 c03XRbq0jykIZdvx+CBkg5UBa6B6mxk/3i/psXoMWcg0v+VhnwGoXuwAX6x5jdttgg
+	 O4eo4ELbHqy0A==
+Message-ID: <sashiko-outbox-250013@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Atharva Tiwari" <atharvatiwarilinuxdev@gmail.com>
+Cc: "Ihor Odainyi" <pv4k@odayny.com>, "Antoine Sidem" <sidemantoine@gmail.com>, "Aditya
+ Garg" <aditya.garg@linux.dev>, "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, "Borislav
+ Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
+ Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, "Len
+ Brown" <lenb@kernel.org>, "Linus Walleij" <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Sven Peter" <sven@kernel.org>, "Janne
+ Grunau" <j@jannau.net>, "Neal Gompa" <neal@gompa.dev>, "Guenter Roeck" <linux@roeck-us.net>, "Jonathan
+ Cameron" <jic23@kernel.org>, "David Lechner" <dlechner@baylibre.com>,
+ =?utf-8?b?TnVubyBTw6E=?= <nuno.sa@analog.com>, "Andy Shevchenko" <andy@kernel.org>, "Lee
+ Jones" <lee@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Griffin
+ Kroah-Hartman" <griffin@kroah.com>, "Hans de Goede" <hansg@kernel.org>,
+ =?utf-8?b?SWxwbyBKw6RydmluZW4=?= <ilpo.jarvinen@linux.intel.com>, "Sebastian
+ Reichel" <sre@kernel.org>, "Alexandre Belloni" <alexandre.belloni@bootlin.com>, "Wim
+ Van Sebroeck" <wim@linux-watchdog.org>, "Jarkko Sakkinen" <jarkko@kernel.org>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul
+ Moore" <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org, linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+In-Reply-To: <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 14:48:48 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -81,220 +77,347 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261204-add-i2c-support-for-lp5860-v5-4-4cba58fe3c5b@gmail.com>
-References: <20261204-add-i2c-support-for-lp5860-v5-0-4cba58fe3c5b@gmail.com>
-In-Reply-To: <20261204-add-i2c-support-for-lp5860-v5-0-4cba58fe3c5b@gmail.com>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Steffen Trumtrar <kernel@pengutronix.de>, Nam Tran <trannamatk@gmail.com>, 
- Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Cc: Peter LaDow <pladow@gmail.com>, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796395240; l=6141;
- i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
- bh=ap8mjjxcFO7zPO7/PYG9eMQaRNT44fMxfN9SC6bORGA=;
- b=1ychNsQ/1VeTEHvUH5GP+yMP00xq3h3QV7kGbJTsi+twNL47e/K9Dx+10vhhiaEd5wX+dZRZA
- LfFIuRVyDk8DcV7vMlhHLJgemmaQRyQ8P5nRoxPY2Vkf9TaJJg47n74
-X-Developer-Key: i=pladow@gmail.com; a=ed25519;
- pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
-X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
- auth_id=1585
-X-Original-From: Peter LaDow <pladow@gmail.com>
-Reply-To: pladow@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Peter LaDow <pladow@gmail.com>
+Thank you for your contribution! Sashiko AI review found 17 potential
+issues to consider:
+- [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
+  device unbind
+- [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
+  fd
+- [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
+  allowlist validation
+- [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
+  undocumented allowlist
+- [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
+  allowlist
+- [Medium] mfd: macsmc: Missing index bounds check in
+  IOCTL_SMC_GET_KEY_INDEX
+- [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
+  macsmc-wdt
+- [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
+- [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
+  32-byte key cap
+- [Medium] mfd: macsmc: unconditional /dev/smc registration and
+  unfiltered key reads
+- [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
+  apple_smc_fops_ioctl()
+- [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
+- [Low] mfd: macsmc: commit subject violates MFD prefix and
+  capitalization rules
+- [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
+- [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
+  commands
+- [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
+  ioctl-number.rst entry
+- [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
+  allowlist
+--
 
-The Texas Instruments LP5860 RGB LED matrix driver supports both SPI and
-I2C communication buses depending on the IFS pin state, but the
-existing driver only implements the SPI bus interface.
+commit 4104c5546b08cdfee61eacef164c47b7d69ce901
+Author: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 
-Add an I2C bus front-end driver (leds-lp5860-i2c) that reserves the
-four consecutive 7-bit I2C addresses used by the LP5860 to map its
-10-bit register space across dummy I2C clients, initializes a custom
-regmap, and delegates device setup to lp5860_device_init(). Update
-Kconfig and Makefile so I2C and SPI support can be built independently
-or together.
+mfd/macsmc: add ioctl to access smc keys
 
-Tested on ZynqMP (ZU3) with an LP5860 connected over an AXI IIC at
-base address 0x40 (A1=0, A0=0) at 400 kHz.
+This commit registers a /dev/smc miscdevice in macsmc-core and adds a
+UAPI header exposing ioctls to read keys, write a fixed set of keys,
+enumerate keys by index, and query key metadata.
 
-Signed-off-by: Peter LaDow <pladow@gmail.com>
----
- drivers/leds/rgb/Kconfig           |  12 ++++
- drivers/leds/rgb/Makefile          |   1 +
- drivers/leds/rgb/leds-lp5860-i2c.c | 121 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 134 insertions(+)
+> mfd/macsmc: add ioctl to access smc keys
 
-diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
-index c27d7ed516ac..ea86c27e3cd9 100644
---- a/drivers/leds/rgb/Kconfig
-+++ b/drivers/leds/rgb/Kconfig
-@@ -79,6 +79,18 @@ config LEDS_LP5860_SPI
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called leds-lp5860-spi.
- 
-+config LEDS_LP5860_I2C
-+	tristate "LED Support for TI LP5860 I2C LED driver chip"
-+	depends on I2C
-+	depends on OF
-+	select LEDS_LP5860_CORE
-+	help
-+	  If you say yes here you get support for the Texas Instruments
-+	  LP5860 LED driver for I2C bus connections.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called leds-lp5860-i2c.
-+
- config LEDS_NCP5623
- 	tristate "LED support for NCP5623"
- 	depends on I2C
-diff --git a/drivers/leds/rgb/Makefile b/drivers/leds/rgb/Makefile
-index a59c13396a22..0e35bf16d615 100644
---- a/drivers/leds/rgb/Makefile
-+++ b/drivers/leds/rgb/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_LEDS_KTD202X)		+= leds-ktd202x.o
- obj-$(CONFIG_LEDS_LP5812)		+= leds-lp5812.o
- obj-$(CONFIG_LEDS_LP5860_CORE)		+= leds-lp5860-core.o
- obj-$(CONFIG_LEDS_LP5860_SPI)		+= leds-lp5860-spi.o
-+obj-$(CONFIG_LEDS_LP5860_I2C)		+= leds-lp5860-i2c.o
- obj-$(CONFIG_LEDS_NCP5623)		+= leds-ncp5623.o
- obj-$(CONFIG_LEDS_PWM_MULTICOLOR)	+= leds-pwm-multicolor.o
- obj-$(CONFIG_LEDS_QCOM_LPG)		+= leds-qcom-lpg.o
-diff --git a/drivers/leds/rgb/leds-lp5860-i2c.c b/drivers/leds/rgb/leds-lp5860-i2c.c
-new file mode 100644
-index 000000000000..adb61201cfb0
---- /dev/null
-+++ b/drivers/leds/rgb/leds-lp5860-i2c.c
-@@ -0,0 +1,121 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/regmap.h>
-+
-+#include "leds-lp5860.h"
-+
-+#define LP5860_I2C_NUM_PAGES	4
-+#define LP5860_I2C_PAGE_SHIFT	8
-+#define LP5860_I2C_PAGE_MASK	0x03
-+#define LP5860_I2C_REG_MASK	0xff
-+
-+static int lp5860_i2c_reg_read(void *context, unsigned int reg, unsigned int *val)
-+{
-+	struct i2c_client **clients = context;
-+	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
-+	int ret;
-+
-+	if (page >= LP5860_I2C_NUM_PAGES)
-+		return -EINVAL;
-+
-+	ret = i2c_smbus_read_byte_data(clients[page], reg & LP5860_I2C_REG_MASK);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = ret;
-+	return 0;
-+}
-+
-+static int lp5860_i2c_reg_write(void *context, unsigned int reg, unsigned int val)
-+{
-+	struct i2c_client **clients = context;
-+	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
-+
-+	if (page >= LP5860_I2C_NUM_PAGES)
-+		return -EINVAL;
-+
-+	return i2c_smbus_write_byte_data(clients[page], reg & LP5860_I2C_REG_MASK, val);
-+}
-+
-+static const struct regmap_config lp5860_i2c_regmap_config = {
-+	.name = "lp5860",
-+	.reg_bits = 10,
-+	.val_bits = 8,
-+	.max_register = LP5860_MAX_REG,
-+	.reg_read = lp5860_i2c_reg_read,
-+	.reg_write = lp5860_i2c_reg_write,
-+};
-+
-+static int lp5860_i2c_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct i2c_client **clients;
-+	struct regmap *regmap;
-+
-+	if ((client->flags & I2C_CLIENT_TEN) || (client->addr & LP5860_I2C_PAGE_MASK))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Invalid I2C address: must be a 7-bit page-zero base address.\n");
-+
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "SMBus byte-data transactions are not supported.\n");
-+
-+	clients = devm_kcalloc(dev, LP5860_I2C_NUM_PAGES, sizeof(*clients), GFP_KERNEL);
-+	if (!clients)
-+		return -ENOMEM;
-+
-+	/*
-+	 * The LP5860 encodes the upper two bits of its 10-bit register address
-+	 * in the two least-significant bits of the 7-bit I2C slave address.
-+	 * Reserve the three consecutive dummy addresses for register pages 1..3.
-+	 */
-+	clients[0] = client;
-+	for (unsigned int page = 1; page < LP5860_I2C_NUM_PAGES; page++) {
-+		clients[page] = devm_i2c_new_dummy_device(dev, client->adapter,
-+							  client->addr | page);
-+		if (IS_ERR(clients[page]))
-+			return dev_err_probe(dev, PTR_ERR(clients[page]),
-+					     "Failed to reserve I2C register page %u.\n", page);
-+	}
-+
-+	regmap = devm_regmap_init(dev, NULL, clients, &lp5860_i2c_regmap_config);
-+	if (IS_ERR(regmap))
-+		return dev_err_probe(dev, PTR_ERR(regmap),
-+				     "Failed to initialise Regmap.\n");
-+
-+	return lp5860_device_init(dev, regmap);
-+}
-+
-+static void lp5860_i2c_remove(struct i2c_client *client)
-+{
-+	lp5860_device_remove(&client->dev);
-+}
-+
-+static const struct of_device_id lp5860_i2c_of_match[] = {
-+	{ .compatible = "ti,lp5860" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, lp5860_i2c_of_match);
-+
-+static const struct i2c_device_id lp5860_i2c_ids[] = {
-+	{ .name = "lp5860" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(i2c, lp5860_i2c_ids);
-+
-+static struct i2c_driver lp5860_i2c_driver = {
-+	.driver = {
-+		.name = "lp5860-i2c",
-+		.of_match_table = lp5860_i2c_of_match,
-+	},
-+	.probe = lp5860_i2c_probe,
-+	.remove = lp5860_i2c_remove,
-+	.id_table = lp5860_i2c_ids,
-+};
-+module_i2c_driver(lp5860_i2c_driver);
-+
-+MODULE_DESCRIPTION("TI LP5860 RGB LED I2C driver");
-+MODULE_LICENSE("GPL");
+[Severity: Low]
+This isn't a bug, but MFD commit subjects use the format
+"mfd: <driver>: <Capitalized description>", e.g.
+"mfd: macsmc: Add ioctl to access SMC keys".
 
--- 
-2.43.0
+> Keys already managed by kernel drivers can't be written this
+> way, to avoid conflicts.
 
+[Severity: Medium]
+Does this accurately describe the write restriction?  The changelog
+describes a denylist of driver-managed keys, whereas
+apple_smc_fops_ioctl() enforces a strict hardcoded allowlist of six
+keys (HE0N, HE2N, HI0N, MSTS, MSPC, QENA) and rejects every other key
+with -EPERM.
 
+> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
+> index bc4200f574bd5..a53df6f6cd3f2 100644
+> --- a/drivers/mfd/macsmc-core.c
+> +++ b/drivers/mfd/macsmc-core.c
+
+[ ... ]
+
+> @@ -112,6 +115,129 @@ static void apple_smc_disable_notifications(void *d=
+ata)
+>  	smc->be->disable_notifications(smc->be_cookie);
+>  }
+> =20
+> +static long apple_smc_fops_ioctl(struct file *file, unsigned int cmd, un=
+signed long arg)
+> +{
+
+[ ... ]
+
+> +	case IOCTL_SMC_WRITE: {
+> +		struct ioctl_smc_rw_payload payload;
+> +		struct apple_smc_key_info info;
+> +
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
+
+[Severity: Medium]
+Can an O_RDONLY file descriptor write SMC keys here?  vfs_ioctl() does
+not enforce FMODE_WRITE on behalf of drivers, so IOCTL_SMC_WRITE should
+reject callers whose file->f_mode lacks FMODE_WRITE.
+
+> +		ret =3D apple_smc_get_key_info(smc, payload.key, &info);
+> +		if (ret < 0)
+> +			return ret;
+> +
+> +		if (payload.size !=3D info.size)
+> +			return -EINVAL;
+> +
+> +		if (payload.size > 32)
+> +			return -EINVAL;
+> +
+> +		switch (payload.key) {
+> +		case __SMC_KEY('H', 'E', '0', 'N'):
+> +		case __SMC_KEY('H', 'E', '2', 'N'):
+> +		case __SMC_KEY('H', 'I', '0', 'N'):
+> +		case __SMC_KEY('M', 'S', 'T', 'S'):
+> +		case __SMC_KEY('M', 'S', 'P', 'C'):
+> +		case __SMC_KEY('Q', 'E', 'N', 'A'):
+> +			break;
+> +		default:
+> +			return -EPERM;
+> +		}
+
+[Severity: Medium]
+Should IOCTL_SMC_WRITE check (info.flags & APPLE_SMC_WRITABLE) before
+writing, and validate payload.size and the key allowlist before calling
+apple_smc_get_key_info()?
+
+Unlike IOCTL_SMC_READ, IOCTL_SMC_WRITE omits the writability flag check;
+on the ACPI PIO backend, apple_smc_acpi_port_write() does not read back
+a firmware error status, so a write to a read-only key can silently
+succeed.  Running apple_smc_get_key_info() before the static size and
+allowlist checks also acquires smc->mutex and performs hardware IPC for
+disallowed or oversized requests (and on ACPI PIO, a nonexistent key
+stalls for 1000 ms and clears smc->interrupt_enabled).
+
+[Severity: Low]
+Neither the commit message nor comments here explain what these six
+allowlisted keys control or why userspace needs write access to them;
+the changelog only mentions excluding driver-managed keys.
+
+[ ... ]
+
+> +	case IOCTL_SMC_GET_KEY_INDEX: {
+> +		struct ioctl_smc_index_payload payload;
+> +
+> +		if (copy_from_user(&payload, argp, sizeof(payload)))
+> +			return -EFAULT;
+> +
+> +		ret =3D apple_smc_get_key_by_index(smc, payload.index, &payload.key);
+
+[Severity: Medium]
+Does IOCTL_SMC_GET_KEY_INDEX need to check payload.index >=3D smc->key_count
+before calling apple_smc_get_key_by_index()?
+
+Because the UAPI documents sequential enumeration with increasing index
+values, normal callers will pass payload.index =3D=3D smc->key_count to find
+the end of the table.  On ACPI PIO Intel Macs, an out-of-range query
+stalls apple_smc_acpi_port_wait() for up to 2 seconds while holding
+smc->mutex and permanently clears smc->interrupt_enabled =3D 0, reverting
+subsequent SMC PIO transactions to polling.
+
+[ ... ]
+
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+[Severity: Low]
+Should unrecognized ioctl commands return -ENOTTY instead of -EINVAL?
+Returning -EINVAL breaks standard userspace ioctl probing such as
+isatty() / TCGETS on /dev/smc.
+
+[Severity: Low]
+Per Documentation/driver-api/ioctl.rst, unlocked_ioctl handlers should
+return -ENOTTY (or -ENOIOCTLCMD) for unknown command numbers so
+userspace can distinguish unsupported ioctls from invalid payload
+arguments (-EINVAL).
+
+[ ... ]
+
+> @@ -150,6 +276,20 @@ int apple_smc_probe(struct device *dev, const struct=
+ apple_smc_backend_ops *ops,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	smc->miscdev.minor =3D MISC_DYNAMIC_MINOR;
+> +	smc->miscdev.name =3D "smc";
+> +	smc->miscdev.fops =3D &apple_smc_fops;
+> +	smc->miscdev.parent =3D dev;
+> +	smc->miscdev.mode =3D 0600;
+> +
+> +	ret =3D misc_register(&smc->miscdev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, apple_smc_misc_unregister, &smc->=
+miscdev);
+> +	if (ret)
+> +		return ret;
+> +
+>  	if (smc->is_acpi) {
+>  		ret =3D devm_mfd_add_devices(dev, -1, apple_smc_acpi_common,
+>  			ARRAY_SIZE(apple_smc_acpi_common), NULL, 0, NULL);
+
+[Severity: High]
+Can apple_smc_fops_ioctl() hit a use-after-free when the SMC device is
+unbound or a backend module is unloaded while /dev/smc is open?
+
+struct apple_smc and its backend context are devm-allocated,
+apple_smc_fops_open() caches a raw pointer to smc in file->private_data
+with no reference counting or revocation lock, and apple_smc_fops.owner
+pins only macsmc-core rather than the loadable macsmc-acpi or
+macsmc-rtkit backend modules.  misc_deregister() does not revoke open
+file descriptors or wait for in-flight ioctls:
+
+CPU0                              CPU1
+sysfs unbind / rmmod macsmc-acpi  open("/dev/smc")
+  devres_release_all()              file->private_data =3D smc
+    misc_deregister()
+    kfree(smc) & backend teardown
+                                  ioctl(fd, IOCTL_SMC_READ, ...)
+                                    apple_smc_fops_ioctl()
+                                      mutex_lock(&smc->mutex) <-- UAF
+                                      smc->be->read(...)
+
+The same race also exists if devm_mfd_add_devices() fails after
+misc_register() exposes /dev/smc.  Registering the miscdevice after MFD
+child registration, refcounting the open-file context independently of
+devm, and synchronizing deregistration with a lock (such as an
+rw_semaphore) before tearing down backend resources would prevent this.
+
+[Severity: Medium]
+As reported by Jonathan Cameron on RFC [1], should a raw firmware
+pass-through miscdevice and custom ioctl UAPI live in drivers/mfd/?
+
+Core MFD drivers normally handle only shared resources and child
+registration, and exposing a permanent opaque ioctl interface for six
+undocumented keys bypasses standard kernel subsystems (or fwctl) without
+explaining what those keys do or why standard interfaces cannot be used.
+
+[Severity: Medium]
+As reported by Sasha Finkelstein on RFC [2], why is /dev/smc registered
+unconditionally here instead of being restricted to T2 Macs, and why
+does IOCTL_SMC_READ allow reading arbitrary readable keys?
+
+Because misc_register() runs before checking smc->is_acpi or
+has_apple_t2_chip (added in commit "treewide: Add a flag to detect the
+Apple T2 chip"), /dev/smc is exposed on Apple Silicon RTKit and non-T2
+Intel Macs as well.  On the read path, IOCTL_SMC_READ only checks
+APPLE_SMC_READABLE and size <=3D 32, without a read allowlist or
+filtering read-sensitive keys such as APPLE_SMC_FUNCTION or
+APPLE_SMC_PRIVATE_READ.
+
+[Severity: Medium]
+In the smc->is_acpi branch right below, apple_smc_probe() gates
+apple_smc_acpi_wdt registration solely on SMC_KEY(NATJ).
+
+macsmc_wdt_probe() in drivers/watchdog/macsmc_wdt.c supports newer SMCs
+via SMC_KEY(OSWD) and otherwise requires both SMC_KEY(NATJ) and
+SMC_KEY(NATi).  Checking only NATJ leaves the watchdog unregistered on
+OSWD-only Macs and registers it even when NATi is absent.
+
+> diff --git a/include/uapi/linux/macsmc.h b/include/uapi/linux/macsmc.h
+> new file mode 100644
+> index 0000000000000..ef784539d3252
+> --- /dev/null
+> +++ b/include/uapi/linux/macsmc.h
+> @@ -0,0 +1,119 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only OR MIT WITH Linux-syscall-note =
+*/
+
+[Severity: Low]
+Is this SPDX expression valid?  WITH binds more tightly than OR, so this
+attaches Linux-syscall-note to MIT (which scripts/spdxcheck.py rejects)
+and leaves GPL-2.0-only without the syscall note.  It should be
+"(GPL-2.0-only WITH Linux-syscall-note) OR MIT".
+
+[ ... ]
+
+> +#define APPLE_SMC_READABLE		BIT(7)
+> +#define APPLE_SMC_WRITABLE		BIT(6)
+> +#define APPLE_SMC_FUNCTION		BIT(4)
+> +#define APPLE_SMC_CONST		BIT(3)
+> +#define APPLE_SMC_ATOMIC		BIT(2)
+> +#define APPLE_SMC_PRIVATE_READ		BIT(1)
+> +#define APPLE_SMC_PRIVATE_WRITE		BIT(0)
+
+[Severity: Medium]
+Does this break userspace compilation when any APPLE_SMC_* flag is
+referenced?  BIT() is a kernel-internal macro not provided by UAPI
+headers; UAPI constants should use _BITUL() (with <linux/const.h>) or
+plain unsigned shifts such as (1U << 7).
+
+[ ... ]
+
+> +struct ioctl_smc_rw_payload {
+> +	smc_key key;
+> +	__u32 size;
+> +	__u8 buf[32];
+> +};
+
+[Severity: Medium]
+Does hardcoding __u8 buf[32] permanently prevent accessing SMC keys
+larger than 32 bytes?  struct apple_smc_key_info.size is __u8 and the
+RTKit backend defines SMC_MAX_SIZE as 255, so baking sizeof(struct
+ioctl_smc_rw_payload) into the ioctl ABI makes larger keys inaccessible
+without new ioctls.
+
+In addition, struct ioctl_smc_index_payload narrows index to __u16
+despite u32 smc->key_count (with a 2-byte internal padding hole), and
+struct apple_smc_key_info leaves 2 bytes of implicit tail padding when
+embedded in struct ioctl_smc_info_payload.
+
+[ ... ]
+
+> +struct ioctl_smc_index_payload {
+> +	__u16 index;
+> +	smc_key key;
+> +};
+
+[Severity: Low]
+Both struct ioctl_smc_index_payload (between __u16 index and smc_key
+key) and struct apple_smc_key_info (trailing 2 bytes) contain implicit
+compiler padding holes.  Widening index to __u32 and adding explicit
+reserved padding fields avoids unnamed holes in the UAPI structs.
+
+[ ... ]
+
+> +#define APPLE_SMC_MAGIC 'S'
+> +#define IOCTL_SMC_READ    _IOWR(APPLE_SMC_MAGIC, 1, struct ioctl_smc_rw_=
+payload)
+> +#define IOCTL_SMC_WRITE   _IOW(APPLE_SMC_MAGIC, 2, struct ioctl_smc_rw_p=
+ayload)
+> +#define IOCTL_SMC_GET_KEY_INDEX  _IOWR(APPLE_SMC_MAGIC, 3, struct ioctl_=
+smc_index_payload)
+> +#define IOCTL_SMC_GET_KEY_INFO   _IOWR(APPLE_SMC_MAGIC, 4, struct ioctl_=
+smc_info_payload)
+
+[Severity: Low]
+Does APPLE_SMC_MAGIC 'S' conflict with existing ioctl numbers?
+Documentation/userspace-api/ioctl/ioctl-number.rst already lists 'S' as
+conflicted across cdrom.h, asequencer.h, scsi_ioctl.h, and scsi.h, and
+this new range is not registered there.
+
+[1] https://lore.kernel.org/r/20261101013817.22d67ea7@jic23-hlaptop
+[2] https://lore.kernel.org/r/525E5B4D-A947-4567-9FCD-5FFF2CA8B161@chaosmai=
+l.tech
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204131619.5059=
+-1-atharvatiwarilinuxdev@gmail.com?part=3D14
