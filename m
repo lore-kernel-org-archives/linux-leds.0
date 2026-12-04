@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796386924;
-	b=rT7oHqyK376J2ulirLZiFqZ2BtcsZxAUUOJMMW38XLEUzJ0T4Vgzufqw0xnuCDORRATU
-	 luw3vPfBftimbBONDe6Pz5jiYHO6Ml1fPQ48oG3rSSXYsmevkuYujkC4Ni1u54b241xkR
-	 hOzx3DBFJfjShP80ef75XhbJ4e6yBX0SlTeEgn3hJG8eHwY7KKaxW9SMpqF37YiodMXW5
-	 bBjoOP8ofwVzGDg6kGO96fy6rwBGmfTge3hLpUvcicUXSnLR0+zi3wq3hJb00MxNjhpb7
-	 v+8e9kRtcbImqFsciPPpdJ5lggg3vDl31AvnjcbI5Swh5HcBfRxKG4LOqOvaBah1gmw==
+	b=AadSm5yDYAIcL3mg0nL6McCphH8/J4oQqkQh26b1PeLBjGUZ94lxQHEJh8JuN1kQfJSO
+	 7+nPFkfkx5Bx+EUZ2U1sayNDxb3Zq0B6AFFR0TMvCAYPMhow7BJLCTszC5LLDM8N2hSvJ
+	 tUV5pcxr2gpe+lAA9i4o8+jsrJQnn3qRFLs8zHc51zCKc64eU2FEru7Plpx5zA8sNlMyB
+	 7wqzbUR7PBQuqq0M7UayXExasQCDy91FnQ8ocb4XZYI4TeBO5OsRPPoRmfjfao0M+Et9r
+	 OsavVGpa44EZx9+T3Ywu8iOHpgEDJFsCgfFHX5XQt7+Nv7LxdUaZN2XJ4pt5iAei2kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796386924;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
 	 Autocrypt:OpenPGP;
-	bh=WbqgW2dNVeGiidiWTMXg6h7mcrf0P2gWmwxJ4iFlmAM=;
-	b=RlfxQU4WM1CFd+VMGp8SN+q9EukhVssZpRe9x+ql6aoYhRU6u6fUWd4/XCJ3K0Y9SYDW
-	 QWBQwfFmRvYRoazfLAdVDXqSlCncPv3wIaDPg2Se6kmwwQHMXPsNp5pb/tL8e+Vtvpwab
-	 fEwTmJ33J7OZEkH6N2hewD5sV1sXlv+fRcXG2qZkVmz0BbSYIA3XT5aAuc4AauhsLOC1Z
-	 3QIokteB9xg8wGQt9SmgDfsVwTrcLvKqlasL7hZj0QgvmwdddkWHr7pZqc8sVrc01rFrG
-	 ABxK24/7gpnK9YdCE70Q7hj+hJa/pNspVgj/nCcZ1nT0uOAMxQkHtUJVwR8mpqGZ2dA==
+	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
+	b=PnB7emYQpv8dirA0Jjama3BTNuFaiP+BjEwcjOvj3QsWCJhVGCDXVXcEm8UUgV4zaH4q
+	 yz3snPpF3fxu9TSNWkEQ+OYR0U9c8SDw+GuT+UP60AOq/fTjiYOQgcMwnpwrQ75NfMkLE
+	 DCLd29ROZXGDM/q71vj1mLnODu7Gl1ff8oVINDYIiK+fX6JsNpKnFXofwVdrVrSJX6zA8
+	 IDPDKOHZY9iD00ki87B4dZsMHEPAtVuzvz5TAv5KwKavyILAGikQgSQzsOAdWebWL2ofc
+	 AFBTp0Y6z0N9hRpQZmqf4dhCK+9yVkVCwdraK48g55fT2gJ+wpiexUx4oO2SgzSMP/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K5lzYTR+;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C41D5606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D771F606A699
 	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 12:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C41D5606A693
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D771F606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K5lzYTR+
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=lB7JIZbB
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 72B6D240108
-	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:21:57 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 7EEE5240103
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 13:21:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796386917;
-	bh=WbqgW2dNVeGiidiWTMXg6h7mcrf0P2gWmwxJ4iFlmAM=;
+	s=1984.8680eb; t=1796386919;
+	bh=p8znAn04PXgj+karngJpNOQF4VccbABxwtXTRxPo94w=;
 	h=From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=K5lzYTR+73YWMdjVQVKFbwoQvBKnpQwmv5QKGS50JWJjkq+lp3ox1NAnFG4i1wJbK
-	 /9p3ynK9rhGOg4HkCJJCxLHX2GwuJ+x5JonrGVI/S0AA1z1FDmCP5xOfqdomGLHZq7
-	 w0X2ZfWbNpIg5clCR9Ecsrd2V4gOevWe5iMi2Mp7q2NuF/cLMlO3kVPu17SzfOU9i2
-	 0SJNFTxRa93LyEoJS9UyBv3Mi/TnaSg9Ss/DERhc3QbNXgxPwUGFhGS3EZwCDqflZb
-	 JCZ3ptVf3tglw7SV0VBLCUcU8QVwtCEtP59drEBkZ2tQH5EnN57o7uVSSvrLk6URFE
-	 zXQjGr3s55HQQ==
+	b=lB7JIZbBXsOKW5/voSY9EOs/8t0dOszUpE0g1OktNZnrkB6TVtRb1yA1Bl1pAIxKb
+	 8P28yKX+52f94mGNiA2qFdzxEU6dUizZQT+rCjvs4OVmF9QXwtgVUpy4tRC/Ya+TTO
+	 meu4s806G2hBGNEFXlu5pk5W/JKOy9dFp55XfMkjSL8tU9dSXCBFU0/aue6TjPv0f9
+	 Dtb6oHyeAMVYn0IEDcxDaK3gZMVhvRI1yCM3J2E/wDKxhqz3hUIK5fZA0FkZ2qFEOI
+	 H+PEIxDfo4bN1RXms8Xb7oQatXse1XpFkNdgeLitVzuulq47p3yN3nXhNusZBd3Mkn
+	 Bim9okm9Mk+OQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgrGB3kRQz9rxG;
-	Fri,  4 Dec 2026 13:21:54 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jgrGD3lNsz9rxK;
+	Fri,  4 Dec 2026 13:21:56 +0100 (CET)
 From: Markus Probst <markus.probst@posteo.de>
-Date: Fri, 04 Dec 2026 12:21:56 +0000
-Subject: [PATCH v2 2/4] rust: io: Add `RegisterArrayLoc::index`
+Date: Fri, 04 Dec 2026 12:21:58 +0000
+Subject: [PATCH v2 3/4] rust: io: Implement Copy for RegisterArrayLoc
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-synology_disk_leds-v2-2-12815785ff8b@posteo.de>
+Message-Id: <20261204-synology_disk_leds-v2-3-12815785ff8b@posteo.de>
 References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 In-Reply-To: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -84,21 +84,21 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
  driver-core@lists.linux.dev, Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=669;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=909;
  i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=+AMWy+2YP2FMNDqXreBRoIdF+XFQir6T4hnTmM7WejM=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBdWcBqG7eyZCfdi50+bMjB1PHarWTK0CDYg
- ftWIg8tCzqJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9IiKhAAsx+/ApScmUS0nWWrZ0t0tWnh2W9tyk/
- 1JtZnJdfz3kz1l6YvX6bff9i9oLTtiEvuHXQSoNnNlSMwnrCAayog6SjIDhs1Br9Z5luXCOy2iW
- qPgiBxWcw+BTR0ydzo27LwPYX5rJIMKoX3G3jvhBIOdqVIPhBVR4dJnj7V+6567iV0mtPT0njCF
- zPWJy0uwoOnUTv4gYOszN2aPaI8GZaba1bO6G5ZYlmNWWC1nzAIqPw0MRoZY3i/s13PCkgvN52q
- nwjqmJlyql21mbMfR99K5K+cGztrfUnYZcUGYvapc/2tRJpZ97e8b2WJokR/cLcgXNa7d6enJVT
- QmcQW/3kz31TZrS71w3dSICcihLwEcS/nd5gOzQQOJsfDBmXC4ble0M9hy0GzoORATKIo0TctkM
- UElQO+YNB0mnlEhZRD1Mpk2vQCBbsgHh45riyvnwwBtxEMiC0rOWqb89FUofblyXCdnhOpSUVfc
- xM0WE91OF8PBhRDv4N8KAsk49xUOjm3MBHq22paZuzsOiDCaBHqReFrpTJ/JTOHyoVLZnMD8qgT
- Ft6HCFFgavQwKgM19t2AUzAGxg+ikZ6CQ4YIxgWmaDAP6JB49s/naC9XDMQPe8IAi8XVtxqdybs
- 3MwtEPWcqLvBMrEpYz3QP1vzY4+h69QpECZBolCeNuXARDaaxOfA=
+ bh=pGGGHzJ0epFt24AQPdeG+LRse3iHCTfOSljzu+QcY1M=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrErBd9gFS3PAaLSXIkMSiVaBx3NPG++r0utq64
+ aUrL/T0YICJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxKwXRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9K6aA//c+jrwSuC77bzNKfrvtoHlNfJ2iJ9G9A
+ WGbu3zWWhTVLYniquxcVmUvtJTLDpcY+ZC9sj202v35Y9HBHUKTvYmgZYfgcdDeKummF6bU9qMG
+ 0Lvo5qNBBN63hc8ruG46KQ3Mjp5lbP0DVDv8Quh00azjiS3in+yAWCp1CGwHflxutssVRUe1sLV
+ yl+/GWLHE6J5uMhbdFZl19tWFO77YDpjpj4xrENXZvk8r6L2SqqcSn8abpY4Zg2DtrUuxSfmFPt
+ ANGmJlNpJKkoJsRUYOG5Bpa10PB1Jqtx91zP994aaY8Vuh69xldgSV2wA+UraWvZ9rQaTvtWDDI
+ cNSkZb373g5eQ7w3l7Yil8HKdsH7OIxV7CmqXB/vy16xuiN/8wvaaiDSw8P3bUcCYluOylio8t6
+ Z1NwjhDwSLHMhBI4SeJQnqWEXjM+24JB3ceXD2+9zaE7o33HIiHfPn/jLq4IJ3KE+hhUcr609hI
+ 7GBdHlpbIvSnlXRQ9v9ScNfVf8IZH9/edB6MFjWlOqjtu4NP9y3T5j/g5zglzI83CewOxsN66yB
+ UHkWPHr4ilvHwlr6OxHtQoueaRWuTMSInRoLQ0mPPaPPXBDHIZv2e6mfZ9HRPhWST/KnqoQU8DO
+ kmk3A3PU9VKt9YptHS/gzAoCGOD5ZTuPWM0UTiPr6e9UU/8H6lW8=
 X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
  fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
 Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
@@ -144,29 +144,35 @@ Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
   aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
 OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-Add function to access index of `RegisterArrayLoc`.
+This allows storing `RegisterArrayLoc` and using it multiple times.
+
+Derive is not possible, as it would introduce the unnecessary `T: Copy`
+bound.
 
 Signed-off-by: Markus Probst <markus.probst@posteo.de>
 ---
- rust/kernel/io/register.rs | 5 +++++
- 1 file changed, 5 insertions(+)
+ rust/kernel/io/register.rs | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/rust/kernel/io/register.rs b/rust/kernel/io/register.rs
-index b6513fa0f412..c4f7be770dcb 100644
+index c4f7be770dcb..6381c52bd397 100644
 --- a/rust/kernel/io/register.rs
 +++ b/rust/kernel/io/register.rs
-@@ -192,6 +192,11 @@ pub fn try_new(idx: usize) -> Option<Self> {
-             None
-         }
+@@ -209,6 +209,14 @@ fn offset(self) -> usize {
      }
-+
-+    /// Returns the array position.
-+    pub const fn index(self) -> usize {
-+        self.0
-+    }
  }
  
- impl<Base: ?Sized, T> IoLoc<Base, T> for RegisterArrayLoc<T>
++impl<T: RegisterArray> Copy for RegisterArrayLoc<T> {}
++
++impl<T: RegisterArray> Clone for RegisterArrayLoc<T> {
++    fn clone(&self) -> Self {
++        *self
++    }
++}
++
+ /// Trait providing location builders for [`RegisterArray`]s.
+ pub trait Array {
+     /// Returns the location of the register at position `idx`, with build-time validation.
 
 -- 
 2.56.1
