@@ -1,49 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369330;
-	b=qS2RwzH1+u9EUAsjRCl05ZzZwXi1OA5qBwo34hMkDGICRLegAXUbFBKR4A+E2hFEcPr4
-	 WaljU9YoVcUmJTgfrJDPAD5IOMjdGxppkh/j1DGyuou8ci9negj8SvrO5D2taFuGFuHZY
-	 T7feQU47FqcO+z569HY9oyObKs89UkDoIUuJ2VI67EkP1X5MVfT5xMVO9wJTE0cL44BPX
-	 4pU5DZpXfY2V5g0isdQPmWhOCl9sqMmTLuqwHLkV3RFFusR5lPgSu35Vt4bdIbtxbTmEH
-	 pO0q8olOzd0tkCIyH5FcIVgudwJuKkId9dLfykXoTMcThVh8ry17s8rDy26az25ukUQ==
+	t=1796372094;
+	b=uSpMnEJV8833xrGA0J1PzUHxnRe1Cqa3KImcpl4wA7WdhcQYBOPmgeJsr2MNK2J9DXIS
+	 Kjq8Epq8EzKjt3HHr3njBofT1P/r6pTwnLePZVLt7okvHJcMWprhKu7mkX+hitisN8Lql
+	 Z5M6PsjIDuAfNNu9+OGfu4DIzWJx7+3CAJK6gfTarwoJBD9jUwyw6gHhkiA4LrjlHI/EG
+	 5cYcwjwKwSmQoX5W0y7g3xEF6r+CBG5oc7Z6FeT4BkOJjJse4EIh0X2IhWoZegmGKXM7g
+	 3kL+1RCic5hVxBx9uaPc3Puq3JpH5YSjr/nPu0q6ZHTTVjOC4A6LZqt2bdz6U/43Tzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369330;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=XA/4zv34TtVX3uCLjrUL1vEX1+4MZasDO482phci9s4=;
-	b=IRg6xDzdlIF6Ua6l6id1TAhhrGSfiUaCljfLVjlKOawlic4Z+ghVu+I6Xx5tMIRsy+/+
-	 8e8pDWA7WIpHzCjn0Jazl+9qqOaRd+c+bVC30EqIBlOnSkQ19X2n/NXPZmMkyfztBg1oS
-	 4et7U11dAjxylVtODaF89BuSZAR0cPuBfoWeTmWsxCl5oycH/gdCxqOajAty5GXCrtcjl
-	 /ZPF2A2eaLeb0cb7KVXgTAp/euxAa9ILmVmwJjfktxJ1AWee/O8mfO10xvwiFhjRqzD8q
-	 FroWnjdYJ7bkpD5UodktYt2DpNXYq/oDKVfTdxf+p+8+UCIu222GW66Rz7elUyoz+3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+	b=HWF/m9cOQEA0D+VmWPgo3So4ZYbtNNKMgKiDV2gl73yTqRm0aBcEQI7ry08IKcSSPsMn
+	 /jzG9fNptElgiPzti7hD5JC1QcHwWpqaCq2XdzpJjKfkXGPEm0d3EhH8hGfkkXTyloKIi
+	 l3x5LoaBAp7zWD/UGwvQ/F0tgGjue2igI2m7k6P5GFOscLs2K2IvQ1rYzfhr96hwug/D8
+	 hBeVr9VPYUTJEw/UYj3D+PA5ZNc72kUv+P0+nXP2cfCOEOb5StsGlhNBAZH2m5KNBI/jF
+	 ka0NmV/2l9L2aSKr1+RJSh1uwRDjlvsx96z84SgmYi6KeKd/Gd0l6aybhfm1bN6W2aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mwAS1h62;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FD1E606A322;
-	Fri,  4 Dec 2026 07:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD1E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k;
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8667D606A32F
+	for <linux-leds@vger.kernel.org>; Fri,  4 Dec 2026 08:14:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8667D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mwAS1h62
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id F3A6C20B7172;
-	Thu,  3 Dec 2026 23:28:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F3A6C20B7172
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796369329;
-	bh=XA/4zv34TtVX3uCLjrUL1vEX1+4MZasDO482phci9s4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mwAS1h62O7s4NghAl01ksChAfT+l6ZRdBpci4GxIqHwwl2ohr0LaBmOgWV0zgI3Ck
-	 d9w+xCWWSnjLQj4na8u2X1IphE4LZ6hdSS3zvPrkJek1sxewsGimJgHVdbQgxI/+Mg
-	 R7iPnFPXJgBadwggLSmn+EZfLemDVNW3YrEiCIIE=
-Message-ID: <deae2a6a-e793-4b7d-9ec8-3e77e74e6576@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:58:28 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivQB034k
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so5744231fa.2
+        for <linux-leds@vger.kernel.org>; Fri, 04 Dec 2026 00:14:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796372093; x=1796976893; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+        b=ivQB034kEn1siD7kdOpGtlal6GvycxPtxk7XWKRZPI6ONly3v0NIGpY3Pf9LgrIwyT
+         2U4jXu0cALnJFVA2ysVwa0haWUxjzMOPZ2fpN8r6mcT62mtjzwMHZCpq8HURrm4k5G77
+         fhr0yn7wSb0XIgzwMzBNC84fJ8PUQ4x0XHrX3+9QvfoI+GnvjTj6zu56qUq49fkm5N/j
+         RtMXbGCyHCdodI8X/c7o9vGoGvgzktpqAwuaE8HUq2lBq6od0AgHRMsB2MD/xlp1N8nL
+         qir85tPbU/C8rzxH35Sfq2h239M/mJzb8Q0jPxrLcnMuTOHSbHIbJaDYsjBPAy1DR2N2
+         HhaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796372093; x=1796976893;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=03QCVBBawApWsLp4hH5oRKQgDnrHYZZHWAIay4QFDaY=;
+        b=QTaZmgWr6osqbWsXF6DslvlsvpDzzRqCx6n15uJHJEle0w65KcMBErcHcAwA3aJDM6
+         /VWw0isCHyPJXutVnZTsfQA86O91c2U+O6T7HmF8nevF1y9t30YZX0Flu+jglX6bxjLc
+         6oDfdOMDXRk7Guo5OM38st12+xfMo3EBdPyYbFUmh7eddDYQOVCevY0fn8C6eggNUVHw
+         nuONj3WQziNIS95XT9BWpMMJcwP5H2qbthixgRq99AObBSG8pSaaGRs2n1KdGXEnvIPn
+         s1Xpag7vwLElV/EagIRSHTBYyRagUev7bK0Rb/z/QITTMb8JLaRcGARfj8sAoqrhLDly
+         7bBw==
+X-Forwarded-Encrypted: i=1; AL+hErFOs7KKXAeygQlaWdBWnxOke/AOzpc/xL+ANiJ6STnEdtgEWiGZmUg62nlO/EORAfj/Rp+SuS2dyV1o@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Kyj5zTQr3N1mkLU0HtPui/QmbrgB/SJHmUD/VdY+/NUkBu7qe
+	RL2hoIzZYESZJYUX7x4Eh9qHfOSL3VXS1Eb6RZP5udcFuwybPDnNuQqG
+X-Gm-Gg: AZFdTZeqtmT7xHuH4+IZRR8vB0EVDugD9zZbMAQ8yBUfDe8uV+hBa9MgaEKAEUhbwoh
+	K14m/Oz6jaGM449qqZJ4TBcFzVKFu1W0DJCJQ1KJWKa4+HH7Wghwk9K+Wr34KJqjRwcsdDgzO9l
+	kvjaXpQTt2QzP92pTxUwDBejvj/jSRQZ56FsZdSPq5hnaCO64ieg6tCg+5MdZdmcs0PrHxuhAPH
+	GlY1SRjKq1plQoj0TRcRSIZYJK4t3j1/Jv0uridDzdWJp48E1LNCauVOt3yabVNtndAHjRiFlQv
+	mxh6sc+NifAlqv9eYVc/YoVu7NZld1oyRf17pRfxqQkMGP3SgRPUb6zmBmLoIq1mc7x1LMIyW/B
+	d1BIm80BpZgZSNImOtGS4TX7YsVr7fvTLYzhJ/+I1O4lJQRYHkgpN+dU4SvdWId0/elZ4+79yDv
+	hqwyQVrQXzRn6MMbA6DIfWQmz/WOmbwAhR83q7gTK8nKQhSdQTU3Tmuy1NSGGlCm0fxT/6EWt/o
+	gpp7qPsNTVT2k3A5+Wn9ew70mev4wHJ9kHkLv3kNewu8ZwaqL2wEfRGXuz9Kj87pOcJNuBMPzff
+	hJqLEtCsMta3nmJ1kKLpWmR6tA5dvw==
+X-Received: by 2002:a05:6512:124a:b0:5c3:7f98:6db8 with SMTP id 2adb3069b0e04-5c3861e7c86mr266421e87.66.1796372092424;
+        Fri, 04 Dec 2026 00:14:52 -0800 (PST)
+Received: from NB-6746.. ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3849a5f1csm434572e87.7.2026.12.04.00.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:14:51 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com,
+	pavel@ucw.cz
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v9 0/2] net: phy: dap8211r: add LED control support
+Date: Fri,  4 Dec 2026 11:14:44 +0300
+Message-ID: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -53,114 +108,121 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hello,
 
+This series adds support for LEDs on the DAP8211R
+Gigabit Ethernet PHY.
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-> which belongs to the ONLINE section. However, its dead suffix suggests
-> that it runs in the PREPARE section on a control CPU, rather than in the
-> ONLINE section on the hotplugged CPU.
-> 
-> Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-> the section where it runs.
-> 
-> No functional change intended.
-> 
-> Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/cpuidle/cpuidle-s390.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
-> index 1d02a77ebce0..c07a42a7362d 100644
-> --- a/drivers/cpuidle/cpuidle-s390.c
-> +++ b/drivers/cpuidle/cpuidle-s390.c
-> @@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
->   	return rc;
->   }
->   
-> -static int s390_cpuidle_cpu_dead(unsigned int cpu)
-> +static int s390_cpuidle_cpu_offline(unsigned int cpu)
->   {
->   	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
->   
-> @@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
->   	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
->   				       "cpuidle/s390:online",
->   				       s390_cpuidle_cpu_online,
-> -				       s390_cpuidle_cpu_dead);
-> +				       s390_cpuidle_cpu_offline);
->   	if (rc < 0) {
->   		cpuidle_unregister(&s390_cpuidle_driver);
->   		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
-> 
+The first patch fixes mistakes in function comments about locking mdio.
+The second one introduces a small helper to write extended
+registers, since the LED registers are accessed indirectly via
+EXT_ADD/EXT_DATA and implements the three LED callbacks
+required by the PHY library.
 
-Looks good to me.
+Required:
+CONFIG_NEW_LEDS=y
+    CONFIG_LEDS_CLASS=y
+    CONFIG_LEDS_TRIGGERS=y
+        CONFIG_LEDS_TRIGGER_NETDEV=y
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Testing:
+$ ip link set eth1 up
+$ ls /sys/class/leds/
+stmmac-1:01:amber:lan  stmmac-1:01:green:lan
+$ echo netdev > /sys/class/leds/stmmac-1:01:green:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:green:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:green:lan/link_1000
+$ cat /sys/class/leds/stmmac-1:01:green:lan/offloaded
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:amber:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ cat /sys/class/leds/stmmac-1:01:amber:lan/offloaded
+
+$ echo none > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/brightness
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+--
+Best regards,
+artem
+
+ChangeLog:
+  v9:
+    - Drop the dt-bindings patch, as ethernet-phy.yaml already covers it.
+  v8:
+    - Reference /schemas/leds/common.yaml#
+    - Add unevaluatedProperties: false
+    - Drop items under reg in the led@[0-2] subnode of dptel,dap8211r.yaml
+    - Link: https://lore.kernel.org/all/CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com/T/#u
+  v7:
+    - Add clear LED_x_CON in the dap8211r_led_brightness_set() function so
+    that stale settings do not interfere with clearing the FORCE_EN bit in
+    hw_control_set() when switching back to the `netdev` trigger.
+    - Link: https://lore.kernel.org/all/20261127063708.3074433-1-a.shimko.dev@gmail.com/T/#t
+  v6:
+    - Return -EOPNOTSUPP in dap8211r_led_hw_control_get() if DAP8211R_LED_ACT_BLINK
+    does not match the presence of DAP8211R_LED_RX or DAP8211R_LED_TX,
+    preventing incomplete rule reporting and register clobbering.
+    - Link: https://lore.kernel.org/all/CAOPX747OUSNbg2vqba3LL8r0chrTdpz6hOg1yf-n_wMX+fpQag@mail.gmail.com/T/#u
+  v5:
+    - Drop redundant $ref to common.yaml and inner unevaluatedProperties: false
+    from the led@[0-2] subnode, as they are already inherited from
+    ethernet-phy.yaml.
+    - Move write of LED_x_CON first and clear FORCE_EN afterwards in
+    dap8211r_led_hw_control_set().
+    - Report TRIGGER_NETDEV_LINK instead of individual speed flags in
+    dap8211r_led_hw_control_get() when all three link speed bits are set, as
+    netdev trigger rejects reporting them together. Based on [1].
+    - Add checking of DAP8211R_LED_ACT_BLINK alongside TX/RX bits in
+    dap8211r_led_hw_control_get().
+    - Add -EOPNOTSUPP in dap8211r_led_hw_control_get() if unsupported
+    hardware bits are set in LED_x_CON.
+    - Link: [1] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-September/1172246.html
+    - Link: https://lore.kernel.org/all/179560033613.3135.13122318439070700886@kernel.org/T/#u
+  v4:
+    - squash extended register write helper into the LED control patch to
+    fix netdev/build_32bit, netdev/build_allmodconfig_warn, netdev/build_clang
+    fails (patchwork.kernel.org)
+    - add andrew+netdev@lunn.ch to Cc of dt-bindings patch to fix
+    netdev/cc_maintainers warning (patchwork.kernel.org)
+  v3:
+    - fix kernel-doc comment for DAP8211R_LED_FORCE_MODE_ON and
+    DAP8211R_LED_FORCE_MODE_MASK
+    - use FIELD_PREP() for DAP8211R_LED_FORCE_MODE_ON 
+    - Link: https://lore.kernel.org/all/20261120081106.2919010-1-a.shimko.dev@gmail.com/T/#t
+  v2:
+    - add a commit fixing kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
+    - move LED child node down below tx-internal-delay-ps in dptel,dap8211r.yaml
+    - add blank lines in dptel,dap8211r.yaml
+    - restrict LED reg index to 0..2 and fix schema properties in dptel,dap8211r.yaml
+    - fix kernel-doc comment for dap8211r_write_ext()
+    - add LED brightness (force mode) support to driver
+    - remove rules == 0 statement
+    - add TRIGGER_NETDEV_LINK to DAP8211R_LED_SUPPORTED_TRG for dap8211r_led_hw_is_supported()
+    - clean up switch (index) statements
+    - Link: https://lore.kernel.org/all/CAOPX74709XiLXLoioDJStTSzzhstC2sHpM4GieAO=3-37E18pw@mail.gmail.com/T/#u
+  v1:
+    - Link: https://lore.kernel.org/all/20261113110546.173624-1-a.shimko.dev@gmail.com/T/#t
+
+Artem Shimko (2):
+  net: phy: dap8211r: fix kernel-doc comments for extended register
+    helpers
+  net: phy: dap8211r: add PHY LED control support
+
+ drivers/net/phy/dap8211r.c | 272 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 270 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
+
