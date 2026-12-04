@@ -1,19 +1,19 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.133
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796350044;
-	b=npQX3PKBfnUdJwOSeBrEsiS4IRHt0WmYEQZI9ec+/8W8bNxWCxTpWsSy1VuEWk7fhaqH
-	 Vx8+TXXmkkj6u56uWzolAINZ8Y0XEO/P3/W3cpDuEHidgVB71o5EhdoKb8SM3Y0I8jvzl
-	 gPb1Gw3z26F6oHY9s4LlzZoZxm2XNdUK8Dzy/93ho2iSSG4h+d0+WvDhme/EffYzlSkR/
-	 DfHxzx2saHk7xrnJ1kyffHpNAVoPhxZBrYp/Ny2070+CeLS6HYCSaWA9p8vqOkuAErTla
-	 fjoNKB4NT/LWpIxtw6OHgaJn/Zh7gxG1EOSQNB8xB0FlZJxo7hgvsJj96B8lz/23KTA==
+	t=1796350045;
+	b=Ivye5tH1o8zFE/IsHygxpPsJRl+7DFMYcPwwsdx5dCAcbnyR0imThZ451z5g++koQXs1
+	 0ZH7TnKkIutF+gnmyLCdh8f5V9L6vUd/ib6hXujmhHpVrOlbNVRjLOf8En5QdO61cEMok
+	 kzfMvC2Bj4bUPmLtVpcnGrRU8WWMbvidBSEMLGoTdi6ZjH43BIZ4ieR7xUXezkyWSuoDd
+	 +J18gW1/V+4UyLD9e6UAjXT3+re5LX1WYmaF7555YdMIFMSsZj1z4eLwsQVgiZ2mIXOrY
+	 5veJCRNZe3i8M6vOM1PnbZGirBfvMNcIyiIg9d7XA5H51zdj8pbF/YVWzIKdDBoVYKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796350045;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -23,12 +23,12 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DpSwwU0Z8jVvL03byMMasdsqYwypSUXvBVEGweQqHNg=;
-	b=k992/qyz20911eRgWCMnicd6sP6s7pVNJtTInKM3i/kJ5H1Fh5+gS60gm+bN4o+plMXN
-	 7v2a/Wm2lAu93SaapoInAC8NzX9Pw0FJS/ArZ40CpSselv0xUaiFDqGpkh45xavZrgoHZ
-	 hvItS3lIoTZaeVupfA78bcEaSQL6+qYU5HZedkpzfpToUAh2pnAFTkBNSogYt/iZx3c/n
-	 zJPd5aqPwdt0m8QBAEWIH+k9qXHL5dYsVwX7LhWm6KcNU+sCBun4ZHFsOKmwwYkfGURWi
-	 dWg4k6FnDMcohXIHqnqeKACaf4vNoV0MpgrRhWbVvU3garYKyRZ/0GaWabUV6jA8nYA==
+	bh=tUzhjKXVuKGgU9slGAqpGgWmUTdNV9S4nvoatTLPKW0=;
+	b=5SRuQcSylDKkByNxVoEWAfzi5i0Mxtqo7tQejNVufTCzjBHf7Kh+W/zd4RT6hl382JpM
+	 OdMFwxlvbh8O+9vF6Ra65HPXXJSIVDQ0hrFwh/KrCiWN9iZPwe/IVsx4gwbUrmvwxFnlF
+	 3ZmAIe3JLlgGiW5p9nOAp8V3LeJs5bf9XCgoTK/PEELTVIbKzACA5JOveRHgtziR/4wsK
+	 b3b2RpiEYdekxY6jUJ3jnoL0B8gtZPU/API6q/S9J58ZB6i8tWt7yxlq1dhAaXw1DQtCX
+	 tCIqcoL8+zWG+PMLhKdQIwvkAFW31z/s9qqKXa3uj0qoqKYON6VJ8kyXhxQb/5/gcdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=starfivetech.com;
 	spf=pass smtp.mailfrom=starfivetech.com;
@@ -36,18 +36,18 @@ ARC-Authentication-Results: i=2; smtp.subspace.kernel.org;
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (unknown [139.219.17.133])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA231606A32D;
-	Fri,  4 Dec 2026 02:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA231606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CC3606A33C;
+	Fri,  4 Dec 2026 02:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CC3606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=WlugdZ2RE7+cRV+dqF+bkU48hmG6lOiRrFc615PV8hCp2j29IxzP+JO9Am2lWNYa4nW5yfpRuPMZAMrkRUuSJDn6PjLN32t2SYHbQHT91ROTNlv75i+HZjuUv2iup3ZQMFNtsYBg2+4VYWJoxbJ8tyUibQVM7UIdtJ7k6IKi16TiZ2jMG4QXRy3aNve4nWldXNNhdkLo3TSbFCRH36py1q//iB7OjKCkWxpiDj1vczcwolRsAsKxG4FDV+cdj/SDraqpHOF1TRjw8WQSAFL6aVMW/tl5b55xnu+GX8Q6hRTA6lZVIySDi4xGVntX8D9Cuv/kTt4Q4OZyNowYsEp+DQ==
+ b=bvd3zALM6tmjgoZLzS5IiISartk1dcyHIJ4z4lI22yfnsv5VvZj5/lcW4GC21Z6fQkT3raFsJSjOEb/3JEqZWZZXBbBYNCPv0yXslxDRoLASyo+C9fJiH8zhcLFwTmL6/fffN1cx2KQ//CejwabbA0nBbgagMKP5v7XI0HgzW8Qs5bIQcWISTKc4+5ksPW3zhPIVFLcTf1nlhZJUvqKLnT0a1rmzafQtfzGHZsdGdCb5Tql6lxMGkJ2V7uFKJvBbOpIVpMB1qlgRp8braA6bKFvozenYABfS+sldVQWikHiGry0c1XtACc71Kamp3WcpYRimQPrEwADurdIK23y9aA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DpSwwU0Z8jVvL03byMMasdsqYwypSUXvBVEGweQqHNg=;
- b=X3CV07zJslVPA0fk/Agi/hHiiJvhd9ONPxWRezuggkurEwZWcj9NbWh6QQOB1eIK+TSy+DJabzEdDJM8QBWp3clC22ZYA5k42m2hSUohJaHZcWMMjC19TpBKUXgdLKW81gqjvpLHFEHx/IOZ54YFm86/9xzniUOhXd1CqiHT8pSAqkec6gM23ZuVucJRvpgG8OwBVdUwbpHd5+1Vw04xou68P/Z83Y9JQaDJHWcgLmfAsXvq3wvZScqR1diLc57KpgD78l+mcEYMNCA8VFZ2psYkZjKY7j4F76Bai64rbqA+lNCu4ba127DrXCoqrf0s2IFevQ0lmuJ8omFQW8KeIQ==
+ bh=tUzhjKXVuKGgU9slGAqpGgWmUTdNV9S4nvoatTLPKW0=;
+ b=Ze5tsGqFyowTX8FSbc6uf9/YIAEiXkOUKU7E0S+0Zi7pgIG2joKk7hMbswGCVLlCFce49dkVVJqezK0OJhmwYXIaCM6S+jI4Q+Wur/5ve3jP0FnxjaL9y/gx3H55RhYf/gopn20zUnrlYwDO4vpDsxQqIexkuczyvlCO+avzp6iqpAl55OovYvi8NNXmUO7d2NA7NAbpRv2KG2SZc6YSHBAgq1Phnb58ImVW+TRHRCp1dm6BePy0RhUF2mqDYXpSnSmxH1aDfBQS0Ios7OwkFMosMOHE4B/Cq2GuPHNCyu68AvAZD0DefwYNt6U2rsCukkeQ2ybAXOfJdX5PoEkFSw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=starfivetech.com; dmarc=pass action=none
  header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
@@ -57,11 +57,11 @@ Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:1f::11) by BJSPR01MB0498.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:10::23) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 4 Dec
- 2026 02:07:10 +0000
+ 2026 02:07:11 +0000
 Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
  ([fe80::d75f:eae6:f1d7:efe9]) by
  BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
- with mapi id 15.21.0639.017; Fri, 4 Dec 2026 02:07:09 +0000
+ with mapi id 15.21.0639.017; Fri, 4 Dec 2026 02:07:11 +0000
 From: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>,
@@ -74,10 +74,12 @@ Cc: linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-Subject: [PATCH 0/2] leds: Add StarFive JHB100 heartbeat LED driver
-Date: Fri,  4 Dec 2026 10:07:00 +0800
-Message-Id: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
+Subject: [PATCH 1/2] dt-bindings: leds: Add StarFive JHB100 heartbeat LED controller
+Date: Fri,  4 Dec 2026 10:07:01 +0800
+Message-Id: <20261204020702.3787-2-lianfeng.ouyang@starfivetech.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
+References: <20261204020702.3787-1-lianfeng.ouyang@starfivetech.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: BJSPR01CA0010.CHNPR01.prod.partner.outlook.cn
@@ -94,101 +96,139 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJSPR01MB0756:EE_|BJSPR01MB0498:EE_
-X-MS-Office365-Filtering-Correlation-Id: 024bc64d-86d4-444c-7c20-08df51ab4db2
+X-MS-Office365-Filtering-Correlation-Id: 020312f9-51fd-4094-b4c9-08df51ab4eb5
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|52116014|7416014|366016|23010399003|1800799024|5023799004|6133799003|261009223027099003|18002099003|10067099003|261026121527099003|56012099006|261102123227099003|261021123027099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|38350700014;
+	BCL:0;ARA:13230040|376014|52116014|7416014|366016|23010399003|1800799024|5023799004|261009223027099003|22082099003|18002099003|3023799007|10067099003|261026121527099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261021121427099003|261026140227099003|38350700014;
 X-Microsoft-Antispam-Message-Info:
-	4kPplV8b3hBenMj2Uq2f20Q6GHY2vTVj4JrRUQta0swbWiFdZ17VGXhZqgvPaIcENK5JBwPaeH8B98KnMNpvvVbh0RMR3QJtn4hhJdDjO7Hv5I6aUSSOpi67Ca8fo4bc4tKrP0qdRhgnCrk1w3ha0v9lKt7/XsOlnJYNYhWXhvvWtyt4wKMKCGxKRDD4gwGff3+/NOvy1uU+SN0nTHPVJE8xZafu9mDpo76tNl81QmqfxXop5vy4UDQ3oVIcinu2uncZRdNh7iI+D2II7SzQMjBDxai9n5lxVovsZS/L3kyCcBNwmmrUCzzp//uK04tW7XFoUR1vv2no6qK5W2n1t3NzteIEbIGKkVRCUov1Kx8iZch5RNijuCVql1+t2Qd5jPjJD2AlpgziVXRZZKJg1WPZ45O7QMYYMFtRajEiVwkXVjIUjDT5xh2dXEqBtUdLtlMg3iW7n3R1tZ/hJf2jUDJpt27l1+GLh6nhTOrNxW/EfnKAkadElCwN3xns682vzgqWd/BTtiTDDoSyuKNPHPgRooX4Ikq3CVHnTGBNZkavvg3OQ/TXcN2Mm/mrGuRr
+	aGxOgV2MhzwH8retsR3hMqGrlmaRFnDIoFBKpclcxqHIPp2rHuU/mC4B0NvcGxg0iOiSvl+xP/GlngWRGkmz2F4NnBBbh0B4cgp/Fy6ZcPWDumv7hSpqD6VYsNtVFdCVRGRczerWjfTmOgUebspUmEgMQCz4kguSjHbloj91FeU7r0eABCRxQl3K1yQE/EDPESzcDkciKnIBPA1dDJ4nPZWZobFJNFgPPLYZFXNK/GoHyUTWPd8VDgTrg+PiDKzpuDIDaCGdPC0Ao1LCYVZzquhZMITN+E9Qfsnu4+B9vxxWTZOBET5M9/sNiGk0KWT03w/rFLNdbRaneebUaRwtKlXW0MyXyGc+8/JH+d4vyXCcJ8XHo4EMKu22pNFjPzKtExGJDT6ftqu9eKuq3KQaiCw7yZ2ugQnlz4gNHrZRDUGpHJFyeSMJzgzvdngb7tz1cscIOil46+nV5BApvwZi5XVfWj3i9JrUPOWOhMmq/5YcNM7HdnQQdHqL2T9Xj+u5qXd3K6ajgx+GEYBkto+Z0r86ARaUjEeJV45Qwm0cx2ld3UPmCukJh4GoWurQL401
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(7416014)(366016)(23010399003)(1800799024)(5023799004)(6133799003)(261009223027099003)(18002099003)(10067099003)(261026121527099003)(56012099006)(261102123227099003)(261021123027099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(38350700014);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(52116014)(7416014)(366016)(23010399003)(1800799024)(5023799004)(261009223027099003)(22082099003)(18002099003)(3023799007)(10067099003)(261026121527099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261026140227099003)(38350700014);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NpUmS7RpITkiUY2jSr7y+xmMOCAPYkN3Ux/fwFsvH9XmwBP3hdGbWGO8A2/z?=
- =?us-ascii?Q?4BCIbSMZNsBMN5TTuAXmgu3I9yHcg3JTGTS/HaQEElHEKKLBklLh9z5ih5q5?=
- =?us-ascii?Q?XRdfguv9eaCtW8Irgl3W4Fn4D4kasIqrBSAKhbaJCfoU05fM3SI2xUZK6leC?=
- =?us-ascii?Q?vY+g45AFZmQYq29FUPH+it1xL3ZUUj3mjG8mO/4+C7KvQ43dUFxSbeoXDJhU?=
- =?us-ascii?Q?1+KKLyOQb9lBRag1Rkc0T6S7YnxlyQ9r2YXEd6lml+x9bR1cq17s1QVmldKT?=
- =?us-ascii?Q?GwHAmSFKb3IQAxQv6RWgmIJ+NcBLs/fogpxHYBuQ4KVTVG+bWlu5DHPP6B+1?=
- =?us-ascii?Q?g2PwtgUzL4ET/QS0YRl9B+qgNYY2SDsdzeaho09huNnGpUzvkxQ46l4Rzd79?=
- =?us-ascii?Q?27Ld7kXFkZs3Aa7Ki2K8PgOnm43cminMecJzu6j6VGr0H1l72WN9Dc0tslHQ?=
- =?us-ascii?Q?6kn9nfdGrC17K9nrLh+Uz3sfjU+Zb+rf2Q0Vwb27F5INBpmc+lHah/L9Ma5E?=
- =?us-ascii?Q?jiF4AO+5GmmVe/FiC5Bcj/azCHHglkQgcorcd1+dc83EALy8diai3GFh/f1v?=
- =?us-ascii?Q?QA4rM9piAu0ZV7zJ1FLCBKbAQPio3Z/OybH/bA4wRqfWX05MOAzTY+O0+F9S?=
- =?us-ascii?Q?bsuToctYge5dOfPeqxM6kvNo6UJGzR5BXRFFTU6HMoRQQy1G/57TnbcsQXNE?=
- =?us-ascii?Q?j2TWE/3xJf2pssbgo66ydd8bt1n0gz+HXJZ4QfX8M3ckQZUebWoySFIjfzI0?=
- =?us-ascii?Q?5HUNUkPoilBm7JBY3qbstxkWwrZNTPQAksQ2hilO3ZRvzzT8+/ZYsuVfRW8i?=
- =?us-ascii?Q?VVX2rJlB3tT5HZm86JCsFSDfCPi8PiOSYbSHWdVCRvR0d2Gh8Pyr0BpkgkPv?=
- =?us-ascii?Q?C4HjEYnXHuFufrjI8BCpoNXwtde7InWAL0cd6NmirJ/RNY5C+YtAYUZWlGhw?=
- =?us-ascii?Q?aoY43RN3gA7BiHjYsns7aUQyDca67Q3g1cVQT9d44UC+2ufG+qXs7Za4QxRA?=
- =?us-ascii?Q?x2U8Xrd1bYUNI9wnnm2+qUW4ib76s2IscvMKhCWzGUyhvpnxZ+nboSM/8WkC?=
- =?us-ascii?Q?r8bRiYuObyxdOfsDASqXKYOJCbE+XpgmoacbDhuvwENoGSPaMNCfUS2WExJ2?=
- =?us-ascii?Q?ebWhjFDqYdgaqZBiloTjv+zj/qq+6Yk91HOBVTpEvr5yvhDAV1g7/xc9xb3W?=
- =?us-ascii?Q?zXDaj1x++RSaLCPpMPLRmHa1+6GX+oquCOOsz1NYapZ81EJttACm8hdgVdaW?=
- =?us-ascii?Q?T0aZmHV8R5G6vbO7+vD13xCKDH80wLAb0rWqctd5RvdfP4qXk8+gRAIrM/aB?=
- =?us-ascii?Q?hhFvzqq8StaAPoay7HIJ6ocxiD44ojn2mcemhEey7rvaWJaQE+LOYnNg8OuY?=
- =?us-ascii?Q?OL4Zef0x0NzVQ/It6sJHYEwWdh/4YY/wgbQ8DjJr1r1H7WV/6UfUHHmF+a5k?=
- =?us-ascii?Q?ixkiHrLm4WY5KojA4WfLo0hqfrQi5g6g6YF+aWbjD0rZaKdTyTeY+9hhewCz?=
- =?us-ascii?Q?1A7YfR6qt/kElhiJ7SGm9CXzGP6c1jBiK8ChiUiwMPnr+NW8RWbrXWxTDgzH?=
- =?us-ascii?Q?GQ44KzhuvkAJee7rrCC+hcoGG4Jt2sFL6XXPh5h38R3/PexZJSf0JHzq0B+H?=
- =?us-ascii?Q?CdnJ2+pZJR6F+FrICFYVSoKaUuJylfeKjQn1GYQfOQMlX5+4ExFNF1vj7YbH?=
- =?us-ascii?Q?gMMnx+KS2jjklhoArKwjvPyckKMnuEjASgW3rQhnrSkQDCdaZnxv0wPy4Jjy?=
- =?us-ascii?Q?5pKaSzPJiYnzGEv77ZQYINrVV9NYX2HPyEzoAZMfDGc2/lU+OXa6?=
+	=?us-ascii?Q?RjACSHzsU4/QZoXWscqCJVfVxHNDQPYxlreb8v7DQWkyODykl65ncNje7kcb?=
+ =?us-ascii?Q?lehikN1BY4YIZFaUBbIvdphY4NqiQ7bKfsl4HNnpyv7idC6/SRR3L4mIlzRZ?=
+ =?us-ascii?Q?C8vSi+GQx1b+vy4UsQS0g10LDAQ2vK/dH+yXrPeRO4ycA8/mwgmJog8JbRYV?=
+ =?us-ascii?Q?oo2yL7NZgqR3z1n2QMIt825VnpGp3IJAxFRUZ9psLAxRgqYVr3ZuwGtlkol6?=
+ =?us-ascii?Q?X0PnwzlHgKRXzX15ZxnnL/6FLd9dp8FJHFAUGXsMBu2Uc3gptIp0TMuue6E3?=
+ =?us-ascii?Q?wtz+w/W5XjcP/+4004tDiWlzJmTqr1vowfcpSUJKxXEVkji06uCZC5BTmMrY?=
+ =?us-ascii?Q?ghs46ryuJyDV/RCqNEsBcYl3trkVCiAnokuJuyXspsnliCC8e8DaZ/16NIVq?=
+ =?us-ascii?Q?V8hGBKx7heB6ixsceRwo1Yyf4uEhi1AvcrljKOQzzXD4cKK7CNHlbxkRYDph?=
+ =?us-ascii?Q?38Yikj3cDiZ4wUZEc7U9lPu+EN6kHhgGtRr2vfPYzVxuC1bLX6hytVCjI1j8?=
+ =?us-ascii?Q?Vc+5ePv54KceSve2BpGG2AxwVhHMAIwVRKRLwpuzqlF2VxFrxTtln7eoeObx?=
+ =?us-ascii?Q?4iwz3x8g4fdHPvwp1BDrkmor7pnsMtezN1E7eFJUxHJkWwPlw+mDchCrTBFt?=
+ =?us-ascii?Q?bGOtpNwZhHbcUfVfKk4cQ3GhKVAqfur1creCsm4wSW83hOjNCelrkXCVQnQF?=
+ =?us-ascii?Q?nkQH+qMnUnMPxoWhLI1sIqtA7HyoepK8RfD3vzkORAKjjbjn72j71LdFBov1?=
+ =?us-ascii?Q?QYE/CK5gldL1i4WrFvl7Fpr4Kw61zWy9mqFF7rLSeuAdnZzC+CNV4VgA7QCH?=
+ =?us-ascii?Q?EK4KWKucV63WL6ZVtlEJ5xyN1lO8GpoNhU9XpWI/qe+zZ7VcYb+McQIGTPUU?=
+ =?us-ascii?Q?I2enqjBiA1qIh09bWkniAR7v7OYBkPOCV6lsvBKNfgTYFisXgFwqmuUsb0a9?=
+ =?us-ascii?Q?7N9Yaa3Y4ZMcsA8GExOwzjb9ht9HUTfjsXpNM5o0A7u0RDO9us9slpvTcei+?=
+ =?us-ascii?Q?J5vtdHYDF3VO7yRmi6zOLhPc32Wa16KEJvDYuNTb21oRT7XZoHnn2Vw2mHs8?=
+ =?us-ascii?Q?tTD8dyjHwhZNgSB7T89cdqzvV0SoNoxtIZ1OlP4JLaLLzH6q1BIS61d99cBC?=
+ =?us-ascii?Q?WsfjhaLW+vWBqbiyGfZuc55BgyWY8UF3qu0OzuIWzoqYpxOh903mZ1WTpQ5H?=
+ =?us-ascii?Q?IZqFU2OgOVMMP7SOAoP61wahIDeh35wk0sC6in1VnaQe3aWZjvUcdw7lmvuV?=
+ =?us-ascii?Q?1ZYoQbcALmonjfEM0/6Rb8o0zW1wIXBKO7+1ThVro/93m2AWcMQhALSiTCC7?=
+ =?us-ascii?Q?yzr2zDwBAcFunxVy6gkkfcP95gaGZqyqghd/5ZT9SW+KF8n2EThpPzWzC+8C?=
+ =?us-ascii?Q?owNe7wg/6ZqqR88iqGloaoqaCjyZXNPSZL7/aMNR1OEBmBvhcqbo0rK4xh28?=
+ =?us-ascii?Q?ZJOaKurHf73xQyGMxi0BxSWN4NaCfKPnHK/D1c+uS9QaNevU2exGPPE+J8Ls?=
+ =?us-ascii?Q?iF0f9oDa044ibG3m9B9UEvc4cicnppJKrPMaYFOKHAo/DWxNTgug3pQhtQvV?=
+ =?us-ascii?Q?mNvU7nB1I7vm6JziFzBJjL7pACGDGOcaxjPxt+EvCrxUzWlU1cZmOWaRpYDp?=
+ =?us-ascii?Q?U5Gxlt+zsbklGPn7i0GsuDp7vngopqQDKEXN4KyonPqRTIgQqTd0jIvRzavY?=
+ =?us-ascii?Q?5hheUU9vaNFW7G8Gt7XNMB0I7+vSFaO5Jlnj9wMRU68F/6ynHjjAGfP5KmFR?=
+ =?us-ascii?Q?UuA9h38Ze+8pBtMZzF4/8VfD6bzBcQc=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 024bc64d-86d4-444c-7c20-08df51ab4db2
+X-MS-Exchange-CrossTenant-Network-Message-Id: 020312f9-51fd-4094-b4c9-08df51ab4eb5
 X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:07:09.6953
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 02:07:11.3267
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1OPGeJEgDuk1FGq6wTmzaU37bf1lREwdusSoQSwAo8ToMBDQX21hsJIcArRKg+Cqco5BCT06WUIBsk8NLr8Ftd5NLPm/nGcbxckVHEmyMjzg17rG+gWG/3RBnciR2lRb
+X-MS-Exchange-CrossTenant-UserPrincipalName: /go3yx1aN++8DA5uTaBStsmbtdYul/YSnhPbphoUrZ7CcwasnOPf134Ljd0TOm6AKKGkL5kbrSn9zJvfj+wP1Pkz6CYUb/r5vEp+kZlhxCHSuVd0nY5mC2uEJyoK+6sv
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0498
 
 From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 
 The StarFive JHB100 SoC has a hardware heartbeat generator that drives a
-single LED with a programmable pulse width and period. This series adds
-the devicetree binding and the LED class driver for it.
+single LED. It outputs a pulse with a programmable width and period,
+both derived from its input clock. While the CPUs show no bus activity,
+it uses a second, longer period instead. The output can only blink, it
+cannot be held permanently on.
 
-The generator can only blink. Holding the LED permanently on is only
-possible by muxing the pin to GPIO, which is outside of this block. The
-driver therefore registers an LED with a maximum brightness of 1, where
-1 runs the heartbeat with the last applied timing and 0 stops it, and
-implements blink_set() with the hardware timing.
+The LED is described by the controller node itself, so reference
+common.yaml to allow the standard LED properties such as "function",
+"color" and "default-state".
 
-The hardware uses the programmed period only while it sees bus activity
-from the CPUs, and a second, longer "abnormal" period otherwise. The
-driver does not touch the abnormal period.
-
-The JHB100 device tree and the clock/reset provider of this block are
-not in mainline yet, so this series has no DTS change. The node will be
-added together with the SoC device tree.
-
-The series was tested on the JHB100 EVB1 board on top of mainline, with
-the JHB100 device tree and the clock/reset support it needs added
-locally, as those are not upstream yet. The timer trigger was exercised
-with different delay_on/delay_off values, and the brightness was set to
-0 and 1.
-
-An AI coding assistant (Claude) was used to review the driver over
-several rounds and to draft parts of the code and the changelogs. I have
-reviewed and tested all of it and take responsibility for the result.
-
-Lianfeng Ouyang (2):
-  dt-bindings: leds: Add StarFive JHB100 heartbeat LED controller
-  leds: Add StarFive JHB100 heartbeat LED driver
-
- .../bindings/leds/starfive,jhb100-leds.yaml   |  57 ++++
- MAINTAINERS                                   |   6 +
- drivers/leds/Kconfig                          |  12 +
- drivers/leds/Makefile                         |   1 +
- drivers/leds/leds-starfive-jhb100.c           | 286 ++++++++++++++++++
- 5 files changed, 362 insertions(+)
+Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+---
+ .../bindings/leds/starfive,jhb100-leds.yaml   | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
- create mode 100644 drivers/leds/leds-starfive-jhb100.c
 
+diff --git a/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml b/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
+new file mode 100644
+index 000000000000..7bc0f4da1e75
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/starfive,jhb100-leds.yaml
+@@ -0,0 +1,57 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/starfive,jhb100-leds.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: StarFive JHB100 Heartbeat LED Controller
++
++maintainers:
++  - Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
++
++description:
++  Hardware heartbeat generator of the StarFive JHB100 SoC. It drives a
++  single LED with a programmable pulse width and period derived from its
++  clock. While the CPUs show no bus activity, the hardware uses a second,
++  longer period instead. The output can only blink, it cannot be held
++  permanently on, so a default-state of "on" starts the heartbeat.
++
++allOf:
++  - $ref: common.yaml#
++
++properties:
++  compatible:
++    const: starfive,jhb100-leds
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    led@13215000 {
++      compatible = "starfive,jhb100-leds";
++      reg = <0x13215000 0xc>;
++      clocks = <&cpucrg 19>;
++      resets = <&cpucrg 6>;
++      color = <LED_COLOR_ID_GREEN>;
++      function = LED_FUNCTION_HEARTBEAT;
++      default-state = "on";
++    };
++
++...
 -- 
 2.43.0
 
