@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796460147;
-	b=HyoxHmi8tk2wyJJULoglPqt93gukJIdsOzIHTIntjkLL6GKWr6UpNKyb6ypEgWQKrkng
-	 lbRY13O5YJsumwjs/aMhgzqFte0JECF1k9u5rWVKsztbzY/NTBnmNaQL5zTzCavB5FtDp
-	 Ir1ja+ovEA7AavMcxBtOE5Zw4vkTjcXR7dYoTOeAbb4UFGoiKZS/+Y0Quk404fZlQddra
-	 oyJvcmREpzim7Pm3EkwWEXRebFAzBJrYqTk4/p6Og3OxynGwLJLnyaCshRNxidXTPC4RB
-	 KGntAxFcZpteYbitBS/TAKCMLrBRtcOaJcHIgcSMvctBZN7LqXLL0fXGR+5m/1/WIGA==
+	t=1796460254;
+	b=puDhfoGjz4ZykOs9CM/66zcdW/geEc4qyOyg43q7Z9ap5ZV60E/kN9yk0fs6UfAyG8PF
+	 Z/bSLjqK+ZmszTB6VgbmaYjHUhT8VsXcCWFPm5XfY3AHZkbRyIGmFfSbaywZGgJ5Ew3D+
+	 SfGrsBV0aP6V8AE/wxfh29Pv0nxiLx6RUyBkx+IE5qW0DG723VeYf4kGyk5IQnAk9YgEB
+	 ZQqsK30kib5NPrefsVVhefL9q4WnniHOgkgjX2rxmsLx5kc2XZTFumdW6jBdv2riTvTcH
+	 VIS67FmoVtNPRAU9QP5glj2nNeehko6QLAwDGcWGx46rKPXMIXsmQf+bgfvYlNmkzwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796460254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OIm8miElURUWXhYfuc/nIbU/JGeW3KjYJDBSDeGEgZY=;
-	b=f/oEEuN6WbTfFmRsDNWEih9AQwIOv8Oc/EEKLOKB+hpiBI6wUoBl71csy6QSYvKL++bU
-	 hci/3vEv5j1IknGrzI1rmyELq5R8vKc6HvVH2rKrK2v4SWrQOa2+I2yCew20DFRpr1jWc
-	 iOLFCx2/GFNxxbpWX8v6XbsupJeIaIWyh3enz0LyKgulHyzF7SQ/kQZXp1VQhVfmRa7Sa
-	 Ad9R67W4IpYnNcRFl2XVAjatUc7Kp0BWVV/ToV3E4/EBghU3IpHG5YibxFQXb/k2gL29j
-	 8CgjN3wyXtj6IcDXz4/qsnT/VEVR93O0P6iM+UZfBFxGwcl96diIrxBZncensBONufQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+	b=0QJc2lbvyKy69x44dTobGKoXRe3mwTb5mc/NgO7xbdyCcO/paNgJdoJxhPcTUYOrLXQI
+	 2tfYU4F0/nssiGSS0t07Iut/SVLwzeArPGrsqDA5zg42y8TGw3smZqoJ4aLTAurzbOGPy
+	 gFAA4dmH9XAaaXoaYDwmvHMvbjqZo4Bih2rc4Sf4wN54Zx9p3LN/d85lruQ3QymKJ8Gmu
+	 ap/aDO2fllZ1vlBzwNuVfRnwvorvRCaGCLaP9FXbJ9ySyuN8CtcPPNHltWF2+hGSAEMP9
+	 vdVTExGyvzcQVczMWvk9Tt9akL0AeWTp7vXS8xO+MgV20K6sQlTBeSU5UAuY6Z1V6HQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irAOqVN6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tO80+Kvm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB259606A32F
-	for <linux-leds@vger.kernel.org>; Sat,  5 Dec 2026 08:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB259606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F45F606A330
+	for <linux-leds@vger.kernel.org>; Sat,  5 Dec 2026 08:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F45F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=irAOqVN6
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bc48670261so4410111a12.1
-        for <linux-leds@vger.kernel.org>; Sat, 05 Dec 2026 00:42:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460145; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tO80+Kvm
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso2728903eec.0
+        for <linux-leds@vger.kernel.org>; Sat, 05 Dec 2026 00:44:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796460253; cv=none;
         d=google.com; s=arc-20260327;
-        b=JMjTeiXKnNuYZYRy/WnJhpkGYjthM1qiQf31uEbRnrQmTMveM5908MPhQVlGtP9EqS
-         8wyIpMz8dPWTm0pi02SodK4+J0A6TcVLDluIRysXVBKxLxKMpSybVKOfQ0mwj1juaqec
-         ZWfr9RZrHbnZP6wX6CQEbrwKKdKHDj/uNNSvvKes7YyO7OLmm3vP7DRgHEpr78QkjgH7
-         moDhiOJ94SfaBYREycKMOCCyr8jWk1B/MtrZgmARvaURUGLJPWCWxs73c1qwjDzFfPwj
-         lNpvv6TWe0fmUuXZatlIsoj3nw17+5DsmR8fPVp9rMMfiEFty10M775zYM7rfn33nXwo
-         Bocw==
+        b=W7/TQrn34IDr/qyXiV94iPFC0H2vvDk0I1e7TZqenVq57EbtpGS1kt8Qq6n66MBDk6
+         fDb0eZaTXjkFWIFXlhJU2DKZ74B+dhjgmFygBqh33sPolfmoxxnkWbCXmjHZQPdjylSh
+         9+yWNSoKGDSK5ratE5P4Xodhi8Is90yI06sKYclGpJagwl8sRL2Rw2/2gKLWs4vrE9BP
+         0k3RHZ9SorZ7soi+rSf4aGp7bkM3IOICE3tKcWLsDhV9h44qm0m6Xf/sfsaUk4xAZJuA
+         z/Vi8xxsWW4BqX+/dcPcpuca4IP68EIKPuc037gbJdBof9yK3l+19tBtpGFBIKoFPDoe
+         M7JA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=OIm8miElURUWXhYfuc/nIbU/JGeW3KjYJDBSDeGEgZY=;
-        fh=CQiXUpRppPPmCuAwpdoVYRkEAm35eyTFvErH3LviIAE=;
-        b=C6vl7jWOErlPesAsJAgJ/S9ZJNTY6R0tcRuIOfN6Jcfcl14Epik4gnoyIbVN+D21iS
-         4a6gKSRMwdPPW7OT8Rx6ZpMH/rc33OgfZe/P5SM6X7W2zivkr5rSJ0yRILLgHIMqf7Yc
-         49pC5iUQecT3rK5dXx/NUZXrJEFD0YFNm9q7FWzWLtONV365eKSqP7S2nRuLqpdLgl3f
-         BByV8ypgCg4NPtQECxpJzJ9zA+29XwwmnVNKCI/doIV8omHKHP7YTLqDP2UzmrJJsnp4
-         XJaa0R4a6qSpGMlStCbYUSB/c4BCl8RcsO/eL2ETzSDNN6btsODHW8n/qcirPEhZ4R3Q
-         J04A==;
+        bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+        fh=aCyySzjA33WI2/rUnIcJjuor8GjgoohFQFoHv8I7yU8=;
+        b=gk5HMYwvXGJ/cR1wa9EqSu51+t6tt8A7ZpWHFW5HD0nP3Tm6odhYgRTkggUGmDTE6A
+         fRpgaZ6JXR5r5mpKZ1W+ErZ8O/1f2xbJuMxweXADK/yGS7wrrRNdh4jDC8PlIc3yP4p2
+         iXyyF9PlYRsElJ2n4/bM8qdYYEKFH9ZQVr+kER02SuPTSbBqXvYZPiO/HsZq9TcY9MqK
+         YlW4AZpY/bTXCUcOVm+UQQScUZVZ63k0D3C8w5G4y1DQv6MkrHiwjbp/rWb994gv/rg5
+         kmAj4fDaoioFaeM11EnqTtiiFOJ3KBUJ2K8ArU4pNEKp9IfrTJf4JrWzcZV4Q3Pxav/e
+         eDpg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460145; x=1797064945; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796460253; x=1797065053; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=OIm8miElURUWXhYfuc/nIbU/JGeW3KjYJDBSDeGEgZY=;
-        b=irAOqVN6nppnZEm+9nimnZF6KeCn+Yrx0aNDNfu6azbBd1oZwvFQxjfT8JNRsYoRbT
-         Wie4iWChy5feUdsjX2VmeevjmmVjCpljK4fL3DkCeL4qsKlFGYwBFFc3pK2JV9vxbUrn
-         F/HzRa4DlryP77lf4QNYWiaxhwKh9T9jmsjCWlo0Wr9HHubFlaNvW1K57uIlQpzsrTbI
-         MM0uk20qp3cqyNZzJAgaF90yRbzPi98ccCUIwcbIOIrbZt2GcHwK/Dn2pBMYSIcZKAWa
-         h9AoJbEDe9YjZdxM710DxmeM/cMpasovItJhyWD19eAoAQrcN0W4t/AjMXlkkeMY6iG/
-         nS6A==
+        bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+        b=tO80+Kvm9MRQ+HBAVtsabxWQ6KLSCL+XL/MlpKIicgKx4d50kX3BOmixgA+VTtEv1t
+         6Yr9rIrwY9Y98MMoW7G34lNwtS9rbJRPI1EOqPRvWjsnsAWGiLwZZV6nA58Ctx/p+cOe
+         389yffuWro3+PwMA4lRsea1qt77yAEI4tcdPZrL/GHbQAexP40AzkqCnojbsS19ctN/f
+         YXBxfYGMqMEp9lOF5i1uSLcMF3300sYPMRiROon7yattAfSzO+LC6uvgoVXix8gAqdqT
+         OhrFVntnFkXWAh83lQmLzDTzWjb18+rqVk7BHuSgSMZst3SmfP5abdUfyrrZxla9Al3M
+         +eeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460145; x=1797064945;
+        d=1e100.net; s=20260707; t=1796460253; x=1797065053;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OIm8miElURUWXhYfuc/nIbU/JGeW3KjYJDBSDeGEgZY=;
-        b=2CXTbplgdu39ck4MDs+WmZGejmvOwBBbL5pjZ3n8LnAmxrbH2mCFNkkc7HRXW03sWS
-         Fe+Wv0P5svGPYOr006aAJ4uXUV7ryvgEFSrFkECXLxSCATntmZcO867BEpUCIFAWPWID
-         QVZJrR1h8io8tQYHQRJF1ehsk4vHNTLjYRaiZWCVEkn3cZUP4LeuyBm59UTczz+VY9uR
-         yDjM+jG9EIpSySgJ+lQFx2CEUdeR5SOBAwOdcXIFqnx3ahkeQy9P4d0rQXBWANODthVJ
-         81hgrf4+0lf3i9C8rMtsQU8Pz1uz2uQRsk2gyrLPMoyneHl+6y7kk+K/iriuS2qs1vX2
-         rKIg==
-X-Forwarded-Encrypted: i=1; AL+hErGFAOFkfX53a/5Dm/AF1sP718oSiz99WplG2ifKHo9vcJ1IvJ9h4H1wFUmaPdjqoGcTEfWNjx78Nt+1@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8661FqsEwZOioNGXVTQfHlHXegggoiBLzbiq8oDg/yxwifmf0
-	FJpOcnB9g5BW/azFwEdqDa9HUdI64yaKRovkckddk+vcJOuH6Yc3sAejQX6GTSmufVGXRVMwjYC
-	sCHTpNSm4vsy4zlo0Ta/bCdbm2zsthnE=
-X-Gm-Gg: AZFdTZczb33Xl1PinYLARLrZnCOxX6ZnUQWN40pSvIW6cY5OoT9O5OPx7OdEYU0tW7Q
-	ZPVJFEOB9yMHGs8fU02TRfQBg9c/7DwJr8yuJy63//V3zRah9vn8wTsaikPhjPVD3Hjj3wCvll5
-	mHl+KO3Lv9zIRz1vvLrW/nJOAEhbjWWJRqjB/RlrcjIvK/wjOKzWbFga1egRs+dy4OeBYzCJSop
-	i7AisOg6Ev2Fgt52+EM9q5Et190uU8ZCwlfBNLIJVWnm3LBx4x90ZD7af4wVvqGF30DPmISXOc/
-	mKmdrbKzFK8yF/GIyuaMW3M5QY80z+Odi94ckB76SJtD8BTCTHTJ7JAGr9dQZdSCi7Fn4OV6aeU
-	HH2N5o79HbSTSBHcpjpCpQ/CQYl5nzj2eKSjWl2E=
-X-Received: by 2002:aa7:d7ca:0:b0:6a9:8863:ada4 with SMTP id
- 4fb4d7f45d1cf-6bc9c465f10mr3706945a12.3.1796460145212; Sat, 05 Dec 2026
- 00:42:25 -0800 (PST)
+        bh=hzpenVGSg3RAREEkakb+yFRK3yQ7NLsWp1I5UNvthjs=;
+        b=TDrcUFcMkcP3osDbXLN2se1Fhhd0lVjCeudBW6rPsG33uPgaDBSRdIh5NxdCrwORTk
+         BE4dC8MRpa8Cu+rcZkkyDHeAwua1P619WSpvafW+xqeTjuOAQ5iMWt1AvsD7IJA3alMG
+         hbMiDJKnvaBFm+GL3F6wNZeEAgq+HHXB7fcI0T4xU1mlx66/O6QP2j47f3pQD/RrOi+u
+         hm2S+CIESvXQBxw/85ayOFlvKJ9uJlc/z5DkFmrJj2kXwCrwpfT86WGvpn0Ky4OzMo+j
+         sfo5Tw+mDljtqrSGReviTP3zSldK+oLA3CCOOmaKT1ZWOTC6NA1k2464jwpu8DPkVB80
+         vdvA==
+X-Gm-Message-State: AB4q+uE9Yr+S0FqOpQjAr/MPMjty5lm8flv/7Sqme2tLzsX8kdDvh7QI
+	tPHAGs+IfvAsuBGV0+dM2vJjaN8Van2VwOs21cbu2sIxA6klZ7R+CIoBTaxNKXPEXMMFhhHvx17
+	rhHHxhdm92Oa4ft4vCEoyGzxvbv44MGo=
+X-Gm-Gg: AZFdTZe1mrxAQrn7h8BTc/pwIIEjaMAJX474kyRmXvl3mzbgtPNE2gbhHKiUFxAZRGQ
+	HsOQ32dZtBQ3257N85aPvKWii5UoY116Cfr84lkdcrMkc3DA1Uy1HvaG34PF1zHA+4OK5El/Yjl
+	egBuc+d07FW93Bt8KjqEOAVNyoGEn3Q4M+WkVWE6JLB08oG0F7buAxh5vydACyzzANpZNUyzI1D
+	lhiZFI2UD4uU2ktOFwvJZf1GvzZGqthOPng+1hsXMm/MoQPedxXKgLD5r/UJ/BwVlpER4xuXT7n
+	PNUfifxvaPd4P7rJOxHAhoJOi6EBqHA0OgyO9nboYi+eB7ZL6qRZmzFf3IdWAha7CJgTuwC0YnR
+	RngjCPOjYV9qc/7M87FOaC72gl+4q4Nr1koplcslU79XxnKG0JZ8RPs5CCU/6MiG/CERF9aWdcg
+	NLskovB9j6iBeWMszM79Fj8Z0t6f/9Sw==
+X-Received: by 2002:a05:7301:10c7:b0:387:4c27:ccf4 with SMTP id
+ 5a478bee46e88-38751fe211cmr6070567eec.4.1796460253322; Sat, 05 Dec 2026
+ 00:44:13 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -104,77 +104,92 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204081448.3199171-1-a.shimko.dev@gmail.com>
- <20261204081448.3199171-3-a.shimko.dev@gmail.com> <sashiko-outbox-251259@kernel.org>
-In-Reply-To: <sashiko-outbox-251259@kernel.org>
-From: Artem Shimko <a.shimko.dev@gmail.com>
-Date: Sat, 5 Dec 2026 11:42:14 +0300
-X-Gm-Features: Aa3M54pmgcoHTd4qYXxEkbSDT_q0Wkor5HE1KTh2X8lJqA_d0jb7NkS9Ie6NPAQ
-Message-ID: <CAOPX745rzf=gQ4bw1XYebzenMe1JHoSbCEE_ZFTgjGRVg11a4A@mail.gmail.com>
-Subject: Re: [PATCH net-next v9 2/2] net: phy: dap8211r: add PHY LED control support
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, lee@kernel.org
+References: <20261204060605.20688-1-clamor95@gmail.com> <20261204060605.20688-5-clamor95@gmail.com>
+ <sashiko-outbox-249205@kernel.org>
+In-Reply-To: <sashiko-outbox-249205@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sat, 5 Dec 2026 10:44:02 +0200
+X-Gm-Features: Aa3M54obz-GemfAjNUW0ccutuA1bCu_vYYLX1NLNIYqntBYy7rEpCjB_QKe2-CM
+Message-ID: <CAPVz0n2noF_zfce5VEF3iDcQEZkP=cxCSGSi+1TgdgsH_GCaUQ@mail.gmail.com>
+Subject: Re: [PATCH v8 4/4] mfd: aat2870: Add support for VIN and IN-LDO power supplies
+To: lee@kernel.org
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 5, 2026 at 11:15=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+=D0=BF=D1=82, 4 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:19=
+ <sashiko-bot@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] net: phy: dap8211r: dap8211r_led_hw_control_get() ignores LED
->   force mode
+> - [Low] mfd: aat2870: combines MFD and regulator supply changes in one
+>   commit
 > --
 >
-> commit 85921fb87a4aee5097a4e8dcd4ee62712d18ce09
-> Author: Artem Shimko <a.shimko.dev@gmail.com>
+> commit 2458ac83db273f6f53662923eee50f2fd8a3f3f6
+> Author: Svyatoslav Ryhel <clamor95@gmail.com>
 >
-> net: phy: dap8211r: add PHY LED control support
+> mfd: aat2870: Add support for VIN and IN-LDO power supplies
 >
-> This commit adds brightness and hardware-controlled netdev trigger LED
-> support for the DAP8211R PHY, along with a dap8211r_write_ext() helper.
+> This commit enables the vin supply in the AAT2870 MFD core driver and
+> wires up the in-ldo supply for the AAT2870 LDO regulators.
 >
-> > diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
-> > index 1fe20efd394d7..c6d18312c8c34 100644
-> > --- a/drivers/net/phy/dap8211r.c
-> > +++ b/drivers/net/phy/dap8211r.c
+> > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> > index f5409dd91efb3..9017960ee73b1 100644
+> > --- a/drivers/mfd/aat2870-core.c
+> > +++ b/drivers/mfd/aat2870-core.c
 >
 > [ ... ]
 >
-> > +static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 i=
-ndex, unsigned long *rules)
-> > +{
-> > +     u16 led_reg;
-> > +     int led_mode =3D 0;
+> > @@ -307,6 +308,10 @@ static int aat2870_i2c_probe(struct i2c_client *cl=
+ient)
+> >
+> >       aat2870->reg_cache =3D aat2870_regs;
+> >
+> > +     ret =3D devm_regulator_get_enable(&client->dev, "vin");
+> > +     if (ret)
+> > +             return dev_err_probe(&client->dev, ret, "Failed to enable=
+ regulator\n");
 > > +
-> > +     switch (index) {
-> > +     case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-> > +             led_reg =3D DAP8211R_LED_0_CON + index;
-> > +             break;
-> > +     default:
-> > +             return -EINVAL;
-> > +     }
-> > +
-> > +     led_mode =3D dap8211r_read_ext(phydev, led_reg);
-> > +     if (led_mode < 0)
-> > +             return led_mode;
-> > +
-> > +     if (led_mode & ~DAP8211R_LED_SUPPORTED_MASK)
-> > +             return -EOPNOTSUPP;
+> >       aat2870->en_pin =3D devm_gpiod_get_optional(&client->dev, "enable=
+",
+> >                                                 GPIOD_OUT_HIGH);
+> >       if (IS_ERR(aat2870->en_pin))
+> > diff --git a/drivers/regulator/aat2870-regulator.c b/drivers/regulator/=
+aat2870-regulator.c
+> > index c2d67f99498e5..aea9a5526a110 100644
+> > --- a/drivers/regulator/aat2870-regulator.c
+> > +++ b/drivers/regulator/aat2870-regulator.c
+> > @@ -105,6 +105,7 @@ static const unsigned int aat2870_ldo_voltages[] =
+=3D {
+> >  #define AAT2870_LDO(ids, match, vsel, vmask) {               \
+> >       .name =3D #ids,                                   \
+> >       .of_match =3D (match),                            \
+> > +     .supply_name =3D "in-ldo",                        \
+> >       .id =3D AAT2870_ID_##ids,                         \
+> >       .n_voltages =3D ARRAY_SIZE(aat2870_ldo_voltages), \
+> >       .volt_table =3D aat2870_ldo_voltages,             \
 >
-> [Severity: Medium]
-> Should dap8211r_led_hw_control_get() check DAP8211R_LED_FORCE_EN(index) i=
-n
-> DAP8211R_LED_COMCON and return -EOPNOTSUPP when force mode is active?
+> [Severity: Low]
+> As reported by Lee Jones on v7 [1], should this commit be split into
+> separate MFD and regulator patches?
 >
-> When force mode is enabled, the PHY drives the LED from DAP8211R_LED_COMC=
-ON
-> rather than led_reg.  If an LED is forced on via brightness and the netde=
-v
-> trigger is then activated, netdev_trig_activate() gets 0 with empty rules
-> and reports hardware offload in sysfs while the LED stays forced on.
+> The vin-supply lookup in aat2870_i2c_probe() and the in-ldo .supply_name
+> entry in AAT2870_LDO have no build or functional dependency on each
+> other.
+>
+> Even though the regulator hunk depends on commit "mfd: aat2870: Convert
+> to use OF bindings", splitting them lets the MFD and regulator
+> maintainers review and take the changes independently.
+>
+> [1] https://lore.kernel.org/r/20261126124719.GJ38590@joneslee-macbookpro.=
+roam.internal
+>
 
-In practice, activating the `netdev` trigger is followed by configuring
-at least one rule (such as `link`, `tx` or `rx`), which invokes
-dap8211r_led_hw_control_set() and clears DAP8211R_LED_FORCE_EN(index).
-So I would prefer to keep v9 as-is.
+As I have answered in v7 this patch cannot be applied cleanly without
+patch 3 of this series. So there is no point in splitting it into 2.
+
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204060605.20=
+688-1-clamor95@gmail.com?part=3D4
