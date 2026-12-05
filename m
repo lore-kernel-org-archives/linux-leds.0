@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796483445;
-	b=0reSPZQoNkNwfOSZyyW+fP+whs4xZVVsZ4JrtCtYiy6Q1yrU0ZHT/dXbt0fGBggrpyrN
-	 jdkaQGyAwVSCCgmurMP/gzr3EfDar1v1De2e8NeR4Jjb4fMBQirCl9T2dltJamqkHU2lo
-	 tqG8ibKPfIJ05X3rr+swU135NMJT/7uAzLJngMDePF2N+dlTcsXo7+haxDdF95GZvEN6l
-	 qgQHqtmTtv2Qr8zQ69GeWxD+bvxqDlXdTLOSi/u615aD/xMB+n4xMYc+J7dBsFI6s4aLz
-	 ag5uQg1neHsFa12EBzEwOBKxHVUtrCe1B4E78r3CFs3RIEcaf1SIEQjzP/XLDqGHODw==
+	t=1796483827;
+	b=cxPbsTpWZp5fISSFTHA1j4e0CkdwTCbtzfh0xsljDywnQEPTPVt+u/FC/aIUDAFQrp1p
+	 BXVaPGxE1U0BNssethMWvsi/5QTrqnw51csyWJLyt2mXBFiPZR4yXfk2eFCbTjYWfekgS
+	 P9novGh6HdHsT8Sms+++P0aiwkDlGLQDJKluaL6cTEkXlO56iXH0F7OysXCaSXavf21bA
+	 nXCvENVGgkgUZzLSbRqtP49S4a0NJDzOBEJyvAgFE15qcaSurohkneWuaR+ORSLwrpoae
+	 hzzIodkhEO9icKWwqLouf/Fv3wJxQUKlW0vwpGdU2QWRJjRAN2T6wdwv7SbYLXYxbOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796483445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796483827;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=xz7IXSZxnrgmDxT2TtZKfvLQtss/MJrxnOrP09RObsY=;
-	b=4DxQJVeAYW4V1f3rviOdCgi/dF9M53775eIEyQJSFqJq7TDeTdaO7TsudHvdkYTFQrrV
-	 JG5yrU7Tv5eGLzuF/oNX6fcpyBCEtdzDpO3Dnm/9OATiB9x+OjOM9FvguqlWOMnwRdzdF
-	 nRxyHcYr8Lm5I5wYpneqyEfb7prLuKcfKgdEoy68UkjcQ9Uhk+hV6AetfJF0fjwqEk94R
-	 c8jfPFmBxCUgiag2/PIBsCs1AxUwJUQ4icRF/9fnvHj93jvY5eJXh39GW2U/CWcKFHPeK
-	 gy5oZuy/iqO/oRISYnrA6GBWPE79AU7tAMxZsic1gGyM5wBocJ42/X1j1l4n5Y8X3yw==
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
+	b=FDqlHDzqLoEKDw6xgSNqrr7fZ7ZvfMb68er3ay5hkteu26qpHNQlOqDh8d+0QMzN8A9O
+	 EHAh3e5dmDUcu2FejYFyHUQiFy3UgRwqAq/Z8TnCeF0vPw+o5Qd24Ht1ASuIqEqq6YOnW
+	 36RcBQXQTO/XmjhkMl2r5JDFGTi/0uPdnjA+eYWBIpBBNGN1T0m9LFkJCJjStdL8gHpDa
+	 hqUYw6nDu6dw9oe4m3V8DEcp1KZVHV7djZ17DsVLDkO1OTDbhN0KsVWz67fSM6XTGGi4l
+	 bsvKZPxegESasiFclDhyaC6qvfgMjk+c5/bfm35rlgClY+nTt+KAvL5KzLWiJw+ZWjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCdg10kW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9674B606A322;
-	Sat,  5 Dec 2026 15:10:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B7B606A32F;
+	Sat,  5 Dec 2026 15:17:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCdg10kW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F741F0092B;
-	Sat,  5 Dec 2026 15:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J2f0Cnv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C03081F00A10;
+	Sat,  5 Dec 2026 15:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796483445;
-	bh=xz7IXSZxnrgmDxT2TtZKfvLQtss/MJrxnOrP09RObsY=;
+	s=k20260515; t=1796483827;
+	bh=04f7jHhGFAPBw5ZO59NvYPlMVl2hucZ/x6UEvnbyY/s=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OCdg10kWYs9wI9DsSy+cPNihhC4KCjM7AhP3KhqoxciX6tvmXNmsixGpS34y4VrNS
-	 xMWl5Zd+boREs7rXb2px5Il7FArfBQ+Xu46ZJQiG+0nZ67JVsDu/sbytM+0g+dJ9le
-	 0HRHghBmjrGVv9uI9s0bQk5+GkSFUsnz3JEdiGdiRhmULtdjJ5HGodlTCzwYWhwyza
-	 nLfIgxPDEkYAIzY5hJDVihCVfSflZO0tsEyjp5GU9adELLBww5v0+L8r78ucRy6BBD
-	 4i7J3C9LA6h32t/Jsr+qWHHt3fSuBOhN6qHO6TV1ZLpOXB0g3xwxeoVVz6WVdJ5fF8
-	 sGHNjbcnDFNlQ==
-Message-ID: <9489621d-0435-426e-89b3-329b2293d565@kernel.org>
-Date: Sat, 5 Dec 2026 16:08:20 +0100
+	b=J2f0Cnv34FavDLTH7T6aa38EN6UnB7Arf3EmN4YO6MZfdGGkofwK7pV6Zw7JEUCbm
+	 p+yod8DFBoqhPPiBP/V0v/KVZk3CHddJoScvnCqQVpaPuwqT7zcnNBRXAJTdKxCkjM
+	 dXcp6vPs+CGKR8GVAvIf07IOtgjNOooyLtmiK+4wWzYsbrULoazDh3voFdDIvf9WYA
+	 qsH/zqnugHtQQCnpmscyRUt66XJ5X6WdbbADVev2hvRZJ2jZIxgJqUC+D1CF7fL7cc
+	 +iN/j9WiqZH/QE2MijhnZ2L9nUlEFFjv6cWYrjkRbs5oN4WyFb0XTsaEAEFg7/on4y
+	 pjtC0QEhRZaOw==
+Message-ID: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
+Date: Sat, 5 Dec 2026 16:16:56 +0100
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -52,7 +52,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/7] arm64: dts: qcom: eliza-evk: Enable HDMI output
+Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
 To: Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -66,7 +66,6 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  venkata.valluru@oss.qualcomm.com, Jessica Zhang <jesszhan0024@gmail.com>
 References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
- <20261127-eliza_disp_all-v1-1-a18be7f65fd4@oss.qualcomm.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -112,27 +111,30 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261127-eliza_disp_all-v1-1-a18be7f65fd4@oss.qualcomm.com>
+In-Reply-To: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 27/11/2026 09:49, Vishnu Saini wrote:
-> Enable HDMI output on Qualcomm Eliza EVK through the LT9611UXD
-> DSI-to-HDMI bridge connected to the DSI0 B2B connector. The bridge is on
-> I2C8, with reset and interrupt lines wired to TLMM GPIO16 and GPIO13.
+> Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
+> display configurations through the DSI0 interface. The DSI0 signals can
+> be routed either to the DSI0 B2B connector or to the DSI0 22-pin
+> connector, selected by the SW3.5 hardware switch.
 > 
-> Add the HDMI connector, fixed 3.3 V display regulator, bridge node and
-> DSI0 endpoint wiring needed for the HDMI DSI0 B2B connector path.
+> This series enables HDMI output on the base Eliza EVK DT using the
+> LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
+> overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
+> on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
+> 8-inch DSI touch panels on the DSI0 22-pin connector.
 > 
-> The HDMI DSI0 B2B connector path expects SW3.5 to be off.
-> 
-> Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/eliza-evk.dtsi | 90 +++++++++++++++++++++++++++++++++
->  1 file changed, 90 insertions(+)
+> The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
+> off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
+> SW3.5 to be on.
 
-Why are you sending work which was already done by me in HWE branch for
-long time?
+For more ~three  months this is in HWE branch, yet you just took pieces
+of it without any coordination.
+
+https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
 
 Best regards,
 Krzysztof
