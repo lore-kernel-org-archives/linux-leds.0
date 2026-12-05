@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796460975;
-	b=nymBTcQntPvD49RwxbMPp1gyrAa0D9MGlWsmtygLD+IQUJEJ2rgHN2B5fZlTgu5O3YW9
-	 +6/1TATTmob2kVECOsHjoGA3IluSHMy0CutjIHDSHuKMwV6rS2YeOxi2sHbScutYvl5+4
-	 C9RvuJvsQgsVYmq4h/UYgi2QgDVEdw1bKVC4EQkw3I5Er3D/jdGPAaAP8H2ijXUBlOxhh
-	 ddrGFvDaiTcUYtDPwRQhh53QaFKtsIpviZC8156xB63ixvkmdzPfh/ERxV3vElEDX+tGc
-	 Dg91MxZQpLQYO9JvIojoPyqvI8outaxiTnOdVxjMrd9/m2DWUIr+kWSp6nM4huxNieg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460975;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796462318;
+	b=kNn1SnDXYcOGUFWW/AAMjdCJI6183u12Ym9+zWzaLVM3YvacPPD8t0EKqK3vOd8ATUek
+	 70ZjPwmYGKqPWQceS/bZzWQldeWOdYYcFM9jZCR7nHmXgGx9jRstG12J4FPaebSIUSGf7
+	 38mg/9syU3UgwuNPjTZ9AFwQtsvyzW52fVIu7seeTZ66GPBJbN9ue7LlBL9btxeiqw1EP
+	 bD9jb1CszyVZrjND5aZ8GMpPdzyf6gBtqYr3wap6kDg7pl6CrraQcEOvx0m4c9fx9qjny
+	 6sfmeyC6Od95z0Kp/s2AQnikJF1KN5l2g/kmstUEH0AxTiJEdHnvaw9ct78s+Q1/ypA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796462318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
-	b=iGJEgEJRDkwqEpR533O2Y1RhTD/qkAPlfiY13Cj8OGtW+YJXrpcNtUK0Z1xk1r/frCUx
-	 53xpLpn6Eo/qt49VOEO7zBbYZzcXp/tCPMh4xdYBNnn0PWad7FgS9sm7RUtMuLGaOOW8y
-	 LFzo5MG12HpAwIqLD04avv1tNjLwODkN7gKoZn5Qqs+WSvrpiSKdK+XE8FHAzBnUTyNlN
-	 I6mXrCEAGmbUXE8ylOCb9jnOF3YdJe6gUpzp7z8XMN9yKb8AufcXKiBXybQjVboU2k0HQ
-	 Yz1YZPqhAE3kgFaAAS/v5rGrLZuz644vyE9dbU9+uJMOaQD2G+gdIyjDoURzlnQfnwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x3Sv+iUzayV9teKutMBWnit+Fx7CYM4SNtgJYDfYTF4=;
+	b=QoPqNy7LNBJWRrFRytIgJYYYKEhJcsa4cUKHVUz1ELrFZRQJOi43FP+xZQSqoFCvTzVQ
+	 KwBOsw/uAqGMRJxOnJO9m6Q/PHZMUSi7VN/RnVLqM2qgSCq06rwX57AHaW8Su5NfBQns1
+	 cXFhwkB9bvmernjRsrvu6ozuI7As1O7qxN6Jsyj258MLxF7D91tB0E6AiCIdS4mYSsumv
+	 9vmakyZjF65Sjcs2sYnx9JfbB/2JqdP6qEZEpnVm+3k+q3za4rAV7uYtwOfTKvej6q9Tn
+	 iW+n3Gjifpus2HOK19OHx+VokbP1gr1jxP+JKb6umyzZLGoXydYfGq02k7RVTI7CPvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RAZZ4/Qr";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vi38a0WW;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CA7606A332
-	for <linux-leds@vger.kernel.org>; Sat,  5 Dec 2026 08:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8CA7606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFA16606A32F
+	for <linux-leds@vger.kernel.org>; Sat,  5 Dec 2026 09:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA16606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAZZ4/Qr
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5273da69b9so150794766b.0
-        for <linux-leds@vger.kernel.org>; Sat, 05 Dec 2026 00:56:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796460973; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UX57f+om5EA5mfdq/xd97QcKZWlRBwxtBenMW3n2vY2I6hVf5hehL1EiTq53eiHnUL
-         CZclaoePpcSAsOI9khreFWSe810tgawEmKbeZvtIBQxkFn/PPctamNOcYEvVWtPmhg1j
-         5BQOrGyKWlP7LmqAqqdml7Ro0F+e21/5e5ke8qFcQ66XEFjclXA1uGeMN0O1lL2WXyR2
-         wJcwnbfQROhduGaxn7ObUjL2WdXHcCC99+rGyKYaWsq5+NlB8b0r4XSGz0yQDz2mPlrw
-         1SEaaDr/Qf77sVNoNd8nPUMlykb5Ck9m8xdL5/LowZ4LodSTFSHeRAdA+8fMpQdfFWF2
-         JIxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
-        fh=8Y3J+C9aai69xwWgN/rQMeu/v+00KD/92saWBiT/fj4=;
-        b=GyApa0h8G6Je9HA4usmk1ANFPgvkHCZhh31H3/xrz5u/ircVz7gi/rRQMiyyGGP1ET
-         w7v6gBn9TSeVdJ3BtrKOZqSS9gAiNUI1CQhe8blzjfjab95P5Q0i90xbtgtSDJXbWv5y
-         NTuBmSjWLtS70ACpbCC59/tEpxwy9RwDmbf6i9fhNbLcQ9tuz8GVuHxXm2I2LlGdGfmf
-         D4/tFJBdl9RRRXGMGfqA2ZaaGicKmINSh31UzeOWKnauPCLMHaH6KUb6kNlhTaLAMQlt
-         VnTQapf3MEDpvQ7TcvvVEXZrtRfP3fIr0cJ8o/hsxpl+ctsoKDh09FEjV/vcGyM1kPUe
-         0MaQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vi38a0WW
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so13707651fa.3
+        for <linux-leds@vger.kernel.org>; Sat, 05 Dec 2026 01:18:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796460973; x=1797065773; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
-        b=RAZZ4/QrwFpjPTYx2QEWrUC7EPVlSUjBfPBcoO+1y8HymGQaYw8TMrCt30M3oFg+G5
-         Gpm3bn5N5AvkLeX1fDOQhRO3P4s9ag0W4SpwcC2YBpzMp/4pJWVIzwNgIo0RF3uezADQ
-         kfgvBmSWYpjH03kX0gVVhV/ffMIfTrrPhFH+UD0TG4M/NpkSI+Z5vcxjOyxLVu2X4qIk
-         YNkwn6GU+sZ1BhLl8UkaOEeR7+CMsWuh2mEgGWCCkctshlXMuprh9joBAkPSDvyPc9Im
-         fEnHjO4eKeTawDqJ1FtPthRP+R9fCqbZrChXS3toQoWDN2j5kqcPhpu0lNCxCuqSulpx
-         YBJQ==
+        d=gmail.com; s=20260707; t=1796462316; x=1797067116; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x3Sv+iUzayV9teKutMBWnit+Fx7CYM4SNtgJYDfYTF4=;
+        b=vi38a0WWyACrlY4t0/MSYNSIZJkgv3iHtJupEZ3rbTXlIdw8OyhEF3qScKtvYIknkH
+         ihTfhLIR9hmY0pOSz3u2+8FuWI/XnuEYFMgQSdvN0kEiK5ffuKhaLcaKyKT239FObtvn
+         torrj8skzQa5+OaajsC/cRZAv+NvRcLXH8bnHd4layjiqcZAQTvgwE8vEjCfR7cpQ01U
+         XT1CqoboSAHAA7IkOlFbWgD8wECC1uM8k0NyUzzqqPQYTxexhE1Dcv00xgIZkUnojdiA
+         TivH8mjZjBC1QpwTPGzZxdRTC9/MNOFqyScJ6o9GkSqx8sOBB56TMe24yabPgmNIeJFz
+         54Dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796460973; x=1797065773;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zs4EEzYmll6v5r2Qx6B7TJ9R3L2OVnSPt6aRmNgMLIY=;
-        b=BgED0FzmZ/n8UV5sYRFyByWbQg2kRlQf85Cx72cxt7vVBrLQALlU2+HjZWhbdxwh1M
-         lUVUqU/i8ySKpNpTaOFBo7BkQYXa4XhTDEGxxtPF14KL9EHl+iqBuSPxw1Ux6w7Cavg2
-         y73e+4RtTN8K/EgWmRSJ6RJDN9Ar1UmwlgHgmCYkbPM//iEyl/qk1mN/5KkKw6h4y5w9
-         rGnMyogKU5hfO6S6DIpwF+67he9+Gy8vASfTq9CwOGwU5hV2rhvtv1aUhcfirmycXrMv
-         baSJbVvhNDMlEJhBq9CAtFTn9aXXlmvkE/B/tVgqqUE8fuaJc3zL+WNKZBjYMsPAjtMO
-         3sIw==
-X-Forwarded-Encrypted: i=1; AL+hErHueRhKrKnWOuc2ftgQPjd+6IIVba1U/bGztZktHYcbs5uOSNNcmRi4IBOWICl1ubsenC3mntqElk8V@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWoWSwkSogMW+VI6XKXAf4VQoMHNEZkFPHUijXiGhTfcdyn+0M
-	2+pWl1z0L5WVo6GeL+L/M3tNoK48odAYDr0RA2EkTuUcNFL12kb7qmb1AZCj11kFw9i/woPAF2i
-	Esh0OSX1BJmGjTSOhCWlYSmu/zg3X7rY=
-X-Gm-Gg: AZFdTZf5ZyoVzpeUkeffB/CdAtirm8twvxsjDcYCkhHxtYil83CYW7AbRhiodkBQSj+
-	HCkN0A+MX3GmyoeLgHmks2t4+Qdt44hSzGU4thyc0EA4qlU2wQ6gzllWj+FX2SEMB4Igh/xCQfZ
-	tSgdZipMC+DJ5lMxFmNiIBhQs+o32a97nl8v0sQFo/nqBxzMo04yxM3Qr4wE0KUZ7RTg1audwRt
-	xM46+oST5YEwirF7EHK0B05G0SPJzKjC/Odk5FCoEw2GvIPc+TgIi8GE22ksZd5bxKQIQlnQsPM
-	djzUKW86s32noepdbsRuOJtYXilBpRsYY4ZE0LEboPvuDlIz6TmlpHNLsBYvwm7HIIrS5Dpyexr
-	ogxap/3zJkbS03TN1kwvso7+IzD3PFhu3kOOq5Q==
-X-Received: by 2002:a17:906:4789:b0:c2d:bae5:27d9 with SMTP id
- a640c23a62f3a-c5262520b82mr318114066b.46.1796460973210; Sat, 05 Dec 2026
- 00:56:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796462316; x=1797067116;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x3Sv+iUzayV9teKutMBWnit+Fx7CYM4SNtgJYDfYTF4=;
+        b=YejzpNdGh5U0O8zK/BL6ZgJE7JuzFSr322/okPlJKAEbp9oIpAcUlR74khUxe+fXuk
+         dlqVUvWjB7UrU840jYkED4/7Xih3My0gKLxS9le2z24N6gWWf/4eWN2n4l2eCvMdyERN
+         RvrQybNjIiU0mLYXxlJmTAc3r0Y9+M6tbOV/HDD64/r5kC6dxW3ecuatd8FCXtJK0wd6
+         gSLUBQG3aiDqg1gGf8RLWMaBIv/XqMb8QfaW0Qs8oljsCHP3Gpg/BfSqxb90+Kp0zti+
+         zL/3Zw6H1dNEsoa5pHDSv8c02kz00DvLel3W4OuJ8y6qRcKSNWp4vIT4C9nn0CPQiJ/G
+         zYeg==
+X-Forwarded-Encrypted: i=1; AL+hErF5c1L3U4mhQf9Twde41uDYThIUcp1GfynCkyyusGbmJUsCtnpJHbT3ab3oR+wY+gZo/fI/c6TWefsc@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWgW+qz70Gf2KQUIEk3x4Hvz05VkwMWZU/pq/aKzgrM9o13uzS
+	Hr7uIPEZ946qdx5iWyRgKxmaodLas6HYojxgwcZQeRIoK9UzJRztNhg6
+X-Gm-Gg: AZFdTZcxeL7wuVnJYyr2dXs4n9NG7aPCSj2dLuQkSkePTAbThqHvwntaS7AXG4HW5Rx
+	yZKWzSH/0xoA1ZqibrSa6xz3QTqtDHKonquTQnH6xeRNO/hO2Km2iutVMyNTuvTeFP/BNngH3+O
+	Rl3kt608o45w7NslgDdOnQVpuHckc3xS9JbiepTHK67DtyRgmf6XVhjofXEyAWm2LpXS06ITQul
+	c7A+qDzSBo3sVsMNYXN3ctbj+jsdDcFER9OaYXP95I8ioRyT4tWMKZqDfoPQKz/awYj8B2HSb8D
+	GLVL7+Neye2+XQowNvn81t1Zab2C4EJwJp/J1lzQEqm1s09TPNIQDZE2Rzdde9YC3XLt3zhyfPH
+	5+7nAzAOgTnCdEiRVg7PpB1Zy0k0AeixSWf1LRbXS8m9tiYC2zUNACDiqYxQgJ+eu3hKz+AsOPO
+	Dh+VYSVahOzYr8pgmhQR5WtVGVum+xGuZqkPMClSpeqxXbkfgFxNNMERcj9tXPKNDbeYJUTTGia
+	dDzSiaJLmhUBrGWCklI68vlismu4HsmBwZw061nEeyJtbYL51SWNfVfAJ7kMQN3M8ufAtDez3ZR
+	t2oFK6FdTXbRhepkhyE+mAxH108Bt5lmZEZSN9YdzoZ1HzzrRg0JJF8wm8XLixFOJMl7
+X-Received: by 2002:a05:6512:23a4:b0:5bf:f7e7:85eb with SMTP id 2adb3069b0e04-5c386161487mr1171671e87.21.1796462315668;
+        Sat, 05 Dec 2026 01:18:35 -0800 (PST)
+Received: from NB-6746.corp.yadro.com ([188.243.183.76])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384abc5c5sm1316234e87.81.2026.12.05.01.18.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 01:18:35 -0800 (PST)
+From: Artem Shimko <a.shimko.dev@gmail.com>
+To: andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	linux@armlinux.org.uk,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	maxime.chevallier@bootlin.com,
+	pavel@ucw.cz
+Cc: Artem Shimko <a.shimko.dev@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: [PATCH net-next v10 0/2] net: phy: dap8211r: add LED control support
+Date: Sat,  5 Dec 2026 12:18:27 +0300
+Message-ID: <20261205091830.3244923-1-a.shimko.dev@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -104,172 +108,133 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204081448.3199171-3-a.shimko.dev@gmail.com> <179646040477.3146.15286579704926683101@kernel.org>
-In-Reply-To: <179646040477.3146.15286579704926683101@kernel.org>
-From: Artem Shimko <a.shimko.dev@gmail.com>
-Date: Sat, 5 Dec 2026 11:56:02 +0300
-X-Gm-Features: Aa3M54qVI5aE9qaoXO-3ffki7jbQ2qVl_xiuCtHiTNSxLcpM_wVBOPP6zaMnxB8
-Message-ID: <CAOPX7471safL3bKM9Hx1FkeRG9gX-hYFi=skB95m3OYiA6E9Ag@mail.gmail.com>
-Subject: Re: [PATCH net-next v9 2/2] net: phy: dap8211r: add PHY LED control support
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
-	netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 11:46=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] dap8211r_led_hw_control_get() (drivers/net/phy/dap8211r.c:343)
->   can return a set of hardware-control rules that the hardware is not=E2=
-=80=A6
->
-> --
->
-> net: phy: dap8211r: add PHY LED control support
->
-> This adds LED support for the three LEDs on the DAP8211R PHY. It adds a
-> dap8211r_write_ext() helper and the led_brightness_set, led_hw_is_support=
-ed,
-> led_hw_control_set and led_hw_control_get callbacks. Brightness is driven
-> through the force mode bits in LED_COMCON, and hardware control is driven
-> through the per-LED LED_x_CON rule registers.
->
-> > diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
-> > index 1fe20efd394d7..c6d18312c8c34 100644
-> > --- a/drivers/net/phy/dap8211r.c
-> > +++ b/drivers/net/phy/dap8211r.c
->
-> [ ... ]
->
-> > @@ -114,6 +190,196 @@ static int dap8211r_modify_ext(struct phy_device =
-*phydev, u16 reg, u16 mask, u16
-> >       return ret;
-> >  }
-> >
->
-> [ ... ]
->
-> > +static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 i=
-ndex, unsigned long *rules)
-> > +{
-> > +     u16 led_reg;
-> > +     int led_mode =3D 0;
-> > +
-> > +     switch (index) {
-> > +     case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-> > +             led_reg =3D DAP8211R_LED_0_CON + index;
-> > +             break;
-> > +     default:
-> > +             return -EINVAL;
-> > +     }
-> > +
-> > +     led_mode =3D dap8211r_read_ext(phydev, led_reg);
-> > +     if (led_mode < 0)
-> > +             return led_mode;
->
-> [Severity: Medium]
-> Can this return rules that the hardware is not actually following?
->
-> This function only reads LED_x_CON. It never checks FORCE_EN(index) in
-> DAP8211R_LED_COMCON. So when the LED is in force mode, it still returns 0
-> along with whatever LED_x_CON happens to hold.
->
-> The led_hw_control_get description in include/linux/phy.h says the callba=
-ck
-> should "Set *@rules to how the HW is currently blinking" and return an er=
-ror
-> "if the current blinking cannot be represented in rules". The kernel-doc
-> above this function also promises -EOPNOTSUPP for that case.
->
-> netdev_trig_activate() trusts a 0 return:
->
-> drivers/leds/trigger/ledtrig-netdev.c:netdev_trig_activate() {
->     ...
->                         trigger_data->hw_control =3D true;
->                         set_device_name(trigger_data, name, strlen(name))=
-;
->
->                         rc =3D led_cdev->hw_control_get(led_cdev, &mode);
->                         if (!rc)
->                                 trigger_data->mode =3D mode;
->     ...
-> }
->
-> On this path, set_device_name() skips set_baseline_state(). That means
-> hw_control_set() is never called and FORCE_EN is never cleared.
->
-> This sequence looks like it would hit the problem:
->
->   echo none > trigger
->   echo 1 > brightness
->     dap8211r_led_brightness_set()
->       LED_x_CON =3D 0, FORCE_EN | FORCE_ON set
->   echo netdev > trigger   (PHY attached)
->     netdev_trig_activate()
->       hw_control_get() reads LED_x_CON =3D 0, returns 0 with mode =3D 0
->
-> After that, the trigger reports hardware control with no rules, but the L=
-ED
-> stays forced on. This lasts until a later mode, device_name or netdev eve=
-nt
-> calls hw_control_set().
->
-> The same thing would happen if firmware or a bootloader leaves FORCE_EN s=
-et
-> with non-zero LED_x_CON rules. Those rules would be reported as active wh=
-ile
-> the LED is forced.
->
-> Would it make sense to also read DAP8211R_LED_COMCON here and return
-> -EOPNOTSUPP when FORCE_EN(index) is set?
->
-> A related question is what happens when only half of a two-register updat=
-e
-> succeeds. In dap8211r_led_hw_control_set():
->
->         ret =3D dap8211r_write_ext(phydev, led_reg, led_mode);
->         if (ret)
->                 return ret;
->
->         return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON,
->                                    DAP8211R_LED_FORCE_EN(index), 0);
->
-> If the COMCON modify fails, the LED stays forced, but hw_control_get()
-> reports the new rules. set_baseline_state() also ignores the return value
-> of hw_control_set().
->
-> In dap8211r_led_brightness_set(), LED_x_CON is zeroed before the COMCON
-> modify. If that modify fails, the LED has lost its rules and is not in
-> force mode either.
->
-> Should either of these restore the first register when the second access
-> fails?
+Hello,
 
-ok
+This series adds support for LEDs on the DAP8211R
+Gigabit Ethernet PHY.
 
-Checking DAP8211R_LED_FORCE_EN(index) in dap8211r_led_hw_control_get()
-and retrning -EOPNOTSUPP when force mode is active makes complete
-sense. I will add this check in v10.
+The first patch fixes mistakes in function comments about locking mdio.
+The second patch introduces a small helper to write extended
+registers, since the LED registers are accessed indirectly via
+EXT_ADD/EXT_DATA and implements the four LED callbacks
+required by the PHY library.
 
-Regarding rolling back the first MDIO write if the second access
-fails: an MDIO error indicates a bus failure.
+Hardware verification notes:
+Bit 13 (DAP8211R_LED_ACT_BLINK) in LED_x_CON enables blinking strictly
+for the enabled TX/RX direction bits (bits 10/9) rather than blinking
+unconditionally on any activity; without bit 13 set, the LED does not
+blink on traffic.
 
-pw-bot: cr
+Both genphy_soft_reset() and the device mode software reset
+SW_RST_MODE in PHY_CON 0xA001) preserve LED_COMCON and LED_x_CON.
+
+Required:
+CONFIG_NEW_LEDS=y
+    CONFIG_LEDS_CLASS=y
+    CONFIG_LEDS_TRIGGERS=y
+        CONFIG_LEDS_TRIGGER_NETDEV=y
+
+Testing:
+$ ip link set eth1 up
+$ ls /sys/class/leds/
+stmmac-1:01:amber:lan  stmmac-1:01:green:lan
+$ echo netdev > /sys/class/leds/stmmac-1:01:green:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:green:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:green:lan/link_1000
+$ cat /sys/class/leds/stmmac-1:01:green:lan/offloaded
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo eth1 > /sys/class/leds/stmmac-1:01:amber:lan/device_name
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ cat /sys/class/leds/stmmac-1:01:amber:lan/offloaded
+
+$ echo none > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/brightness
+
+$ echo netdev > /sys/class/leds/stmmac-1:01:amber:lan/trigger
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/tx
+$ echo 1 > /sys/class/leds/stmmac-1:01:amber:lan/rx
+$ ip addr add 192.168.5.100/24 dev eth1
+$ ping -I eth1 192.168.5.1
+
+Best regards,
+artem
+
+ChangeLog:
+  v10:
+    - Check DAP8211R_LED_FORCE_EN(index) in dap8211r_led_hw_control_get()
+      and return -EOPNOTSUPP when force mode is active, as suggested by
+      Sashiko AI review.
+  v9:
+    - Drop the dt-bindings patch, as ethernet-phy.yaml already covers it.
+  v8:
+    - Reference /schemas/leds/common.yaml#
+    - Add unevaluatedProperties: false
+    - Drop items under reg in the led@[0-2] subnode of dptel,dap8211r.yaml
+    - Link: https://lore.kernel.org/all/CAOPX744wYc7JLrjcePWWpAyU_Uzbd37hsxBfjwAmUYRwu1nWow@mail.gmail.com/T/#u
+  v7:
+    - Add clear LED_x_CON in the dap8211r_led_brightness_set() function so
+    that stale settings do not interfere with clearing the FORCE_EN bit in
+    hw_control_set() when switching back to the `netdev` trigger.
+    - Link: https://lore.kernel.org/all/20261127063708.3074433-1-a.shimko.dev@gmail.com/T/#t
+  v6:
+    - Return -EOPNOTSUPP in dap8211r_led_hw_control_get() if DAP8211R_LED_ACT_BLINK
+    does not match the presence of DAP8211R_LED_RX or DAP8211R_LED_TX,
+    preventing incomplete rule reporting and register clobbering.
+    - Link: https://lore.kernel.org/all/CAOPX747OUSNbg2vqba3LL8r0chrTdpz6hOg1yf-n_wMX+fpQag@mail.gmail.com/T/#u
+  v5:
+    - Drop redundant $ref to common.yaml and inner unevaluatedProperties: false
+    from the led@[0-2] subnode, as they are already inherited from
+    ethernet-phy.yaml.
+    - Move write of LED_x_CON first and clear FORCE_EN afterwards in
+    dap8211r_led_hw_control_set().
+    - Report TRIGGER_NETDEV_LINK instead of individual speed flags in
+    dap8211r_led_hw_control_get() when all three link speed bits are set, as
+    netdev trigger rejects reporting them together. Based on [1].
+    - Add checking of DAP8211R_LED_ACT_BLINK alongside TX/RX bits in
+    dap8211r_led_hw_control_get().
+    - Add -EOPNOTSUPP in dap8211r_led_hw_control_get() if unsupported
+    hardware bits are set in LED_x_CON.
+    - Link: [1] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-September/1172246.html
+    - Link: https://lore.kernel.org/all/179560033613.3135.13122318439070700886@kernel.org/T/#u
+  v4:
+    - squash extended register write helper into the LED control patch to
+    fix netdev/build_32bit, netdev/build_allmodconfig_warn, netdev/build_clang
+    fails (patchwork.kernel.org)
+    - add andrew+netdev@lunn.ch to Cc of dt-bindings patch to fix
+    netdev/cc_maintainers warning (patchwork.kernel.org)
+  v3:
+    - fix kernel-doc comment for DAP8211R_LED_FORCE_MODE_ON and
+    DAP8211R_LED_FORCE_MODE_MASK
+    - use FIELD_PREP() for DAP8211R_LED_FORCE_MODE_ON 
+    - Link: https://lore.kernel.org/all/20261120081106.2919010-1-a.shimko.dev@gmail.com/T/#t
+  v2:
+    - add a commit fixing kernel-doc comments for dap8211r_read_ext() and dap8211r_modify_ext()
+    - move LED child node down below tx-internal-delay-ps in dptel,dap8211r.yaml
+    - add blank lines in dptel,dap8211r.yaml
+    - restrict LED reg index to 0..2 and fix schema properties in dptel,dap8211r.yaml
+    - fix kernel-doc comment for dap8211r_write_ext()
+    - add LED brightness (force mode) support to driver
+    - remove rules == 0 statement
+    - add TRIGGER_NETDEV_LINK to DAP8211R_LED_SUPPORTED_TRG for dap8211r_led_hw_is_supported()
+    - clean up switch (index) statements
+    - Link: https://lore.kernel.org/all/CAOPX74709XiLXLoioDJStTSzzhstC2sHpM4GieAO=3-37E18pw@mail.gmail.com/T/#u
+  v1:
+    - Link: https://lore.kernel.org/all/20261113110546.173624-1-a.shimko.dev@gmail.com/T/#t
+
+Artem Shimko (2):
+  net: phy: dap8211r: fix kernel-doc comments for extended register
+    helpers
+  net: phy: dap8211r: add PHY LED control support
+
+ drivers/net/phy/dap8211r.c | 279 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 277 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
+
