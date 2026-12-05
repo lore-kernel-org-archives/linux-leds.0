@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796432482;
-	b=uTRpxM6EozLLy/G3zWDDOFSinkJCgxqOgldlj2loD5wAHpSLXfrh9E7TCccTA7AdWvZ1
-	 URdyUq6RxL5F4haDr/zZ6urWxa8WnODx8GWbtYhTlpeaNLlFdQw4/KORdZDlqT+kfvSsx
-	 OeJbnIoqx6TdGBUB0M4HxAJvtatLjV5XiK03MvUsvvNj3xDNPbCnN7RZ8CWFFXLTdYqA7
-	 fcny/hGBxlCA9ZHS1nYWOJ3juusdkEDgv+7n7f9eHMeHMnQA/aKbgHmXsaOeTbfFXQfWk
-	 f+J2FyVdO2XYGKsK//q4Azke5pmYo58f7feJZtkpATVgAw4Q0U1VPWkXgoqsXC/C66Q==
+	t=1796432696;
+	b=5sxIuyRWehctJdpqqD4MSmC4WgMLRrtY1zMmU/f8yUZ04Y8VN3/1pcMeah7CgjwrehCq
+	 UogoDudWKSf0Iv3utIj8cc/IJWCb2JbMFxCaph433g2Od0oSFn5LGw68515T+yqShBJr9
+	 9m1FqxUd746ZJzOylQEE13u2OVG9bP2jUkHJOxvapJyE56HnHjBUv7vX8gCzGXBPXxezn
+	 xN4ZlAAzdghUo88K0tv3FD02Z2QHtBqzZ6BCtYulj/M0pRpdL11LlpAIc3HHWXZMLfixa
+	 Kj6cWrNRSMchrdPxCAxwDrp/7UHkH/HWg02c55fUkLeSUj/B1gysooYkhbmdZ4J1Pmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796432482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796432696;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Y+jGuKJ/MzBJtTUHLxR0y6tftB/hgJW4KvqzZtYzHwM=;
-	b=j1uAmESgilzAaQQ/dGMQFBMIRd6vlaPthLcrZUZ4zHhK9RGw0KA5TYfsMG2B1X01P+bD
-	 z+WxAtiXATCcFWjnQiD0cnCCr9pJur0MrX9tJuItLWUlRcZCtPphUsCNQuGyvqOoiiEn4
-	 Lh3TW/YASYiVKo+ijhFc162MOV32CSF2ba3pqeAWdvW3r5OwVuax1F+Zjm8ZlLls8UsG0
-	 53oD6LyzuULjcBiIEi78qMxsNOG0SRACdvu7cbMPyvHGa9tdWmCpDoAmVpz4CEAk9Dfk5
-	 DsDDMnna9vtEbztNkbhOFnDkJwJTS/u3FjEAyBQAFmqfj/cP69EYPeFJM90VBB+wkMg==
+	bh=eUW9hx5iO4SDLmxCsd0m9rOWtgWXfEbb8J2jrzx7buU=;
+	b=5byOW7VGxb3VoBQni9qJP/SSGuBMBBZ8mtyeDuiVAZ+p5RSQT5hymygNy5dyT8aALX3A
+	 EtO+VDPfMskIK842jYAwIrJOAcW5B2P5rQ0om3EoCzq426yEZ/7d+lrZ6ykKUEs4Q1Gaw
+	 ius5Xh7PabjjItREu+uWchJ95vuTLSBXlWCV71m4dL4otxIAg8bCdvgnFfBfKOPvB+gRM
+	 wU3IM1EpJ9pvM15qgT0PaA2utWVXqzDNaR8I2CXHYbtQ7ZcO79rIo1u9wegagYeA2WYNY
+	 RkSfbIah8ph7wSnEyq7bvG5mc634hIOpD9qbOtGg9NNV+Aa3EWKQ7WMRwu6L0L3VgaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgdQ3FYI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZjkyImM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14AC606A322;
-	Sat,  5 Dec 2026 01:01:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4E8606A322;
+	Sat,  5 Dec 2026 01:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LgdQ3FYI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30D311F0092B;
-	Sat,  5 Dec 2026 01:01:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZjkyImM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241961F00936;
+	Sat,  5 Dec 2026 01:04:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796432481;
-	bh=Y+jGuKJ/MzBJtTUHLxR0y6tftB/hgJW4KvqzZtYzHwM=;
+	s=k20260515; t=1796432696;
+	bh=eUW9hx5iO4SDLmxCsd0m9rOWtgWXfEbb8J2jrzx7buU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LgdQ3FYIbzmcfY45ZGsbK3TJ00MkmWOIgUc5jiJ9gbGsPp+MktVOuRMiNBKaRqAgh
-	 ZklT5GmRFw1E7RiF4jXfjq1x5wCUDiDQh+673grFlEIYIYADaNwWaFrz3NO/iR6c5G
-	 GZ8O6ix5vOWcC5Em/X+qba5ENfaLYyybaI0fqOKgYrkJHIVuL7HAfSm2LaNY313k80
-	 CAudjsmuk+Xl9IeF3Y3nRXw455XSoIYLfNqg+BJYTo49TA6eIvvJt/Mj9C8PTWdhSx
-	 DJuW9iDSo+E8gTcxYFDo7i2TQqSn62+j2/VvhsXdgmkChS4Hg1LGyGWf6Cb0PP323c
-	 7UmRDfGlsTSsA==
-Message-ID: <sashiko-outbox-250872@kernel.org>
+	b=YZjkyImM8TEBYxNILUr3CTXFyBILerxA06nhm/RDPXdeyNKYTij2Z+aBJduPC+k1s
+	 UWfBqwCkbEf5FB2QnfAOuee7HBdMSvfF/GjR77wHDNsAMS/4qj+iIYBdiaJKXhkWyp
+	 GdU9cL7Kb/YwHYhoVTuXMRWw233XEQgX9ox3wKJkM3vsUnnuCNZt7Z+bE6wU4pdA1g
+	 PsuNZYDB2KhecStkmgY2m0psCwjShLfGvw4qPKZ0kpWDeFaOxwuEc0LhmjnrvjeB7E
+	 2v4SWfFH8Nuu+SwCHB76cxYhVo14z4wk2qxDb+UfKeDRle4wuV4/ZNFPPcWbcV9sn6
+	 7b073srxgm1Dg==
+Message-ID: <sashiko-outbox-250881@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/6] dt-bindings: leds: backlight: aw99706: Use
- standard led-max-microamp
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Luka Panio" <lukapanio@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261205005118.884885-2-lukapanio@gmail.com>
+In-Reply-To: <20261205005118.884885-3-lukapanio@gmail.com>
 References: <20261205005118.884885-1-lukapanio@gmail.com>
- <20261205005118.884885-2-lukapanio@gmail.com>
+ <20261205005118.884885-3-lukapanio@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 01:01:20 +0000
+Date: Sat, 05 Dec 2026 01:04:55 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -63,63 +63,50 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: aw99706: place led-max-microamp before vendor
+- [Low] dt-bindings: leds: backlight: brightness properties after vendor
   properties
 --
 
-commit b5cccb409159501f7c23d7b085592afcea3d6e74
+commit e73a777362909b5241688863c1637a75fd178b6d
 Author: Luka Panio <lukapanio@gmail.com>
 
-dt-bindings: leds: backlight: aw99706: Use standard led-max-microamp
+dt-bindings: leds: backlight: Add Awinic AW99703 backlight
 
-This commit adds the standard led-max-microamp property to the AW99706
-backlight DT binding, marks awinic,iled-max-microamp as deprecated, and
-updates the example node.
+This commit adds the Devicetree binding schema for the Awinic AW99703
+3-channel WLED backlight driver and updates MAINTAINERS.
 
 > diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99=
-706.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.=
+703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.=
 yaml
-> index 60eae50ff742f..0690e0e0de659 100644
-> --- a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
-> @@ -45,12 +45,20 @@ properties:
->      enum: [ 1500000, 2000000, 2500000, 3000000 ]
->      default: 3000000
->
-> +  led-max-microamp:
-> +    description: Maximum LED current setting in uA.
-> +    minimum: 5000
-> +    maximum: 50000
-> +    multipleOf: 500
-> +    default: 20000
+> new file mode 100644
+> index 0000000000000..a08da356542ce
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
+
+[ ... ]
+
+> +  awinic,pwm-input:
+> +    description:
+> +      The PWM input pin is connected and its duty cycle is combined with=
+ the
+> +      brightness set over I2C.
+> +    type: boolean
 > +
->    awinic,iled-max-microamp:
->      description: Maximum LED current setting in uA.
->      minimum: 5000
->      maximum: 50000
->      multipleOf: 500
->      default: 20000
-> +    deprecated: true
->
->    awinic,uvlo-thres-microvolt:
->      description: UVLO(Under Voltage Lock Out) in uV.
-> @@ -93,7 +101,7 @@ examples:
->              awinic,sw-freq-hz =3D <750000>;
->              awinic,sw-ilmt-microamp =3D <3000000>;
->              awinic,uvlo-thres-microvolt =3D <2200000>;
-> -            awinic,iled-max-microamp =3D <20000>;
-> +            led-max-microamp =3D <20000>;
->              awinic,ramp-ctl =3D <2>;
->          };
->      };
+> +  default-brightness:
+> +    maximum: 2047
+> +
+> +  max-brightness:
+> +    maximum: 2047
 
 [Severity: Low]
-Should led-max-microamp be placed before the vendor-prefixed awinic,*
-properties in both the properties block (before awinic,dim-mode) and the
-examples node?  Per Documentation/devicetree/bindings/dts-coding-style.rst
-and writing-schema.rst, standard properties without vendor prefixes belong
-before vendor-specific ones.
+Should default-brightness and max-brightness be placed before the
+awinic,* vendor-specific properties?
+
+Documentation/devicetree/bindings/writing-schema.rst follows the property
+ordering in dts-coding-style.rst, which groups standard properties before
+vendor-prefixed ones.  Moving these two common.yaml properties above
+awinic,ovp-microvolt keeps the schema consistent with that convention.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205005118.8848=
-85-1-lukapanio@gmail.com?part=3D1
+85-1-lukapanio@gmail.com?part=3D2
