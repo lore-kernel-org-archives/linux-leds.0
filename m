@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796472974;
-	b=YdJCgAnvasyg9Xiqk2rB+/Tv1rvypka9X+/DuDuE0U3SiQ1LgxwAvyd/d2bgz971aL8/
-	 4/BC/ZfA9K2i4Cj/3X2NE5RYJyGSpBVQhfETBLs85CrBfjlGwxBvbrqyEDL98L8jthKCS
-	 zsDNlvlgiEwCa0dkHgqrgtQALJLXX3SCuXZz1xhk67BpMpS+JfPhCH/ODs4KH2tQTQJ8t
-	 O3P1H4uUDWs1vE26TgeKW1Lig8bSJbe94syTKmMdc9Gs3DxPq+hVpQNESlnS14OcBHBmw
-	 BNnVkIoCTjKsudQYcDw86gV5hZOX0AVZ9LtbTtsqdtWes375lbmlxQjCm9ztcpjxQGw==
+	t=1796477894;
+	b=NFkSI5Z3JiyWfUtOn/xcEQTWocoC/qNQLAfX12nGksDKZVhkceBDONUffBuXOKBAL9Mz
+	 KBvshPnpJyS3q9/JDJLX+KS3p7+YcoG2a0fSPthZEn1erbgAkD/Ta59fzuAH3EqQ3SMSS
+	 0p5CQ90JWh7B+PghMmCJvRBWWoRxOxuwHoeQtnVzXB+MieeTuCeYUXD1Q9mCbdL2Gn3Eb
+	 HEjMma7yHKWYTh3gz9d66VwZPil838a8Y3uuutq/+f9mZn+vKokxjVV81I3t5sdyEaxZt
+	 UB6N5pWu2gR0wOKQDQK8lD1fUxm4+DY0/AcXKvdIGNpKI/vlYkXUB9rrn9WGqfOVTpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796472974;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796477894;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=;
-	b=oUOawdMz74Gfz/DUpC5MtkwCmKmVSmwO2QVqNpnjuGgLPNIzuh+/v8iaVVYa2N5lTKiP
-	 LMPAQDMjf9DiwEvIh5UIakpt5oz/LIrPbhmZsGLBrtj8/FsOeUZamUAQ8i/mRZgb7Pwq9
-	 xOD+Ppj/1hO05PR8c/UhnjVq/yu2kcforpeaRStuUtwPmblkbhc7jAUDlk5NDFZ4ZRDj2
-	 e8VnYZYwuzefgKrwK3uerTucEDyv5VVXQQdPPIxCvgaSQ3mTz5bMrQVhlP7z0EB4m/cj3
-	 BUGClkC+szoWok5TAbpQVY3cVrhnNM0+4KCFC5/oLB3TEw4/5Ozfg7InQY/Y/sqx8SA==
+	bh=3nPH6IlZON+ywJ0FQ6qp3xWf7qkenPOZ6hqjxUES6vM=;
+	b=01gqLWTTRaw98k5MRThIEXGpyCpBHuwRPBaZxaslcpMJKf/8t1JJHBDUmox+tf1ZT30T
+	 9v8BBSPNHjPVbMIVwG5T0ZtCKkvlQirWrz7Mfpxmr2IyrATBOCGBYDMaf1alFeoajCIkA
+	 rYDgRsUdQqH0gP67Pb9ut72URJHRGVZRmXsXWTaavfDtqXaFti+f5NCViLRxPmD6e0nWh
+	 1fePqtmMjVGJD0oYfsxYBhnKu3m4/7O6sx7grRLLA67JTbLlUntahu4bzeu67iECdgHAa
+	 gWzk28yL0PjLEGRu7Tle/2cPOrvOLeZ8A+fgFeat93Ed0NbVvQLHLfWYCtIRbmh0QGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=b3aza46u;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6413A606A322;
-	Sat,  5 Dec 2026 12:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6413A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E060606A32F;
+	Sat,  5 Dec 2026 13:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E060606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=uQ8djdX0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=9w99WITR3V9JyVLOMOFVtLBrp6hMVfhfkhVzOZjF4YI=; t=1796472974; x=1797682574; 
-	b=uQ8djdX05szNJsOIDEc5gSLKdwME0sXDIe9G9AK3XwCLvnk5grDhMVImWh07er7XVTH4LtS+Lvl
-	AJxnwl/0D4okCXBejSUSlqowZ09IWQIMYvlbOO7gsANwfqf5+4bhUjenvNYSn7ONBqKFoF+w+nCPM
-	4MEzOgDz44FzU9OLD+hKKXmtbcnLONG/9RqO9J+VUbB1JwNT4GqdaAuTAEUFEXjxtiNdsN4T/xQ8R
-	4jJ0ETRJoeq5a6Pc9m7MCdKxhVWkMJdNqi4638cg3UqyuALgXQbflH66aEbeS3u7tOmx1K82Kx37L
-	flvhqXHAyGMVCtS30M3ehy5n8H1jB/sOL9OQ==;
-Date: Sat, 5 Dec 2026 13:16:01 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
-Message-ID: <20261205131601.37d78f97@kemnade.info>
-In-Reply-To: <20261205005118.884885-1-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=b3aza46u
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id EA714E83135;
+	Sat, 05 Dec 2026 14:38:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1796477884;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=3nPH6IlZON+ywJ0FQ6qp3xWf7qkenPOZ6hqjxUES6vM=;
+	b=b3aza46uYIbpWPcH3Gx+QhjZyYs1fsAxg1dT8rxAB87QdMzLQlb82CFQ1QNU3i7ti89xvD
+	LUdFtn2HkbrlhiG4NL7whHHiRPRg71/ymlOpbld4SgvSO8ZHWh704/M42+CR7n5VxaDqaI
+	ibfp7mUGNKAcnz46WUpvcopj7lIxo5bPKFs5rpBJRycllzKdb7FgmICQyK9MNo/EN/AqP7
+	RwNbsfv4mCrimXiqqwuP73+PD4okqg1yvviuEUENgFI7u6L3yRpy89sqTYmvVxXZjDm8+6
+	xGy/1ai7GyS6V0HtfVYI7YUZGgfKOGmffntD1DO0jDtxs0upbTPEyTgyMtP0Ow==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id jkDTyHvBuZWY; Sat,  5 Dec 2026 14:38:04 +0100 (CET)
+Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Sat, 05 Dec 2026 14:38:04 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v7 0/2] net: pse-pd: add poll path and LED trigger support
+Date: Sat,  5 Dec 2026 14:37:40 +0100
+Message-ID: <20261205133742.905114-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -65,65 +82,101 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sat,  5 Dec 2026 01:51:12 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+Some PSE controllers have no IRQ line, and boards want to show the PoE
+state of each port on an LED. This series adds both.
 
-> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-> converter and 11-bit brightness control over I2C, used for the panel
-> backlight of the Nexphone (QCM6490).
-> 
-A general word to the process here:
-My devicetree has something like this:
+Patch 1 adds devm_pse_poll_helper(). The core calls the driver's
+map_event() about every 500 ms and handles the events like the IRQ
+path does.
 
-&i2c1 {
-        pinctrl-names = "default","sleep";
-        pinctrl-0 = <&pinctrl_i2c1>;
-        pinctrl-1 = <&pinctrl_i2c1_sleep>;
-        clock-frequency = <100000>;
-        status = "okay";
+Patch 2 adds two LED triggers per PI, "delivering" and "enabled". Both
+work on every controller. As most drivers report no event when the
+power comes on, the core reads "delivering" every second while an LED
+uses it.
 
-        /* backlight aw99703 at 0x36 */
-};
+The poll helper has no in-tree user yet. The users I know of are out
+of tree: the IP804AR driver in OpenWrt and an HS104 driver (S600WP
+switch). Patch 2 is also useful without them: both triggers work with
+every in-tree driver.
 
-The idea is to describe the hardware as good as possible, as well as indicating
-a source of possible testes and helpers. I buy the device after having the
-impression that I could do what I want to do with it. Then I put together things
-and am happy if they compile and basically work. Then I replace drivers with
-cleaner ones.
+Lee, Pavel: the triggers are per PI, as phy_led_triggers.c does it per
+PHY. That is up to 96 triggers on a 48-port controller, and
+"delivering" is read every second while an LED uses it. Is that fine,
+or would you prefer one trigger with a per-LED port setting, like
+ledtrig-netdev?
 
-I am wondering if the process can be more automated to that comments like that
-would lead to being automatically added in driver submissions.
+Under software power control, a polled driver also needs Kory's fix
+"net: pse-pd: fix bogus budget evaluation strategy check in IRQ
+handler". A poll often reports a detection together with a
+classification. Without the fix, the core then ignores all events of
+that PI in this poll, so it does not power the PD. It is not a build
+dependency:
+https://lore.kernel.org/netdev/20261126143012.1595919-1-kory.maincent@bootlin.com/
 
-> As suggested on v1, this version adds the AW99703 to the existing aw99706
-> driver instead of adding a new one. The two chips share the programming
-> model but have different register maps, so the driver is first converted
-> to per-chip data. Following the binding review, the AW99703 binding uses
-> the standard led-sources and led-max-microamp properties, and the
-> AW99706 binding gains led-max-microamp as well, with the vendor
-> awinic,iled-max-microamp property deprecated but still read.
-> 
-> Patch 3 is a fix for the existing driver: the chip ID was read before
-> HWEN was asserted.
-> 
-> Andreas, your Kobo Clara 2e series [1] adds a separate aw99703 driver
-> and binding for the same chip. Hopefully we can settle  on 1 driver,
-> please test this driver and let me know if it works for you, or you
-> have any other ideas.
-> 
-I added the led-sources property and tested:
+Testing: on an S600WP switch with the HS104 PSE chip, polled, with LEDs
+on both triggers, plugging and unplugging PDs, and unbinding and binding
+the driver. Also in QEMU arm64 with fake PSE controllers (polling every
+1 ms in a test build, bind/unbind loops, fake LEDs, power changes
+without events), with KASAN, kmemleak and lockdep. Kory's fix was
+applied for the tests. Lockdep reports one inversion between pcdev->lock
+and the regulator supply lock. It is in net-next without this series
+too. The IP804AR driver is build-tested only.
 
-Issues found:
-- After booting I found that backlight in sysfs is set to 1023, but
-  backlight is off. After a suspend resume
-  cycle, backlight is on. Test was done from a minimal initramfs system without
-  any userspace controlling the backlight
-  Expected behaviour: brightness value in sysfs matches the hardware
-  state and is the same before and after suspend.
-- hwen/regulator stays on even when backlight is off 
-  (can be solved after this series is in with a bit more thought)
+Changes in v7:
+- Rebased on net-next.
+- Poll helper:
+  - The poll state is now in struct pse_poll, which only the core
+    knows (Kory).
+  - Removed poll_interval_ms. The interval is fixed at 500 ms, as no
+    driver needs another one yet (Kory).
+  - Renamed back to devm_pse_poll_helper(), as it now allocates the
+    poll state with devm.
+  - Shorter comments (Kory).
+  - The map_event() doc says that irq is 0 when polling (Kory), and
+    that it must report only new events (sashiko).
+  - devm_pse_poll_helper() and devm_pse_irq_helper() now reject a
+    second event source (sashiko).
+  - Comments that named only pse_isr() now say "the event handler"
+    (sashiko).
+- LED triggers:
+  - Both triggers are registered for every PI, in one place (Kory).
+  - New Kconfig option PSE_LED_TRIGGERS, like LED_TRIGGER_PHY.
+  - "delivering" now works on every controller: while an LED uses it,
+    the core reads the power state every second (sashiko). On a slow
+    controller, the pause after a round is at least as long as the
+    round took (sashiko).
+  - One failed read no longer stops the other trigger of a PI.
+  - The "enabled" LEDs are updated once the power domains exist, and
+    when the IRQ starts software power control (sashiko).
+  - Trigger names use "pi" instead of "port", like the PI regulators.
+  - A trigger that fails to register only gives a warning, and only
+    its PI is affected.
+  - Binding an LED after a failed read shows off, not an old state,
+    when no other LED uses the trigger.
+  - The triggers are now in struct pse_pi, as a pointer to a struct
+    that only the core knows (Kory).
+  - "enabled" is now also updated when a PHY first gets a PI that is
+    already on, under software power control (sashiko).
+  - No inline in the .c file (Kory).
+  - pi[].pw_d is now set under pcdev->lock, as an LED can be bound
+    before the power domains exist (sashiko).
+- Commit messages focus on the why (Kory).
 
-Regards,
-Andreas
+v6: https://lore.kernel.org/all/20261128121525.3909836-1-github@szelinsky.de/
+
+Carlo Szelinsky (2):
+  net: pse-pd: add devm_pse_poll_helper()
+  net: pse-pd: add LED triggers for each PI
+
+ drivers/net/pse-pd/Kconfig    |  10 +
+ drivers/net/pse-pd/pse_core.c | 606 +++++++++++++++++++++++++++++++---
+ include/linux/pse-pd/pse.h    |  29 +-
+ 3 files changed, 598 insertions(+), 47 deletions(-)
+
+
+base-commit: c1165beb053a652299b1503b2dd7674ced0b1596
+-- 
+2.43.0
+
