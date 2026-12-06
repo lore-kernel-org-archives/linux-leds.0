@@ -1,57 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796564302;
-	b=Pqx9VvbiLsB0eMkolGx2959phrX95jArjA/mNa3FNk1Fpr4Xkxe8FF0TuMu941MzOLPh
-	 nWl/G2MRk87ektYNXvhCTDGkDCcDwY2jceWfQyh+a4uivOAxi4TmO/vQ2FQ8A7s7WTIkm
-	 Of/kkyhmocLGaW9NmSJEp6aEgvPBlWk6KUY8c5c94p0eiaRciO6KQtPE+VZQ2BvH7Zqhs
-	 bpyRVMPGbEEDPjRyvRqvPAvzrhSoZNcyy66MczQNobZU6PGJhkULwyg6u52PXAzzos7a+
-	 CmMxVkmoGE6Pe07Y+nwZS/9WQ03TBnCaqk+RqfSmR4HqQ3EG4AB8rq8QXsI9iAMMVQw==
+	t=1796597725;
+	b=IpGcTcJgGYIqcCV56vfvUlIILkgDYS9UK9agAPVl48kSCY8l/fnFMtRze7vS5Mh9zrhX
+	 NQZO6QsPX8BktzmcRzDJZiYGKB6BD7eznYisLTmvMG2LlUgCQIM4TGyQrSHk2txqTOk1F
+	 WyJZJ9ZMGLmg6t6q2JvjtJRsZYlui9TINFGIWTnlJxWMgiP4MaOlwk2CFZMCcWd5ANVZf
+	 NaB+Pe6nOGvfa70xZ5TasE4b4O803YCTj1z42YoBFXusZD6nURXHO+3Ljxv3jKAMbwQgt
+	 4lJO9INKR2PWolLBIZApDxUacQKiWLPNQLYzhBr5SAH4eEQiclZQ5Qy+KKy13XLlUtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796564302;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=lZk1W/E6JzGjTJCm/2tJ2vGeH0O9FsNccU4eYuJuzzw=;
-	b=ygGoADmnbQmPOXBipsH1/CU2hEYghvUJly5U2c1Hq2w/kMAnV4GXsE8+Gmv97eSSOjLs
-	 CN5Btj49qEhbh9RJTPOQ7iNbUGHXsR2bbUMyr00MD+51IlkbCfG8L5fbVtHahzuzAn8Pb
-	 X8QVVkejve95OuPjHG4H9Gs24Zbg6rU45yMu8OSi3yC1kkOHN1QaqIED8KVzMoZsJEmld
-	 sluwiuFyv9gLvZfixl9aF9aHCZ/howZoizcsryE6qqWxf7VxRzRvQgiJ5wUqrZpj/c9gj
-	 DjIbPpACAhm7dnIl6Z6M26h4VvHMMV8HQ8xSCqDCr9OcofJ9um2lU7B/D8YwAqhMtxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796597725;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	b=Mu3hZRuw5iJq6g5ClWXoixhN0g/JI7uVWvwjd69xc8gn6t2fPiChvtx+mlSCruf4hKnb
+	 kiVXD9TKFvcccmHdiLJFwrSajcTPZq38JzqcdsMbTfHM459N4qBAn45ltUMaWxD+qT4wM
+	 rPrYf2fn9qOt/AIx0ePXZ7vv/U8S3XZH8gqY3TlNDknMSfSC4rhnkC4925uLwqvk08qfZ
+	 JoUdFKUnXAy7eFiOemwYJd8xHqwPNrA/71xJ0nWPXI8vAe9GbOLkvNYmUgZ5BcALgjyQs
+	 kxITzBZUDK7GXOd1HYIs3r9W0f4rJkQsBc0es8V+rYygaVkoi7emprXGEWqOesOW7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LM+TDfIw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA0F606A338
-	for <linux-leds@vger.kernel.org>; Sun,  6 Dec 2026 13:38:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3879F606A31F;
+	Sun,  6 Dec 2026 22:55:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LM+TDfIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496831F0093B;
-	Sun,  6 Dec 2026 13:38:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2oLdLhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC29E1F0092B;
+	Sun,  6 Dec 2026 22:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796564302;
-	bh=lZk1W/E6JzGjTJCm/2tJ2vGeH0O9FsNccU4eYuJuzzw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LM+TDfIwR4iTjkA0bgJlQd6JGEB7eP87tYbLr3z9ArcwXqOxaKwzDoc/WX6SeWfxQ
-	 qGfvLkkM+HoPbu35eocA/tqoXoqLSOOICs6bR6i/OTg1fsqwxQZRHF5sl6iHrxH12D
-	 9Vmadpha2Q2W6HU9tlV1VErFFib/xcJCStYmkvuFqNzwSqTRUZJvPKOzqwZgVGo6N0
-	 TFgfQHWIK8v0SzxPiSyGSJiKDbHUTysZmGUteZhPf03eZTBnMUJlbsIuFtGGVk2tiw
-	 Ed8CzFTK8wt6mGLWMau7j+GHNtWZizC6PP2WrjktVfabqjkGBdlYtMfBXjLM9+i5g6
-	 7PvhcI2hO5bew==
-Message-ID: <sashiko-outbox-252453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each
- PI
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Carlo Szelinsky" <github@szelinsky.de>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261205133742.905114-3-github@szelinsky.de>
-References: <20261205133742.905114-1-github@szelinsky.de>
- <20261205133742.905114-3-github@szelinsky.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 13:38:21 +0000
+	s=k20260515; t=1796597725;
+	bh=Gs3/J126PN5Mc7TcA59KDy2zc61v3ymYgRa8gMqB15k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=I2oLdLhr/tePMgG1H5HaCGNYW1G53/NiRYb5MwE0rKJxjk+xoiO7nIPIdZL0WIAFQ
+	 +fVnIp6ifp+7eAm59mxM9ZzvgzoOcuDk1Q6SKXHRADD+ZI7LoMmArbhh9hOUV3hsGz
+	 jVSUE9HmjEYQk1bMrjiNcOIubRr1uAMk/3uURUHlH7fDT4/iX345pndsexf449EnBc
+	 6THA1EbgVDIWI+LFutZ9XWCcAEFGcYZbxRw8NPT3hTFkpN5zZvda97lgi0eLsufPU9
+	 iTtmg46CFCEShusje/STtR5XNVK1TPC1Juoeb8qkZi9vE1s0VTyef2FmjL2/IZ1Q3C
+	 mwZk46Ee7jCkw==
+Date: Sun, 6 Dec 2026 22:55:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown
+ <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Sven Peter <sven@kernel.org>, Janne Grunau
+ <j@jannau.net>, Neal Gompa <neal@gompa.dev>, Guenter Roeck
+ <linux@roeck-us.net>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Ilpo
+ =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, Sebastian Reichel
+ <sre@kernel.org>, Alexandre Belloni <alexandre.belloni@bootlin.com>, Wim
+ Van Sebroeck <wim@linux-watchdog.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Mimi Zohar <zohar@linux.ibm.com>, Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg
+ <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>, James Morris
+ <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Message-ID: <20261206225510.5bda292a@jic23-hlaptop>
+In-Reply-To: <20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+	<20261204131619.5059-5-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,289 +85,96 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] net: pse-pd: per-PI global LED triggers pollute namespace and
-  break DT schema
-- [Medium] net: pse-pd: early LED trigger registration causes defer
-  churn and boot glitch
-- [Medium] net: pse-pd: pse_led_refresh_worker() floods pd692x0 dev_err
-  logs on fw error
-- [Medium] net: pse-pd: pse_led_update() does redundant bus reads on
-  errors and sync
-- [Medium] net: pse-pd: pse_led_refresh_worker() ignores errors across
-  all PIs
-- [Medium] net: pse-pd: pse_led_triggers_register() ignores registration
-  failures
-- [Low] net: pse-pd: queue_delayed_work() in pse_led_activate() defeats
-  backoff
---
+On Fri,  4 Dec 2026 08:12:44 -0500
+Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
 
-commit 84422c680a021a2058937a54b231b6c72b811604
-Author: Carlo Szelinsky <github@szelinsky.de>
+> Add a driver for the ambient light sensors, exposed through
+> the standard IIO interface with left and right channels.
+> 
+> This replaces the light sensor support in applesmc.
+> 
+> Tested-by: Ihor Odainyi <pv4k@odayny.com>
+> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+> ---
+Hi,
 
-net: pse-pd: add LED triggers for each PI
+This had an RFC I think?  There should be a change log either
+here (always my preference as focused on individual patches!) or
+in the cover letter (which can work better if big changes spanning
+lots of the series).
 
-This commit adds "delivering" and "enabled" LED triggers for each PSE PI
-under a new CONFIG_PSE_LED_TRIGGERS option, with a delayed worker that
-refreshes the delivering state every second while an LED is bound.
 
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index 07cbc585a8984..f350e3c567d6a 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
+Otherwise this is looking good to me.  One suggestion inline
+that we might be able to generalize the notifier devm stuff so
+we don't need to keep open coding that!
 
-[ ... ]
+> diff --git a/drivers/iio/light/macsmc-light.c b/drivers/iio/light/macsmc-light.c
+> new file mode 100644
+> index 000000000..12d88035a
+> --- /dev/null
+> +++ b/drivers/iio/light/macsmc-light.c
 
-> @@ -697,6 +706,340 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct=
- pse_controller_dev *pcdev,
 
-[ ... ]
-
-> +static void pse_led_update(struct pse_controller_dev *pcdev, int id)
+> +
+> +static void macsmc_light_unregister_notifier(void *data)
 > +{
-> +	struct pse_pi_led_triggers *trigs =3D pcdev->pi[id].led_trigs;
-> +	bool state;
+> +	struct macsmc_light *drv = data;
 > +
-> +	lockdep_assert_held(&pcdev->lock);
-> +
-> +	/* No triggers for a PI that is not described */
-> +	if (!trigs)
-> +		return;
-> +
-> +	if (trigs->nr_delivering &&
-> +	    !pse_pi_get_states(pcdev, id, &state, NULL))
-> +		pse_led_set(&trigs->delivering, &trigs->last_delivering,
-> +			    state);
-> +
-> +	if (trigs->nr_enabled &&
-> +	    !pse_pi_get_states(pcdev, id, NULL, &state))
-> +		pse_led_set(&trigs->enabled, &trigs->last_enabled, state);
+> +	blocking_notifier_chain_unregister(drv->smc->event_handlers,
+> +					   &drv->nb);
+
+See below.  Feels like this driver alone justifies a general solution!
+
 > +}
 
-[Severity: Medium]
-Can calling pse_led_update() unconditionally after failed hardware ops
-and ignoring errors between its two reads amplify rtnl_lock() stalls?
-
-On netdevs using rtnl_lock() for ETHTOOL_MSG_PSE_SET, pse_pi_enable()
-and pse_pi_disable() invoke pse_led_update() even when ops->pi_enable()
-or _pse_pi_disable() fails.  On pd692x0, a failed transaction sleeps
-over 10 seconds on communication loss, so issuing both status reads
-after a failed enable or disable triples the global rtnl_lock() stall
-to over 30 seconds.
-
-In addition, pse_led_sync_sw_pw_control() and pse_control_get_internal()
-only update the in-RAM admin_state_enabled, yet pse_led_update() still
-performs a synchronous pi_get_pw_status() read if a delivering LED is
-bound.  Skipping pse_led_update() on hardware errors, aborting the
-second read if the first fails, and adding an enabled-only helper for
-software-control sync paths would avoid these redundant bus reads.
-
-[ ... ]
-
-> +	if (is_delivering && !pcdev->unregistering)
-> +		queue_delayed_work(system_freezable_power_efficient_wq,
-> +				   &pcdev->led_work,
-> +				   msecs_to_jiffies(PSE_LED_REFRESH_MS));
-> +	mutex_unlock(&pcdev->lock);
-> +}
-
-[Severity: Low]
-Can queue_delayed_work() in pse_led_activate() defeat the round-duration
-backoff in pse_led_refresh_worker()?
-
-While pse_led_refresh_worker() loops over PIs, WORK_STRUCT_PENDING_BIT
-is clear and pcdev->lock is dropped between iterations:
-
-kworker (led_work)                sysfs / LED bind
-pse_led_refresh_worker()
-  for (i =3D 0; ...; i++)
-    mutex_unlock(&pcdev->lock)
-                                  pse_led_activate()
-                                    mutex_lock(&pcdev->lock)
-                                    queue_delayed_work(..., 1000 ms)
-                                    mutex_unlock(&pcdev->lock)
-  queue_delayed_work(...,
-    max(1000 ms, jiffies - start))  <-- no-op, already pending
-
-Because queue_delayed_work() does not extend an already-pending timer,
-a slow round can re-run immediately with no pause, increasing bus and
-pcdev->lock contention until the following round.
-
-> +static void pse_led_refresh_worker(struct work_struct *work)
+> +
+> +static int macsmc_light_probe(struct platform_device *pdev)
 > +{
-> +	struct pse_controller_dev *pcdev =3D
-> +		container_of(work, struct pse_controller_dev, led_work.work);
-> +	unsigned long start =3D jiffies;
-> +	bool bound =3D false;
-> +	int i;
+> +	struct device *dev = &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct macsmc_light *drv;
+> +	struct apple_smc_key_info info;
+> +	int ret;
 > +
-> +	for (i =3D 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs;
-> +		bool delivering;
-> +
-> +		mutex_lock(&pcdev->lock);
-> +		trigs =3D pcdev->pi[i].led_trigs;
-> +		if (trigs && trigs->nr_delivering && !pcdev->unregistering) {
-> +			bound =3D true;
-> +			if (!pse_pi_get_states(pcdev, i, &delivering, NULL))
-> +				pse_led_set(&trigs->delivering,
-> +					    &trigs->last_delivering,
-> +					    delivering);
-
-[Severity: Medium]
-Will ignoring -EOPNOTSUPP and -EBUSY from pse_pi_get_states() flood the
-kernel log on pd692x0 controllers when firmware is unavailable or being
-updated?
-
-pd692x0_i2c_probe() still registers the PSE controller in
-PD692X0_FW_BROKEN and PD692X0_FW_NEED_UPDATE states so firmware can be
-uploaded, and pd692x0_pi_get_pw_status() calls pd692x0_fw_unavailable(),
-which logs an unratelimited dev_err() on every call.  With up to 48 PIs
-bound to delivering triggers, re-queuing every second emits up to 48
-error lines per second indefinitely.
-
-> +		}
-> +		mutex_unlock(&pcdev->lock);
-> +	}
-> +
-> +	/* Stop when no LED uses "delivering". Binding one starts it again. */
-> +	if (!bound)
-> +		return;
-> +
-> +	/* Wait at least as long as this round took. So on a slow
-> +	 * controller with many PIs, at most half of the time goes to the
-> +	 * LEDs.
-> +	 */
-> +	queue_delayed_work(system_freezable_power_efficient_wq,
-> +			   &pcdev->led_work,
-> +			   max(msecs_to_jiffies(PSE_LED_REFRESH_MS),
-> +			       jiffies - start));
-> +}
-
-[Severity: Medium]
-Should pse_led_refresh_worker() abort the round and back off when
-pse_pi_get_states() fails with a controller-wide error?
-
-On pd692x0, losing I2C communication makes pd692x0_recv_msg() sleep over
-10 seconds and call pd692x0_reset() under pcdev->lock.  Continuing the
-loop across all 48 PIs repeats that stall and reset 48 times per round
-(roughly 8.5 minutes), blocking ethtool callers on pcdev->lock.
-
-[ ... ]
-
-> +static int pse_led_trigger_register(struct device *dev,
-> +				    struct led_trigger *trig, int id,
-> +				    const char *state,
-> +				    int (*activate)(struct led_classdev *),
-> +				    void (*deactivate)(struct led_classdev *))
-> +{
-> +	trig->name =3D devm_kasprintf(dev, GFP_KERNEL, "pse-%s:pi%d:%s",
-> +				    dev_name(dev), id, state);
-> +	if (!trig->name)
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv));
+> +	if (!indio_dev)
 > +		return -ENOMEM;
-> +	trig->activate =3D activate;
-> +	trig->deactivate =3D deactivate;
 > +
-> +	return devm_led_trigger_register(dev, trig);
-> +}
-
-[Severity: Medium]
-Should this register a single global trigger rather than two global
-triggers per PI with dev_name(dev) in their names?
-
-On a 48-port pd692x0 controller, this adds 96 global entries to
-/sys/class/leds/<led>/trigger for every LED on the system, which
-drivers/leds/led-triggers.c:trigger_read() explicitly warns not to copy.
-
-In addition, dev_name(dev) embeds unstable Linux bus numbering, and
-Documentation/devicetree/bindings/leds/common.yaml enforces a closed
-oneOf schema on linux,default-trigger that rejects
-pse-<dev_name>:pi<N>:* strings.  A single global trigger selecting the
-PI via per-LED sysfs attributes and Devicetree trigger-sources would
-avoid both issues.
-
-[ ... ]
-
-> +static void pse_led_triggers_register(struct pse_controller_dev *pcdev)
-> +{
-> +	int i, ret;
+> +	drv = iio_priv(indio_dev);
+> +	drv->smc = dev_get_drvdata(dev->parent);
 > +
-> +	for (i =3D 0; i < pcdev->nr_lines; i++) {
-> +		/* Skip PIs not described in device tree */
-> +		if (!pcdev->no_of_pse_pi && !pcdev->pi[i].np)
-> +			continue;
+> +	ret = apple_smc_get_key_info(drv->smc, SMC_KEY(ALV0), &info);
+> +	if (ret < 0)
+> +		return -ENODEV;
 > +
-> +		ret =3D pse_led_pi_triggers_register(pcdev, i);
-> +		/* LEDs are optional and must not stop PoE */
-> +		if (ret)
-> +			dev_warn(pcdev->dev,
-> +				 "PI %d: LED triggers failed: %pe\n", i,
-> +				 ERR_PTR(ret));
-> +	}
-> +}
-
-[Severity: Medium]
-As reported by Jakub Kicinski on v5 [1], shouldn't
-pse_led_triggers_register() propagate registration errors to fail probe
-instead of swallowing them with dev_warn()?
-
-If pse_led_pi_triggers_register() fails on delivering or enabled, probe
-still succeeds so devm cleanup does not run, leaving half-registered
-triggers in sysfs and unused devm_kzalloc() memory on
-pcdev->pi[id].led_trigs until unbind.  Returning the error to
-pse_controller_register() and jumping to free_kfifo would match the rest
-of probe.
-
-[ ... ]
-
-> @@ -1173,6 +1531,12 @@ int pse_controller_register(struct pse_controller_=
-dev *pcdev)
->  			goto free_kfifo;
->  	}
-> =20
-> +	/* Register the LED triggers before the regulators: the regulator
-> +	 * ops update the LEDs, so devres must remove the triggers after
-> +	 * the regulators.
-> +	 */
-> +	pse_led_triggers_register(pcdev);
+> +	if (info.size < 3 || info.size > 10)
+> +		return -ENODEV;
 > +
->  	/* Each regulator name len is pcdev dev name + 7 char +
->  	 * int max digit number (10) + 1
->  	 */
-> @@ -1204,6 +1568,9 @@ int pse_controller_register(struct pse_controller_d=
-ev *pcdev)
->  	if (ret)
->  		goto free_kfifo;
-> =20
-> +	/* LEDs bound so far did not know the power domains yet */
-> +	pse_led_sync_sw_pw_control(pcdev);
+> +	drv->size = info.size;
+> +	drv->single_sensor = info.size == 10;
+> +	drv->indio_dev = indio_dev;
+> +	drv->nb.notifier_call = macsmc_light_event;
+> +	ret = blocking_notifier_chain_register(drv->smc->event_handlers, &drv->nb);
+
+This turns up quite a bit with devm_ actions added to unregister it again.
+Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+I would be a little more complex as it would need to allocate storage for
+the two pointers needed to unregister but not too hard and there
+are a lot of devres examples that do this to copy.
+
+If that's for some reason not acceptable outside this driver you could
+still have a local version.
+
+
+> +	if (ret)
+> +		return ret;
 > +
->  	mutex_lock(&pse_list_mutex);
->  	list_add(&pcdev->list, &pse_controller_list);
->  	mutex_unlock(&pse_list_mutex);
+> +	ret = devm_add_action_or_reset(dev, macsmc_light_unregister_notifier, drv);
+> +	if (ret)
+> +		return ret;
 
-[Severity: Medium]
-Does registering LED triggers before PI regulators and power domains
-cause probe-deferral churn and an enabled LED boot glitch?
-
-devm_led_trigger_register() synchronously activates matching default
-LEDs, performing hardware reads and queueing pcdev->led_work.  If
-devm_pse_pi_regulator_register() then returns -EPROBE_DEFER waiting for
-vpwr-supply, those triggers are torn down and re-activated on every
-retry, repeating slow bus I/O and flickering the LEDs.
-
-For software-power-controlled PIs already enabled in hardware, an
-enabled LED bound here also sees pw_d =3D=3D NULL and turns on from hardware
-state, only for pse_led_sync_sw_pw_control() to turn it back off because
-admin_state_enabled is still 0 until a PHY attaches.  Registering
-triggers after fallible setup succeeds and clearing
-pcdev->pi[id].led_trigs under pcdev->lock in a devres cleanup action
-would avoid both issues.
-
-[1] https://lore.kernel.org/r/20260505015759.831393-1-kuba@kernel.org
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205133742.9051=
-14-1-github@szelinsky.de?part=3D2
