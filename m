@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796656353;
-	b=jFimJmYPn5/C/a4GII1wRHISAXXI/MldtkCoXR9F9U+1MEiVWtK50ZXP/jbiqurl0KuP
-	 dtj83yjIlrjdJOLDJx9+slLTp/DfvCtX4a2AP2XD7mnWMeg6zHlh1+4D19bdxJjminY2r
-	 4tj5/2doJzeqrx4fmlDy3ofL9D/l5nNxnGx//05JM0F20oQGbviiCU4Gd4uPgop2+SlRg
-	 mdRYOb+Rl42tm1Oi67DKIQ4qKyu7UGZHhtJ8r6i8n0PeSJbTEMdb1u5gbdaOK6xhlOC0i
-	 thOcYRLwm36LgdQLS200C7YE+xd3lisclfzfRoAun8Ikp2MQs6hfQu7HQzOWBqZSsOw==
+	b=NmiBs+TpT7nWGlajF2XRJvZCadzXRmUwF4YyX73vibYh/FJgmKZeffj9ySu7T+78W5Xc
+	 UD8Qlq3jli3J6cYTjFGl60kOFyM2sg9FsAi7lrXqHUUjNzclDguV3F4Hl028ocZzYsAwf
+	 UPJ6p4cYZra7paozpwQfJownBrpwaB50PkMBJMEdPDH+Wd0pqKdSqslDAPbKvJO3fQOAq
+	 m6Z2IGg3TmwIW8MbhtstV8dhp9ImnxZmHDYNgB7G0UM9UjsxvlXDMnPTJbS84bSx6yX71
+	 pX6gTHeh7Day6xcCWh2uti+nAe05pqlef2MLD9qoj+a96VHuZiUyTxm4s1aP1h/poVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796656353;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8rM1YG9NYridQcJuYN6h+sXO6heNK4VwgKxUyPqP0C8=;
-	b=rtQxLVuvkF2QeVwkcgCLoisIsenV9B82NigFlMPL7VzE4oCZy4aO0IP5vo/5XDObv4pW
-	 vgynWXkGa4Ke+kwzUi8F2+t6vy4gdLheLV/Y6L7+pc5xOHJmVcoDFtygJROQcbDz8+on3
-	 LRKjgCL/aKKm8mdRwmbdoqqqZJpx+eOKuAXnSM6NahXN3VQQ2jBwHb8TOIwL4uI++JCt5
-	 uFz9Y9+y2jvQ2/tfAgD+X+coTBynxxpL1oetSed6qAww+veJYXhuC1yFMTUAoyr8Isw9X
-	 jIBnE9EGIvAXBHPVmrCJ1MnBlvMMQSOaLzDN15A5xLHgNRO3nlkVYmt3Tvy4iTdUAhg==
+	bh=Lw+TlkB9PTunprXuJnUODfkPIOx0/JGNouis2yOQ6Y8=;
+	b=0MTfznx8BrrqnXTzeN1iWlIXf5fRm4z30WnWlLCb7kGbD7XRom/1lpV9InqRyv3bRPr9
+	 ZM+SuUWO1K+lsFpuIZWV5zOXpCPgzizn+t2K3czSZ42pnnoefx9/DaudqXYQFtbJ/Gxa0
+	 O0zurd7EtFaV6Mds/LgdDq6kJjSlLe2dYM6/paARs2KPXofYQj8MpSIIE3K+corq/hGb5
+	 Ip/8F94ZfLKhAAz2GO6s7jE08Amg+GMZ4pVOEEWKYfedvoSVggI5Ssy6dUKc8316LH5nJ
+	 XOVjb9r4n8i9jWrmhKfCcelnw6D6sYP9tOVCxrZkWLUv8n0fy9xvF8liUhEsypRFwQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=momicCYM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msDxL+tH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D3606A687;
-	Mon,  7 Dec 2026 15:12:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFCA606A69A
+	for <linux-leds@vger.kernel.org>; Mon,  7 Dec 2026 15:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=momicCYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CD31F00A17;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msDxL+tH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E86E01F00A18;
 	Mon,  7 Dec 2026 15:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656352;
-	bh=8rM1YG9NYridQcJuYN6h+sXO6heNK4VwgKxUyPqP0C8=;
+	s=k20260515; t=1796656353;
+	bh=Lw+TlkB9PTunprXuJnUODfkPIOx0/JGNouis2yOQ6Y8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=momicCYMiUfe5+w6frFYgIYIvhF3somDsYNOlqfwh1EHdbpOE8Yb8nHsBUZDCCB7x
-	 Q0rWg8Dz6oYl1I4CTLSg/kv+C8gydoRg+K+eiRCDD5XX/HrgLpLWH1ZDF8uZ+RY2Ic
-	 PoyuObh+I6+l4xvpPlXl5y2K5DW2AjXqgRgd/2QkTksmNLYGGV8IwmhdiLBv2cyA0u
-	 7CEVukZupK4Kdaflq2D1mxuUjJJb2mEWbAVVXi3jB0Q9sEEM5IPtly/oEfY5Dxpab8
-	 GhjcWBeoh6Vk3x1mCAImTRp32azG8oxt1T8pIjTvDF0QjxHAZZrr1zPupk2KR3g8Tn
-	 1bE1bRrhEvF0Q==
-Message-ID: <sashiko-outbox-254323@kernel.org>
+	b=msDxL+tHCdw+d74NQ1lxzi7wtHueeyu+NlIKPj3zKbRgFQ1yta+Q0wFSJRwHJDo19
+	 0ThvzqnEKM8If0eYiu28kmRNTjguqvr8xAmamA6pcV1GJpWphlPnmqwUECPK0PbcDA
+	 IG0CrLFCEjSL8QSKvLVo7hXzEqoOBPRduYfy//gTsh9Ve3EMFp239Jua9TPWsGpaJC
+	 OVULAvqCDonvpz3T4LAxlF30qVcePweVVpvDPBLGv1vaYxzJdbl44IrfH2SexfOcwU
+	 lzcirpoX+oF+futcKuO+/N0QTQQfVyhp5J1zgDvhoM3bIcv1fgDIusAe4M3gM9b/r1
+	 uY6dEBFCGTjFg==
+Message-ID: <sashiko-outbox-254324@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED
- being unregistered
+Subject: Re: [PATCH 0/3] leds: Refuse sysfs writes and trigger attach during
+ LED unregistration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Adrian Ambrozewicz" <aambrozewicz@nvidia.com>
-Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
 References: <20260709101210.104975-1-david.lee@trailofbits.com>
  <20260709103011.60FE51F000E9@smtp.kernel.org>
  <20260723112813.GA3363113@google.com>
  <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
- <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 15:12:31 +0000
+Date: Mon, 07 Dec 2026 15:12:32 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -64,67 +63,16 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] leds: trigger: unnecessary RMW of led_cdev->flags during
-  unregistration
---
+Sashiko has finished reviewing this 3-patch series:
 
-commit 64587cc7b64879c15467b318c9e8e7545c7faa1b
-Author: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+- Patch 2: no issues found.
+- Patch 1 ("leds: class: Refuse sysfs writes once unregistration..."): 1
+  potential issue (1 Low)
+- Patch 3 ("leds: trigger: Do not attach a trigger to an LED bei..."): 1
+  potential issue (1 Low)
 
-leds: trigger: Do not attach a trigger to an LED being unregistered
-
-This commit rejects attaching a non-NULL trigger in __led_trigger_set()
-with -ENODEV once LED_UNREGISTERING is set, and clears
-LED_INIT_DEFAULT_TRIGGER before returning.
-
-Link: https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v=
-5-8-3e00d6c4a936@rong.moe/
-
-> diff --git a/drivers/leds/led-triggers.c b/drivers/leds/led-triggers.c
-> index f16603b5ff44f..8cd85f7ebca20 100644
-> --- a/drivers/leds/led-triggers.c
-> +++ b/drivers/leds/led-triggers.c
-> @@ -245,6 +245,13 @@ static int __led_trigger_set(struct led_classdev *le=
-d_cdev, struct led_trigger *
->  	const char *name;
->  	int ret;
-> =20
-> +	/* A trigger attached while unregistering could outlive the LED. */
-> +	if (trig && (led_cdev->flags & LED_UNREGISTERING)) {
-> +		/* No activate() will consume it. */
-> +		led_cdev->flags &=3D ~LED_INIT_DEFAULT_TRIGGER;
-> +		return -ENODEV;
-> +	}
-
-[Severity: Low]
-Can this clear of LED_INIT_DEFAULT_TRIGGER cause a KCSAN data race on
-led_cdev->flags during unregistration?
-
-CPU0                            CPU1
-led_classdev_unregister()
-  flags |=3D LED_UNREGISTERING
-  (unlocks led_access,
-   trigger_lock)
-                                led_trigger_register()
-                                  down_write(&led_cdev->trigger_lock)
-                                  led_match_default_trigger()
-                                    flags |=3D LED_INIT_DEFAULT_TRIGGER
-  if (!(led_cdev->flags & ...))   __led_trigger_set()
-                                    flags &=3D ~LED_INIT_DEFAULT_TRIGGER
-                                      <-- data race on led_cdev->flags
-
-While led_cdev remains on leds_list, led_classdev_unregister() reads
-led_cdev->flags without trigger_lock.  A concurrent led_trigger_register()
-only holds trigger_lock and mutates led_cdev->flags twice (setting and
-clearing LED_INIT_DEFAULT_TRIGGER), triggering KCSAN data-race reports.
-
-Since led_match_default_trigger() is the only caller that sets
-LED_INIT_DEFAULT_TRIGGER and already holds trigger_lock, checking
-LED_UNREGISTERING there before setting the bit would avoid both writes
-during teardown and remove the need to clear it here.
+Detailed reviews have been sent as separate replies to patches 1 and 3.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-leds-unreg=
-ister-v1-0-aambrozewicz@nvidia.com?part=3D3
+ister-v1-0-aambrozewicz@nvidia.com
