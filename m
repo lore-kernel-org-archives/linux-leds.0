@@ -1,80 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655384;
-	b=GuFS1TocwZC7GJn1L+P/gRUbC/9hbWa0g9pPqwDxNVqD6Ip+nWy1r5SyAIYDg91XBMZD
-	 OLr5rOqsgii8uMBhaQDoRZnADOI+jjGqOUIrEeKMMQ4VSt1/dvJeqGwjsLlI302+aVymp
-	 PQJIGq2xDnJM2TX5fZ30TwfUpFauN7Of0uvu4PlP6gKX/YyGclS1tnju0OcGLsLDYdqay
-	 DDICUH1YaxhkzkzaMx8HrcY1UDtprEvJ4uhl28V1nFVsJUzGU+nRAvxl39dAefFckMX1q
-	 VtrlVfpRUdMMzsvKX+i1Zpi6nXslWABPkjwlIvFNaDkURgWwrC8yHC1O4iohZWmmL3Q==
+	t=1796656353;
+	b=jFimJmYPn5/C/a4GII1wRHISAXXI/MldtkCoXR9F9U+1MEiVWtK50ZXP/jbiqurl0KuP
+	 dtj83yjIlrjdJOLDJx9+slLTp/DfvCtX4a2AP2XD7mnWMeg6zHlh1+4D19bdxJjminY2r
+	 4tj5/2doJzeqrx4fmlDy3ofL9D/l5nNxnGx//05JM0F20oQGbviiCU4Gd4uPgop2+SlRg
+	 mdRYOb+Rl42tm1Oi67DKIQ4qKyu7UGZHhtJ8r6i8n0PeSJbTEMdb1u5gbdaOK6xhlOC0i
+	 thOcYRLwm36LgdQLS200C7YE+xd3lisclfzfRoAun8Ikp2MQs6hfQu7HQzOWBqZSsOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655384;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gkaBr7Q8R1yEN7cPrcNeR/Wj4MPl6LtYv+J/36OGbQc=;
-	b=nrGNpTLzJcgjpuDqiAu8+A6Pzief3Dbs5Jty8AVkr6unR+rt/Yotb01XxmekdIHoKWb5
-	 DaKNyen1RQa1e5I3fYFDmmqMF6O/HLxs6IQtxooqltJsrK92rE/ctTGbjcpWYJh7ZdR3b
-	 TLT8mHpxpy1oqNC3c9akbu5nSDPwkTtD2dHWqmhNc39fqJqGvv9X5YnjVahZdA/7mCgPG
-	 cAPv3Yi/PlZS14wpSmuIKGQ0LGNrAl8qlXpXe8tt5DQjk2FoWruUIJPqyFpLY8YZnbkgv
-	 BkmE4uzCDC3EM70eQ8wCiNJhG/PVVpmd7ravea5Lz+Agr7c3Azng78KooA7s4S+N89A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656353;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=8rM1YG9NYridQcJuYN6h+sXO6heNK4VwgKxUyPqP0C8=;
+	b=rtQxLVuvkF2QeVwkcgCLoisIsenV9B82NigFlMPL7VzE4oCZy4aO0IP5vo/5XDObv4pW
+	 vgynWXkGa4Ke+kwzUi8F2+t6vy4gdLheLV/Y6L7+pc5xOHJmVcoDFtygJROQcbDz8+on3
+	 LRKjgCL/aKKm8mdRwmbdoqqqZJpx+eOKuAXnSM6NahXN3VQQ2jBwHb8TOIwL4uI++JCt5
+	 uFz9Y9+y2jvQ2/tfAgD+X+coTBynxxpL1oetSed6qAww+veJYXhuC1yFMTUAoyr8Isw9X
+	 jIBnE9EGIvAXBHPVmrCJ1MnBlvMMQSOaLzDN15A5xLHgNRO3nlkVYmt3Tvy4iTdUAhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrd1y0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=momicCYM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EED606A69A;
-	Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91D3606A687;
+	Mon,  7 Dec 2026 15:12:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXrd1y0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6BB1F00A11;
-	Mon,  7 Dec 2026 14:56:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=momicCYM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CD31F00A17;
+	Mon,  7 Dec 2026 15:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655384;
-	bh=gkaBr7Q8R1yEN7cPrcNeR/Wj4MPl6LtYv+J/36OGbQc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VXrd1y0jSEv3zPGAKKe0OSnvc4QGN191QiF/faRfBMlYpdV8vU4YrkOk4VdzKjd2h
-	 88fj+iJoEDmDDxk0XSZPWqtiiM1AfAVd/3kfHBQf2AloVhSx/nP5evQycXv+EnFX1T
-	 C2kWUln3pG5Gjp4dceiFuWwwHcpWi0ZYl4XmdVfN3DRySzGNPTn66lnCivGwK0epkl
-	 3RBwaMgNWed2vglJ1WJmeehiT7ciQixznJNEy5emum04miuNPWfeduvqE8yPVX/SJ/
-	 Hw9+YsV+QFWCSJWWCCgCzIu5Fb/X5I8OcqtNHMeFwbYDA6TvXI0M+Y0VT69umt0Efy
-	 Jr9zYbGHl3OKQ==
-Date: Mon, 7 Dec 2026 08:56:22 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>
-Cc: linux-leds@vger.kernel.org, Russell King <linux@armlinux.org.uk>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Takashi Iwai <tiwai@suse.com>, Lee Jones <lee@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Helge Deller <deller@gmx.de>,
-	Jarkko Nikula <jarkko.nikula@bitmer.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	letux-kernel@openphoenux.org,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>, linux-pwm@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-omap@vger.kernel.org,
-	kernel@pyra-handheld.com, linux-arm-kernel@lists.infradead.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Linus Walleij <linus.walleij@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	Daniel Thompson <danielt@kernel.org>, linux-sound@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Simona Vetter <simona@ffwll.ch>, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Liam Girdwood <lgirdwood@gmail.com>,
-	Jingoo Han <jingoohan1@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-	Tony Lindgren <tony@atomide.com>, linux-gpio@vger.kernel.org,
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH v2 04/20] dt-bindings: sound: pcm1754: Describe PCM1773
-Message-ID: <179665538211.4057124.15037905143912863929.robh@kernel.org>
-References: <cover.1795505160.git.hns@goldelico.com>
- <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
+	s=k20260515; t=1796656352;
+	bh=8rM1YG9NYridQcJuYN6h+sXO6heNK4VwgKxUyPqP0C8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=momicCYMiUfe5+w6frFYgIYIvhF3somDsYNOlqfwh1EHdbpOE8Yb8nHsBUZDCCB7x
+	 Q0rWg8Dz6oYl1I4CTLSg/kv+C8gydoRg+K+eiRCDD5XX/HrgLpLWH1ZDF8uZ+RY2Ic
+	 PoyuObh+I6+l4xvpPlXl5y2K5DW2AjXqgRgd/2QkTksmNLYGGV8IwmhdiLBv2cyA0u
+	 7CEVukZupK4Kdaflq2D1mxuUjJJb2mEWbAVVXi3jB0Q9sEEM5IPtly/oEfY5Dxpab8
+	 GhjcWBeoh6Vk3x1mCAImTRp32azG8oxt1T8pIjTvDF0QjxHAZZrr1zPupk2KR3g8Tn
+	 1bE1bRrhEvF0Q==
+Message-ID: <sashiko-outbox-254323@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED
+ being unregistered
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Adrian Ambrozewicz" <aambrozewicz@nvidia.com>
+Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
+In-Reply-To: <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+ <20260709103011.60FE51F000E9@smtp.kernel.org>
+ <20260723112813.GA3363113@google.com>
+ <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+ <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 15:12:31 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,37 +63,68 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a92d44c4ba920358003d475d4cac7541af037f41.1795505160.git.hns@goldelico.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] leds: trigger: unnecessary RMW of led_cdev->flags during
+  unregistration
+--
 
-On Tue, 24 Nov 2026 08:25:44 +0100, H. Nikolaus Schaller wrote:
-> Extend the PCM1754 device tree binding to describe the related
-> PCM1773 stereo DAC.
-> 
-> Add the ti,pcm1773 compatible string and an optional enable-gpios
-> property for the PCM1773 power-down input. The format-gpios property
-> selects the hardware audio format.
-> 
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-> ---
-> 
-> Notes:
->     Changes against V1:
->     - The standalone PCM1773 binding from V1 was replaced by an
->       extension of the existing PCM1754 binding. Address Krzysztof
->       Kozlowski's request to use current bindings and validate the
->       schema, as well as the DT validation failures reported by
->       Rob Herring's bot.
->     - Add the rationale for the compatible and optional enable GPIO to
->       the commit message.
->     - Commit-message review assisted by ChatGPT.
-> 
->  .../devicetree/bindings/sound/ti,pcm1754.yaml          | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
+commit 64587cc7b64879c15467b318c9e8e7545c7faa1b
+Author: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+leds: trigger: Do not attach a trigger to an LED being unregistered
 
+This commit rejects attaching a non-NULL trigger in __led_trigger_set()
+with -ENODEV once LED_UNREGISTERING is set, and clears
+LED_INIT_DEFAULT_TRIGGER before returning.
+
+Link: https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v=
+5-8-3e00d6c4a936@rong.moe/
+
+> diff --git a/drivers/leds/led-triggers.c b/drivers/leds/led-triggers.c
+> index f16603b5ff44f..8cd85f7ebca20 100644
+> --- a/drivers/leds/led-triggers.c
+> +++ b/drivers/leds/led-triggers.c
+> @@ -245,6 +245,13 @@ static int __led_trigger_set(struct led_classdev *le=
+d_cdev, struct led_trigger *
+>  	const char *name;
+>  	int ret;
+> =20
+> +	/* A trigger attached while unregistering could outlive the LED. */
+> +	if (trig && (led_cdev->flags & LED_UNREGISTERING)) {
+> +		/* No activate() will consume it. */
+> +		led_cdev->flags &=3D ~LED_INIT_DEFAULT_TRIGGER;
+> +		return -ENODEV;
+> +	}
+
+[Severity: Low]
+Can this clear of LED_INIT_DEFAULT_TRIGGER cause a KCSAN data race on
+led_cdev->flags during unregistration?
+
+CPU0                            CPU1
+led_classdev_unregister()
+  flags |=3D LED_UNREGISTERING
+  (unlocks led_access,
+   trigger_lock)
+                                led_trigger_register()
+                                  down_write(&led_cdev->trigger_lock)
+                                  led_match_default_trigger()
+                                    flags |=3D LED_INIT_DEFAULT_TRIGGER
+  if (!(led_cdev->flags & ...))   __led_trigger_set()
+                                    flags &=3D ~LED_INIT_DEFAULT_TRIGGER
+                                      <-- data race on led_cdev->flags
+
+While led_cdev remains on leds_list, led_classdev_unregister() reads
+led_cdev->flags without trigger_lock.  A concurrent led_trigger_register()
+only holds trigger_lock and mutates led_cdev->flags twice (setting and
+clearing LED_INIT_DEFAULT_TRIGGER), triggering KCSAN data-race reports.
+
+Since led_match_default_trigger() is the only caller that sets
+LED_INIT_DEFAULT_TRIGGER and already holds trigger_lock, checking
+LED_UNREGISTERING there before setting the bit would avoid both writes
+during teardown and remove the need to clear it here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-leds-unreg=
+ister-v1-0-aambrozewicz@nvidia.com?part=3D3
