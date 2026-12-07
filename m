@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662994;
-	b=L00Vcbrzsw44+elLG8m0n6KWnzZQ5Aty18oGePOJpR1qneuSxWa9QKAR1v9qsNwTYKdy
-	 HqzNXsk3HTqQEpt44K4GImFL58DJ1KJDakp93yP5rdw+EG20aAuZrY1Ef/ilM/PJueGlQ
-	 fdNh3RD91pGmehDsmJJMkrdGoBlE5OBXXR+Z4yVT+cNJuvOmbYPVc3bgbW7F6Fm+Jr4UT
-	 K4JaBMsp5wqvGbxqYyIE5w1Re6NUouNRD77p2t18COGfKDhzsgjC//AjCxB1E7Y1nBslg
-	 PuID7lpK0XmfqxYwMqLusQdhW4e5A+LC9mnH7w5Rlvqn/EosB6jzM6etcpTMti9sVFQ==
+	t=1796663006;
+	b=i2IAUv3Uysyo+JUEgIm96ZlmELc4V3Z3XXxkkiVkvEuk4EuPxW5P7EvY0o4MQZitoGTf
+	 YUh6R9w7n9WYHd4JyhF+raM+vVjflqqRydJuaPj3CoxlvSovHh0vHrmLnQwYZoN1JX8NL
+	 jRuLJuswY0+43E6I4IIPTIOuj6im2PX/WBOoRDAAYWD0U8HOcxmpQoZzS3ef4nCpaQxXk
+	 ES5TojXKxdguBPeqH1lpScZZRq6vD6sRrAlOCsOebhEShYuB5XQI80RSkiP/396Y+szs7
+	 8Jw0zFXW4MdkUqzhNguEa687FZ3z7Cwg2ZPWx8nMnZpvLGWqoXVBCd5mcGSNvwlbPRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663006;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=5K6hXDwhtFEFxIzLRxSAf9BSM7urt+Ulhrl81NkfbWg=;
-	b=d1BNZhvsCGltBI3iWH29JMK2DetJHUWf3QIK21Z42Suf7qRUS/VrkZgoyQUILgoTlhfP
-	 kIXcJzWVY0vRs3GkUdo92+X8euwfu2tXo5E6OpyTblgCK/4u0yM7nrd2aMj+jFJHg/Doh
-	 KYTqs09atSX8pirvpJHM0JHXVH07zKpr/I8g3gTDzUtiOXgTkBak+jYO+b6qv0Qzhc8lu
-	 0WwyNthuGHH/BBvQ4NGnk2RTZLNAIRUXoVCj2xnO5O/8N7lvg0pU6pfvaa51lKwa9M6YB
-	 xhkwJ3/nqAjdNXlkvxq1XxwHU76OPp9S+lzovk2N2cbKJ96DKDbSh3+0V1EkNuC4png==
+	bh=ihngPhbTehhZVNZiao/xA9QBT90DSmyJ9oKBDYJj2fo=;
+	b=oJQSX0mUP6wNkNHSEAO/uSC31AiZeYbELjslSBeZF/opyHVMJhbO/7ejsjDXAYFS8WJb
+	 73PgUEInZ62TfLhGcx/u8Oom+MFo7SmwoYWFNFF3h71ihd4/oUsX5xP2zKvs4ZlDXzsZY
+	 3a4/Poo9hExkDL2RWPb+i4NBjfEdOMwJQXCyyeh2Iv/VEqPyZrIM73Z3sL9w9bha+STbJ
+	 BwwKNMdLlfRK1ZFdrAC7AD/Swmv+PlsgxwSmRKak0X85VCGBHKiFDCyHWWEyQoc3T3MUY
+	 EoyYolzNQBi5K/qd7c+yNbhS3WCjSOPW41LTFyzb/6U+X2dauiFHkM8ZQxN1mTebZng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=D2BIz+l8;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=iMVqOaay;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A81606A31D
-	for <linux-leds@vger.kernel.org>; Mon,  7 Dec 2026 17:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A81606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90743606A31D
+	for <linux-leds@vger.kernel.org>; Mon,  7 Dec 2026 17:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90743606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=D2BIz+l8
-ARC-Seal: i=1; a=rsa-sha256; t=1796662970; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=iMVqOaay
+ARC-Seal: i=1; a=rsa-sha256; t=1796662975; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=Iqa0UNwL28Vfj93uRQD521p5lCd9Vw09y+yuWFOL2qgQMJVqYkjWu6GpcouMzRo/KU1JXxdLZpnEfiynhXnKRxVtxvkM6y+d+NVtEyM+pck57YmYU4HyPiyvYHN/0U02cdxwUBXEPobzW3YyEQQ9QnHrYgkNnR5b83PuBvSQxks=
+	b=M84iAQfNyz93tlmAPQHXAz1ZkCuZWmZdBDacNZJa9uJdsOtMYf7U8dqDjQ+DshjCNT1ge+qRs/VQWl2ucUMbyIKrSNTYB25Ao5wSKg8uCniVGGYOBHJnx8J3H9x5V239F1/9smNjGtPWN6jRsZu2HAiPnTnHdpmBPaKiHXAvaB8=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796662970; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5K6hXDwhtFEFxIzLRxSAf9BSM7urt+Ulhrl81NkfbWg=; 
-	b=KfuNpbYD9QH+/QL1lyHirppCgL7lKktKvksW9rDIlyA00/ifOludKAr+kODCQG2rjN8NaJPJT4glMS2P4C8Xj1jPVvCPm/UuUP7ymlXXgNn9LUU1rc3HxuAYzkO5K5quLeA85vTMWomlnJMRM4szYdgdrYN/nmEIWzQQoMTtxZM=
+	t=1796662975; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ihngPhbTehhZVNZiao/xA9QBT90DSmyJ9oKBDYJj2fo=; 
+	b=Ld9NW4jQpw2kx6VVY6arEE1EaXlX99xFVl+n+ov/bDXcOiGRy+Os/5JDPEXSo2sEPkOAabMZ5oNyi4v63RNAtH6DSHVNkKUXu0t0vbWHaUpPzy+TfwjTqU0gPhmQBohlhSTHOMHfqoAAnamxdE+gwGDAL6Cd2Xqt+9S6fegNAXA=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=D2BIz+l8LASJxQ9oCboKti62qO/V+v4IlOW60AuUuUhCnFaZ4CuN+6KPLyaPL2qPwvobzjd4jWslADc3ksb98PJ74tuGnev2veqDNNG2aT4iTxT3GKHlI9b8D76iTKWmHi+H9xtiKCOBscBniRCCNGz8VH++tDqMeOCKTPFAV3X/Qzf8ZN1ekmN5QYE4MW24d54lkN/a8U52g4x/Jo2/tdM3INVtXQYUNzd2WzNj+qQs0Fe/BzGRQd7KMxTGN7lB6yzPQt+T+LCfKxr+cJvK4MksFLHolAQlKiVhP2f75Y5OBrR39rdxFUWPeCyEH45ti7UjnMzuEMLe/f7ulfLvOg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=5K6hXDwhtFEFxIzLRxSAf9BSM7urt+Ulhrl81NkfbWg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796662963972633.8804070140847;
-	Mon, 7 Dec 2026 09:02:43 -0800 (PST)
+DKIM-Signature: a=rsa-sha256; b=iMVqOaayRoN9VeBx9TcSJP+ZkCUd2bhn61zB5t5cEUinQaBWfhaL5Xs8Z4rKTx0FFGJZ3Ocyq/cIM59LdluKAkZM6flKBRKk51I2eqRvL5dOoiqnqtbe6vVf1FYpDvdxT4BkTwBYeARpAcYyBvqJJQ14WHUMx3tq/5x9o5ZvWBCOG5evQBeXVMM197tzT7Vyo6sQLC9UublKkeR+5sSP8m6iomhR4YFFCRCLm6XXQhI56A4vYTP0+m2bvnioW5a/T7NRD5FSFJbQGjsJtZlPgxk+z1v1kdzz6vEwOTvFqShjp/QHrgtZKLJi8DGqkfuNRq5M5obede80xeRvKR3rUw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=ihngPhbTehhZVNZiao/xA9QBT90DSmyJ9oKBDYJj2fo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796662967296575.6353899774615;
+	Mon, 7 Dec 2026 09:02:47 -0800 (PST)
 From: Rong Zhang <i@rong.moe>
-Date: Tue, 08 Dec 2026 01:01:17 +0800
-Subject: [PATCH 2/3] leds: multicolor: Adopt guard() for mutex
+Date: Tue, 08 Dec 2026 01:01:18 +0800
+Subject: [PATCH 3/3] leds: multicolor: Align behavior between "brightness"
+ and "multi_intensity"
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-mcled-brightness-get-v1-2-d21cdff48269@rong.moe>
+Message-Id: <20261208-mcled-brightness-get-v1-3-d21cdff48269@rong.moe>
 References: <20261208-mcled-brightness-get-v1-0-d21cdff48269@rong.moe>
 In-Reply-To: <20261208-mcled-brightness-get-v1-0-d21cdff48269@rong.moe>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -72,75 +73,73 @@ Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
 X-Mailer: b4 0.17-dev-ce4c1
 X-ZohoMailClient: External
 
-Using guard() makes the code more readable and robust, as well as making
-future changes easier, so adopt it.
+The LED class attribute "brightness" has some character that is missing
+from the multicolor LED class attribute "multi_intensity":
 
+- becomes read-only when LED_SYSFS_DISABLE is set
+- removes the hardware control trigger on write
+- read returns -ENODATA when a hardware control trigger is active
+
+IOW, the "multi_intensity" attribute has the access to hardware, but
+escapes from the LED core's access gating.
+
+Additionally, the attribute does not call led_update_brightness() on
+read, causing a lot of drivers to have to directly manipulate
+subled_info[].intensity on event without any proper serialization,
+rather than caching the event and deferring the update to the
+brightness_get() callback. Note that writing to the attribute goes
+through led_set_brightness(), so the divergence between the show and
+store callbacks is quite confusing and inconvenient. By calling
+led_update_brightness() on read, drivers can stop manipulating
+subled_info[].intensity and get rid of race conditions.
+
+Fix these issues by aligning with the behavior of the LED class
+attribute "brightness".
+
+Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class definition")
+Fixes: 96b4ddd6d2d8 ("leds: class: Remove hardware control trigger when writing brightness")
 Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/leds/led-class-multicolor.c | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ drivers/leds/led-class-multicolor.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class-multicolor.c
-index 89836c2922d6..57319f63c7fd 100644
+index 57319f63c7fd..0976659c321c 100644
 --- a/drivers/leds/led-class-multicolor.c
 +++ b/drivers/leds/led-class-multicolor.c
-@@ -3,12 +3,14 @@
- // Copyright (C) 2019-20 Texas Instruments Incorporated - http://www.ti.com/
- // Author: Dan Murphy <dmurphy@ti.com>
+@@ -81,6 +81,9 @@ static ssize_t multi_intensity_store(struct device *dev,
  
-+#include <linux/cleanup.h>
- #include <linux/device.h>
- #include <linux/init.h>
- #include <linux/led-class-multicolor.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/sysfs.h>
- #include <linux/uaccess.h>
-@@ -77,23 +79,19 @@ static ssize_t multi_intensity_store(struct device *dev,
- 	int i;
- 	ssize_t ret;
+ 	guard(mutex)(&led_cdev->led_access);
  
--	mutex_lock(&led_cdev->led_access);
-+	guard(mutex)(&led_cdev->led_access);
- 
++	if (led_sysfs_is_disabled(led_cdev))
++		return -EBUSY;
++
  	for (i = 0; i < mcled_cdev->num_colors; i++) {
  		ret = sscanf(buf + offset, "%u%n",
  			     &intensity_value[i], &nrchars);
--		if (ret != 1) {
--			ret = -EINVAL;
--			goto err_out;
--		}
-+		if (ret != 1)
-+			return -EINVAL;
- 		offset += nrchars;
+@@ -98,6 +101,8 @@ static ssize_t multi_intensity_store(struct device *dev,
+ 		mcled_cdev->subled_info[i].intensity = min(intensity_value[i], max_intensity);
  	}
  
- 	offset++;
--	if (offset < size) {
--		ret = -EINVAL;
--		goto err_out;
--	}
-+	if (offset < size)
-+		return -EINVAL;
- 
- 	for (int i = 0; i < mcled_cdev->num_colors; i++) {
- 		max_intensity = led_mc_get_max_intensity(mcled_cdev, i);
-@@ -102,10 +100,8 @@ static ssize_t multi_intensity_store(struct device *dev,
- 
++	led_trigger_remove_hw_control(led_cdev);
++
  	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
  		led_set_brightness(led_cdev, led_cdev->brightness);
--	ret = size;
--err_out:
--	mutex_unlock(&led_cdev->led_access);
--	return ret;
-+
-+	return size;
- }
  
- static ssize_t multi_intensity_show(struct device *dev,
+@@ -113,6 +118,13 @@ static ssize_t multi_intensity_show(struct device *dev,
+ 	int len = 0;
+ 	int i;
+ 
++	guard(mutex)(&led_cdev->led_access);
++
++	if (led_trigger_is_hw_controlled(led_cdev))
++		return -ENODATA;
++
++	led_update_brightness(led_cdev);
++
+ 	for (i = 0; i < mcled_cdev->num_colors; i++)
+ 		len += sysfs_emit_at(buf, len, "%u ", mcled_cdev->subled_info[i].intensity);
+ 
 
 -- 
 2.55.0
