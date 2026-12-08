@@ -1,115 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724129;
-	b=id5aXP0UcuCAoFjrhmWzNHtiGqxZrbWd0X5dU4C+MdsEIAYKHI0co8ISyd1f+0kZluXR
-	 TJjxaiK9lJH2cvsRlfaOuGqO+WEVYol5A6+4V3O39xS4Kt1NM1NFYbc3NlAQSHxgUnSr6
-	 de7kOgM/Y1RxWXItuUeyDzjzxn+HvJEaVJjh3tQ8WolRtAWbzVUZshC8Rww3gF+pNMoPp
-	 mKN/rLqK/x85QN8wj9PHBc2W8ZRjh6iZ3j+5GGZwSNBUVgMhugmS6gHW1v/zHLTzUoPjy
-	 RZw9CI7oLY5biQJJcowFOegZ5ttHA83Yr0EhAHcFvFCil0qXXoh0xlBAyrw0voX40BQ==
+	t=1796732517;
+	b=4BlCRqKw1DEQgD2vOhL6J3TTqlAY6wvs5ySsgzJBpDhBIUxsqcV5TLpcslFq8/JQ7WRi
+	 Enou14HdAcDc8kWxmNX10ult7hRCqtx+YB76PBo3u1RAI4QOn7i5qW7wynR3xfgPrdzx7
+	 Bg7b1NAWBqsrwvjrWsq+lTeUw4+BscJ2IIREfjIe4CDBblaxIzW7VD5jqEUWohSaZE/eV
+	 iGzClNiaIwKk3RtedqUdbt3WXhi5OHWNtyAWxOhCmjqh4ZSChIUhagoF3AKQzDcLR3cBT
+	 nFWm7sEiwxPT/byAuaewShV7DvR6bsJnaNGmxGKo6O8bKbzPUPZW1nKweG7D5L5vZXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724129;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
-	b=mlWe+zEUbkMnmG6QO/q8KAoAG2unkWuJT54tHurkW9lbevx4We6Rfwbrrq9EFuXAzXhC
-	 6vXhQJS7KiFlyBeIKPeay1/TCHWTGnYUkKbnNwHZYzv5lIQuOz4uMN2Jd7NPnlj4oGfeB
-	 l00lB5paQdYBt8IImJj06oD4aRrtD0+tUCBXVsh/mz+gUMT1jfwLsRg4IIodTLrvOpwnv
-	 CEjbMIfGmgHEBmp8WaJ/k9fP62b/PLir7ICajpy6BhjpJNycFWitPL8I6pVHYNifGuURO
-	 Fn7V2vQw4Lb/nV1DoohLQJaOsNJxwarhBrbaPlEh8U8XNKj719IA/AEjcNYSszuj6Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732517;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=fGCdAYToNW63NDRvyHNdUNDKlg7b9afixeMoi7FZFh4=;
+	b=LndS37mgZg9vIp96dxnR+JuGImCZLBH4eoEH1qnvdv5Ko0h+n0qTBX3fyZ4Cy7vP57Rc
+	 DFWE3vJwQ9f6gfKOQpHA+O8msjmo/bIF4iakLE76l5yOZE8ucYtYFs+cg5iA4aG5XAwGk
+	 KeSHiuKTiNQBQbedZRkHzIqOB0WjNxL+D7RZxNVn61JwdDhA+OvJCxDk4uMhHKseZgPz8
+	 ue+OiPnjPOZq1fiM1OkArgvcGRdIuwNac2arSh1/7O4th5rfA+TqCf2Iy63LC+WLbuZrj
+	 qHigOtYSSaXCbnWuR7n98ZTS6pB0RtlAIwXVgtAV6YUvWgo1Won3vGA9q25vx9/V/rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b9hv9Ra7;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD0A606A31D;
-	Tue,  8 Dec 2026 10:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBDE606A33F;
+	Tue,  8 Dec 2026 12:21:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEBDE606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CB91F00936;
-	Tue,  8 Dec 2026 10:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724128;
-	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VgdBOxrnFHeHaZwZbfLgMbKP/lLS1o7FidM5qCgHPHiw0Q89EkSPO1KSv8Svs++eI
-	 58+lds1hTy3b3pbz8DKisiOhW+ilF9DAcLPfmonh71GklpvBDaOkVlxkSCc7qh8p6c
-	 sZIS9HwBKNiJAad2C+mPLCcqk7jz65R6UmEjUsIERtAE0qKd6FS3MKWQPtgK4IAa2g
-	 dciG25y1PV/l9yf39DtWn60vIxOWMp1OAUj2u9Ko3Vt9JhfAAC4P+dcJWR1k/iM9XL
-	 4u090cCAZVTixpXrqSNnaFbcIRnbkvNX6v/RWthWYR/zhGOm7ko7ZyGxBHDeLvNUKU
-	 Qjzal9JIXybYQ==
-Date: Tue, 8 Dec 2026 10:01:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261208100152.GS12361@kernel.org>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=b9hv9Ra7
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029e0ffc;
+	Tue, 8 Dec 2026 20:21:49 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -118,74 +48,113 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] leds: lp55xx: set each->chip before registering the LED
+Message-Id: <166FC529-0056-4D52-9A1E-F3ABA9E70561@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:21:38 +0800
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>,
+ linux-leds@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa2559a5c3803a1kunm295d1a9c164614
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHhlLVhodHhpOQhpJSUhJTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=b9hv9Ra7TY+rpFzzWy/HZ7Obrkm3F/nSAjMhtjC+Ar+/bOG6Pd9Vlq3hQ7DG5Z7oqHllfKCsNoKvFr097QHvn1W8EXy3cRnDJjWbuHHVubJpvVKR4F9jt4sYKz2oPa2AUPopp7dZ3KX8TSL56VGEkHvviWpKR/wyDW0EajihBRA=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=fGCdAYToNW63NDRvyHNdUNDKlg7b9afixeMoi7FZFh4=;
+	h=date:mime-version:subject:message-id:from;
 
-I'm not against the patch necessarily, but all of your subject lines are
-whack!  Please use Git and align with the subsystems that you're
-submitting to:
+lp55xx_register_leds() registers each LED before it stores the chip
+pointer in it: the loop calls lp55xx_init_led(each, chip, i) at
+drivers/leds/leds-lp55xx-common.c:1070, and lp55xx_init_led() registers
+the LED class device (devm_led_classdev_multicolor_register() at :521 or
+devm_led_classdev_register() at :523), which publishes
+/sys/class/leds/<name>/ with the led_current attribute before it returns
+(drivers/leds/led-class.c:537).  The assignment each->chip =3D chip only
+runs at drivers/leds/leds-lp55xx-common.c:1075 (master 292ac9b693fa).
 
-`git log --oneline -- <subsystem>`
+Once the class device exists, a write to /sys/class/leds/<name>/
+led_current runs led_current_store() with led->chip still NULL.  It
+takes chip =3D led->chip (drivers/leds/leds-lp55xx-common.c:397) and =
+then
+evaluates chip->cfg->set_led_current (:406), a read through the NULL
+pointer.
 
-On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
+Trace from a v7.3 KASAN test kernel with an unmodified
+leds_lp55xx_common module.  The write came from a second CPU while the
+probe thread was held for 1.5 s right after led_classdev_register_ext()
+by a kretprobe test module:
 
-> The CPU LED trigger registers its CPU hotplug callbacks at
-> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
-> This is misleading because the 'starting' suffix denotes the earlier,
-> interrupts-disabled STARTING section, and not the ONLINE section.
-> 
-> Rename it to "leds/trigger:online", following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
-> 
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
-> 
-> No functional change intended, except for the update to the name string,
-> which gets reflected in sysfs output and instrumentation.
-> 
-> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
-> index 679323c2ccda..5e3cb6c98843 100644
-> --- a/drivers/leds/trigger/ledtrig-cpu.c
-> +++ b/drivers/leds/trigger/ledtrig-cpu.c
-> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
->  	.ops = &ledtrig_cpu_syscore_ops,
->  };
->  
-> -static int ledtrig_online_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_online(unsigned int cpu)
->  {
->  	ledtrig_cpu(CPU_LED_START);
->  	return 0;
->  }
->  
-> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
-> +static int ledtrig_cpu_offline(unsigned int cpu)
->  {
->  	ledtrig_cpu(CPU_LED_STOP);
->  	return 0;
-> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
->  
->  	register_syscore(&ledtrig_cpu_syscore);
->  
-> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
-> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
-> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
-> +				ledtrig_cpu_online, ledtrig_cpu_offline);
->  	if (ret < 0)
->  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
->  		       ret);
-> 
-> -- 
-> 2.43.0
-> 
+ BUG: KASAN: null-ptr-deref in led_current_store+0xdc/0x180 =
+[leds_lp55xx_common]
+ Read of size 8 at addr 00000000000000a0 by task sh/84
+ CPU: 1 UID: 0 PID: 84 Comm: sh Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  led_current_store+0xdc/0x180 [leds_lp55xx_common]
+  kernfs_fop_write_iter+0x1d7/0x280
+  vfs_write+0x602/0x7d0
+  ksys_write+0xc9/0x160
+  do_syscall_64+0x116/0x5f0
+  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 00000000000000a0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
--- 
-Lee Jones
+0xa0 is the offset of cfg in struct lp55xx_chip.  On a kernel without
+KASAN the same read faults in led_current_store() and the writing task
+is killed by the Oops.
+
+Set each->chip before lp55xx_init_led() registers the LED class device,
+so that a write to led_current always finds the chip pointer set.
+lp55xx_init_led() does not touch led->chip, and the later
+cfg->set_led_current() call and the error paths are unchanged.
+
+Fixes: 0e2023463a3c ("leds-lp55xx: use lp55xx_init_led() common =
+function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/leds/leds-lp55xx-common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+leds_lp55xx_common and leds_lp5521 modules built from an unmodified v7.3
+source: a write to /sys/class/leds/b40/led_current from a second CPU
+while the probe thread was held for 1.5 s right after
+led_classdev_register_ext() by a kretprobe test module produced the
+report above in 3/3 runs.  With this patch applied the same test gave no
+KASAN report or Oops in 1/1 run and the write returned success.
+checkpatch --strict is clean.  The order in lp55xx_register_leds() is
+the same on master 292ac9b693fa, where the patch applies.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/leds/leds-lp55xx-common.c =
+b/drivers/leds/leds-lp55xx-common.c
+index ea131177de96..e021bc8d83a1 100644
+--- a/drivers/leds/leds-lp55xx-common.c
++++ b/drivers/leds/leds-lp55xx-common.c
+@@ -1068,12 +1068,12 @@ static int lp55xx_register_leds(struct =
+lp55xx_led
+=20
+ 		led_current =3D pdata->led_config[i].led_current;
+ 		each =3D led + i;
++		each->chip =3D chip;
+ 		ret =3D lp55xx_init_led(each, chip, i);
+ 		if (ret)
+ 			goto err_init_led;
+=20
+ 		chip->num_leds++;
+-		each->chip =3D chip;
+=20
+ 		/* setting led current at each channel */
+ 		if (cfg->set_led_current)
+
