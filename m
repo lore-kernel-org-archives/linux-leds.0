@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756195;
-	b=aFPoYZXzolclTDwiRtPMVxL1yu1JLgUMNh3tInsKmjJcPt9N4seDJjCUOUxuwIDMh8Ir
-	 mJLZqWw/yYAzl3IBpbgOImMLCnW+Rgn1cKr1in1ZBSjiM6GTNfzuzzf7StP5O/2Peitqj
-	 a3qvQrwt3Y6aBll3a6UBhlyyea3wI9gy1iGpHnX/OOQed5HyFi3LzWztbE39eCiUhcleG
-	 DvJwhByEy2sI+FBVKbrBm1p8ol5ERrqRSOCa6+iOb/yAC3JlJ89CfC0vfWTZqLzWtxaXH
-	 7jmNUdogjyRJxr9KwwR0gwv3izzNspPFdEj/jdWFGWoYvDse6J4yI5S/T3Gon+vI7OA==
+	t=1796756733;
+	b=tAzbrKax8I5GCHT8rvIfzxtH8lSM6UZ2rVvQ6sSwLc/+sQPx+HtiUj7I7UezoYG7x9cs
+	 FiUVzqWI9NhKb2NGuymhMKiAYFsYoTPhQIwt8RefHXnjpgvLp+B+iPMRh1oH7nufZnq8W
+	 cnMas8BzYZ71SESevuv4B9bKWFTAmyc4Fh7AyRmxrMEUrRJMrWVI/2e1nzIjvRKKcIdQC
+	 AdhJpx0c1uhZO5gtBXiqSh5Cj0BgCmn/ysyZnWP4b6fo2JS/UJ2o0KDW8SBw79/Uud0EK
+	 1bzE7zpICE/+PaWhqmMwBlzzAJnJq9pHju6YSMsU8UklmGFHeneBM0jW51M2g7rjnpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756195;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WuNB4DS343ichtcCOFxEGmFaNHsIBdSMXawxasAMeZw=;
-	b=OOaAX77Z4/HLLDXmeBHvlNpCJDg8rySTbwCmFn4mu9NiEtLe8PZKkqbF8JRjVLrmk1K+
-	 bwK+CV6Q3ENBz4QbxtCVNxx4zPAt03AkG6B41tUCNBhjNOcJgBlyYv1T1kgE+KFkTlZvv
-	 l1dFuQEF8bq4Tr4S6BTDnoqqUk0As20hNmixCS1XeQjwVpAnxNkcb/ax/GxIjkwg5l/+M
-	 r4HFW1sIu6EFtxleZ52k7Q6GOzefMSYxQjCC/xdbLImd33StcU8w7wlPuvcYXucSyUbAd
-	 Ekz4KBvNa3ww7rX+gmsc87Lltanr32VENrgXWYyrAg9zdzKfGagjnnMR9UCeunN3qTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796756733;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=UWl6FuvtfhV2EtgmCCuxHrpF+2LXIzcTgCsImal3Ka0=;
+	b=rD7ZvVIXJEtJq5OtvBdxQvgfGrtBN5NzqgGiuqbLNrRqevKcGbl9o5tpeTG7i0oUP5pF
+	 RQcEKpzxr4viLwzYtb8b5+sJAbzdc+SlfKciNmQZj8qUw74LQI1PGtYEXFRG1WrJNcaGL
+	 HyNbvDa+uu32dWWtqCp8AYHnRug4+PUvBN6NTSIMaFZ8aUHOxV3v3vqhjQHWi0F2crQ8a
+	 MKYkcIpk9ZFk9aoxu0EWSJfXyfzuTPisYGSiIu5J4uMZ5Bol/UzV5XABdPUjjo+gmBk7K
+	 BAUOY3nf6pNPhOrCf5qVDZHXt0JpXRyp8npFxVqsJKcBy1c6/eOqeL2tAw8YKjNb2Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzlFGfAA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3TIeciv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CB9606A32D;
-	Tue,  8 Dec 2026 18:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D875C606A31D;
+	Tue,  8 Dec 2026 19:05:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AzlFGfAA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897FF1F0092B;
-	Tue,  8 Dec 2026 18:56:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3TIeciv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6176B1F0092B;
+	Tue,  8 Dec 2026 19:05:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796756194;
-	bh=WuNB4DS343ichtcCOFxEGmFaNHsIBdSMXawxasAMeZw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AzlFGfAATDsVziypd661oGhitfGDQA4kiPaK/GUDqBICd23p6En/JTMcxVBPNTyGX
-	 +POqOxB9LUttwvV/MFLY19gzNUA/MzkB5TunjPpArwXRyNTaYlxnuJITz1CYWiAt3k
-	 PpKQLcz50JPHPGGwCA0hqELRqIyTXUc0+Klik2mSybqsVA1sq1dexYfDBYoG9ROUKX
-	 muJwc/mRO8XMQMb3VLugaxjIpJxXpGfGIsFu0sjusiFPDiFFgNZrG0/F+5dDc+ItEC
-	 iC18wxTUd+T1iPJtSv2ks3y5jBMBmNlF87KvWLxpcWviRBCo+C68n7UMi8veA15ABO
-	 5sYHxdKkDUcUw==
-Date: Tue, 8 Dec 2026 12:56:32 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Cc: Pavel Machek <pavel@kernel.org>, Lee Jones <lee@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-leds@vger.kernel.org,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Samuel Holland <samuel@sholland.org>
-Subject: Re: [PATCH] dt-bindings: leds: sun50i-a100: Add Allwinner A733
- compatible
-Message-ID: <179675619257.1877058.16816899302443416224.robh@kernel.org>
-References: <20261202150426.174248-1-tien.nguyenminh@embeddedlinux.blog>
+	s=k20260515; t=1796756733;
+	bh=UWl6FuvtfhV2EtgmCCuxHrpF+2LXIzcTgCsImal3Ka0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=P3TIecivwXXytoSa1+MOBl28+99K8r4fkPwqLWBijxkkPyGgGFwhTpcOmJeVUNneY
+	 J83HzqJdtLWCBql/BdmRMppBBr0QZkd5gnwSIdliP8vWM34Yy1l64oXfZ460sZR2yt
+	 mRZxvVPNjexn+YgI7hbX8y9ZqRElCSoFoa2YcQnAPbNRxdMmiNurO++tNOkVkkt3DP
+	 fnNsNKy1NYvSKJe702XE1qnhLk/HFin8F63lCeTuJx0yX0+fOxuv9L18ZmkUtDfUpE
+	 jsexRunQvDkEbmKLF3DeZWiBgTVNppxrPsrhf4/OY/c1nx8CAcPmw/5mxNbF4Lv9fW
+	 JShGztaL8vNiQ==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Cong Nguyen <congnt264@gmail.com>
+Cc: Luca Weiss <luca@lucaweiss.eu>, Markus Elfring <Markus.Elfring@web.de>, 
+ linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261127071831.136694-1-congnt264@gmail.com>
+References: <20261127071831.136694-1-congnt264@gmail.com>
+Subject: Re: (subset) [PATCH v3] leds: sgm3140: Put the child node
+ reference on success
+Message-Id: <179675673041.70754.12062844958849765424.b4-ty@b4>
+Date: Tue, 08 Dec 2026 19:05:30 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -65,20 +60,25 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202150426.174248-1-tien.nguyenminh@embeddedlinux.blog>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-
-On Wed, 02 Dec 2026 22:04:26 +0700, Nguyen Minh Tien wrote:
-> The A733 LED controller shares the A523 register interface and can use
-> the existing A100 driver. Add its compatible with the A100 fallback.
+On Fri, 27 Nov 2026 14:18:31 +0700, Cong Nguyen wrote:
+> sgm3140_probe() gets the LED child node with device_get_next_child_node(),
+> which returns it with its reference count raised. The error path puts the
+> reference, but a successful probe returns before reaching that code, so the
+> reference is never dropped. The v4l2 flash sub-device takes its own
+> reference on the node, and the LED class device only stores the pointer,
+> so nothing else needs the probe's reference after probe returns.
 > 
-> Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-> ---
->  .../devicetree/bindings/leds/allwinner,sun50i-a100-ledc.yaml     | 1 +
->  1 file changed, 1 insertion(+)
-> 
+> [...]
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Applied, thanks!
+
+[1/1] leds: sgm3140: Put the child node reference on success
+      https://git.kernel.org/lee/leds/c/b59f5b4ad729
+
+--
+Lee Jones [李琼斯]
 
