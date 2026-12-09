@@ -1,98 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846136;
-	b=AkOwaNGnrd7A73WvDjXuXTbLvNCH2u2mtBUCFvdbtSgpmnYyouKEDvbhCu8aLtqseTXC
-	 5hPoO8vX3ekISZOiR6jznMNI7QQUMOgJOCSR0n7NRWwnZn5QgwS4TYtBvc0QmMWjzgiyD
-	 96zrN0R82bHreRxdy/zc8DFXvRm24D9ACMp117JecKvXASx+x7XEtVUjlmuZWF12fDEUF
-	 rbL/iFQArceO7oDlV1shP+NxEhMymtgIwo6g5kT8Xz+fNsUZjIP02VNkW2jNXYRapZScK
-	 odN3tu/ZZ/bZB5QwRfAErJaj+Ozznh/K9rCaQoXFxjHWhsDFdIfbu0pZx0tE7fQJo/Q==
+	t=1796848721;
+	b=1/n0vUDk3YlcScewYXi4YrmMVziNX6WhhsuuYKwu9nhA5q+abvspMVzss10kxCq13i0b
+	 GiMynHKzyb++OFxiRjaJ4BBRRtKsZaKtpX2sPhcz6s78/7I3cE6Cguxo1ZtJHaHl0sE6l
+	 EjLQVN0zg16rOuL60A3XJqK6jDitOIQGv+OspuP+eEO6plmkIrsbWRAbAgOE0I0HHPSXu
+	 3ezOlIbR9VMkNZuDWD0yf483T3PiN4zr+cz1xO6rfAZLTc5YiYF2fL9jV1Lg+gb32I1Je
+	 oGhg839er0YxQN0tj3YDKxGcLEDahYZVbk6pRTs4H8m6hYkfHkLxCE6hLqUqPN5gDzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846136;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-	b=3y8QKcF8UzKPNAQjpirbFe8JcN3CvYGjfOroyD8cdGsVCCjItXgAssRw4OjF78tR9kty
-	 5q7js36Y3zZ4hLgADrLyxqOCFgLY04hO0VNw9f7JKKxdz4JIbPieLMLCU7QKAuKVJLcl1
-	 GFEPdbHxL0PsoSEtGfRYflbZjrD3Ttpd9fsrjKEv4N0aW1jTLA7Fm3ySzgdmZmY7S8gIf
-	 U/mZj7S9T5fGnL8X9lzMuEp9jxE7qdpt+YRfpPI8oVZeCmW46wANrzaRFhCpNC40CM66a
-	 XRO6UEvr+40k0znBWnfvBpMpen0qzhy6+etLpiQOKtj6Ckm4C+vDWTnvTrs5CppNMig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848721;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
+	b=N1RC2CpkZQrY1VxBvZdlpJg/ObZK8QfyounwDDbzB1WgW9MPVeRsU80RsJ/12n+F7tqq
+	 X3FDbFfXlJA6CMkCEe2unP+pfyfk1qILmS4rLHTpb0B7iuBJHWgN7wXfCuftxu3Z13gvC
+	 BNGHFJYpiHaM4XHMGKRgIn5KgS4TiaYc9iKD93d7HPc+HlgRexz6F5M4GRoWVyqbELsKU
+	 4TrEJYjlqHdjC6oU8kKnyUfSSuYyywl869a2LhQjc279i6+lWa71hS7FEtbQuhzAF29tp
+	 mdafbs5Ngew02y4x8AhHUYtiVP5HpHozlwyFRtYbDwSN7FuiBi8q8A2bV/+QX9LTr0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4zhzKuS;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D1F606A325
-	for <linux-leds@vger.kernel.org>; Wed,  9 Dec 2026 19:55:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D1F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A92606A33B;
+	Wed,  9 Dec 2026 20:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A92606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4zhzKuS
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso11099135e9.1
-        for <linux-leds@vger.kernel.org>; Wed, 09 Dec 2026 11:55:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796846135; x=1797450935; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-        b=p4zhzKuSi2WpyVL4l0/GH/+Lg6EVg1ZzoNKLpFlWaYAvlIk5Yyg5d0hl13y2vUaP6v
-         4E9+6s9+Gsz0w5KM9iuh5Vjg8dUhC4fmH5EmPyM+MVN477FcTSeDX86kjvjwD6j1SkEb
-         cDlZ2cnLdGY3NbSvqVM4zDsSMm0i6PZJTMn80pSUD7FaTPK/n54k8cm9XwiX4Pcv+59z
-         VQibFbjwNwku3aWKKltUDuWiRAS1dCyJlMBP1cbs9dNzDByVHzcdCQjqK8ApXQKsph8e
-         XPKCOtbxkgUQoMyicoljHXgTyF/i1MW+fZIxC4tEYSPWqy0MdnDfB2QTvTZgkXvLAvL7
-         5/7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846135; x=1797450935;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-        b=ibyK97dLCBuzDlKKSrMOdR/VrGR85EsqN31SYd3Zya1RzU5j9MXPaG27a18XAvcqB1
-         GAt+Vl/xXHl/TpOzVqdiRzBOuxpW2rIh0wDC5GaEghSv6D+i7p5wB/7LZaMoWaW8w3dJ
-         JFlyKh1WKH9HsFfRQRBJkuX/SYgzzbYSxAFg602yGjkTqbcwF6MDvPnM99qV4CnvadGN
-         AgCGhE/w+uOi9IdrupsMrGgFZUwds+1J+KAUTmPxoIIcXZv01w0IrRhwEw+2m4cvQegT
-         tjyKSTSWzD6emFO9h+NSOn/J2hkT3dv4DVRCugQowBrY0wBFXO5GwpJZDiWcbrnpGwd6
-         L69A==
-X-Forwarded-Encrypted: i=1; AL+hErFL3j5sgw0gMmRRrEXRsE5MTkSeKvUdP06TmOtwly4uzMDRMowQvm5LeKrxrGnVpXw+BZwSYoM+xIVS@vger.kernel.org
-X-Gm-Message-State: APuU4Z90XCy3zyZqWuHNbsL+uZuYF+Tobfs9VovMU2/q2ZhFv95yTGnh
-	pfd7wbJGKS7Guz+RqcK0je/i8MN9zZQeTGonFvMZKAU9x11s3KcUc997
-X-Gm-Gg: AZFdTZcprMp/MwYyPDaCWAvPS+qIe1YbbBGZ72Vhw0at418HaV/X44sffrUo/lnOQK3
-	2uideNkZRugYza837Ieqtmc1oWLwrtsn2qEwG5Mp4dWszLNWWYG38lCjk6bGgH6jbnQ1KjojLSy
-	/+udIvHZYtcVfTl1S0sPfhgNmvuuj9kLOqqIKDyQMdxZCt6xLm2HqaXXPRfHr9uosrvqiUUSXho
-	ZwaffEyXhNwmMMHEguOE8i40wmc0NLrZh0YzY2uCcz2nj11yoG7DzqnBHiUrTM+UvkP48vR8hHf
-	2NJErZYPuolrskg9Qkmd+Glmx/W+aDybJH7dtushFMVWap2zK3JCTZ+nzJruljpARDVDOenyS8o
-	nq+Lvpji1odTl4FDZ3e9+fcBYnAVcVgTpDioR55AIejGPgAeqe7Yh0JBqeX3HlaoZ3Qk8LKdGFL
-	ob1uu9DC1bX5Cq6hB/3F5HIYK6RB5+KF2TZaJttM/C3xK1UEp9aOzuqvW/85zEWjgpbXxlzUSIf
-	6BW7Dbt+PkebxVb+xYRwCslKEMOD6kMoLhBblZh28R4+0j4CJdZZKM3w/tC/GvIIMgq3Rq/GNlK
-	UU3os/+ovkmRWN810JnY942sEN1ivPi1sHoeu0utONjy
-X-Received: by 2002:a05:600c:4e4e:b0:4b5:d95c:2378 with SMTP id 5b1f17b1804b1-4bc0ed402bdmr71349855e9.34.1796846134530;
-        Wed, 09 Dec 2026 11:55:34 -0800 (PST)
-Received: from Kyiv.home.arpa ([2a0e:1d47:4093:b600:7683:1bc:68d0:66e8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02e38bsm8397025e9.12.2026.12.09.11.55.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:55:34 -0800 (PST)
-From: Volodymyr Chapman <volodymyrchapman@gmail.com>
-To: andriy.shevchenko@intel.com
-Cc: lee@kernel.org,
-	pavel@kernel.org,
-	griffin@kroah.com,
-	hansg@kernel.org,
-	andy@kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] leds: flash: Add driver for the TI LM3554
-Date: Wed,  9 Dec 2026 19:55:16 +0000
-Message-ID: <20261209195516.11494-1-volodymyrchapman@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <av1Ugv6BQYC3PS4Q@ashevche-desk.local>
-References: <20261116180809.26946-1-volodymyrchapman@gmail.com> <20261117175745.11897-1-volodymyrchapman@gmail.com> <av1Ugv6BQYC3PS4Q@ashevche-desk.local>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=QypUFLyu
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7058aee78;
+	Thu, 10 Dec 2026 04:38:36 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -101,36 +48,113 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] leds: lp5812: fix NULL deref on early brightness write
+Message-Id: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 04:38:26 +0800
+Cc: linux-leds@vger.kernel.org,
+ stable@vger.kernel.org
+To: Nam Tran <trannamatk@gmail.com>,
+ Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25c8789c103a1kunmd52f31495d1e2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHUtLVhkZTEoZQx5OGhlITVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=QypUFLyugXJe1TR+/+73vM3oT3JYvDKQM/k+kCOTPsnwkteM0K2M936axT/pLAoW00TVOwo7d+rgzRA/k0OuX3xDQ777Q491gavAL1YcuMrcvVx4e3mk0Qe4JcXW0nl8GTwj+yt9eygmj4XyduoEbLc3kMH/RqwUXjr50UEX9nM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=U2Q/jBjkd8xNvVK5vU7fGiFyytRa8COjUFfsxDmtV+M=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Andy,
+lp5812_register_leds() creates the LED class devices one by one via
+lp5812_init_led(), which calls devm_led_classdev_register() or
+devm_led_classdev_multicolor_register().  =46rom that point on, a write
+to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
+or lp5812_set_mc_brightness(), and both dereference led->chip.  The
+assignment led->chip =3D chip only happens after lp5812_init_led()
+returns, so a write landing in that window dereferences a NULL
+pointer.  leds comes from a zeroed devm allocation and nothing writes
+led->chip before the assignment, so the field is NULL in the window.
 
-On Wed, Nov 18, 2026 at 09:32:18AM +0200, Andy Shevchenko wrote:
-> Since lm355x has no fwnode support, I think we have no users for it
-> in kernel (there are no users of platform data either).
->
-> I would move the driver to the flash subfolder (and rename it back to lm3556
-> as all those 'x' variants showed quite a confusion for the users and developers
-> as we noticed in IIO and have now even requirement to not make any driver names
-> with wildcard in it) and develop necessary support.
->
-> Also the documentation Documentation/leds/leds-lm3556.rst needs to be amended.
+Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
+module probing a stub I2C adapter with an OF-described ti,lp5812
+client; a test module holds the probe for 1.5 s right after
+led_classdev_register_ext() returns and a write to the new LED's
+brightness attribute lands in that window:
 
-Thanks, that makes sense to me. If Lee and Pavel agree, v2 would be a
-series along these lines:
+ BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 =
+[leds_lp5812]
+ Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
+ Workqueue: leds set_brightness_delayed
+ Call Trace:
+  <TASK>
+  lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+  set_brightness_delayed_set_brightness+0x4b/0xa0
+  set_brightness_delayed+0x1d7/0x220
+  process_one_work+0x59e/0xd00
+  worker_thread+0x30f/0x5b0
+  kthread+0x1dc/0x220
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000098
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
- 1. move leds-lm355x.c to drivers/leds/flash/ and rename it to
-    leds-lm3556.c (and the Kconfig symbol to LEDS_LM3556)
- 2. drop the platform data, which has no users, and read the
-    configuration from device properties instead
- 3. add the HWEN enable GPIO
- 4. register the flash and torch as a flash LED class device
- 5. add the ACPI ID for the LM3554 on the ThinkPad 10
- 6. update Documentation/leds/leds-lm3556.rst
+0x98 is the offset of the led_config member of struct lp5812_chip in
+the test kernel: the first dereference is the load of chip->led_config
+in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
+lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
+kernel without KASAN the same load faults.
 
-I only have LM3554 hardware, so the LM3554 parts would be tested on the
-ThinkPad 10, and the LM3556 parts only build-tested.
+Move led->chip =3D chip to the top of the per-channel loop, before the
+lp5812_init_led() call.  The assignment depends only on led and chip,
+both ready at the top of the loop, and the failure path (err_init_led
+returns the error; leds and chip are devm resources) is unchanged.
 
-Thanks,
-Volodymyr
+Fixes: a0309dc699bc ("leds: Add basic support for TI/National =
+Semiconductor LP5812 LED Driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/leds/rgb/leds-lp5812.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
+unmodified leds-lp5812 module built from the v7.3 source probing a stub
+I2C adapter with an OF-described ti,lp5812 client (the guest has no
+LP5812 hardware), and a test module holding the probe for 1.5 s right
+after led_classdev_register_ext() returns: a write to the new LED's
+brightness attribute inside the window produced the report above in
+3/3 runs; with this patch applied the same test gave no report in 1/1
+run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
+is clean and git am applies it.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/leds/rgb/leds-lp5812.c =
+b/drivers/leds/rgb/leds-lp5812.c
+index 3d38d45043dd..cb4e43df4ac2 100644
+--- a/drivers/leds/rgb/leds-lp5812.c
++++ b/drivers/leds/rgb/leds-lp5812.c
+@@ -385,12 +385,11 @@ static int lp5812_register_leds(struct lp5812_led =
+*leds, struct lp5812_chip *chi
+=20
+ 	for (i =3D 0; i < num_channels; i++) {
+ 		led =3D &leds[i];
++		led->chip =3D chip;
+ 		ret =3D lp5812_init_led(led, chip, i);
+ 		if (ret)
+ 			goto err_init_led;
+=20
+-		led->chip =3D chip;
+-
+ 		for (j =3D 0; j < chip->led_config[i].num_colors; j++) {
+ 			ret =3D lp5812_write(chip,
+ 					   LP5812_AUTO_DC_BASE + =
+chip->led_config[i].led_id[j],
+--=20
+2.43.0
+
