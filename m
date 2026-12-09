@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796854694;
-	b=s3LI0JDVbSZH22PXEbRHdShCACv+BLBPCCSWSHZohwbhtouJUKqCb3FyWb136Wd6Vitl
-	 XalO/NgJBXji2bUBiAbcMAfNjFTgOwcjlALB2MMPw5bDhhMov/8LDafsmL9YF2rIcqmuy
-	 ajAMLNqy8e/J31qcAg9IyjREoh2OSL9G9qugOo2b+zILmDG0OTZ5CuDgjYe9AXGHjlDYY
-	 In4uVZtPhOrCAO3HqfPb9aD8/v0s24N65DMrXNHemJUGrtKIunK6KpZMtfl/xt4PiHunV
-	 Je7BktkksUqLQ5jLTzjCt1PYfbEqaZt0GFCbp8Siu84SHxC7NFQb/py8gcTBliaGUXQ==
+	b=ZgisRLfYmVCXQmv4ANu2iEknHrzpqFU6nN9QCAOilpbPOpSMroCq4svShmxcHzoke4KN
+	 778nuV/uUMlIglviL6ZR/mYmC8GLO7feQYhSE8jfQaEfhvYwNuacvcqVjiJX64ukTfQuC
+	 j67BLUncNQIFycrPUcgLcmJypv1jr5gkeoyAzwk3hH8ay/u2wDUtYtrGlKADctbc3Sqnr
+	 Ewbd+fjIJXV8x27T6kMpeFJZb/NudmHBJhSwuICSKOlngGjExUUdlv4hPmLyXcXFByGTx
+	 A/K7EdCXiSEY4sgCKb3Ft8c0BpqdC0j9CyZbrXnB+FRkKAs+IzkewufU6yZ0tsSLGpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796854694;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=yABR8DcLWmUF1oilGgX8Fm42HkenXHEfAuvypBKkt6Q=;
-	b=srFaufiDg3rElHOdA3IZRdm1tOemgX3uYEjmKv51uFpetaSb0mxZU+7PTG0MOZYmYz3I
-	 zvOyeTZkB6xnyJ278piINH5Eqm9DH7Posz7EfHAHuuvUe+wtQmwn3TuyiBTZYG6O8GUja
-	 5xwB6DABlgj+OCMXN8ZhsJn0ZsaTJZXDEaIh23nyAwtwM/nr4v4mwclwjjco1JNBh5mHA
-	 8HcWPaJthPJn6QRCasMlKcIXcNPlXWyHhIzxpaYfiaWtd24KcUyZ10MUnUeRvnE6+FChW
-	 2/yfYLcCZt04YywCJP+uv+lTK11CeM+Ba4Xkj3RZ8zrKlciPxAYQU8LOVGnXOs4yeJQ==
+	bh=STi49fDHaLs1IpOKAuZkMNSD+scYvj1Lqvn1b8b0njw=;
+	b=s8tvZVOxq8Js/HN8eVIYsaNtKoNzPQOc6f8QtGk4nPgJ14dAQqWnNV1joqluUx4yo7Sh
+	 le6AgL+TgvmhFHv5t2v3FaLfa+hbjaop7uZ2yKA9xlTBsucxgu33NUW0rf06XxXy0+sDN
+	 ap0gKkknUyjGmp0TZNHmL2rbjlAvmQiG9e0K5EvBvIEKPFFbGh2CG0CciCvxqvuYLzaAL
+	 oG4G8/Tqx4nWFHmZ6+MV390dpWZvL4bgNmfx8iGYNlkORWrHsNFBmjT++lhJdB6z2yMnv
+	 9R08CpKhDqzh2Kijhcf39vfzWizpKDXsC36LK5Kir4ihXL9O67pTZK0tZ43QSsjvBZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SucyXaXm;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=gtMkqkmR;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2422A606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242C6606A31D;
 	Wed,  9 Dec 2026 22:18:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2422A606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 242C6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=SucyXaXm
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=gtMkqkmR
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 19A6DE8316B;
-	Wed, 09 Dec 2026 23:18:05 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 8CC6BE83178;
+	Wed, 09 Dec 2026 23:18:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1796854685;
+	s=mail; t=1796854691;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=yABR8DcLWmUF1oilGgX8Fm42HkenXHEfAuvypBKkt6Q=;
-	b=SucyXaXm9C7xzlSPacmoV9vrWl65Q88nlYT0+tenW0LYune9G0WW2CCyvOx3IvAtJUHGXm
-	LVlnuvIbL3HRyHVERZoO3S++gmkJEtGYNbMTb1UH31Ukp8PTHBzXQ6Rx19eWqC1SbFzQOC
-	PDGs1A8Adp7Fbrq1c4rX60ekBxGODNTCJnTitPTe7ztIUViepo9kKqoG6df7YLyNODd5NX
-	9THGWKQWwUCb1hkxHtEybnOTnG4KFVgmUx0eA8ar4k4o9NXeRC/cOlJPXLhLWPwwvzyM7g
-	WPesvi7ZCoN7vIu47faGsIw97aZn2Mlw/SiN/9wGZOPC8sRUKzMHAvWu+tg1lQ==
+	bh=STi49fDHaLs1IpOKAuZkMNSD+scYvj1Lqvn1b8b0njw=;
+	b=gtMkqkmRq7w0RoUUxzNNvrpalRRYzQiH9BsS68yIYyrLuwaOKgpSYzKZfuX/fXXvB99u98
+	L2xKa0IvtKLGe4k1LHfHhJH+a3HqGLnpHBRQ+u0MlO4O5LaY9DMAMs/ZTPvZYB6VaWGU3z
+	RrBgKk3HFbBvBIvWsC8jHqsPOLAL5hWrmk865VZ5ArDrqG4qHKwl1mM3iqQIi67IrrABTy
+	yc0GSrgHq20lA6N9jTYROWmvkYYUZYH4fBhG2WMa/uzTv30Tzcy07YD9U9aDvkmd9zBJzx
+	7GCye2L6Y8/kGUDlx450DWe0f/GlGgLW5qYxw3ExddqWiH9BmZmpuMmdx45kHQ==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id dEf_akM5judT; Wed,  9 Dec 2026 23:18:05 +0100 (CET)
+ id 0WTVcVPEUL1E; Wed,  9 Dec 2026 23:18:11 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 09 Dec 2026 23:18:04 +0100 (CET)
+	Wed, 09 Dec 2026 23:18:11 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: netdev-bot+sashiko@kernel.org
 Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
@@ -71,12 +71,12 @@ Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
 	netdev@vger.kernel.org,
 	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v7 1/2] net: pse-pd: add devm_pse_poll_helper()
-Date: Wed,  9 Dec 2026 23:17:46 +0100
-Message-ID: <20261209221746.2048147-1-github@szelinsky.de>
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+Date: Wed,  9 Dec 2026 23:18:05 +0100
+Message-ID: <20261209221805.2048235-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179677684786.3148.11114577762734083179@kernel.org>
-References: <179677684786.3148.11114577762734083179@kernel.org>
+In-Reply-To: <179677684920.3148.12008346487296489577@kernel.org>
+References: <179677684920.3148.12008346487296489577@kernel.org>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -88,38 +88,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 00:40:47 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Is 500 ms short enough when software does the power-on?
+On Wed, 09 Dec 2026 00:40:49 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Can a board actually use linux,default-trigger for these triggers without
+> failing dtbs_check?
 
-On my boards 500 ms is fine: both drivers I will post keep the power-on
-in hardware, so the poll only reports it and does not delay it. Both
-work on real boards. With the static strategy, a polled controller
-could power the port later than Tpon. If a driver needs a shorter
-interval, we can add a field for it then. A DT property for it was
-rejected in v3, as it is not hardware.
+No, you are right. v8 drops that claim from the commit message.
 
-> Is the stated reason accurate?
+Lee, Pavel, I would like your view before v8, as it changes the design.
 
-No, my reason was not good. The real reason: if the core turned the
-port on, it would wait for the next poll. That can take longer than
-Tpon. The hardware turns it on at once. v8 will say this.
+A PoE switch chip powers up to 48 ports (PIs). Each port can show two
+things on an LED: "delivering" (power is on) and "enabled" (admin on).
 
-> Can events be lost here when map_event() fails partway through?
+Option 1, as in this patch: two triggers per port, named
+"pse-<dev_name>:pi<N>:delivering" and "...:enabled". Simple, works like
+the PHY LED triggers. But a 48-port chip adds 96 entries to the trigger
+list of every LED, the names contain the I2C bus number, and DT cannot
+use them (common.yaml does not allow these names).
 
-Yes, but pse_isr() does the same today. The core cannot use the events
-after an error: a driver that keeps them would report them twice. In v8
-the map_event() doc will say: on an error, keep the events, so the next
-call reports them. tps23881 can lose events today when an I2C read
-fails in its IRQ handler; that needs its own fix.
+Option 2, like the netdev trigger: one "pse" trigger. Each LED picks the
+port and the mode in sysfs attributes, for example "pi" and
+"delivering"/"enabled". In DT a board could use trigger-sources with a
+phandle to the PI node. This adds one entry, and the names do not
+depend on the bus.
 
-> Is there a user for this new export?
+Which one do you prefer? If option 2, I will rework the patch for v8.
 
-Not yet, you are right. Two drivers use it: IP804AR, which I wrote, and
-HS104, which Bevan Weiss and I wrote. I will port both to this API and
-post them as another series. Both chips have no usable IRQ line on
-known boards, so they poll. I test them on a Cudy C200P
-(IP804AR) and on a Realtek switch with an HS104.
+> This isn't a bug, but does "as ethtool reports it" hold for PIs without a
+> power domain?
+
+No, you are right. v8 changes the comment to say what the code does:
+the state the core keeps under software power control, else the
+hardware state.
+
+> Could this periodic read collide with a pd692x0 firmware upload?
+
+Yes, but the race is older: "ethtool --show-pse" during an upload can
+hit it today. pd692x0_fw_prepare() changes fw_state without
+pcdev->lock. I will send a small pd692x0 fix that sets it under the
+lock. Then a read either ends before the upload starts, or sees it and
+stops.
+
+Kory, can you test that fix? I don't have pd692x0 hardware.
+
+> What happens when the read keeps failing, for example on a pd692x0 with
+> outdated or broken firmware?
+
+Yes, this floods the log. In v8 a round stops at the first failed read,
+and the next round waits 10 s. I will also change pd692x0 to log a
+firmware problem only once, in the same fix series as the lock.
+
+Kory, can you test this one too?
 
 Carlo
-
-pw-bot: cr
