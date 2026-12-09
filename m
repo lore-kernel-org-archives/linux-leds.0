@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836247;
-	b=mqrbKOkFCcngMF/BBEBmCQCFJFze8/jUfoV+doL8soy2Caj+19Ys/ZWYs4d+qhdGu3Dl
-	 E7BqhJ/V3QtWeMJwUExPVxWakIRBU3FEFtxb1qKKopeD9p6grI9c4qQ2n6bbPY4Hwswmg
-	 csSbF5WfG+ygR09SMS1p9IcrbKXDmdc/zCrIDEd6kmOqoduUpseDhR3jAxnuU6DcUtnY4
-	 Q46zUlj/8BYPKAC3q4209U+YaRc5Phgll/TLiaF4FbXkX4RgEPbBtz61iyyTPLnb5Irbs
-	 eXWnwTVYtrMiIaJOGRg5HqhxOaINb210jj3q4n4jC6acVLxJwlrYLJYcpuC++huVs4g==
+	t=1796836276;
+	b=poYbVEH0Spr2pv+739gmVNWzTqzL0kjGzJNRSOhR9qbUdUfo2wXzA4e0wgfoAHCbrE+g
+	 slBzV0YjbKVra/S5z/a5RfxE++AIc9HnNMcafqBjDXHnGu0MX0K+eHVIwIdfjSyms9hKu
+	 BXbQ/SUEhonyoxBY8zn6FJuMYP8a12x10pgCok5a5dMFXGXDHb/K5QQwvnSNDqRcyu/CQ
+	 nJKHz1P3DBaZYYGb3LxMVODFpXuMNjiCA+RTNE8gGZVQYjEeddQH/jrqME2r8TWvBhvj5
+	 yrHqUoCugdNVVuaJolZVgsaYy1I3pfl3tOiUKwPFOs62jyV89pnCnECdA7fNdkv0jqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836276;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=gUMRvJfmKTgbGaZpQ+pZV2KmVkfqLhABAurAZSc8gXM=;
-	b=IB8QMyLOQF9RirlUTtCkG7BVAv1FrKul7mS5JY8hEeeWmVjwGRZW8A72YzgmYB2cbuW1
-	 PHO/Fb/OIm47cDSusoFYKSHm7HDI25TC5yH2c3I1k+V12lTcTEBmu5rfOzbJlxyrEvXOw
-	 EatnLvcBls/Aj/ZoHVODuJKfthd03E6HMZQBBP5WDKyoj6Mrnoq+KeMCtYKp/aBFq2Qj1
-	 Mxa/ckl+pyT+h/B1dPmJ+nkpt3Q9M2ZchIfDOGZy2uuoFiAmcd6HT+wMb9cafB6EYhr2B
-	 rZmli+1gPNIiGNJKDNNGUTbSszNeEaV4L4a8sDZ9l64zOyK2DXVn8HODJfKqGnzmOsw==
+	bh=TTY/KKcfIuZegD8mdNMNQpSzEWHntJnhfS/msEGI5ek=;
+	b=SKpH0FDDSpe+cDfPMM1QDDA3yfGYkeFZ4399vJqEPbVnSDYH2WZcp4qO2kBjAFxE8ZjU
+	 0v23i9YvOkFj28GwllHD34mB2YTZ8mYMSOIsMt56MW0mVZYZIHNbV7wHN65f01KcFLbN9
+	 vTY3053a2xQpekI33Ih2kyYNEUXFfRNQVZlTIjsNfawQfHM184ixeJe+PtxOUMeACb6LN
+	 fbb8w56dlJzSoN3WQFVc/hcYwo9EZMs/yqdtHWPgVMC+cKuj5J2zqZFtB7gM4yA7r3njO
+	 qy291yEVaBA2wInmTQYdRozh/eAkMKSF7hxv3v5UgoX2zcnwowkLyw2SoQ65iaPBqbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSCYV6IK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPOljzNi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A4B606A31D;
-	Wed,  9 Dec 2026 17:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207F8606A31D;
+	Wed,  9 Dec 2026 17:11:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSCYV6IK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11DCF1F00936;
-	Wed,  9 Dec 2026 17:10:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nPOljzNi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947971F00936;
+	Wed,  9 Dec 2026 17:11:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836247;
-	bh=gUMRvJfmKTgbGaZpQ+pZV2KmVkfqLhABAurAZSc8gXM=;
+	s=k20260515; t=1796836276;
+	bh=TTY/KKcfIuZegD8mdNMNQpSzEWHntJnhfS/msEGI5ek=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XSCYV6IKz6A7KKM8ZArVUB5QlD7A3+NCvrsKW0Z8CJL79D8/7e7R8VKZoFtRrAKRx
-	 QyGxSKondyIVuEXAsw3Rdr2eJwZivPT57DZAV2EcW1QZFwDKqiupS5q2g/nF298I0q
-	 oidnr8wDePs3zw+yqUc4Oiekv96EGqmhvJ/jR/MMRVRNXynKv/5swWvVh8agdAc5QJ
-	 LjOkkNof/sVxtrK0hv59G5ZYoKfrbVYMXDCbwbQEpKGG/v32qZ05hB2DxieHDpiBd3
-	 b5tCG5YqBi3Ap0M/ZuDVptQmd8A56zi4tyBFYmL2WM8UJvOMvHKZrqjpIOPqI8r1E1
-	 ylNRCxGlkVFRg==
+	b=nPOljzNiZ6ctFIX4UGwlHx+xIViTRfXAy8mg5WoOR5pkA/LVzBzwcROzucG40Dm1b
+	 xkJUHfbdgCo5h5xHkfucsRUKtE8VHSY2gmdFCu9bUTIdiz3i4VzUO/VVl44NylDtIm
+	 gRAuaEKb9OfKnPblbWnUrmdiGB1esEiBtD3N1n+VqFG8yoEdsDMIj1ZUr0Axqn6Ij7
+	 m83fg2fagsxjS3X/I5Yis/OmLrC73lc9OD+mi/GocY2GGbmYoj4ANwSLTjtDO1b3ov
+	 PEfmx8eWeNM+ZDM9lDRxvJLl5QdAD0MuKnnkVxAvtiMOKLbA7NyPpsRRG+lW9d/nbu
+	 xZwXluv2aYI6A==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: pavel@kernel.org, griffin@kroah.com, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130125333.76493-1-hppiscas@163.com>
-References: <20261130125333.76493-1-hppiscas@163.com>
-Subject: Re: (subset) [PATCH] leds: pca995x: select REGMAP_I2C
-Message-Id: <179683624428.2229.2889560843241842686.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:10:44 +0000
+To: trannamatk@gmail.com, Pengpeng Hou <hppiscas@163.com>
+Cc: lee@kernel.org, pavel@kernel.org, griffin@kroah.com, 
+ linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130125221.76259-1-hppiscas@163.com>
+References: <20261130125221.76259-1-hppiscas@163.com>
+Subject: Re: (subset) [PATCH] leds: lp5860: select REGMAP_SPI for the SPI
+ interface
+Message-Id: <179683627269.2419.766788455746234678.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:11:12 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -62,13 +63,13 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Mon, 30 Nov 2026 20:53:33 +0800, Pengpeng Hou wrote:
-> leds-pca995x.c initializes an I2C regmap using
-> devm_regmap_init_i2c(), but LEDS_PCA995X does not select REGMAP_I2C.
-> The driver can therefore be enabled without the required
+On Mon, 30 Nov 2026 20:52:21 +0800, Pengpeng Hou wrote:
+> leds-lp5860-spi.c initializes an SPI regmap using
+> devm_regmap_init_spi(), but LEDS_LP5860_SPI does not select
+> REGMAP_SPI. The driver can therefore be enabled without the required
 > register-transport implementation and fail to build.
 > 
-> Select REGMAP_I2C so the backend is enabled at the linkage level
+> Select REGMAP_SPI so the backend is enabled at the linkage level
 > required by this consumer, rather than relying on another driver to
 > pull it in.
 > 
@@ -76,8 +77,8 @@ On Mon, 30 Nov 2026 20:53:33 +0800, Pengpeng Hou wrote:
 
 Applied, thanks!
 
-[1/1] leds: pca995x: select REGMAP_I2C
-      https://git.kernel.org/lee/leds/c/dfe4161220cd
+[1/1] leds: lp5860: select REGMAP_SPI for the SPI interface
+      https://git.kernel.org/lee/leds/c/04bad081369a
 
 --
 Lee Jones [李琼斯]
