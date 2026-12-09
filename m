@@ -1,130 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795290;
-	b=18LovIM+uFORVyFn/meBWrxAolH8B/CqV3Gk2766ajSxMIrWp1yPn5Qqoe53p2ivCbH+
-	 13wUUd4k9oPaS0CbEg1cqTqNqfj17nIMYoCaYes+ABXJWOm7SRaFUEOEsRqczqMqG5zkX
-	 6gBmouVtVo9XXDgwex1XA3o4TX2FI4H8IimmvFmTNERLbj0oBvTG7jI2ddxsO6JWnIMgi
-	 TygQM0TNGYq/yQgO0/NbLgOTdFVOZ3a7K4Fu5ItxMv/GnUGSG7csyVy6CAHwDvMNQG+cx
-	 iLkWYxHLi00gFtCYkVOvz6gzu9jNBnjxRP0+a08ntOyLZ4jfnxBjUMFVSXL+bUaVMXA==
+	t=1796806771;
+	b=w28wDrbahgWSJsJWbSMgbI+AcRNtJvp0pa+n38sdYzqkmw10QdCXwbPsAa2usc2cVsq4
+	 j7REKV/2tWKU/S4H4NY/0aIwuv4b2wB4ntwxRlKCv/C7cSoOJiPr4ajng6G+erhvXFd3p
+	 AL5ejkqR699vfbx8cfE0+YkEDUCsK3lu3uyoB/OmDAgX8jOngiy0Gy8Us19SycbqKGSjT
+	 b2aM9otZdRjH0JuXR6fI8fQ8OvpHldqwS+WlT494EQJvpgLt4/ZAKStZoCD4FiI1UVpfe
+	 KlBuHfOuKJtC68p0KunraOvWGIfTfenvXXPqKTucIdzD5SKK4RwrA7GCvgnzWDE3jXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795290;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1ctaUL/3UpYSlITWw+OAeYAGOdQA6Ot8PV49kFcTSwU=;
-	b=YIFox3YH3QD8s8LPwhZSpdX8uI6UEmA0gvmrIpsGIIlKF4xY54bcwldM/Fgoa5yTp9RL
-	 gB4DgHLsQMXy4+7FYFB8kKepWrOZmEVJCZPOIEJfUilPiUoNNbKm1zeHRr3dYt93OgwQk
-	 Uzu0e/au34cYTLoRmRO/i1KpTxSTYaeJf7E3LYdZegU9DecJ10q+YnPQJDoNRYp/p7nTD
-	 KUAkb+5ihK5hjf0JJnPmvdkDBGUzx0cB8fEYHtDOXPfA213fplNslahoJWpeuAnC6k6l0
-	 Bf1aoLJ4GYWrxTzDv9eGREzZBjDmfV2yLq9rNbq9YfBvuoEm6Z2Fk64qn0hSEz3ZDew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806771;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=QVf9P/X1Q1SrwZpuM5nB+jd8WpwKzLbolDifmrKye9o=;
+	b=Rz3httNicSR/BukZSgNRV7juq1aCT0glCalE76jAnApzvvlrXcJY6U3BL6gJjsDyneW2
+	 hPtKTRfYOfxgsgXifG03Jb+XLgbJ5f11Ap+2RtW/HmTV4VoWSJZ8Z/OW7KCVVee9ft1Dc
+	 tOTI0y8kqLJ1hoi/Wx6FRNhBLEtnp7IrLXCZATUU7SaQYDQJixD9c4IJb7dbHYtU5rkdB
+	 FdZT+IYxyNIQrXZ85HzCQmXWBWNtyYsuSc2+SWTkq2VYSlpjiaY5fh5W7P5LJTjjaU4GT
+	 rlyJTyEa+10SXJpsXpocqG6ulVJasSENlrbsCzgDgwT+/II/rLw+KL3via1Je0R10EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b1a0He1M;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jz1qU2TW;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="N7chW/Rc";
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E63606A330
-	for <linux-leds@vger.kernel.org>; Wed,  9 Dec 2026 05:48:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30E63606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB00C606A31D;
+	Wed,  9 Dec 2026 08:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB00C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b1a0He1M;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jz1qU2TW
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B90F8kR2292387
-	for <linux-leds@vger.kernel.org>; Wed, 9 Dec 2026 05:48:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=1ctaUL/3UpYSlITWw+OAeYAG
-	OdQA6Ot8PV49kFcTSwU=; b=b1a0He1MafIYgFjlC75wnZ18zCHnT+kIYrUfAtm0
-	uVm7/oKUtjR9QXKa3DK8SkCzGlJdcVblE+0EE1fPmch9SS044cg1TUFUeTD7b5wx
-	1PIXnjnICbNq1e6ieASrZ6BND2syZgOQDUZ4xSIPEN3egAKaI99FXfu8G7udfHa8
-	UDbSYWYz9leIV1aP2iYrW21H3MDn+nlQfdrVV+ounUA7tSF1LRnL1wpyj82EhpUo
-	zATWEz+6SNleJRZD46D+Si+Fbx3hOio24C17y7vxT9o/FibjvWKUcekiYyNFN06a
-	Uliu8fo9Xw7eagpZwh5vhwFwVfryc8n6swmRvsM+jLi5Rw==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9a8yjk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-leds@vger.kernel.org>; Wed, 09 Dec 2026 05:48:07 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5e8574384so8179a12.0
-        for <linux-leds@vger.kernel.org>; Tue, 08 Dec 2026 21:48:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796795287; x=1797400087; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1ctaUL/3UpYSlITWw+OAeYAGOdQA6Ot8PV49kFcTSwU=;
-        b=jz1qU2TWcCnNQa3E9O4xkibJOB+jYsGm39PeizbVSBLXqoRthDQWCUoS3Dwq6UGbXe
-         a7n2X3jvvKTffa0zGYD19mFvdDVvfd/Zy2PVbVx98w84enpVNUVvj1GciSQGgt+82fTU
-         rz7Aj8ghJaedW3r7XLv698k57pCM6JI2F0dfo9+5PZa+xWSW1UiEqtXx36vmbEFZWprs
-         y6Cw0k8x74ySutuVHVBt4+GeroKoMRZouJ2HTRBw/U7mYtuAntqksFbWQMV2IBz+Cz7d
-         Yxn15Rk9kKknDX16lCDjzs3uCXMV99rKC4c2HIfxpdUNlUJNHoFXNWBg8vKuPqdYVNBx
-         Dt2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796795287; x=1797400087;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1ctaUL/3UpYSlITWw+OAeYAGOdQA6Ot8PV49kFcTSwU=;
-        b=EJqvMfOpyK2QkKj8mMs7ROlGzBeFMSBvFID9pfJx4z4DG2/RhTXrHlQUlGsjdYDFfw
-         glyjvvg6woRSOizvSoWvpL/Uc/tMtGUxQBwA88vEBNot1Gtz+UVfelHFUOOdpKJYweXq
-         WGIHtS+pEolAOtkxVtic3+F0kOvAqKj8j9pg6SdvFS/w16CFWZ+tV3kJ8417ROXgwGkH
-         /nw7ci6QztaX7rxx+6hWi5y2KlLPUDbw8s5Ir/KoOoYv3l9g6wjB7AbhHbM3+yeDbqhb
-         kUAxBxtI9N4OcPj2GsMCNl7BuFmMPsVnXen3iYLdjW4QJFgIsz5gmmuR3de53rJiYUbA
-         shlA==
-X-Forwarded-Encrypted: i=1; AL+hErGOXt3E2YeeGF69JTEJlus3oq1eXbpbI9OcTaEDy6hkam4qAKxyInJwF3dZTTFdlgq2sjd7V4QDZWKu@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HLv5iqhMEPMydUUnzPtH5kxuGMbUXe6mS+T1RC0I3ZhVqrAn6
-	a1iZ03yGNM5+478QAtGejDCisFwaVxEqB0oPuXwSqCcyMP/JUQu9DnKwviaZinhb/w+UrJx8O1T
-	EcOA9lAALWPpfSUVWWq0jmeY4s5TTy3OkznLS+t3XY1JjQaHiqSXjfmVWrD5iB1dh
-X-Gm-Gg: AZFdTZfquiMEjTYv7Wz13VuRj6uPb4UhyWWIXRv76A3ac0JbQWBrbK0YpG3DtBtsH+2
-	emE9ZcZxaU15bv/ZTrlpDTyidtX3ezaJdePTmbS7Qpyd+XU5ChQqcdAaY9hcYmi8Y9HOE/XnV08
-	/1JILwMwnvZ/DQ6iEKLBRHpXcfcGjVPooEWjgbOBWyaeTyRDgA3MgFFy8FYvfpvqiEVpKdjEowG
-	hUfRXLvb3Xz9OIzxMWld2Rk2+9BnscyIfsKe2UWfKvX1lDmBSFdqgyU4jJWTzSP0ys3Tj7zeZRy
-	r/6uxwTNZpMLMPTZo+s0ChqeqTJUroiTJZGBEF5cAj9fGDYftwsofEUcdFv5eXSpwN/ExS3mKt1
-	fgVktg2dFw5HYxA4JvMrSCeNB96++Cljy69c3Fcuc4Tq68jCNCN5cCm2fnvDL/Cxlxm2pnLLxBf
-	ojCzR/qr+bt0MV4QIWFNjq6Ea0TCha9te7V3tGp7p51N9JFlEl+LKBv6z1AC79ULhVRYum3abIn
-	ShtS2GRz1U2pzW1lVvWipn596P2
-X-Received: by 2002:a05:6a21:e598:b0:3df:15f4:756e with SMTP id adf61e73a8af0-41cd6b95271mr814525637.1.1796795286911;
-        Tue, 08 Dec 2026 21:48:06 -0800 (PST)
-X-Received: by 2002:a05:6a21:e598:b0:3df:15f4:756e with SMTP id adf61e73a8af0-41cd6b95271mr814503637.1.1796795286497;
-        Tue, 08 Dec 2026 21:48:06 -0800 (PST)
-Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1747951fasm752882a12.7.2026.12.08.21.48.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 21:48:05 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:17:58 +0530
-From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
-        Pavel Machek <pavel@kernel.org>,
-        Griffin Kroah-Hartman <griffin@kroah.com>,
-        Florian Fainelli <florian.fainelli@broadcom.com>,
-        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
-        linux-rpi-kernel@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>
-Subject: Re: [PATCH 1/7] arm64: dts: qcom: eliza-evk: Enable HDMI output
-Message-ID: <axjrjnbzIpYrt4Hf@hu-vishsain-blr.qualcomm.com>
-References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
- <20261127-eliza_disp_all-v1-1-a18be7f65fd4@oss.qualcomm.com>
- <9489621d-0435-426e-89b3-329b2293d565@kernel.org>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=N7chW/Rc
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7049db3e6;
+	Wed, 9 Dec 2026 16:59:26 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -133,59 +48,144 @@ List-Subscribe: <mailto:linux-leds+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9489621d-0435-426e-89b3-329b2293d565@kernel.org>
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b18eb97 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=cSziVDP4AAAA:20 a=EUspDBNiAAAA:8 a=kdOmtSX-DK5Crf9sfIUA:9 a=CjuIK1q_8ugA:10
- a=bFCP_H2QrGi7Okbo017w:22 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: uOAtUSitlZaoHQVkZIVf0dnlrRbL7S8V
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfX+hzpzHrKlwQf
- cLyOM4smwe5rO78PnYIW23pUlyBOotsDD4TjLuKPrLUAl48djncGcp1dQVymM+1AlJc1pMYkz0x
- 999jtjfqKfCV1oYkjXMZQbnO4HjGYRt8fohq4CAxU22Iamr/lK0oe+RI0jMEMdZf8w2YL207hEs
- tS92T0pfxXE9om8sgDfyeU84ZduEHnPT3nVvrI5z6pUTEg9IdHhMOVZSob7+UFbbV2rccvZNWaR
- GEt4AE6ZybRi3up8hzwU1+xAZUKP9GaPLSwU/kI7SUrIO+U8bO+PhG2LeaYAJow4b3zYUBGamrS
- ZHy3uPn0FkVQGLefY/ExaHSy03fTQWVMN0H/JW3/119d/5Uz2PvIhJqxPMt3RQ+X5zKWhxg6dnT
- 9Shp9BOKBDOT2MxxUWLbmiw7oHKr19cxFr95HSrFpTDqQeHsOJ83P/7uSvNAccjJlassdT607Rh
- nv15ldSMybRhFHOAVTQ==
-X-Proofpoint-GUID: uOAtUSitlZaoHQVkZIVf0dnlrRbL7S8V
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfX7vkiY3fiHiF0
- Sjed1gpEGCjaPonipvyIZgz/k8Xn/ooW8mit4c3yJp1RFX/VEWW692n5Qtmr2mUApYt9zor/uB5
- 6ADf1368PryaNB0Ns0qwfQQz5BwYVjU=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090019
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] leds: tca6507: cancel the work from devres, before the LEDs
+ are removed
+Message-Id: <4668F3AC-C018-4A60-8571-556DA4A22156@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 16:59:16 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Griffin Kroah-Hartman <griffin@kroah.com>,
+ Andrew Davis <afd@ti.com>
+To: Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>,
+ linux-leds@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25a076f6903a1kunm7eb586a53b632
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTRgYVk8YHxlOT0kaGU5PT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=N7chW/RcT1HSlwwoxpZveGDFQ6viY/CjY20T4uAE1lhBOo9v4BHltJrAuYgq/9BX0kcJMDX1Zfk1+a2ZLcswS4vl9TU9PKFuFo/dnD8nZ2LoghNgJiv32tr/Wza+nuVdYEvL34vkvSFeRt0ZuKdxR5UVd1HPsetBcYQvVGe33tM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=QVf9P/X1Q1SrwZpuM5nB+jd8WpwKzLbolDifmrKye9o=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sat, Dec 05, 2026 at 04:08:20PM +0100, Krzysztof Kozlowski wrote:
-> On 27/11/2026 09:49, Vishnu Saini wrote:
-> > Enable HDMI output on Qualcomm Eliza EVK through the LT9611UXD
-> > DSI-to-HDMI bridge connected to the DSI0 B2B connector. The bridge is on
-> > I2C8, with reset and interrupt lines wired to TLMM GPIO16 and GPIO13.
-> > 
-> > Add the HDMI connector, fixed 3.3 V display regulator, bridge node and
-> > DSI0 endpoint wiring needed for the HDMI DSI0 B2B connector path.
-> > 
-> > The HDMI DSI0 B2B connector path expects SW3.5 to be off.
-> > 
-> > Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-> > ---
-> >  arch/arm64/boot/dts/qcom/eliza-evk.dtsi | 90 +++++++++++++++++++++++++++++++++
-> >  1 file changed, 90 insertions(+)
-> 
-> Why are you sending work which was already done by me in HWE branch for
-> long time?
-I was not aware of HWE branch, but now i checked it is not same, some peacies like mdss nodes are matching.
-I received this request from PEs to enable for the ES release, they should have mentioned if some work is already done.
-https://github.com/qualcomm-linux/kernel-topics/blob/early/hwe/eliza/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
- 
-> Best regards,
-> Krzysztof
+tca6507_remove() cancels tca->work with cancel_work_sync(), but the LED
+class devices are unregistered later, when the devres group of the probe
+is released by i2c_device_remove().  Unregistering an LED that is not =
+off
+calls tca6507_brightness_set() with LED_OFF, which goes through
+led_assign() and queues tca->work again.  Nothing cancels it afterwards,
+so the work runs after the chip structure it is embedded in has been
+freed: tca6507_work() dereferences tca->client and writes to the I2C bus
+through it.
+
+KASAN reports a slab-use-after-free read in assign_work() when the =
+driver
+is unbound.  An excerpt is included below the --- line.  It was
+reproduced on 7.4-rc6 with CONFIG_KASAN=3Dy by unbinding the driver =
+after
+setting a LED brightness.
+
+Register the work with devm_work_autocancel() and drop
+tca6507_remove().  The cancel action is then registered after the chip
+allocation and before the LEDs, so on release it runs after the LEDs =
+have
+been unregistered (covering the late queueing) and before the chip is
+freed.
+
+Fixes: 1b5c2fa7081c ("leds: tca6507: Use devm_led_classdev_register() to =
+simplify remove path")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=3Dy) with the leds-tca6507 =
+module
+built out-of-tree from the 7.4-rc6 source and a stub i2c device with two
+LED children.  Setting a LED brightness and then unbinding the driver
+gives the report below in 2 of 2 boots with no_debug_objects and in 1 of
+3 boots with the default settings (in the other two the worker finished
+before the structure was freed); with this patch applied, the same
+sequence produces no warning or KASAN report (1 boot).
+
+A reproducer is available privately on request.
+
+[    6.967460] BUG: KASAN: slab-use-after-free in assign_work+0x49/0x1c0
+[    6.967466] Read of size 8 at addr ffff88800b37c0c0 by task =
+kworker/0:1/12
+[    6.967468]=20
+[    6.967471] CPU: 0 UID: 0 PID: 12 Comm: kworker/0:1 Tainted: G        =
+   O        7.4.0-rc6 #2 PREEMPT(lazy)=20
+[    6.967475] Tainted: [O]=3DOOT_MODULE
+[    6.967476] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
+arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    6.967506]  ? assign_work+0x49/0x1c0
+[    6.967510]  assign_work+0x49/0x1c0
+[    6.967513]  worker_thread+0x213/0x5b0
+[    6.967517]  ? __kthread_parkme+0xef/0x110
+[    6.967520]  ? __pfx_worker_thread+0x10/0x10
+	...
+[    6.973678] Last potentially related work creation:
+[    6.973679]  kasan_save_stack+0x24/0x50
+[    6.973682]  __kasan_record_aux_stack+0x9b/0xb0
+[    6.973684]  insert_work+0x32/0x100
+[    6.973687]  __queue_work+0x748/0xaa0
+[    6.973689]  queue_work_on+0x7c/0x80
+[    6.973691]  led_assign+0x113/0x160 [leds_tca6507]
+[    6.973694]  led_classdev_unregister+0x16b/0x170
+[    6.973698]  release_nodes+0x5a/0x90
+[    6.973700]  devres_release_group+0x149/0x1d0
+[    6.973703]  i2c_device_remove+0x6c/0xe0
+[    6.973705]  device_release_driver_internal+0x220/0x2f0
+---
+ drivers/leds/leds-tca6507.c | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/leds/leds-tca6507.c b/drivers/leds/leds-tca6507.c
+index 07c8f8deeed8..a72836726585 100644
+--- a/drivers/leds/leds-tca6507.c
++++ b/drivers/leds/leds-tca6507.c
+@@ -73,6 +73,7 @@
+=20
+ #include <linux/module.h>
+ #include <linux/slab.h>
++#include <linux/devm-helpers.h>
+ #include <linux/leds.h>
+ #include <linux/err.h>
+ #include <linux/i2c.h>
+@@ -733,7 +734,9 @@ static int tca6507_probe(struct i2c_client *client)
+ 		return -ENOMEM;
+=20
+ 	tca->client =3D client;
+-	INIT_WORK(&tca->work, tca6507_work);
++	err =3D devm_work_autocancel(dev, &tca->work, tca6507_work);
++	if (err)
++		return err;
+ 	spin_lock_init(&tca->lock);
+ 	i2c_set_clientdata(client, tca);
+=20
+@@ -764,20 +767,12 @@ static int tca6507_probe(struct i2c_client =
+*client)
+ 	return 0;
+ }
+=20
+-static void tca6507_remove(struct i2c_client *client)
+-{
+-	struct tca6507_chip *tca =3D i2c_get_clientdata(client);
+-
+-	cancel_work_sync(&tca->work);
+-}
+-
+ static struct i2c_driver tca6507_driver =3D {
+ 	.driver   =3D {
+ 		.name    =3D "leds-tca6507",
+ 		.of_match_table =3D of_match_ptr(of_tca6507_leds_match),
+ 	},
+ 	.probe    =3D tca6507_probe,
+-	.remove   =3D tca6507_remove,
+ 	.id_table =3D tca6507_id,
+ };
+=20
+--=20
+2.43.0
+
