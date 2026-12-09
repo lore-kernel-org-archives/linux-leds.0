@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836324;
-	b=QysttE2cNu9G/T/YAJfcXi8YAawuKvMpQ/Ib+imcJ8LaMtW/LekPEOmkkbvGXWhmt7As
-	 9lA+xLCrt2xNCQbocGGZVSBR2HKBCwQJDtUxlt1r92VmeQyf4y/mrG5G0NbIq4MJY25PK
-	 7sAbDsN5FzUZl3c8fC4AOs2tQYYBWo479tNB2jeMHnep6C8xo0c1VthUCEZHmKV3kATen
-	 5wwcYhIczGVFpMLMPrSuBMPWUMzEbHbBBEvfVpXq+LpuCzn7nFFfeHbc+V55BL718+atz
-	 tdAk7jaI6qQhBtWDJLoDbloUZMnJoMY6JV54BeP2l8TiJLHuS7/lzZMGL8zLI9FDe8g==
+	t=1796836411;
+	b=BqtIwzHVVsJ2ovDODhNk1dDA/7NV0axhAF41awfJgieIPpQRWahGJatTPdtjG/R26ccf
+	 Mg2mJ/T7Q9eHH6yojSJUWKDdy0Ia4JZYKeT1ozK/Q6lIdiDO9OIJhaLXZddfEpXRA1RPA
+	 Q2wKsRzBQ+qJGYHumd1iSpDPdTlac0JRs397Hm1MP7WZOYagMekeJNVdAmWk4L/hd5Q7h
+	 +Owtp3l534rd97wsGTGiNwqu0gyxkoqLF1fjtcRkOs2IkclSRvJaoucbGSg9L303ApZ7h
+	 +1zTl58Cq0awbiP85KXFia6/JJKFJN1U//ZssVX/MeuhFQb1Ph28Mb1sUTBdvoLmKDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836324;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=H2ACZvZ9TkUUk3AW2pXQEd/uOlfZkvB588PMtqM+D6Q=;
-	b=S0k+n2kdAYCqpFa7rBnqQDkmtCOvjaXiMpSJawpE/4LSLHDpNkvc5aPYy10srGzYGtrD
-	 4K6qAbm1oWcjsfjnQSaNMsVHJpMqIE+t20Ei/7JiU0rKX06UzZ74dvCmES+WEFiWRYI0P
-	 CiKxFPHzuJ2tN4zAa073uQxISjINOhdhvBCJn7786fUaTPFJ1BVymCeEExgZhSXz8ySDr
-	 w0w+6eRhz9wQSINjkXWcMQ6MYxeYckOGPGeC1HduOPgtiLq5a4UEs/btC24nBhKy7OJAj
-	 kTCYtAZeyXP0LIdQ1FN+ciH8MtJ+eCK1IUvbK2AEDbkBfEMojkvDAwiCUe6AL+wsG5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836411;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=k0EC2SiK+Z72wlx0yf2mDO0e/QVdolSPFypwG7xCZF4=;
+	b=dkKc8GDGK2qGqVTspeQDldizE8GctIMFV3syqKZ6xfI1nncTpd56tCpU0dE9fICNnXkW
+	 R3+CfBJv8rIB+nqV2TrL8YkYcFKe4RavBqDNrLHFmCq8u9HiRLtPvnUW9wmUPrIV5lgXr
+	 fBGoBAK/LrfCUxYpmP98XQLYqqDVy6DeA2ItrOXJ7quOspxenXYPLi4vpY1Ha4P6vqWCX
+	 WeP78AovV/j3ziHWWSKPrI73JI+bgCqpr5OgFfaa+sYyecy2bkkxvraLjh8x/mySIT287
+	 O4ufKQhuWAY/QSNNlxJtS0BLgbm9fQ/77ifiNtrwjObUaELytEE/CDaRYs86o6QGZJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfMMiNhc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1akoFjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99DA606A31D;
-	Wed,  9 Dec 2026 17:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94C8606A31D;
+	Wed,  9 Dec 2026 17:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfMMiNhc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346CA1F0092B;
-	Wed,  9 Dec 2026 17:12:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1akoFjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC431F0092B;
+	Wed,  9 Dec 2026 17:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836324;
-	bh=H2ACZvZ9TkUUk3AW2pXQEd/uOlfZkvB588PMtqM+D6Q=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JfMMiNhcVyd5hQh9h1tqoMIJVTJGzXXIODcgRkj6apbGNsHTfCpkysAhM7YHkq/Cg
-	 Wu5yTp9RFvAD/isJuIhg2t3pGGmtY+6DvsPOOhWaUNHBEsm6cOx2/Om4pvlGuqeRdB
-	 VaMm/nwg8YBMYpWpPJE5R2PoLUqXgJhUWZXN0BEivoVGohUcyH4x8IAbBb/JSha9xY
-	 Y9m4+APColfg57Mb2G1opc2t+7efWq6Yst+izm4CVuxkIeRv9iMX4lsMOJMjkoZ6Ux
-	 MEQ/2omTcS1/0yHQr9d8xfP97+gAuhVpOT6T4sprtReN6bFTiAf+suYsYXQjmboOIB
-	 5+8GUt+5me2WA==
+	s=k20260515; t=1796836411;
+	bh=k0EC2SiK+Z72wlx0yf2mDO0e/QVdolSPFypwG7xCZF4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=E1akoFjhZ3Wq0ikqUTq6My3pt2LD0emRiQBCgMOpZP2YDHu14bKerRwPxOp4idrD6
+	 +OJ8muqwMdeGN/zK6E74BgDvGkQ7AbKKxEagC6Pn+nBGkvFbvC+W/8jv4OFX5rkS9N
+	 DrY44KjXzvQkNkNYx2gncqdCpfaj60BIQCHh/ZBY26xttsICj18Bc8DgnjSpLpkpvQ
+	 xrI5F1pyo5SpYRp86KlVL9MJsELOyYa0UYKoWaAClFxWJjra1dbbsjYByY0TfsnJtd
+	 NxHX8IcPydpxpO+6hX1J4e/RnHS00uwlAYd1BoeAeYEdZZhpIiU1A/aB0i1HiksKop
+	 OqBY2ema9tSUQ==
+Date: Wed, 9 Dec 2026 17:13:27 +0000
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: pavel@kernel.org, griffin@kroah.com, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130124923.75621-1-hppiscas@163.com>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: pavel@kernel.org, griffin@kroah.com, linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] leds: an30259a: select REGMAP_I2C
+Message-ID: <20261209171327.GV12361@kernel.org>
 References: <20261130124923.75621-1-hppiscas@163.com>
-Subject: Re: (subset) [PATCH] leds: an30259a: select REGMAP_I2C
-Message-Id: <179683632130.2941.2084887806331391236.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:12:01 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -58,27 +56,26 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130124923.75621-1-hppiscas@163.com>
 
-On Mon, 30 Nov 2026 20:49:23 +0800, Pengpeng Hou wrote:
+On Mon, 30 Nov 2026, Pengpeng Hou wrote:
+
 > leds-an30259a.c initializes an I2C regmap using
 > devm_regmap_init_i2c(), but LEDS_AN30259A does not select
 > REGMAP_I2C. The driver can therefore be enabled without the required
 > register-transport implementation and fail to build.
-> 
-> Select REGMAP_I2C so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> [...]
 
-Applied, thanks!
+Okay, that was a pain.
 
-[1/1] leds: an30259a: select REGMAP_I2C
-      https://git.kernel.org/lee/leds/c/bae0d60c0c55
+Next time, put all similar patches into a set.
 
---
-Lee Jones [李琼斯]
+And use the subject line expected for the subsystem.
 
+I applied all of these for you today, but next time, I'll be refusing.
+
+Thanks.
+
+-- 
+Lee Jones
