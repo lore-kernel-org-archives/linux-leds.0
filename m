@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837476;
-	b=vh064E3ejx7QojzJFe0x7uxYvi8CI9UM4yEmFrbcWJHAwjDAB1YPaGzjayF1aea0C5Ua
-	 3CDyTlw3UEljDER2GnrQZVC3KRQ8k9vRAZ7L4Jm5GUlsPK2vtdDQjGyKSr6sihozZ8KuG
-	 qY/CJGGa/4RMhiU7LfQ94f6r2bwl6XEjtFuP3QKhTI+5TEWxGBXxlTfHxFQSxqMf9aW4U
-	 y2OU3mcuj88guSeauzXWlDmbmgJ0oSsmHGyQHnnMYTz7at4gnzOL4aZuvoF2heIsrKXJ5
-	 fbLZMxG6gKMdzZGHTot0U5KsfGpLyEDXnDkJZpebjJ/cbe7yihc2bRMSvCiOGgmIalg==
+	t=1796837613;
+	b=IhDUhz+FBCOEyh9UxyLdoD3OJPzzVI8VJI/sEGtyVqJ73kglSARV1nUTm6wJHHaQKUgF
+	 ht9Igabt+goDKDkk9vBLiKBsPPRikhPXTzdQ1NfF05YE60Czisv7AmVrldUnxMfwULx8H
+	 eDuKlouhtE8jXQPnCsmMTzHvfrSLJxADhfz6nSONUgAcokEfB6Y7JR6YMsOxHE/ARghPe
+	 oeMDSa9l72DIAPjzhjCUG3BW9Do8TProxPOV+hd8kPJe5c6bzxmmoUErDDXgUNjRgIYLN
+	 QdD2pKkbaslNrw8Z9COj7DCOWirFcA4Y8KDqaytuzAr+KPuI8VPp9zPcLkSnemSEzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837613;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=kvA7LSIB8ypN0LbXUFUd3dpPljPHIUebLrxkGWTRnrQ=;
-	b=iKSMi51lsiKGK0taCCqGBYGHDPCTrQmhMcgqwhuLLOpZRyG9Pyylhbn3+eeiq2dLLam6
-	 Bw+fTeUz4GwqjABDhfxaWhc+eAzIywe4VYMaKhaE68Be7L3keB9B2Ea2ora72YV7pKdU+
-	 70/yksNUYRKqzFQlnwbMpqRiCSnm8AmGJxAiSCVSFXAO0dN4C12btYsbE/cpTqDg6BgYm
-	 l7oEZhmCKh/K8Ft+mIeTIrvdOsWB82fW5pDyelEP3fbNxOJXdd75+1m4GeEMtOz9Lh8TA
-	 vCiMvMs2KhTr2v8x3X1jsuAndJ2tCrl3flSKhx4uUmSBZku86fm8fHRsOwipvNY91BA==
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	b=uiK0wXoB/TuLhhAue96tYpg2Vc2bsdAv8A5ho4ud0ONyDaOgwXolBmHhU8uq3mSQEg03
+	 i1/Q+iRVh/g2v0l8VkSX8ZB1Qhp9gTAYmAQc0s+tSrBXDiN7jM0Vnnt96Pkh79mQ3GEwI
+	 QRQxxXlfqmmsfDg10j3D2K68UwVXm8eqMj1NNsRSFjJUNTUbF0+FDHCvn83bMsljPOR0y
+	 mB781wXntoESfLhQ77KVajxB+7r5bUqDFYGamGIn5t3PEpjpZJ7sY4nF3TvXapUSZJi2R
+	 /TfCcI7VGgrHyQVOHJzy9WvYO1Kyf1HM41LnD4fHso2RFhs7/etJIKdpHZbapBeVRgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/UW6fCt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jDVle8W/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132CF606A335;
-	Wed,  9 Dec 2026 17:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB6A606A682;
+	Wed,  9 Dec 2026 17:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/UW6fCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667D21F00936;
-	Wed,  9 Dec 2026 17:31:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDVle8W/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FFA81F0092B;
+	Wed,  9 Dec 2026 17:33:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837475;
-	bh=kvA7LSIB8ypN0LbXUFUd3dpPljPHIUebLrxkGWTRnrQ=;
+	s=k20260515; t=1796837613;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Z/UW6fCtxT7rJ1hmEgdCJFE9HBDFiB/2qUKVNgSwC/i6UucwRgwCK7IqUxmAVR8xz
-	 jdGA3oI4fRLq5V6gkPwojvbfRocezp3Wft/yDkNgul4zo6dagEP+dFb4MbkK+HeFD/
-	 6ZaDFzoii7R5mSl57xHt9+x9kjN09/RKXzaptU3O6xlViDvJ3GtesoQgtUAl5EgzYH
-	 Kkvvbt5g81KxcdMTU13WWSxGzpTKu1EyPqxDBk8FBaMoP62EN+MLnOizNd6Otvu9Sl
-	 V35Yrt4f7rM2rKq2/yB6grpWLG5cSd4lnQXrJEwTNpZI+KNHV5/HWnuP2oIWunPQvh
-	 +g8luPSb60uTQ==
+	b=jDVle8W/7piU0wAQXYWjeaYwRlhcGLn+lI2K3OhXOsSOOjm5sq+zH8sHzEO8F7zPn
+	 /rgVdKUBe2OCY5OqYUaIYcKpCQB4dDpLGcNMEuY6dpCVRg8tY0rbuVZNj+2GYvCEvp
+	 WKTDSfmSndR1dqaeoASSEfUn4Qht49nOGsG3H+elUsRW0rOLpZtkgK0hat/O4nSVxR
+	 jOSX73lBLKEd8R0zDFbY0mfpjMQPOX/kusKgmVRbZ1l1tU/n7aJ1XEE0sT0laqUlsS
+	 Tmwk4EutKwAbP+rNDqvf2cxNpGdyi1qlnCQiWCULalSlwl7wYdaoAI6gsYrBfnyDbF
+	 8dgc0oZxahy0w==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, pavel@kernel.org, Armin Wolf <W_Armin@gmx.de>
-Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, i@rong.moe
-In-Reply-To: <20261128135954.186682-1-W_Armin@gmx.de>
-References: <20261128135954.186682-1-W_Armin@gmx.de>
-Subject: Re: (subset) [PATCH v4 00/10] leds: class: Support custom sysfs
- groups on multicolor and flash LEDs
-Message-Id: <179683747253.7793.12214896692457629290.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:31:12 +0000
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Priyanka Mani <priyankamani2100@gmail.com>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Florian Eckert <fe@dev.tdt.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+Subject: Re: (subset) [PATCH] leds: ledtrig-tty: Fix memory leak in
+ ttyname_store() on timeout
+Message-Id: <179683760941.8380.5589291575605282993.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:33:29 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -62,43 +66,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Sat, 28 Nov 2026 14:58:37 +0100, Armin Wolf wrote:
-> Until now drivers are unable to atomically register custom sysfs
-> groups below multicolor and flash LED class devices, because the
-> led_cdev->sysfs_groups field is being overwritten inside the
-> associated initialization functions. This patch series tries to
-> fix this.
+On Mon, 30 Nov 2026 07:59:50 +0000, Priyanka Mani wrote:
+> ttyname_store() duplicates the user supplied name with kmemdup_nul()
+> before waiting for the trigger work to complete. If the wait times out,
+> the function returns -ETIMEDOUT without freeing the duplicated name, so
+> every timed out write to the ttyname attribute leaks that buffer.
 > 
-> The first three patches constify the sysfs attributes of all three
-> LED flavors, while the next four patches fix various unrelated issues
-> affecting LED device initialization. The next two patches migrate
-> the multicolor and flash LEDs to use struct device_type for
-> registering their sysfs attributes, so that led_cdev->sysfs_groups is
-> not touched anymore. The last patch contains a minor optimization
-> for multicolor LEDs.
+> Free the buffer before returning on the error path.
 > 
 > [...]
 
 Applied, thanks!
 
-[01/10] leds: class: Constify sysfs attributes
-        https://git.kernel.org/lee/leds/c/ebe12a225a29
-[02/10] leds: multicolor: Constify sysfs attributes
-        https://git.kernel.org/lee/leds/c/97893d4e6f5a
-[03/10] leds: flash: Constify sysfs attributes
-        https://git.kernel.org/lee/leds/c/b60266beccbd
-[04/10] leds: class: Create "brightness_hw_changed" attribute atomically
-        https://git.kernel.org/lee/leds/c/0bf59ee7aae4
-[05/10] leds: class: Fix race condition when creating the device
-        https://git.kernel.org/lee/leds/c/10caa895355c
-[06/10] leds: class: Access brightness_hw_changed exactly once
-        https://git.kernel.org/lee/leds/c/a1da20651a50
-[07/10] leds: class: Use correct type for brightness_hw_changed field
-        https://git.kernel.org/lee/leds/c/5de857385703
-[08/10] leds: class: Split led_classdev_register_ext()
-        https://git.kernel.org/lee/leds/c/9557aa813897
-[09/10] leds: Support custom sysfs groups on multicolor and flash LEDs
-        https://git.kernel.org/lee/leds/c/dd42e449dff7
+[1/1] leds: ledtrig-tty: Fix memory leak in ttyname_store() on timeout
+      https://git.kernel.org/lee/leds/c/78dade4e33cb
 
 --
 Lee Jones [李琼斯]
