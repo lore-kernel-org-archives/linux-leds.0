@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833844;
-	b=SofMKEarlr+i2HU1FDn2TQ+2Imxe+i7MG+o2Zt+raqZxgMm9sXsDGrWzjsLQGzHPRHug
-	 ntHLvEawtEporT63MWXuOhzaWR4OLZwQg9+7NHHdS8prArU7yIbphRp9EJ4s8DL9zr6vR
-	 +IJepFJt8XR3E/QC7vqaSQyUw0aYgFVySNKbuCAsoXaUhO8TMBHw1I13QQbQDXXV8bs7s
-	 BMWJf1iufXJ5cC3GQw1pB7oWIpO9zeAyNveaehxJ9o763fiPLgVOzo/lFT0hOsmT9hj5O
-	 c587qc6Tv3n/JkxYjY/ttrh4xrRKjfmAzBlC7nsMroOjOP/AJE1oIqH0BXMb5w4dXrQ==
+	t=1796835079;
+	b=CFe4eyLtPSoQ1eHsue7Lls0xIjSFy8R95oOqZRJxHhTSaE74j9b72+vO4YHC2qBYL/dQ
+	 Kg/43ljPAObzkbYRZRCIJClLB8Cf7/MWj0edjdRIfGemLticzcWpu2I8qwFp+bfd7sOPx
+	 5U6BlXwcNxHAE071G/z5wTAS6z0d2f1Z/Og25yPNet/id3ffNewSplSIV0QRVtYZ7GVM8
+	 DM0xt/CXyNPfk/pIKIX9gBiJC5fgh2wGDE6828EbIo5akG8+VBcyYbFiyXnUkoZno1uWi
+	 a6n7dvq6uzSJBP5RsvATAmaXUfKZ1KrV8TPa+Ysp+mnc7daC3v+g6g0nMI5HJBTcSFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833844;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=5KzTiY3tEYTdBfNsmfar+DXWIMZ+8huZhySvRmBZYT0=;
-	b=lT82UFipTFBiMu6JdZyhgRB2qp7K7iEOQLSEWF0lcfn6RZwOv6+LKBzov9wB2mRNQTDz
-	 NnNqK8uKC4c4UTWp7kbzBE+cYX5AYoUkSlDrR2j3xvKu70wLdeC62PglAJxPzNqMyWAqg
-	 qwFSJDv3xTHnybYeuNKstklb9yguAA+U4teBoy46PNNxGQtPRj/wGamUwUccxoOsi68YI
-	 7ZewbfQqgpUtrlJ8KYoDTm3LYsPCEJMx1pTmb3kYmRkgzMIelzRxxEK83wmUutz1MhoUw
-	 u6+cH6lrr58cYNHEZpn4832pYlXsTqV7jgA8w/oBBAqE15AT9kqnqyc49dzRYG0b0Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=GhQOKTGCLiUKVe1eNy/yoZR7valGbluCZqIPB6HGMig=;
+	b=Y9f9nWddGcA4YV9zteaiMImvckUhAR7ykXtNXHcjtMBheXljAGHe1onYCsvgyaBD38OD
+	 /rSpm/MWZNTgvNKzRfkp2fIIAT9R3JjCTxolLnF92C4XUgzlODVCfFezwTY0kcxV4r0X9
+	 IXOOkEo3WT/T93ZJvMctBcVISxmORvbQbBqC2Dn4U3Zr+fLH4Si5YR/54vtdAqne4tm1y
+	 GASYTqx5wvdLTcwZrRH17q7YYKLjLXJ+Wjw/tQNcUVEQ/qFLowISboOZKLDaO59HR81Ju
+	 5jyJqLlk8cXzYVcfd7KwWvTp2LK9Za7x9G3ItA+XaQIdO2qjNoxkDt8R7K6XrTUpc2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az++N73w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwXI1kzt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AEB606A687;
-	Wed,  9 Dec 2026 16:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC1460A6F41
+	for <linux-leds@vger.kernel.org>; Wed,  9 Dec 2026 16:51:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az++N73w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EE81F00A07;
-	Wed,  9 Dec 2026 16:30:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GwXI1kzt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1069A1F00A2D;
+	Wed,  9 Dec 2026 16:51:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833844;
-	bh=5KzTiY3tEYTdBfNsmfar+DXWIMZ+8huZhySvRmBZYT0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Az++N73wagtebFqw1nUFPezjfP1duYBb0yEW9BCsNZn06AM+s8xfXdoRr3LUHhPzZ
-	 J+TMuD4NerJ47KjLxUHwYhyAJGUn6kd1SDRBfglbDVN7aTU5XwDowgv7nKOC3uA18R
-	 gSw4G/qEjyR4+9UezQ3ke8MX2Rc3DzSZTkbuFaXamutxu9/rgq6QUeJt8ZwLXzf/iD
-	 +42glKkCCZWmxYKmiO26k5rdP2Q4N/zvRJnS5qO3CojU5Nbg+ntI19vqtT/zA/0yMt
-	 bUF1XBx5hggx1/r0zJRGcDWseJEah0ZSokLhLtFRtAz0asWCJVig3Pn5ApiNpofgqf
-	 Grw08GablLWqg==
+	s=k20260515; t=1796835079;
+	bh=GhQOKTGCLiUKVe1eNy/yoZR7valGbluCZqIPB6HGMig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GwXI1kztgcJuqFEjYWJrkLypI0UOBWbq/RojdYJBZvhvHUXGDoZAT+Y2vHruVynn3
+	 S+VX+6CxiqO7QgxR2IeFYcsyk0GXmrvWuzKF1Au8/8yMSLzKqPP+cppyD+zaUO5Ql7
+	 Igju/PKQ4OmRrEAma+bbnN1PyOM6qiz/v7+X2m88eErvzLZ8fX06Nj3a3oBvMpXuQ2
+	 2FaBrRVS5gHd+bmBwdLGD+KjOqe60WDAlL/+F3sYe6p4vAVWTODhm7+7+Nly0yl70t
+	 n6m0jzwmO3+noLDxPvo9YSJeJcppkrsi6+Aif0s/7SytXCYqxm22Cg7BtEIKYcNUWZ
+	 MBvcha2ZN9lCQ==
+Date: Wed, 9 Dec 2026 16:51:15 +0000
 From: Lee Jones <lee@kernel.org>
-To: linux-leds@vger.kernel.org, Alexander Kurz <akurz@blala.de>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bjorn Helgaas <bhelgaas@google.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261127201626.26970-1-akurz@blala.de>
-References: <20261127201626.26970-1-akurz@blala.de>
-Subject: Re: [PATCH v4 0/2] Modernize and fix mc13xxx-led driver
-Message-Id: <179683384103.92542.17045605828107286888.b4-ty@b4>
-Date: Wed, 09 Dec 2026 16:30:41 +0000
+To: Daniil Demakov <t3127430@gmail.com>
+Cc: riku.voipio@iki.fi, pavel@kernel.org, linux-leds@vger.kernel.org,
+	griffin@kroah.com
+Subject: Re: [PATCH v4] leds: pca9532: Propagate I2C errors
+Message-ID: <179622734150.84330.12217675102643456473@kernel.org>
+References: <20261128235735.246391-1-t3127430@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,27 +57,215 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128235735.246391-1-t3127430@gmail.com>
+X-AI-Review-Draft: <20261128235735.246391-1-t3127430@gmail.com>
 
-On Fri, 27 Nov 2026 20:16:24 +0000, Alexander Kurz wrote:
-> Main goal of this series is a fix enabling deferred probing of the
-> mc13xxx-led driver. The previous implementation has been dependent
-> on the MFD instance being present first and which has been changed
-> by commit 78efa53e715e ("leds: Init leds class earlier"), breaking
-> functionality. While working on it, replace the OF-specific API
-> with the newerunified device property API.
-> 
-> [...]
+--- checkpatch.pl (3 issues) ---
+Line 3: WARNING: Prefer a maximum 75 chars per line (possible unwrapped commit description?)
+Line 168: WARNING: suspect code indent for conditional statements (24, 28)
+Line 169: WARNING: Statements should start on a tabstop
+----------------------------------
 
-Applied, thanks!
+On Sat, 28 Nov 2026, Daniil Demakov wrote:
 
-[1/2] leds: mc13783: Use unified device property API
-      https://git.kernel.org/lee/leds/c/9b6518346850
-[2/2] leds: leds-mc13783: Enable driver for deferred probe
-      https://git.kernel.org/lee/leds/c/6a6eec447f0c
+Please review, explain or fix the Sashiko review(s).
 
---
-Lee Jones [李琼斯]
+> Check the return values of SMBus read and write operations in pca9532_setled() and propagate errors to callers.
 
+Please wrap your commit message at ~72 characters.
+
+> Unregister the LED class device if configuring the LED fails.
+>
+> Propagate errors from pca9532_gpio_set_value() in pca9532_gpio_direction_input().
+>
+> Restore the previous LED state if hardware blinking setup fails.
+>
+> Configure the LED before registering its class device.
+>
+> Fixes: e14fa82439d3 ("leds: Add pca9532 led driver")
+>
+> Signed-off-by: Daniil Demakov <t3127430@gmail.com>
+> ---
+>  drivers/leds/leds-pca9532.c | 71 ++++++++++++++++++++++++++-----------
+>  1 file changed, 51 insertions(+), 20 deletions(-)
+>
+> diff --git a/drivers/leds/leds-pca9532.c b/drivers/leds/leds-pca9532.c
+> index c8085427696f..1c85e97e964b 100644
+> --- a/drivers/leds/leds-pca9532.c
+> +++ b/drivers/leds/leds-pca9532.c
+> @@ -158,22 +158,42 @@ static int pca9532_setpwm(struct i2c_client *client, int pwm)
+>  	return 0;
+>  }
+>
+> -/* Set LED routing */
+> -static void pca9532_setled(struct pca9532_led *led)
+> +static int __pca9532_setled(struct pca9532_led *led)
+>  {
+>  	struct i2c_client *client = led->client;
+>  	struct pca9532_data *data = i2c_get_clientdata(client);
+>  	u8 maxleds = data->chip_info->num_leds;
+> -	char reg;
+> +	int reg;
+> +	int ret;
+>
+> -	mutex_lock(&data->update_lock);
+>  	reg = i2c_smbus_read_byte_data(client, LED_REG(maxleds, led->id));
+> -	/* zero led bits */
+> -	reg = reg & ~LED_MASK(led->id);
+> -	/* set the new value */
+> -	reg = reg | (led->state << LED_SHIFT(led->id));
+> -	i2c_smbus_write_byte_data(client, LED_REG(maxleds, led->id), reg);
+> +	if (reg < 0) {
+> +		dev_warn(&client->dev, "Failed to read LED register: %d\n", reg);
+> +		return reg;
+> +	}
+> +
+> +	reg &= ~LED_MASK(led->id);
+> +	reg |= led->state << LED_SHIFT(led->id);
+> +
+> +	ret = i2c_smbus_write_byte_data(client, LED_REG(maxleds, led->id), reg);
+> +	if (ret < 0)
+
+Can i2c_smbus_write_byte_data() return a positive value?
+
+Nit: If not, 'if (ret)' is preferred.
+
+> +		dev_warn(&client->dev,
+> +			 "Failed to write LED register: %d\n", ret);
+> +
+> +	return ret;
+> +}
+> +
+> +static int pca9532_setled(struct pca9532_led *led)
+
+Why did you split this into two functions?
+
+pca9532_setled() only has a single call site.
+
+> +{
+> +	struct i2c_client *client = led->client;
+> +	struct pca9532_data *data = i2c_get_clientdata(client);
+> +	int ret;
+> +
+> +	mutex_lock(&data->update_lock);
+> +	ret = __pca9532_setled(led);
+>  	mutex_unlock(&data->update_lock);
+> +
+> +	return ret;
+>  }
+>
+>  static int pca9532_set_brightness(struct led_classdev *led_cdev,
+> @@ -196,7 +216,7 @@ static int pca9532_set_brightness(struct led_classdev *led_cdev,
+>  	}
+>  	if (led->state == PCA9532_PWM0)
+>  		pca9532_setpwm(led->client, PCA9532_PWM_ID_0);
+> -	pca9532_setled(led);
+> +	err = pca9532_setled(led);
+>  	return err;
+
+Why not 'return pca9532_setled(led);' directly?
+
+>  }
+>
+> @@ -242,6 +262,7 @@ static int pca9532_set_blink(struct led_classdev *led_cdev,
+>  	struct pca9532_led *led = ldev_to_led(led_cdev);
+>  	struct i2c_client *client = led->client;
+>  	struct pca9532_data *data = i2c_get_clientdata(client);
+> +	int old_state = led->state;
+>  	int err;
+>
+>  	if (!data->hw_blink)
+> @@ -255,11 +276,18 @@ static int pca9532_set_blink(struct led_classdev *led_cdev,
+>
+>  	err = pca9532_update_hw_blink(led, *delay_on, *delay_off);
+>  	if (err)
+> -		return err;
+> +		goto restore_state;
+>
+> -	pca9532_setled(led);
+> +	err = pca9532_setled(led);
+> +	if (err)
+> +		goto restore_state;
+>
+>  	return 0;
+> +
+> +restore_state:
+> +	led->state = old_state;
+> +
+> +	return err;
+>  }
+>
+>  static int pca9532_event(struct input_dev *dev, unsigned int type,
+> @@ -328,15 +356,15 @@ static int pca9532_gpio_set_value(struct gpio_chip *gc, unsigned int offset,
+>  {
+>  	struct pca9532_data *data = gpiochip_get_data(gc);
+>  	struct pca9532_led *led = &data->leds[offset];
+> -
+> +	int err;
+>  	if (val)
+>  		led->state = PCA9532_OFF;
+>  	else
+>  		led->state = PCA9532_ON;
+>
+> -	pca9532_setled(led);
+> +	err = pca9532_setled(led);
+>
+> -	return 0;
+> +	return err;
+
+Just 'return pca9532_setled(led)' here too, then you can drop 'err' completely.
+
+>  }
+>
+>  static int pca9532_gpio_get_value(struct gpio_chip *gc, unsigned offset)
+> @@ -352,9 +380,7 @@ static int pca9532_gpio_get_value(struct gpio_chip *gc, unsigned offset)
+>  static int pca9532_gpio_direction_input(struct gpio_chip *gc, unsigned offset)
+>  {
+>  	/* To use as input ensure pin is not driven */
+> -	pca9532_gpio_set_value(gc, offset, 1);
+> -
+> -	return 0;
+> +	return pca9532_gpio_set_value(gc, offset, 1);
+>  }
+>
+>  static int pca9532_gpio_direction_output(struct gpio_chip *gc, unsigned offset, int val)
+> @@ -435,6 +461,10 @@ static int pca9532_configure(struct i2c_client *client,
+>  			led->ldev.brightness_set_blocking =
+>  						pca9532_set_brightness;
+>  			led->ldev.blink_set = pca9532_set_blink;
+> +			err = pca9532_setled(led);
+> +			if (err)
+> +				goto exit;
+> +
+>  			err = led_classdev_register(&client->dev, &led->ldev);
+>  			if (err < 0) {
+>  				dev_err(&client->dev,
+> @@ -442,14 +472,15 @@ static int pca9532_configure(struct i2c_client *client,
+>  					led->name);
+>  				goto exit;
+>  			}
+> -			pca9532_setled(led);
+>  			break;
+>  		case PCA9532_TYPE_N2100_BEEP:
+>  			/* PWM1 is reserved for beeper so blink will not use hardware */
+>  			data->hw_blink = false;
+>  			BUG_ON(data->idev);
+>  			led->state = PCA9532_PWM1;
+> -			pca9532_setled(led);
+> +			err = pca9532_setled(led);
+> +			if (err)
+> +			    goto exit;
+
+Please use tabs for indentation rather than spaces.
+
+>  			data->idev = devm_input_allocate_device(&client->dev);
+>  			if (data->idev == NULL) {
+>  				err = -ENOMEM;
+> -- 
+> 2.56.1
+>
+
+-- 
+Lee Jones
