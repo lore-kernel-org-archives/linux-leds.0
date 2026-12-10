@@ -1,67 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796928902;
-	b=O3b1mbmesu/QaGoeAt7d0yhtxkWqanMdtB2cirW0VQD4AomFEIatZYGlTfJTW5h5+tq9
-	 Md1B49Gl72h3DqIF+8uPs/KpS2aIeUPHmZrmeYaQfQcQVfWlAqaLKaZGg4ehLMUjpW3iH
-	 rKmF5QKjkUCQPrHsf0dFVVrR8t9BetAb99e21TRYLG3QgZ54xZcjJhpGM35/zB024XTgR
-	 zpdAC8mLx9bMvOhd30uz1tSWH92CBjsQ9RRQh37IXfkBY2O1oUcJ2dmT6Mcid/NBwZFze
-	 MFzzKKHgTmSQjbgSNuUvlaDaPb77Gf6Rz/mUCvV15OiUoDyFe+fLa2zUrNda779oYMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928902;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=;
-	b=EqxcfKvENeTpkgvWVoQr6Gbly5WvLWiCSYOt9sBiv8+yEPChfOVzI3YaVAodKXHP0knh
-	 0n616iViwpjv3LYedJsp8NqOU1wzdSKvoPb0eJ5G3XQXt0Q0LeXr4bzAqgQKRx6DYE8+j
-	 ywLl0FR83sxZXser9sjSXWmId8pspzlbx6VplGp6PtYciOWhMVgx0EiMp2WCleCpZj3tE
-	 SYaN0ZCwCTrg0bnj0r6T+O0Hr7a5Ya46HxYRcl3acN8skebuW8fWlpBSnz+vZMA9cIv2u
-	 RcfntjYX45aiN1F8GHfyvm7mwN73Dlx9tf7+6CsSSW50cRd7jfA/xKjbBD/aM/nYR9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oc8uOdTI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796930836;
+	b=ioRCTsACdf8R1OLCJnuroRGLKfkvd9LsT/qPLY/WcFpK2AYtQ1dO0Quj8OfiVKwE/IlV
+	 NwcWAFCN5cNJLDNXP9r0pOc2fsqPSdPG1TrcU6m0H74/GNfRik1rQnMBP/fqQLlAavugb
+	 0nq2CkoW/RK3Ukg7ml0EV1lnsjgqMk3jM3qMSHYKPLU4qZ1Q+B129pSCHvXeH4DUCNYLG
+	 g7EQzzFqP0/rmeP+F1VywL+QjYwRNeaOF14cmQfMANquu83d7H5gpYbnDO3LPD5FWoq0p
+	 HMfnLMIddgbc/b/jlm/8H17jdADP5tIdOmoG2bKor7uqaWFpsn3WUteQ1pV8ox6wG+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796930836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=pzZMD561GIr1rM7ncezqYtv5qRCf4NCaG/gy+8so8gQ=;
+	b=BdVmHZPHVR/K1UudMCuxdZ1Yv11aHCcnOuUBogOwD6wnS0qMzKIHdDRd1eHxQ1kg0MgS
+	 iwCGeyxbYjTTBaFbIzv0z98w2HSW5mmFmKZ1mfMBQlmrenGIAhYbEVd2TUiDAKOreUcNg
+	 XhFTi1Afkro9JhhlIGS+uhB2NPEh4iRl7CzsqDYPNUaujwzR7272Hcx1XY7/t/4qEBgtf
+	 /zrCzutQFpyYues30lGorkFd1ITTEJ6AZ7g55nUqcQc4q3fYfA3R14ZS0gcdtLINaKPSU
+	 kJDCiauG7MyXwByWhjvnrZswSqV1CthPvIVAoVgMefUi6ggI4pMrFuRv018Kr11TGaQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IzoCj0Em;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F0606A31A;
-	Thu, 10 Dec 2026 18:55:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90F0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7B3606A32D
+	for <linux-leds@vger.kernel.org>; Thu, 10 Dec 2026 19:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7B3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oc8uOdTI
-ARC-Seal: i=1; a=rsa-sha256; t=1796928893; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=U3JCWc7akReEzdLeJPmRzFNIKprdD/GBkAjCAachiT6CkWX0ifr8jyelroBx26f9XMTUrX0cAcnrz9ttdfRQBiNTTsA3jgWq/b3EhaxHnw1fdKU7eTtP7DZHjhUyr/oCIZw0pIqzEYYgF4DaWZg1+NrRnQYov+WM6DE+06Q8x3U=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796928893; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=; 
-	b=cTBRSAqY7ESQdRNeyVFrXPw4ULISJKYUP3Up03m57cz37mwhxBw2EHMv+TvNizocxEa2xDwIZosfH2N6u8ykgf3ng28v1LG8D/38WP6sF9nM5LNL2ybp8KKrgPrfYXF3djiI41Utw5BZUPhGf3ZWRaAmombvb/xXMQfR1a/W648=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=oc8uOdTI0KztJ49KBvJhQPeRUVSRptzPq1Pjs6cnKnn+FPFQ6V20ElpAQigcFyM4U0zUAd0mfrt3jJZZHis1v+zCPy+eJqmv4jZ+76IuS/LoC0GKF2gs05SqlY/uFSasTfpjYtl5ZtEWdTAJB40DTLUADzHDZxNDIOngXnasC4mSpowlwSUtX1Rfpd+venNQvsxwtlJXjqMbukHla4AWZv1Z2M/A4FPkCla3Ryj7YKa2oZJqdz6g5axdAfYbvFeJo68ph9FD6Yxk7jbyy4ho7u1jrjW7cOwfol0zBov9Chv2HUzcd6p4XKqOqS7aRIfpaIfG/7EigY5/S6TUasax0w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796928890091382.5639438393281;
-	Thu, 10 Dec 2026 10:54:50 -0800 (PST)
-Message-ID: <9964ccaf406885e99e2a90d7e7f7ca412c299e9b.camel@rong.moe>
-Subject: Re: [PATCH v2 6/6] leds: multicolor: Update brightness when
- reading multi_intensity
-From: Rong Zhang <i@rong.moe>
-To: sashiko-reviews@lists.linux.dev, Adrian Ambrozewicz
-	 <aambrozewicz@nvidia.com>
-Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
-	dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <sashiko-outbox-260850@kernel.org>
-References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	 <20261210-leds-unregister-v2-6-aambrozewicz@nvidia.com>
-	 <sashiko-outbox-260850@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 02:49:45 +0800
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IzoCj0Em
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491971ac844so77987f8f.2
+        for <linux-leds@vger.kernel.org>; Thu, 10 Dec 2026 11:27:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796930833; x=1797535633; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pzZMD561GIr1rM7ncezqYtv5qRCf4NCaG/gy+8so8gQ=;
+        b=IzoCj0Eml69lv5BowlwCEXX7PB6kNzXiLKOe/iHHuqBoM/sC7+nWgMHcd/44/YXgU1
+         ojXEN+K/zA3K3HoZqoFsaJT4LbC7Lydd4D7Bcs4cv7IjU3chJP2J5iJLZVqnM5eMFR2b
+         e3AnMbEuOStU6ew7WQhpRSBTXs6LpwPurMcqw7dRM8+dWpDpuxUzAjvo/kB3UTxedG0E
+         fq0WefoPXQTVi7ciqyE3EkbBLOmaStVMAXXSxxsEhUroeVHuGTutNiJ4lxq7lCWD6ETj
+         Jeg22Q0jlBrKwoPUZMI/NCQxtzGFsorCrM55FlL2rH+RU0QrT/KXKlKM1gwxuHKd9NLu
+         vvjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796930833; x=1797535633;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pzZMD561GIr1rM7ncezqYtv5qRCf4NCaG/gy+8so8gQ=;
+        b=GeNTJJhf4bOXD38K+KCVvWAXxqDjTUMcrIwY4ISKWhPSrR+aBkoL8PK+9iBd4Y3gY3
+         7mPXkBmA/4hEEnDpRUupkh2+n2QqbDjmd/NLqpLfjrAMdMVm4G6k6uU4UIpP86Oszk4H
+         cSDMtQKa64+0QNoZWC3YJY0Jze/MVJAeFYy10eH0x6D7Y0y1R2RAcGPjO2MEKuELhSVD
+         Kh+VMW7OH0SMDcGP7hpOBG7mJnMeZ/IrW8SXRCNkfDTcA8HtY8YHkZ6wKC+ZYkE9vCYB
+         HzJkCtPlB8fYPQTHq/W2gppSNG6qh562Po3IzpgTFNU73i39q8xQh+pLLDohQLbOxYxV
+         zwVA==
+X-Forwarded-Encrypted: i=1; AL+hErHhpY0cw4HlolYQeEJtIyN2nw05ckicldR0Plus2oGEj839KeONxoUllu8qqMWC8kQQlAnxDCF+VBSy@vger.kernel.org
+X-Gm-Message-State: AB4q+uGECUjD2tSSxdxTwGhXEzAGva8B7lu/Tdq5pKQ0rMSEujgp1GCl
+	qE/QBIVbasLOk6A32WdeMwTrspr/NepREMvJ6T2f0auuugTa22PAEkGktY1zY5luPhg=
+X-Gm-Gg: AZFdTZfpv9612EiSN8QPUK0v8xO+/gJ3GrcARKvWPzSI37KXOX6wi3havz+nG9F/D92
+	8DTfT+/ahqMEB5IephgpYWLyesSORszJa3Mx9IqstDwtua8vrr6YUpu7wC3kMbJ/vmBhyRl3FTm
+	6EOi7O9ZAN2mNswMv7ywaq5egA9EowCJ2cp78mNGKbNrTglOWJC9qawkY1YUMbg5+Lq8UNbQwTB
+	qAC/XO6RhjARDoXZRYDTRrEIPgOKV/+LPSYoJKGEFRNklzDX+A3KK0oPvSlczltIum1iuYzyTI4
+	Mh803eHtjN+kMhoAUgy9J/z7l8Ll52WNT/0Rj5FzUnMsLALT72KchHOam5dn3c5i3DriYV5WSOb
+	IogvUXqMsIMJLLW5ofeLbTKY9l4U/x2TsctZirlFlPe+b6PwmdKl8kwd79rsJnsWjZFyHYUH46e
+	03icJem6DGV8IJ0pfxD98rVXGDBEud2055ct/QOox2SJoL/X6VbJVOg4rWGdnrPPzePkg56c3R6
+	Ad8BZ9D3dqog9V15AKIgBOFRSjWXCWmK0M7/BGBP6ZDGGjNTjnw9ii8fEkOJXBbGTrk50PTM5XM
+	spplD0Kc7PF/V6nWimk=
+X-Received: by 2002:a05:6000:604:b0:48d:f464:6989 with SMTP id ffacd0b85a97d-4e33e3b67a9mr342115f8f.27.1796930833578;
+        Thu, 10 Dec 2026 11:27:13 -0800 (PST)
+Received: from localhost ([2a0e:439:7826:0:5dbc:126b:124d:7b91])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e342af751bsm378189f8f.50.2026.12.10.11.27.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 11:27:13 -0800 (PST)
+From: Francesco Lavra <flavra@baylibre.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	linux-leds@vger.kernel.org
+Subject: [PATCH] leds: lp55xx: Use gpiod_set_value_cansleep() in deinit function
+Date: Thu, 10 Dec 2026 20:27:12 +0100
+Message-Id: <20261210192712.1549149-1-flavra@baylibre.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -71,97 +95,34 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1062; i=flavra@baylibre.com; h=from:subject; bh=KjoanTUXb9O3aQ2hGF41ZtspyeeWpQJJdHcBmCi95RU=; b=owEB7QES/pANAwAKAe3xO3POlDZfAcsmYgBrGvzHhLL/LophYCCRWO+OdgfrtBfHiDsbG2Srm TcAGY3bS+6JAbMEAAEKAB0WIQSGV4VPlTvcox7DFObt8TtzzpQ2XwUCaxr8xwAKCRDt8TtzzpQ2 X/37C/9wc0DI0TkmUdOqHgdGpxL2luoFxPrtx4fN64WuHdtQ/U1Tk6YAX5Qbd/3g/dP6NFqlJpe baiViEKu8S8aYVji50oOU8m0ACYppeeYiPm4Q2RFfiwytENKuT+8SweOoBndyrpn17R/naZofM/ sDgaS8n3y4PBBuPuFenF2Wosb3eSeLB8Akys+8LsTHmXTIeUBHPUKiv8ZdYqXBr1kMKNbt7z9+O 6KbshVmHUyZsY0ou0u5pX4Z1jGdTsBX3wq/t0uj/fV6MvYGgXimeC8hixX9Ulfr1HH8WCjoGmRx mlUxqf1tp34nDf5yOLY1Um96eoSG1Wb6Sbje2+rpgzgl5lEOoe18xKWHRtOCCbiHD9Xr4Hqy1sP VuG7ncxagpuVZUM/rBgqk0W7b2kljqat+e6JL2jI5xxUcZQhGGkDPQG+nczaTRxzwPfkP6Er7/U pCT7Go7hbRf0EDTRuvz1YCnDb1sYgnjHPBhIzaP+QxGEccTa4fIAl4oFgHYd95qcIfwY8=
+X-Developer-Key: i=flavra@baylibre.com; a=openpgp; fpr=8657854F953BDCA31EC314E6EDF13B73CE94365F
+Content-Transfer-Encoding: 8bit
 
-Hi Adrian,
+Commit 7c977019c53e ("leds: lp55xx: Use gpiod_set_value_cansleep()")
+changed the lp55xx_init_device() function to avoid WARNs during LP55xx
+initialization when the enable pin is connected to a GPIO chip which can
+sleep (e.g. a GPIO expander). Likewise, the lp55xx_deinit_device() function
+should be changed to avoid a WARN during LP55xx deinitialization.
 
-On Thu, 2026-12-10 at 10:54 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] leds: multicolor: multi_intensity_show() races with
->   set_brightness_work
-> --
->=20
-> commit 8f13da3d27c9b7cdf7b72b84a59c6feefda8db32
-> Author: Rong Zhang <i@rong.moe>
->=20
-> leds: multicolor: Update brightness when reading multi_intensity
->=20
-> This commit acquires led_cdev->led_access and calls
-> led_update_brightness() in multi_intensity_show() before formatting
-> subled_info[].intensity.
->=20
-> > diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-cla=
-ss-multicolor.c
-> > index 040197d264014..1010b2e58bab5 100644
-> > --- a/drivers/leds/led-class-multicolor.c
-> > +++ b/drivers/leds/led-class-multicolor.c
-> > @@ -115,6 +115,10 @@ static ssize_t multi_intensity_show(struct device =
-*dev,
-> >  =09int len =3D 0;
-> >  =09int i;
-> > =20
-> > +=09guard(mutex)(&led_cdev->led_access);
-> > +
-> > +=09led_update_brightness(led_cdev);
-> > +
-> >  =09for (i =3D 0; i < mcled_cdev->num_colors; i++)
-> >  =09=09len +=3D sysfs_emit_at(buf, len, "%u ", mcled_cdev->subled_info[=
-i].intensity);
-> > =20
->=20
-> [Severity: Medium]
-> Can calling led_update_brightness() in multi_intensity_show() race with
-> pending set_brightness_work and silently lose userspace updates?
->=20
-> For drivers using brightness_set_blocking(), multi_intensity_store()
-> writes subled_info[].intensity in place, queues set_brightness_work,
-> and releases led_access before the work runs.  If brightness_get()
-> reads hardware and updates subled_info[].intensity:
->=20
-> CPU0                    CPU1                    kworker
-> multi_intensity_store()
->   lock(led_access)
->   subled_info =3D new
->   led_set_brightness()
->     queue_work(...)
->   unlock(led_access)
->                         multi_intensity_show()
->                           lock(led_access)
->                           led_update_brightness()
->                             brightness_get()
->                               subled_info =3D old  <-- clobbers new value
->                           unlock(led_access)
->                                                 set_brightness_delayed()
->                                                   brightness_set_blocking=
-()
->                                                     reads old subled_info
->                                                     <-- update lost
->=20
-> __led_trigger_set() calls cancel_work_sync() on set_brightness_work
-> under led_access, so brightness_set_blocking() cannot take led_access
-> to serialize with brightness_get(), leaving a data race on
-> subled_info[].intensity (led_mc_set_brightness() also skips led_access).
->=20
-> A hardware-querying brightness_get() also clobbers staged intensities
-> written while LED_BLINK_SW is set, since multi_intensity_store() skips
-> led_set_brightness() in that state.
+Signed-off-by: Francesco Lavra <flavra@baylibre.com>
+---
+ drivers/leds/leds-lp55xx-common.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Sigh...
+diff --git a/drivers/leds/leds-lp55xx-common.c b/drivers/leds/leds-lp55xx-common.c
+index 8fbd7a846cbf..d8013dc2ebdc 100644
+--- a/drivers/leds/leds-lp55xx-common.c
++++ b/drivers/leds/leds-lp55xx-common.c
+@@ -987,7 +987,7 @@ static void lp55xx_deinit_device(struct lp55xx_chip *chip)
+ 	struct lp55xx_platform_data *pdata = chip->pdata;
+ 
+ 	if (pdata->enable_gpiod)
+-		gpiod_set_value(pdata->enable_gpiod, 0);
++		gpiod_set_value_cansleep(pdata->enable_gpiod, 0);
+ }
+ 
+ static int lp55xx_init_device(struct lp55xx_chip *chip)
+-- 
+2.39.5
 
-Too much fragility has rooted in led-class-multicolor's design. Since
-fixing it needs more work, I'd suggest you drop this patch from you
-series. I will figure it out myself.
-
-You can also drop PATCH 3 if you found it troublesome. PATCH 5 should be
-fine as it has no blocker (though I am also OK if you want to drop it).
-
-Sorry for the confusion,
-Rong
-
->=20
-> This also regresses existing drivers with brightness_set_blocking() and
-> brightness_get() (uniwill-acpi.c, hid-lg-g15.c): reading multi_intensity
-> while set_brightness_work is pending overwrites led_cdev->brightness
-> with the stale value, which a later multi_intensity_store() then applies.
