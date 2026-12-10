@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895600;
-	b=ThPt+sQOlchtyi3cuEZk2ZDp3EJa5xSeF6spTD5I2Jcv+Tg57CoyrG1t8Wlkyxf/mGGp
-	 BgmfCuhVQG/cgQxTKQGNkR+cIauUl6gX+uWbEb4bqDrpsBVfCebQQkQ1U54V18fWEdv5h
-	 jtYvDZqfFvWelAZotbIqrtjmiG2Fm8jZBYZd5u2GAkaNVLo45YIVJKDXe1MBRZuSf96ND
-	 VYnEbOsNq4oOEXCy8p5nwrKeMdnMc18qLqTDrNGIDXe2nK/eqc5yM30ba/BSeAlTyRlYT
-	 uD2YALuyTyv7kBlZMF8EME30WQxJeXADr9OCk+x3BpWraZb2D8IBL7cpDeF34vTqlPw==
+	t=1796897372;
+	b=2QfpQ6HPweMAjVoa/CzjcR6RiCDtA19CCfiPXxEGD1tQlebGpi0CWH4icC6oyYVhGJVl
+	 0cP6XttHsWfoUV3RmVijwlz4dhcVyqH+xrCcS36LQN+QXmavrXovjeLqoUz0j3ad30NoQ
+	 vc7T38WcGAQS1+pUkwQIstd/kt9jSkOl2tgq/OXPWcLWle1oDzmIlpiphomLEU5BxeQDV
+	 kkGWmHiA2g9LQYopHA9aOZ5q68melVMxSRCnetJBkACvLhkj7yCewQO3+q2eQyAp3SBik
+	 O+O2CfN+cdLg5+HI1FSXhw8pF4D98Z3v4RKRDC6RVtxiWOrSSeuzMEFOY38OGHl06hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895600;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Go25bzfQZmNBmELN8LpYnxMKX99ZXVhEBoacg5wUx8U=;
-	b=fs7I6QNrXwHeo5Pm7qpi+01kcywZK4Uz7rtQql7Ek5dowQpW03XI0zsG5R1KBUc3kAue
-	 X7WnuUlxknlNSCzAPmtk+PHusHH50tXp2U4/2sS+8OsblRuPNpxGdHYz7kk0XJuKwhAcV
-	 h5E1Ln81CnX8I+VsAVi4WUPjuA0V3zzQi6PCcrO8L2WTdc1D1ZxPBrshhdOe0lFChrygm
-	 +gMGinjFsLSJbZ8roiikjNvMVvSNGk/eGLlZ2y533ScQGEq+L+XBDV9e9Iwfu9Xi93aJR
-	 o7k38nETEPVLb3kWRmwV6UQ+al0G8xnZ1Obcnzkf2brReQ8FTkcPfWwe8ghskanqPsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897372;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=WTAj+Yp3oF3nL2InBA0CnDhhbZT+qPzGDpMSb2wo8E4=;
+	b=TLZsC10d0WuVwji1Q1EVbxzOe/yGkVqChRUOVclqyEmJXt2RlAR/LdfOlJa26zVFRYKD
+	 PON97StTgyyrtkRQF7PDUC4E9UMu8hJ0xfVm9+qCoP3x9mYqk/CyL+xrCUNWEI0eqZSS9
+	 65jf4YIzO2b7BG6vRf3O//CnqAQHAn4cCYuftLBHdFJooFLtokqBQZWHP8MBe7338iddZ
+	 sAKVLgSKBWURcEGhJKKZnWx7Nty2LvLRjkN/fq5BknBUwLGMy8Fs73cHF9kpi4xd9e2WJ
+	 JEFEAvwNC+Yc7Bfe38pS6zp53aej9owSHRR4CYurT/tetLgGkHyBgEc6CY3MCPFN2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuFCLJv1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x5mpGUtF;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E478B606A31D;
-	Thu, 10 Dec 2026 09:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB6E606A686
+	for <linux-leds@vger.kernel.org>; Thu, 10 Dec 2026 10:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCB6E606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuFCLJv1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351DF1F0092B;
-	Thu, 10 Dec 2026 09:39:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895599;
-	bh=Go25bzfQZmNBmELN8LpYnxMKX99ZXVhEBoacg5wUx8U=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=nuFCLJv1/G5jIzNAzO2bi9MeMexMCxB99y1zTrNe/GSaZSACOO4WrRb08VsNwr8vA
-	 ic5wX4wHmdnefcpn/vH2ImZmHxxH9MkIEXSTTvet+IuEej3JRK77LLssVpRj9IUaKQ
-	 E8kAeU46T7WjZkAfccwroFv7mFmx/loN/eK0pB7Nlc//+ZMRkmc+jIQbMv73eZWcfc
-	 /VKAI0pqvuY0mXBMaf88oSHxFkSTRqvnRpTLZV+YOaWelqiGekeHE8vfO8w8OSS18O
-	 +beYLysg5VZdW57GixiDcMBwg6+OMiPY50QX5uEJH6aNsXf5sh7Ko0qcNYNL9SCDaz
-	 V/KNUlejD7qOw==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261201062037.880601-1-rongh7426@gmail.com>
-References: <20261201062037.880601-1-rongh7426@gmail.com>
-Subject: Re: (subset) [PATCH] leds: trigger: tty: fix overflow in ttyname
- show
-Message-Id: <179689559613.42891.1452516798071408272.b4-ty@b4>
-Date: Thu, 10 Dec 2026 09:39:56 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x5mpGUtF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 3E614C026DB;
+	Thu, 10 Dec 2026 10:09:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C24C8604ED;
+	Thu, 10 Dec 2026 10:09:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 61B2111ED1CBD;
+	Thu, 10 Dec 2026 11:09:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796897368; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=WTAj+Yp3oF3nL2InBA0CnDhhbZT+qPzGDpMSb2wo8E4=;
+	b=x5mpGUtFADoK8v5ejGLgcmv5yjsBc1koQZIvC4rOLbBC/7YbAiXP2pETB8Wcmp+k7DqKzk
+	9zdhVqKebwgt0r5rGzh9VzKqZs13t+Ye54KtnSFdMn8dPeI9UYjIzzU92cUcu6xYmyPNC9
+	FqK6V0yVcjux/bpgd9c1U857idUtb/mDfYxoNFuFDpttfSqRb97ELoFQueISXH5cGgWAja
+	6LHu38ncnmpEMWvN8D6Pjof09TGh9Xg+9VgK4bwcrS9L5/Y0e+1n47OLVNW1TOTLD6jLqh
+	jG3p0V2iM6C1WKApOODCmnA4IxCN/JFm0Pf+cUjbvABvp4gA34J8LHq78Rp+jA==
+Message-ID: <1a13f9df-8bef-45c5-8d46-bb5f7ec3d7a4@bootlin.com>
+Date: Thu, 10 Dec 2026 11:09:22 +0100
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,27 +62,56 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+To: Carlo Szelinsky <github@szelinsky.de>, netdev-bot+sashiko@kernel.org
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Jonas Jelonek <jelonek.jonas@gmail.com>, Ross Cawston <ross@r-sc.ca>,
+ netdev@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <179677684920.3148.12008346487296489577@kernel.org>
+ <20261209221805.2048235-1-github@szelinsky.de>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261209221805.2048235-1-github@szelinsky.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 01 Dec 2026 14:20:37 +0800, Lin Tzu Yang wrote:
-> ttyname_store() keeps whatever the user writes, without a length
-> limit. sysfs passes up to PAGE_SIZE bytes to a store callback, so the
-> stored name can be 4096 characters long.
+
+
+On 12/9/26 23:18, Carlo Szelinsky wrote:
+> On Wed, 09 Dec 2026 00:40:49 +0000, netdev-bot+sashiko@kernel.org wrote:
+
+...
+
+>> Could this periodic read collide with a pd692x0 firmware upload?
 > 
-> ttyname_show() prints it back with sprintf(buf, "%s\n", ...). With a
-> 4095-byte name that is 4097 bytes, with 4096 bytes it is 4098, both
-> past the PAGE_SIZE sysfs buffer. Reading the attribute after writing
-> a 4095-byte name gives:
+> Yes, but the race is older: "ethtool --show-pse" during an upload can
+> hit it today. pd692x0_fw_prepare() changes fw_state without
+> pcdev->lock. I will send a small pd692x0 fix that sets it under the
+> lock. Then a read either ends before the upload starts, or sees it and
+> stops.
 > 
-> [...]
+> Kory, can you test that fix? I don't have pd692x0 hardware.
+> 
+>> What happens when the read keeps failing, for example on a pd692x0 with
+>> outdated or broken firmware?
+> 
+> Yes, this floods the log. In v8 a round stops at the first failed read,
+> and the next round waits 10 s. I will also change pd692x0 to log a
+> firmware problem only once, in the same fix series as the lock.
+> 
+> Kory, can you test this one too?
 
-Applied, thanks!
-
-[1/1] leds: trigger: tty: fix overflow in ttyname show
-      https://git.kernel.org/lee/leds/c/c9c2bd69ced6
-
---
-Lee Jones [李琼斯]
+Ok, I will try to find time to test these both fixes when they land.
+Regards,
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
 
