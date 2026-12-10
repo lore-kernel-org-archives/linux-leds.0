@@ -1,66 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796928168;
-	b=ZZ19N31Kq2LMDk2asaXQ3JzTz+eX/wnVUBd0YftYJitKKGfoq5DCweVW4AP7LBMPXdmx
-	 F9GfFZRJQfGleLbzGsrpa4BlPdyEzJNKTKPXIdHf2cgXn+eWFz2IB2B3PRkpMThZ4TOOk
-	 woGb1ZBOAnYh2d5GixyfGPfOXCIn+nScUNnpKW964lJ5C0M31EFmGAw68wNSK4cgtTdQG
-	 zN4PcnSgEBFUNQrbgYulOGmg7FZ+1XHPwpqhxvgZOL1JDigjEHLTmdLuJZwlaRe+KsL8X
-	 86rINDiE0wc2aUHxmg1nwYPrbxokZ1wW2uyUKSHBr1kHbvALfVARgGPbPOrAkzEk8Ng==
+	t=1796928902;
+	b=O3b1mbmesu/QaGoeAt7d0yhtxkWqanMdtB2cirW0VQD4AomFEIatZYGlTfJTW5h5+tq9
+	 Md1B49Gl72h3DqIF+8uPs/KpS2aIeUPHmZrmeYaQfQcQVfWlAqaLKaZGg4ehLMUjpW3iH
+	 rKmF5QKjkUCQPrHsf0dFVVrR8t9BetAb99e21TRYLG3QgZ54xZcjJhpGM35/zB024XTgR
+	 zpdAC8mLx9bMvOhd30uz1tSWH92CBjsQ9RRQh37IXfkBY2O1oUcJ2dmT6Mcid/NBwZFze
+	 MFzzKKHgTmSQjbgSNuUvlaDaPb77Gf6Rz/mUCvV15OiUoDyFe+fLa2zUrNda779oYMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928902;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
 	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=;
-	b=C/twK2QRnhgXAY0XQOW7gr+Pw3fhtoFpkH7xaFJbm77GOv7nA6DiD7xNLM97hqPpldwq
-	 9DKrfg2vCbwHG7tohGX8gneu9GTFP0XCy/gzd5Bica/QABnNUW15fw5fzib6Q8miRdqHO
-	 ALwzcq6uT9FzU9qat7cU76J10NaDpuP1kY5Tz979BhT6vHmsqFPzL8aVJ1gL8ZI+3hA3/
-	 fmW+fMQQN+jk4g4OFpR2Kg8m90ThE0BowFYgPLko//2K+NNtaNO/WQAvXbVD3O6Z40V6Y
-	 8vJiavdLzjZMUipAzedRQiPTeOQCH39rx0baY9XTq+P9d4aTSxZxi3fuURPeHO7RObQ==
+	bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=;
+	b=EqxcfKvENeTpkgvWVoQr6Gbly5WvLWiCSYOt9sBiv8+yEPChfOVzI3YaVAodKXHP0knh
+	 0n616iViwpjv3LYedJsp8NqOU1wzdSKvoPb0eJ5G3XQXt0Q0LeXr4bzAqgQKRx6DYE8+j
+	 ywLl0FR83sxZXser9sjSXWmId8pspzlbx6VplGp6PtYciOWhMVgx0EiMp2WCleCpZj3tE
+	 SYaN0ZCwCTrg0bnj0r6T+O0Hr7a5Ya46HxYRcl3acN8skebuW8fWlpBSnz+vZMA9cIv2u
+	 RcfntjYX45aiN1F8GHfyvm7mwN73Dlx9tf7+6CsSSW50cRd7jfA/xKjbBD/aM/nYR9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rong.moe;
 	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oc8uOdTI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
 Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2C9606A31D;
-	Thu, 10 Dec 2026 18:42:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2C9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F0606A31A;
+	Thu, 10 Dec 2026 18:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90F0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR
-ARC-Seal: i=1; a=rsa-sha256; t=1796928157; cv=none; 
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oc8uOdTI
+ARC-Seal: i=1; a=rsa-sha256; t=1796928893; cv=none; 
 	d=zohomail.com; s=zohoarc; 
-	b=eVghrz8wtWrEwo4Ppf4ZTB6y5l/aFRToQU6D5unxBA8HmCMdmHnyP++M7qIqZlUFTjCCIaK7ypankqCL4yegEQeoHe22S1WBA67ALq7y9OF9XEPlQkvWM4j7S2pjqJI0wHV2TafuCwowDNgRZGpiFUjMluoap2SwKanOxLBJtRs=
+	b=U3JCWc7akReEzdLeJPmRzFNIKprdD/GBkAjCAachiT6CkWX0ifr8jyelroBx26f9XMTUrX0cAcnrz9ttdfRQBiNTTsA3jgWq/b3EhaxHnw1fdKU7eTtP7DZHjhUyr/oCIZw0pIqzEYYgF4DaWZg1+NrRnQYov+WM6DE+06Q8x3U=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796928157; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; 
-	b=aNkm4fpz4q02kl7KRlIISnOBmLi6bWLNqbuvMemeu5mDnmFz6jtem3G/RXyUSkF/QAzLQ0AsMlMRtwncNfmn0wOEHBmg2Cti8i1Eh8UHAktwBpI6pFaLFYGVxem+g300gA6VCeqlbNJuZoUr7Tyy80qe7S3yyFFbvtCyc4CtIoE=
+	t=1796928893; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=; 
+	b=cTBRSAqY7ESQdRNeyVFrXPw4ULISJKYUP3Up03m57cz37mwhxBw2EHMv+TvNizocxEa2xDwIZosfH2N6u8ykgf3ng28v1LG8D/38WP6sF9nM5LNL2ybp8KKrgPrfYXF3djiI41Utw5BZUPhGf3ZWRaAmombvb/xXMQfR1a/W648=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
 	dkim=pass  header.i=rong.moe;
 	spf=pass  smtp.mailfrom=i@rong.moe;
 	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=X2d081BRS3H6BC4gqk4aowAuO0M6qqw5qgkM++bQ9k21a5Sl2O1Thj05XPJGg/74Mz02V2lvdbsS1oMY5r2MyRTSF+9e4fS9Vr6Y4ibQlc4lGlzu2eh8CuePKWk7ptL4AGJHoxluV0p8qpcUeMXVnLIrw0VikFxzqwplG6uzaU2Q41TGEuBKRR7sZK7vX3LjUeemFsaLMHWqjcReqhyLW1Moia5/NUvm4+CIUVVxEUCovQagblHRFa7JIDQZRug9FCnaYbPR2SYp1P+Z6s8Hu7OVl6Qxh3yItcycup7Oium2wppe64K9Y31pk0NMh0uyuc/EpmB/tN3Ud8tZFRRf7Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796928155519877.0462611529057;
-	Thu, 10 Dec 2026 10:42:35 -0800 (PST)
-Message-ID: <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
-Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
+DKIM-Signature: a=rsa-sha256; b=oc8uOdTI0KztJ49KBvJhQPeRUVSRptzPq1Pjs6cnKnn+FPFQ6V20ElpAQigcFyM4U0zUAd0mfrt3jJZZHis1v+zCPy+eJqmv4jZ+76IuS/LoC0GKF2gs05SqlY/uFSasTfpjYtl5ZtEWdTAJB40DTLUADzHDZxNDIOngXnasC4mSpowlwSUtX1Rfpd+venNQvsxwtlJXjqMbukHla4AWZv1Z2M/A4FPkCla3Ryj7YKa2oZJqdz6g5axdAfYbvFeJo68ph9FD6Yxk7jbyy4ho7u1jrjW7cOwfol0zBov9Chv2HUzcd6p4XKqOqS7aRIfpaIfG/7EigY5/S6TUasax0w==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=edCJNpBmrYZJPwUsgqqOcioaaMvUaUZGa28GQ21Pn5A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796928890091382.5639438393281;
+	Thu, 10 Dec 2026 10:54:50 -0800 (PST)
+Message-ID: <9964ccaf406885e99e2a90d7e7f7ca412c299e9b.camel@rong.moe>
+Subject: Re: [PATCH v2 6/6] leds: multicolor: Update brightness when
+ reading multi_intensity
 From: Rong Zhang <i@rong.moe>
 To: sashiko-reviews@lists.linux.dev, Adrian Ambrozewicz
 	 <aambrozewicz@nvidia.com>
 Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
 	dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <sashiko-outbox-260834@kernel.org>
+In-Reply-To: <sashiko-outbox-260850@kernel.org>
 References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
-	 <sashiko-outbox-260834@kernel.org>
+	 <20261210-leds-unregister-v2-6-aambrozewicz@nvidia.com>
+	 <sashiko-outbox-260850@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 02:37:31 +0800
+Date: Fri, 11 Dec 2026 02:49:45 +0800
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -75,51 +76,92 @@ X-ZohoMailClient: External
 
 Hi Adrian,
 
-On Thu, 2026-12-10 at 10:43 +0000, sashiko-bot@kernel.org wrote:
+On Thu, 2026-12-10 at 10:54 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] leds: multicolor: Cc stable on guard() cleanup breaks pre-6.5
->   LTS backports
+> - [Medium] leds: multicolor: multi_intensity_show() races with
+>   set_brightness_work
 > --
 >=20
-> commit d756470bbb2b929459144f85b4991eac6570ca5e
+> commit 8f13da3d27c9b7cdf7b72b84a59c6feefda8db32
 > Author: Rong Zhang <i@rong.moe>
 >=20
-> > leds: multicolor: Adopt guard() for mutex
-> >=20
-> > Using guard() makes the code more readable and robust, as well as makin=
-g
-> > future changes easier, so adopt it.
-> >=20
-> > Signed-off-by: Rong Zhang <i@rong.moe>
-> > Cc: stable@vger.kernel.org # needed by "leds: multicolor: Refuse multi_=
-intensity writes while sysfs is disabled"
-> > Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+> leds: multicolor: Update brightness when reading multi_intensity
 >=20
-> [Severity: Low]
-> Will tagging this guard(mutex) conversion for stable without a version
-> constraint break pre-6.5 stable backports?
+> This commit acquires led_cdev->led_access and calls
+> led_update_brightness() in multi_intensity_show() before formatting
+> subled_info[].intensity.
 >=20
-> include/linux/cleanup.h and guard(mutex) were added in v6.5 by commit
-> 54da6a092431 ("locking: Introduce __cleanup() based infrastructure"),
-> while drivers/leds/led-class-multicolor.c dates back to v5.9 in commit
-> 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class definition"=
-).
+> > diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-cla=
+ss-multicolor.c
+> > index 040197d264014..1010b2e58bab5 100644
+> > --- a/drivers/leds/led-class-multicolor.c
+> > +++ b/drivers/leds/led-class-multicolor.c
+> > @@ -115,6 +115,10 @@ static ssize_t multi_intensity_show(struct device =
+*dev,
+> >  =09int len =3D 0;
+> >  =09int i;
+> > =20
+> > +=09guard(mutex)(&led_cdev->led_access);
+> > +
+> > +=09led_update_brightness(led_cdev);
+> > +
+> >  =09for (i =3D 0; i < mcled_cdev->num_colors; i++)
+> >  =09=09len +=3D sysfs_emit_at(buf, len, "%u ", mcled_cdev->subled_info[=
+i].intensity);
+> > =20
 >=20
-> Backporting this commit (and commit "leds: multicolor: Refuse
-> multi_intensity writes while sysfs is disabled" on top of it) to active
-> pre-6.5 stable trees such as 6.1.y will fail to build, and a pure cleanup
-> does not match Documentation/process/stable-kernel-rules.rst.
+> [Severity: Medium]
+> Can calling led_update_brightness() in multi_intensity_show() race with
+> pending set_brightness_work and silently lose userspace updates?
 >=20
-> Ordering the bugfix before this cleanup using the existing err_out path
-> would let it backport cleanly without tagging a refactoring for stable;
-> otherwise, the stable tag needs a v6.5+ version constraint.
+> For drivers using brightness_set_blocking(), multi_intensity_store()
+> writes subled_info[].intensity in place, queues set_brightness_work,
+> and releases led_access before the work runs.  If brightness_get()
+> reads hardware and updates subled_info[].intensity:
+>=20
+> CPU0                    CPU1                    kworker
+> multi_intensity_store()
+>   lock(led_access)
+>   subled_info =3D new
+>   led_set_brightness()
+>     queue_work(...)
+>   unlock(led_access)
+>                         multi_intensity_show()
+>                           lock(led_access)
+>                           led_update_brightness()
+>                             brightness_get()
+>                               subled_info =3D old  <-- clobbers new value
+>                           unlock(led_access)
+>                                                 set_brightness_delayed()
+>                                                   brightness_set_blocking=
+()
+>                                                     reads old subled_info
+>                                                     <-- update lost
+>=20
+> __led_trigger_set() calls cancel_work_sync() on set_brightness_work
+> under led_access, so brightness_set_blocking() cannot take led_access
+> to serialize with brightness_get(), leaving a data race on
+> subled_info[].intensity (led_mc_set_brightness() also skips led_access).
+>=20
+> A hardware-querying brightness_get() also clobbers staged intensities
+> written while LED_BLINK_SW is set, since multi_intensity_store() skips
+> led_set_brightness() in that state.
 
-Usually cleanness is preferred over backportability, as it's always
-possible to submit a dedicated backport patch afterward. Thus, I'd
-suggest adding a v6.5+ version constraint to PATCH 4 with a comment
-separated by `---' stating that it will be backported to v6.1 in a
-dedicated patch.
+Sigh...
 
-Thanks,
+Too much fragility has rooted in led-class-multicolor's design. Since
+fixing it needs more work, I'd suggest you drop this patch from you
+series. I will figure it out myself.
+
+You can also drop PATCH 3 if you found it troublesome. PATCH 5 should be
+fine as it has no blocker (though I am also OK if you want to drop it).
+
+Sorry for the confusion,
 Rong
+
+>=20
+> This also regresses existing drivers with brightness_set_blocking() and
+> brightness_get() (uniwill-acpi.c, hid-lg-g15.c): reading multi_intensity
+> while set_brightness_work is pending overwrites led_cdev->brightness
+> with the stale value, which a later multi_intensity_store() then applies.
