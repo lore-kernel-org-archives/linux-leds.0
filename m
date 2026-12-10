@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886628;
-	b=yeI0Mi3Hu6uV+9DR/X7hXdE68BpMFsHrjjQNFq+62Y5IVUpw6w5LBIqWZ2Y/J6xJikSz
-	 xrIFjryThO3fdzPZMgdgqVE7IdzCBUcciLY0HaWyny6hR2GL9V9kztZYj+oZ2GyDTdSwu
-	 CvS/fhVAw1J5ViUrhSAa7h9rCz9CZNx5FWxKRSbp5MEmSb28upavD4qZCNsje6K7hyJyM
-	 g33msMMkI+Ozxwoff2MufMHmbDECZ5h+JzqZAVZMpgFwZaN4HmsYYiGBlC9VULDaywWEC
-	 Q3d4qr7OHJeXinqJYuBFqLXc8SyHMajduHM5iunFDLzAc82C9SNcZR9SXeXx2Y9EsRg==
+	t=1796887315;
+	b=SaMOJrJxa3c7Hba1hN1K4ahlCnfDM9VXovnKixORpuvzpug1b9zxfqdazH3NamMLuqGV
+	 fYfN3f23RFeLSdzKwKAVb66gZn2IWzQUhigeSUilQOcsQ7qv/WFgZRmCbKl7tL23/3cSW
+	 eEJ1AZcOHveLcsKpTn1DGAGsJlraKY5ghP5W2DliChkJ+kAk3YDcZd5yTy2T3BnzW/eFv
+	 2EubX3+1S0RPUeosrUstPtE2uKkA1iY3DEkqMMIciRcYjSTEX2SBKVttddXQWkifo1pdi
+	 SwMWTVR0rvTNEmtNxZsVknlSW78eL7p/WpRvjlCMYxJgyMbcAQhayQS/unYiEahjuyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886628;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=9DoALq3L0Y0sYK36yz9LzdVaCeYbo5M/7YmM0ic5GTg=;
-	b=LhGCFyv2WkekEy0S9khdJ0AEqDqQtsi5pTM6FXqcysOshNiHCV3Lew5mXi01ZqOK5iH/
-	 CioW1cGrEamV+IibzCIoh/ufkfQjaGxXTQLKmnpzlV6yOHoGbD5ZXXfUH8ysEjXVxj0KW
-	 ZuQgocdBMgONTjzZNild2MsVAiJvHKYmhA2JjAv4XPe22qrsCDnHjAyBXHEu9xhyehn+X
-	 oaAuyt93SnU2NRNOoxAGRRR9JmZB/nGzXObOFZR8QGjy7R8cj059tx83Im7BZE5iPtmM9
-	 1IUAcPagVBipJQ5e9Hk+iRQ3EwmHrhe1IjiUbKyVdGINPO34Z1XE+vWi91Df24HvdFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887315;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Y4IWgX2XUTetQGMZQmhM3ofLt8hr0MxJ5wUY5a14FNM=;
+	b=gMmqjGtrVCjg4Eol1PafhI27UcpWulUnVripNtc+vKwZ6vHVjAlw1q8wDpq/2VsCZ/EH
+	 HD95qi6xwSj7vSjDAFwp2u7JHqHOp+HclUbpVjWV8F0DKcOtvtGhOUqo821Mf5LLilifx
+	 GmtV+udEh6kcVS0xHefWuI6vmFiFBKpLsnVJk/cMyuhvtfm0MiDdEg1rqgwT7hv5CXjfR
+	 MQri/jxG3MR9tvXV5LlWcTfGRt/8+VOHnhCI3gwJYh8aWwXKSmuhTpc/sBUBLA7fdcbKF
+	 dmpD8ihGpLjVWcCFEh0xcPNcpCGLs6lbjZJBfD+lzsAjdhNdsohq6NjIBh/4U2IoDyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S6quay69;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFUotvxL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA09606A31A;
-	Thu, 10 Dec 2026 07:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA09606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B67606A31A
+	for <linux-leds@vger.kernel.org>; Thu, 10 Dec 2026 07:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=S6quay69
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 706afda12;
-	Thu, 10 Dec 2026 15:10:21 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-leds@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH] leds: rt8515: unregister the LED before destroying its lock
-Date: Thu, 10 Dec 2026 15:10:12 +0800
-Message-ID: <20261210071014.3929190-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFUotvxL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6196F1F0092B;
+	Thu, 10 Dec 2026 07:21:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796887315;
+	bh=Y4IWgX2XUTetQGMZQmhM3ofLt8hr0MxJ5wUY5a14FNM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TFUotvxL1tckGq030XJw0ogkltVr4L5ZV2ne7WKqLZIvBqFZjHu7UlvZZBmtB6hnJ
+	 SYQ4R9ewMuiVBKMjoh46U75aSpBRxOPZhwHbRvOCu24l1tYzc74K/1v16c6rD4ktZE
+	 XGZ5fRmI0LT2FNqUjLORF/HBKs7A6zXuONHO3N9z7chb4IbE3lKoCyoP5thax3vq9y
+	 2eDv4Xpomc0c6rM6WqODdAPxiREOec90Bu4g6QzYPrPB3PjSWrMDdNQekAMJTIagGY
+	 oILB0dSEPUaeeQM+Phbe47BFEHIHsgYD48VVMzcCq3qe32AB3dG4HxM8gSx/sw7+vw
+	 2ZV/qFP6XTAdQ==
+Message-ID: <sashiko-outbox-260396@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] leds: rt8515: unregister the LED before destroying its
+ lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-leds@vger.kernel.org
+Cc: lee@kernel.org
+In-Reply-To: <20261210071014.3929190-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261210071014.3929190-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -62,90 +60,80 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25ec9ecf803a1kunm1acaf7187fa41
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGh8fVkofHk9NS09KHh4fGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=S6quay691cdUdgDIyU9dhv65aMVPuy+PDVzbyWF0gt0LSFxZum/rmB1gHjRaGIDSpEH3qsWJXuH0oB47D7DtvPaJ27yOYq6lntClB5v7mAoheoqCHpa+R4tisdTYtsNIvNmCufOzHsT4UEJkf71NhFvJPdTREg2E1p3dc1CRK7s=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9DoALq3L0Y0sYK36yz9LzdVaCeYbo5M/7YmM0ic5GTg=;
-	h=date:mime-version:subject:message-id:from;
+Date: Thu, 10 Dec 2026 07:21:55 +0000
 
-rt8515_remove() deletes the powerdown timer and destroys rt->lock, but
-the LED class device stays registered until the devres list of the probe
-is released after remove() has returned.  Unregistering it switches the
-LED off, which runs rt8515_led_brightness_set() on the LEDs workqueue;
-that takes rt->lock after mutex_destroy().  With CONFIG_DEBUG_MUTEXES=y
-every unbind prints
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] leds: rt8515: rt8515_remove() shuts down timer without
+  turning off LED
+- [Low] leds: rt8515: lowercase subject description violates LEDs
+  convention
+--
 
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-   rt8515_led_brightness_set+0x25/0xd0 [leds_rt8515]
-   set_brightness_delayed_set_brightness+0x4b/0xa0
+commit ade8b02a3d1c38797b7e9f14bdd782a72f87ecf6
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Without CONFIG_DEBUG_MUTEXES no warning is printed for it.
+leds: rt8515: unregister the LED before destroying its lock
 
-Until the class device is unregistered its sysfs attributes are still
-there as well; a strobe write in that time arms the powerdown timer
-again, and the structure holding the timer is freed shortly after.  The
-ordering was already pointed out in the review of the single-GPIO
-series for this driver.
+This commit reorders rt8515_remove() to unregister the flash LED class devi=
+ce
+before shutting down the powerdown timer and destroying rt->lock.
 
-Unregister the LED class device first, which also drops its devres
-entry, and shut the timer down instead of only deleting it so that it
-cannot be armed again.
-
-Fixes: e1c6edcbea13 ("leds: rt8515: Add Richtek RT8515 LED driver")
 Link: https://lore.kernel.org/r/20260913025029.34B121F000FF@smtp.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_MUTEXES=y) with the
-leds-rt8515 and led-class-flash modules built out-of-tree from the
-7.4-rc6 source, a stub platform device whose two GPIO lines come from
-gpio-mockup, and the strobe switched on before the unbind.  Unbinding
-the driver gives the warning below in 3 of 3 boots; with this patch
-applied, the same sequence gives no warning, and the driver still
-probes and strobes as before (1 boot).  The patched modules build
-without warnings and checkpatch --strict is clean.
 
-A reproducer is available privately on request.
+> leds: rt8515: unregister the LED before destroying its lock
 
-[    4.899879] ------------[ cut here ]------------
-[    4.899881] DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-[    4.899883] WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0xa5d/0x1510, CPU#1: kworker/u8:3/52
-[    4.900761] Modules linked in: leds_rt8515(O) led_class_flash(O) lc_dt(O)
-[    4.902340] Workqueue: leds set_brightness_delayed
-	...
-[    4.906196] Call Trace:
-[    4.906305]  <TASK>
-[    4.907842]  rt8515_led_brightness_set+0x25/0xd0 [leds_rt8515]
-[    4.908093]  set_brightness_delayed_set_brightness+0x4b/0xa0
-[    4.908331]  set_brightness_delayed+0x1e6/0x220
-[    4.909083]  process_one_work+0x5a7/0xcf0
-[    4.910042]  worker_thread+0x30f/0x5b0
-[    4.910391]  kthread+0x1dc/0x220
-[    4.911530]  ret_from_fork_asm+0x1a/0x30
----
- drivers/leds/flash/leds-rt8515.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+[Severity: Low]
+The LEDs subsystem convention capitalizes the description after the prefix
+("leds: rt8515: Unregister the LED before destroying its lock").
 
-diff --git a/drivers/leds/flash/leds-rt8515.c b/drivers/leds/flash/leds-rt8515.c
-index 8570db842aff..54dcf9d2f0fd 100644
---- a/drivers/leds/flash/leds-rt8515.c
-+++ b/drivers/leds/flash/leds-rt8515.c
-@@ -371,7 +371,8 @@ static void rt8515_remove(struct platform_device *pdev)
- 	struct rt8515 *rt = platform_get_drvdata(pdev);
- 
- 	rt8515_v4l2_flash_release(rt);
--	timer_delete_sync(&rt->powerdown_timer);
-+	devm_led_classdev_flash_unregister(rt->dev, &rt->fled);
-+	timer_shutdown_sync(&rt->powerdown_timer);
- 	mutex_destroy(&rt->lock);
- }
- 
--- 
-2.43.0
+> diff --git a/drivers/leds/flash/leds-rt8515.c b/drivers/leds/flash/leds-r=
+t8515.c
+> index 8570db842aff5..54dcf9d2f0fdb 100644
+> --- a/drivers/leds/flash/leds-rt8515.c
+> +++ b/drivers/leds/flash/leds-rt8515.c
+> @@ -371,7 +371,8 @@ static void rt8515_remove(struct platform_device *pde=
+v)
+>  	struct rt8515 *rt =3D platform_get_drvdata(pdev);
+> =20
+>  	rt8515_v4l2_flash_release(rt);
+> -	timer_delete_sync(&rt->powerdown_timer);
+> +	devm_led_classdev_flash_unregister(rt->dev, &rt->fled);
+> +	timer_shutdown_sync(&rt->powerdown_timer);
+>  	mutex_destroy(&rt->lock);
+>  }
 
+[Severity: Medium]
+Can timer_shutdown_sync() cancel an active flash strobe timeout while leavi=
+ng
+rt->enable_flash asserted?
+
+Inside led_classdev_unregister(), led_set_brightness(led_cdev, LED_OFF) and
+flush_work() run before device_unregister() removes the sysfs attributes, a=
+nd
+led_sysfs_disable() is not called.  A concurrent write to flash_strobe can
+re-enable the flash in that window:
+
+CPU0                                CPU1
+rt8515_remove()
+  led_classdev_unregister()
+    led_set_brightness(..., LED_OFF)
+    flush_work(...)
+                                    flash_strobe_store()
+                                      rt8515_led_flash_strobe_set()
+                                        asserts rt->enable_flash
+                                        mod_timer(&rt->powerdown_timer)
+    device_unregister()
+  timer_shutdown_sync()  <-- timeout cancelled, flash GPIO stays high
+
+Devres GPIO release via gpiod_free_commit() does not drive output lines low,
+so the high-current flash LED can remain energized indefinitely after unbin=
+d,
+risking overheating or hardware damage.  Calling rt8515_gpio_led_off(rt) af=
+ter
+timer_shutdown_sync(&rt->powerdown_timer) would ensure both GPIOs are turned
+off.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210071014.3929=
+190-1-yuanfuxie@stu.pku.edu.cn?part=3D1
