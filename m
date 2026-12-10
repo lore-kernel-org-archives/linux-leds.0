@@ -1,74 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866202;
-	b=QSrco7DgEG7s8PUa4lmWeqz0ZnOFXbK0TD1fNRtk18fMxEXbuOH7HfAgYe7b3IbN8b3v
-	 /KjjKVEOjpR41sMb2O7y3E3/OezN1MG7TzABgv6ZDFB0DEaCx8j/2Bae5tLWJY60FwxzI
-	 p5R49AOM90hcrgi/ycnTzU9U3Cf9Qilba5FFdTDD97f++r+5KT5aVET+Tt51BceOlBOVk
-	 k4FUgLNCYN0NVIghVoztHOhdkecVn/6hdW+ShPKMi++V1EbToEPx10CJszyD0QAb15dRF
-	 RI2V1Rk0uW8SB/0dglQLIlX82YGENSDeHBi6RSHlH7mR1V1lA9VKPoZyFEpGzjjDTKQ==
+	t=1796869826;
+	b=DHdbWhRZEMqwz7BhUIjMnLVF/ai2Q8/lghKGweV9dNaYsLV8z+LSZyxa/Kykv8pzqUQf
+	 ypxNNn0mv2BGhLoE6Pqn/LDiz8CAKsR5/it91GRvRZud9mqU0kbaVbtgLg2DnieQR6A6S
+	 sL8nlxBWJYMceaqUqaczbmRZE8pe5S0mQGufDu+wRv89ZGwiKp7Jc0iKq31nxjMm0fJnu
+	 7njo1u4bz2KFfHLax/xIvPr66+ClHtwjtB5KHufDnEq9FeRbJwTJJyQI03ulv60iBw1DP
+	 CbHrnZV8oGx3EVQTnhAUV0ZqjKgLrEHOMHXxHxi+9Wddlvialz6SQ4bgIyvt5CDQuew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866202;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	b=gdEqDHNrU3hiLrYXfoRWVbPVO4jt6EcjYlTu4CZ1RKkgN2oC6/BcWjX1NrqZihvw3TYh
-	 Fh7s7TyPGZ2dAtft2OVclWvcYBMYstzzIZYbAdRkxMRwNlmUfxMdVpd/kf6nv6/NZezcp
-	 qaAZe8EUTni5bYrIQS8KZjsAqjqIn2gjT/UAqvgRWUAt//jYVfTReq8ye+A3KgBKMY32F
-	 7HspbpLWl7qT4dQcvt7d1/Jv81h/A/W6pSDByCAJuvlL2eqf2P2fJgFm5VtcEEhTchUIv
-	 2P5IqT/haqiSAl3S6aEAWoJK8mU4XrIQAsEhRrXGfBhNz6iTEFxPT/j9PutD91q6dCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869826;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
+	b=CO6ICiLh8BkoujoBP8jcEUUhOs+/GZKIUKRE7yMQJjAkr7qFsFwloqp0ZZOWkGTg/NvC
+	 c+EtElnb/a7bFhz/+gADwGyuTr3RWe7WlFcgiTPaOsOkb7GOf0VDg7UekD2DN+MiIBFOC
+	 5RRHu0EXCbOSjeAhdYum57NZFwLaDLn2tZLcxdBeXnc1C3NaNXQf7Y6U1G4BqjaCQuG4u
+	 XVQI5URuAZqUFnF/oYV03yOYXEgU8QKhf0d9ZHAvhCiWjwJ5+fua5aj8LUe6Oyt54DiQX
+	 eKlVkdTatRgHea+J7bMtqD6H051jSl2RX/zcmtTopTtvZZZTWkWkf0ZmmazOjrfaXvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lOs/XuEx";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36E0606A31A;
-	Thu, 10 Dec 2026 01:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2994606A69B;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOs/XuEx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BB21F0092B;
-	Thu, 10 Dec 2026 01:29:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BYMTnjoY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07B61F0092B;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796866201;
-	bh=cN5ojWL42cQwnHCs4Kon7sMRHr39mjEtCClLSMrd6t4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lOs/XuExVEO3vV/aJsAIYLU9IUQZFRJXasM9PqaAApFmzlvzWEwBcYoUbfZxggNQE
-	 O+iLI2DIwhiCpjMVDhATVjOYOWK8YndNhYbz3s5EkX8r7BSQba3R1XdRsNZ6WqfIwH
-	 9qkuGPlEbCzl8JiF59UfZArM95GtVuN9fYSNAfpbbj0qSVz2LIDmXsOfY8dZUCiTNV
-	 SHxaXO2aVOjmJUehUC6MgXDGoKys/TYrxwGTj4nghY2PEUDOridUXT4Zyg/E08LLSF
-	 +hDbYRCRliPJ0p9HWljIrWd8F/Y4mnl39KgofArRP3DvZi4if5Om8WP0QOq8tSXUYe
-	 V9YtHkjd53CkQ==
-Date: Thu, 10 Dec 2026 01:29:43 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: alexandre.belloni@bootlin.com, andy@kernel.org, asahi@lists.linux.dev,
- bhelgaas@google.com, bp@alien8.de, brgl@kernel.org,
- dave.hansen@linux.intel.com, dlechner@baylibre.com,
- dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com, griffin@kroah.com,
- hansg@kernel.org, hpa@zytor.com, ilpo.jarvinen@linux.intel.com,
- j@jannau.net, jarkko@kernel.org, jmorris@namei.org,
- keyrings@vger.kernel.org, lee@kernel.org, lenb@kernel.org,
- linusw@kernel.org, linux-acpi@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
- linux-security-module@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux@roeck-us.net, mfd@lists.linux.dev, mingo@redhat.com, neal@gompa.dev,
- nuno.sa@analog.com, paul@paul-moore.com, pavel@kernel.org,
- platform-driver-x86@vger.kernel.org, pv4k@odayny.com, rafael@kernel.org,
- roberto.sassu@huawei.com, serge@hallyn.com, sidemantoine@gmail.com,
- sre@kernel.org, sven@kernel.org, tglx@kernel.org, wim@linux-watchdog.org,
- x86@kernel.org, zohar@linux.ibm.com
-Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
-Message-ID: <20261210012943.5fd4abd4@jic23-hlaptop>
-In-Reply-To: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-References: <20261206225510.5bda292a@jic23-hlaptop>
-	<20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796869825;
+	bh=OYe8tZ5wFfDj5l+pvb2mBYmoD8kq9E+vHpmx16o+3k8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=BYMTnjoYsj4up/aa/2Yxy8Kwa36UFz33gMjo6tItqaNaq8coWYG9CwaDj9nMugVEA
+	 SuW9TjaXiQp6k6sMcdpeL9hpk/2+JJ9u3Xns4s8kKBbWDZnvKe8awRSd6/yAAU5DNe
+	 pGEGHRBxu2Q2JNFIQ4FOfugbJ6OOdFLSDj2mawh+xnmEkYO78MUP5HQQWgV1bILKwS
+	 /hjLeN+m8mupPsc2yQNLVYBOQebeC9OvL+r/UIhlwwWUnggAcIKSJKD1GboCx0Sj0W
+	 eY9peSOdA6OoggjxqR74xLldcp6kmcqOzqYMitJRGDAV3X25KKjD/uplNY9ZA7fv8L
+	 FrY5a/p/mBxKQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96BAE380AA5D;
+	Thu, 10 Dec 2026 02:30:25 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -78,35 +53,51 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v10 0/2] net: phy: dap8211r: add LED control
+ support
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179686982415.2773679.4519638066241304779.git-patchwork-notify@kernel.org>
+Date: Thu, 10 Dec 2026 02:30:24 +0000
+References: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
+In-Reply-To: <20261205091933.3244976-1-a.shimko.dev@gmail.com>
+To: Artem Shimko <a.shimko.dev@gmail.com>
+Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ maxime.chevallier@bootlin.com, pavel@ucw.cz, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-leds@vger.kernel.org,
+ netdev@vger.kernel.org
 
-On Tue,  8 Dec 2026 03:55:06 -0500
-Atharva Tiwari <atharvatiwarilinuxdev@gmail.com> wrote:
+Hello:
 
-> > This turns up quite a bit with devm_ actions added to unregister it again.
-> > Can we perhaps consider a standard devm_blocking_notifier_chain_register().
-> > I would be a little more complex as it would need to allocate storage for
-> > the two pointers needed to unregister but not too hard and there
-> > are a lot of devres examples that do this to copy.
-> > 
-> > If that's for some reason not acceptable outside this driver you could
-> > still have a local version.  
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Sat,  5 Dec 2026 12:19:29 +0300 you wrote:
+> Hello,
 > 
-> I agree that this should be a devm_ action but IMO it should be a separate patch
-> outside of this patchset, as it does not really make sense for a generic change to
-> be in a driver addition.
-
-A change like this can be done in two ways.
-
-1) Changes to existing upstream code as first user.
-2) Changes to make a forthcoming patch simpler.
-
-In this case we are on number 2.  It will simplify your code hence
-it is appropriate (though not necessary I think) to have it as
-part of this series.  I'd say 2 is the more common of the the cases.
-
-Jonathan
-
+> This series adds support for LEDs on the DAP8211R
+> Gigabit Ethernet PHY.
 > 
+> The first patch fixes mistakes in function comments about locking mdio.
+> The second patch introduces a small helper to write extended
+> registers, since the LED registers are accessed indirectly via
+> EXT_ADD/EXT_DATA and implements the four LED callbacks
+> required by the PHY library.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next,v10,1/2] net: phy: dap8211r: fix kernel-doc comments for extended register helpers
+    https://git.kernel.org/netdev/net-next/c/84cac9e99f40
+  - [net-next,v10,2/2] net: phy: dap8211r: add PHY LED control support
+    https://git.kernel.org/netdev/net-next/c/770a908bb160
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
