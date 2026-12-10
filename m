@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921742;
-	b=YPXrK3aBngSb3LTGhb8EDXXOAaYaDg9JM4YiGtgpMYRa9KWLxzNXmx2NbeyHm0KMtsho
-	 xbNZdioqRG+A1YNscL2vXzlp4lP4H63QGE8In0Us9Q000FOzuCyDXyXfvLSgSbkNmDOGI
-	 yI9Mu+OhJ+Daw/oNfSAqJ1YfLhSDUi78IyxC6B++/yiVQqFEUAjQOPaJ1sKrgchVfRGcx
-	 QfiMdYztyfHwUtLVgVrmXcsnOtyLzuk59RdLf9D6CgrF9C4s2b0WAqGd7sAA9mcareD+f
-	 6Z4mD1wy/qgfJIuQP3zB3uvh2GFbJ+BgKyFBpuK4PF9m2MOh50FBGf6H0GYvr5HrJDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921742;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=yMcFvGmdctB0f1fgIozPvhCMUAS5GlQarDnYx/ODVfdg7OeSlJbnyWjaLib+fYORIDBB
-	 jfRNE7IUp3l/Dtn3IVuG7wjBpuumawWVeHUZUmICI0ESDUowVlMZd58PCn08TraVOmUL6
-	 aLrpNesdphl81Kh0ju6l+mgTym3LGAOeN3OAXxc2d+TAs7ix5y7JBStitr4gIfZDNFlEA
-	 3m3dJOpeerZHmdDZC21yiw4ieidrMitTBTeaoBM3VDS7Mx/kRbrkW5K4DrwRiNFOxrGcJ
-	 1oUNFs8YuVX7PtAmedDsdil/CK6vGj2UovpOkRh/m8yR7XA4zvaCM3Y6azU872Fvwqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796928168;
+	b=ZZ19N31Kq2LMDk2asaXQ3JzTz+eX/wnVUBd0YftYJitKKGfoq5DCweVW4AP7LBMPXdmx
+	 F9GfFZRJQfGleLbzGsrpa4BlPdyEzJNKTKPXIdHf2cgXn+eWFz2IB2B3PRkpMThZ4TOOk
+	 woGb1ZBOAnYh2d5GixyfGPfOXCIn+nScUNnpKW964lJ5C0M31EFmGAw68wNSK4cgtTdQG
+	 zN4PcnSgEBFUNQrbgYulOGmg7FZ+1XHPwpqhxvgZOL1JDigjEHLTmdLuJZwlaRe+KsL8X
+	 86rINDiE0wc2aUHxmg1nwYPrbxokZ1wW2uyUKSHBr1kHbvALfVARgGPbPOrAkzEk8Ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928168;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=;
+	b=C/twK2QRnhgXAY0XQOW7gr+Pw3fhtoFpkH7xaFJbm77GOv7nA6DiD7xNLM97hqPpldwq
+	 9DKrfg2vCbwHG7tohGX8gneu9GTFP0XCy/gzd5Bica/QABnNUW15fw5fzib6Q8miRdqHO
+	 ALwzcq6uT9FzU9qat7cU76J10NaDpuP1kY5Tz979BhT6vHmsqFPzL8aVJ1gL8ZI+3hA3/
+	 fmW+fMQQN+jk4g4OFpR2Kg8m90ThE0BowFYgPLko//2K+NNtaNO/WQAvXbVD3O6Z40V6Y
+	 8vJiavdLzjZMUipAzedRQiPTeOQCH39rx0baY9XTq+P9d4aTSxZxi3fuURPeHO7RObQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F223606A6B7;
-	Thu, 10 Dec 2026 16:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F223606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E2C9606A31D;
+	Thu, 10 Dec 2026 18:42:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E2C9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=QCS36L4r
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id EF0A3C026E9;
-	Thu, 10 Dec 2026 16:55:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 61F5D60861;
-	Thu, 10 Dec 2026 16:55:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 412BE11ED0046;
-	Thu, 10 Dec 2026 17:55:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921737; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=WbfcJaQnxRQghYz7ObNI09vOLtBw+8VSN/qfvZWJ5G0=;
-	b=QCS36L4rWEz/OTnq3cXiQwRJyCscSbUo8dDXv8Ad0sLe2IZYJezBgGulkzR28OaCtZ0cpl
-	Q6oCDupMu/73AcoskPZE9N3Vhql9IYXldL1eQDJ4IP7J/KRch3wY+lCtlFHuEP7s4mzBLp
-	R2Kh3R07fepQWHdy0QP6B5YrVWMUoyw8n+sRQRLxNCRuCHt7Qojl/aIX3TJ0kTvjsAsmjo
-	Ournr9sHN9cUZ+2y9lxls0Ou6zfZ3nOEueFjxnREWiLqeyISceQCm3KFBY5wNxuKPctftn
-	LENbHKmX5dyS7Mi9W1Ul2+IZzNlS0fFZuKeBS9u8wnzWESfMCf1vI+yqkxEiQA==
-From: Paul Louvel <paul.louvel@bootlin.com>
-Date: Thu, 10 Dec 2026 17:55:07 +0100
-Subject: [PATCH net-next 4/4] net: dsa: lan9303: move driver under
- microchip/
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=X2d081BR
+ARC-Seal: i=1; a=rsa-sha256; t=1796928157; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=eVghrz8wtWrEwo4Ppf4ZTB6y5l/aFRToQU6D5unxBA8HmCMdmHnyP++M7qIqZlUFTjCCIaK7ypankqCL4yegEQeoHe22S1WBA67ALq7y9OF9XEPlQkvWM4j7S2pjqJI0wHV2TafuCwowDNgRZGpiFUjMluoap2SwKanOxLBJtRs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796928157; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; 
+	b=aNkm4fpz4q02kl7KRlIISnOBmLi6bWLNqbuvMemeu5mDnmFz6jtem3G/RXyUSkF/QAzLQ0AsMlMRtwncNfmn0wOEHBmg2Cti8i1Eh8UHAktwBpI6pFaLFYGVxem+g300gA6VCeqlbNJuZoUr7Tyy80qe7S3yyFFbvtCyc4CtIoE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=X2d081BRS3H6BC4gqk4aowAuO0M6qqw5qgkM++bQ9k21a5Sl2O1Thj05XPJGg/74Mz02V2lvdbsS1oMY5r2MyRTSF+9e4fS9Vr6Y4ibQlc4lGlzu2eh8CuePKWk7ptL4AGJHoxluV0p8qpcUeMXVnLIrw0VikFxzqwplG6uzaU2Q41TGEuBKRR7sZK7vX3LjUeemFsaLMHWqjcReqhyLW1Moia5/NUvm4+CIUVVxEUCovQagblHRFa7JIDQZRug9FCnaYbPR2SYp1P+Z6s8Hu7OVl6Qxh3yItcycup7Oium2wppe64K9Y31pk0NMh0uyuc/EpmB/tN3Ud8tZFRRf7Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=/RbVhs/6cuqKf8YeBelLTbnO7Ck3gOXiy8zsaW2NcYE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796928155519877.0462611529057;
+	Thu, 10 Dec 2026 10:42:35 -0800 (PST)
+Message-ID: <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
+Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
+From: Rong Zhang <i@rong.moe>
+To: sashiko-reviews@lists.linux.dev, Adrian Ambrozewicz
+	 <aambrozewicz@nvidia.com>
+Cc: linux-input@vger.kernel.org, linux-leds@vger.kernel.org, 
+	dmitry.torokhov@gmail.com, lee@kernel.org
+In-Reply-To: <sashiko-outbox-260834@kernel.org>
+References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
+	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
+	 <sashiko-outbox-260834@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 02:37:31 +0800
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -64,226 +70,56 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-lan9303-leds-feature-v1-4-9919377d2b93@bootlin.com>
-References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-In-Reply-To: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Woojung Huh <woojung.huh@microchip.com>, UNGLinuxDriver@microchip.com
-Cc: Maxime Chevalier <maxime.chevallier@bootlin.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Pascal Eberhard <pascal.eberhard@se.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org, 
- "Paul Louvel (Schneider Eletric)" <paul.louvel@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796921716; l=7654;
- i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=2Dte8E+VkfY35qL/VsLLfj4r1HxMg1JoGYR20ihDiDo=;
- b=bXYe4QMbTZGm+11euETQeZ1Rs3k5rQcdPezx0+ch/LP9lOctmz1bMiLQgvB0pV72WUBIDMq51
- nK1kc+IDEakAsAMzXoSNYrcDeCUu4G3zxkmCxF0JFRSbdqCoPJd7vyX
-X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
- pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-The LAN9303 driver is spread over several files in drivers/net/dsa/ next
-to unrelated drivers.  Move it below drivers/net/dsa/microchip/ with the
-other Microchip switches so its Kconfig, Makefile and sources stay
-together.
+Hi Adrian,
 
-No functional change.
+On Thu, 2026-12-10 at 10:43 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] leds: multicolor: Cc stable on guard() cleanup breaks pre-6.5
+>   LTS backports
+> --
+>=20
+> commit d756470bbb2b929459144f85b4991eac6570ca5e
+> Author: Rong Zhang <i@rong.moe>
+>=20
+> > leds: multicolor: Adopt guard() for mutex
+> >=20
+> > Using guard() makes the code more readable and robust, as well as makin=
+g
+> > future changes easier, so adopt it.
+> >=20
+> > Signed-off-by: Rong Zhang <i@rong.moe>
+> > Cc: stable@vger.kernel.org # needed by "leds: multicolor: Refuse multi_=
+intensity writes while sysfs is disabled"
+> > Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+>=20
+> [Severity: Low]
+> Will tagging this guard(mutex) conversion for stable without a version
+> constraint break pre-6.5 stable backports?
+>=20
+> include/linux/cleanup.h and guard(mutex) were added in v6.5 by commit
+> 54da6a092431 ("locking: Introduce __cleanup() based infrastructure"),
+> while drivers/leds/led-class-multicolor.c dates back to v5.9 in commit
+> 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class definition"=
+).
+>=20
+> Backporting this commit (and commit "leds: multicolor: Refuse
+> multi_intensity writes while sysfs is disabled" on top of it) to active
+> pre-6.5 stable trees such as 6.1.y will fail to build, and a pure cleanup
+> does not match Documentation/process/stable-kernel-rules.rst.
+>=20
+> Ordering the bugfix before this cleanup using the existing err_out path
+> would let it backport cleanly without tagging a refactoring for stable;
+> otherwise, the stable tag needs a v6.5+ version constraint.
 
-Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
----
- drivers/net/dsa/Kconfig                            | 38 ++--------------------
- drivers/net/dsa/Makefile                           |  4 ---
- drivers/net/dsa/microchip/Makefile                 |  1 +
- drivers/net/dsa/microchip/lan9303/Kconfig          | 36 ++++++++++++++++++++
- drivers/net/dsa/microchip/lan9303/Makefile         |  5 +++
- .../net/dsa/{ => microchip/lan9303}/lan9303-core.c |  0
- drivers/net/dsa/{ => microchip/lan9303}/lan9303.h  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_i2c.c  |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_leds.c |  0
- .../net/dsa/{ => microchip/lan9303}/lan9303_mdio.c |  0
- include/linux/dsa/lan9303.h                        |  5 ++-
- 11 files changed, 48 insertions(+), 41 deletions(-)
+Usually cleanness is preferred over backportability, as it's always
+possible to submit a dedicated backport patch afterward. Thus, I'd
+suggest adding a v6.5+ version constraint to PATCH 4 with a comment
+separated by `---' stating that it will be backported to v6.1 in a
+dedicated patch.
 
-diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
-index 8f041254367c..a6f698a07dbd 100644
---- a/drivers/net/dsa/Kconfig
-+++ b/drivers/net/dsa/Kconfig
-@@ -82,6 +82,8 @@ config NET_DSA_MV88E6060
- 
- source "drivers/net/dsa/microchip/Kconfig"
- 
-+source "drivers/net/dsa/microchip/lan9303/Kconfig"
-+
- source "drivers/net/dsa/microchip/lan9645x/Kconfig"
- 
- source "drivers/net/dsa/motorcomm/Kconfig"
-@@ -122,42 +124,6 @@ config NET_DSA_KS8995
- 	  driver which supersedes it. This option will be removed in a future
- 	  kernel release.
- 
--config NET_DSA_SMSC_LAN9303
--	tristate
--	select NET_DSA_TAG_LAN9303
--	select REGMAP
--	imply SMSC_PHY
--	help
--	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
--	  switch chips.
--
--config NET_DSA_SMSC_LAN9303_LEDS
--	bool "LED support for Microchip LAN9303/LAN9354"
--	default y
--	depends on NET_DSA_SMSC_LAN9303
--	depends on LEDS_CLASS=y
--	help
--	  This enables support for the LEDs connected to the Microchip
--	  LAN9303/LAN9354 switch.
--
--config NET_DSA_SMSC_LAN9303_I2C
--	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
--	depends on I2C
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	select NET_DSA_SMSC_LAN9303
--	select REGMAP_I2C
--	help
--	  Enable access functions if the SMSC/Microchip LAN9303 is configured
--	  for I2C managed mode.
--
--config NET_DSA_SMSC_LAN9303_MDIO
--	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
--	select NET_DSA_SMSC_LAN9303
--	depends on VLAN_8021Q || VLAN_8021Q=n
--	help
--	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
--	  for MDIO managed mode.
--
- config NET_DSA_VITESSE_VSC73XX
- 	tristate
- 	select NET_DSA_TAG_VSC73XX_8021Q
-diff --git a/drivers/net/dsa/Makefile b/drivers/net/dsa/Makefile
-index 763ae3fa47bd..55a87c7399c1 100644
---- a/drivers/net/dsa/Makefile
-+++ b/drivers/net/dsa/Makefile
-@@ -8,10 +8,6 @@ obj-$(CONFIG_NET_DSA_MT7530_MMIO) += mt7530-mmio.o
- obj-$(CONFIG_NET_DSA_MT7628) += mt7628.o
- obj-$(CONFIG_NET_DSA_MV88E6060) += mv88e6060.o
- obj-$(CONFIG_NET_DSA_RZN1_A5PSW) += rzn1_a5psw.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
--obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX) += vitesse-vsc73xx-core.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_PLATFORM) += vitesse-vsc73xx-platform.o
- obj-$(CONFIG_NET_DSA_VITESSE_VSC73XX_SPI) += vitesse-vsc73xx-spi.o
-diff --git a/drivers/net/dsa/microchip/Makefile b/drivers/net/dsa/microchip/Makefile
-index e75f17888f75..20e08f7dae1c 100644
---- a/drivers/net/dsa/microchip/Makefile
-+++ b/drivers/net/dsa/microchip/Makefile
-@@ -13,3 +13,4 @@ obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ9477_I2C)	+= ksz9477_i2c.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ_SPI)		+= ksz_spi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_KSZ8863_SMI)	+= ksz8863_smi.o
- obj-$(CONFIG_NET_DSA_MICROCHIP_LAN9645X)	+= lan9645x/
-+obj-y						+= lan9303/
-diff --git a/drivers/net/dsa/microchip/lan9303/Kconfig b/drivers/net/dsa/microchip/lan9303/Kconfig
-new file mode 100644
-index 000000000000..445ca5a9e6d0
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Kconfig
-@@ -0,0 +1,36 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+config NET_DSA_SMSC_LAN9303
-+	tristate
-+	select NET_DSA_TAG_LAN9303
-+	select REGMAP
-+	imply SMSC_PHY
-+	help
-+	  This enables support for the Microchip LAN9303/LAN9354 3 port ethernet
-+	  switch chips.
-+
-+config NET_DSA_SMSC_LAN9303_LEDS
-+	bool "LED support for Microchip LAN9303/LAN9354"
-+	default y
-+	depends on NET_DSA_SMSC_LAN9303
-+	depends on LEDS_CLASS=y
-+	help
-+	  This enables support for the LEDs connected to the Microchip
-+	  LAN9303/LAN9354 switch.
-+
-+config NET_DSA_SMSC_LAN9303_I2C
-+	tristate "SMSC/Microchip LAN9303 3-ports 10/100 ethernet switch in I2C managed mode"
-+	depends on I2C
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	select NET_DSA_SMSC_LAN9303
-+	select REGMAP_I2C
-+	help
-+	  Enable access functions if the SMSC/Microchip LAN9303 is configured
-+	  for I2C managed mode.
-+
-+config NET_DSA_SMSC_LAN9303_MDIO
-+	tristate "Microchip LAN9303/LAN9354 3-ports 10/100 ethernet switch in MDIO managed mode"
-+	select NET_DSA_SMSC_LAN9303
-+	depends on VLAN_8021Q || VLAN_8021Q=n
-+	help
-+	  Enable access functions if the Microchip LAN9303/LAN9354 is configured
-+	  for MDIO managed mode.
-diff --git a/drivers/net/dsa/microchip/lan9303/Makefile b/drivers/net/dsa/microchip/lan9303/Makefile
-new file mode 100644
-index 000000000000..570f556b4fad
---- /dev/null
-+++ b/drivers/net/dsa/microchip/lan9303/Makefile
-@@ -0,0 +1,5 @@
-+# SPDX-License-Identifier: GPL-2.0
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303) += lan9303-core.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_LEDS) += lan9303_leds.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_I2C) += lan9303_i2c.o
-+obj-$(CONFIG_NET_DSA_SMSC_LAN9303_MDIO) += lan9303_mdio.o
-diff --git a/drivers/net/dsa/lan9303-core.c b/drivers/net/dsa/microchip/lan9303/lan9303-core.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303-core.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303-core.c
-diff --git a/drivers/net/dsa/lan9303.h b/drivers/net/dsa/microchip/lan9303/lan9303.h
-similarity index 100%
-rename from drivers/net/dsa/lan9303.h
-rename to drivers/net/dsa/microchip/lan9303/lan9303.h
-diff --git a/drivers/net/dsa/lan9303_i2c.c b/drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_i2c.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_i2c.c
-diff --git a/drivers/net/dsa/lan9303_leds.c b/drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_leds.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_leds.c
-diff --git a/drivers/net/dsa/lan9303_mdio.c b/drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-similarity index 100%
-rename from drivers/net/dsa/lan9303_mdio.c
-rename to drivers/net/dsa/microchip/lan9303/lan9303_mdio.c
-diff --git a/include/linux/dsa/lan9303.h b/include/linux/dsa/lan9303.h
-index 2152bfecbfba..3a01485960e9 100644
---- a/include/linux/dsa/lan9303.h
-+++ b/include/linux/dsa/lan9303.h
-@@ -1,4 +1,7 @@
--/* Included by drivers/net/dsa/lan9303.h and net/dsa/tag_lan9303.c */
-+/*
-+ * Included by drivers/net/dsa/microchip/lan9303/lan9303.h and
-+ * net/dsa/tag_lan9303.c
-+ */
- #include <linux/leds.h>
- #include <linux/if_ether.h>
- 
-
--- 
-2.56.1
-
+Thanks,
+Rong
