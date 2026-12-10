@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894227;
-	b=MYjVhHGiybL23Kh64h2HSa2xYe1++/Cj4SgYXI9IauKXnB01TjfbVG+zfxEXGPQ00IU2
-	 FadKj1Ne/AxT14TA1ME3KgeleoCrKlubqfVLbRKNeeAZaw031R0DmONnBw/ekTgovc7wI
-	 GmwhuhGVD/9MLk4eSia8wZv3L5a3AdMhxwDhIBqbxiGyqX7Qcslp+fElfQZsjCJkf/hqe
-	 z0rET+SQE1sLu2pTljK4KX4KAZgnuk50TJ0Oe0jtk3o5xVfIykJCDzeZVcxwudukAxXBq
-	 DMIv/yOi6V2P3KyfgpufR+Y8mAWd4upLidiC5ePVcrkPixYNa7W2Jhp1gHAqr8VKWZA==
+	t=1796895600;
+	b=ThPt+sQOlchtyi3cuEZk2ZDp3EJa5xSeF6spTD5I2Jcv+Tg57CoyrG1t8Wlkyxf/mGGp
+	 BgmfCuhVQG/cgQxTKQGNkR+cIauUl6gX+uWbEb4bqDrpsBVfCebQQkQ1U54V18fWEdv5h
+	 jtYvDZqfFvWelAZotbIqrtjmiG2Fm8jZBYZd5u2GAkaNVLo45YIVJKDXe1MBRZuSf96ND
+	 VYnEbOsNq4oOEXCy8p5nwrKeMdnMc18qLqTDrNGIDXe2nK/eqc5yM30ba/BSeAlTyRlYT
+	 uD2YALuyTyv7kBlZMF8EME30WQxJeXADr9OCk+x3BpWraZb2D8IBL7cpDeF34vTqlPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894227;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=yYbniFQIlWIG7AWBJGgxHd15pLtLX6uNhdc96qil2EY=;
-	b=aSs0oDnW/3VkTkfgOWWT79JFPFwvmjcnxAPT274WtmTvy0IptGZCUfxjOviedlsNWj40
-	 pFGDhMrSEJnYtonB02QJhGv/23n0WlFW8zVchIQ6Sc5rfpCIl7kp2ph+gqB4JUibulL9A
-	 kiKJ+MXsvWj2aphqhVDmTa8G6pzOsWpOFrhCv3tVo1II4Uf0bMvUyTf9jB++LAp5UJgs2
-	 i2SG0TAuW/s/kUcGsaxyHJKM5+vBd1aClnxYiM2lxFB3tzvAG8nl5TQVyf4R6L3kxa3zh
-	 sAFIRWdPJqJk0ASt2rZM+k7y9012s1xnc7vIgMNfuOaUta4K0Ur+WFXpC3fzpnP0hMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895600;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=Go25bzfQZmNBmELN8LpYnxMKX99ZXVhEBoacg5wUx8U=;
+	b=fs7I6QNrXwHeo5Pm7qpi+01kcywZK4Uz7rtQql7Ek5dowQpW03XI0zsG5R1KBUc3kAue
+	 X7WnuUlxknlNSCzAPmtk+PHusHH50tXp2U4/2sS+8OsblRuPNpxGdHYz7kk0XJuKwhAcV
+	 h5E1Ln81CnX8I+VsAVi4WUPjuA0V3zzQi6PCcrO8L2WTdc1D1ZxPBrshhdOe0lFChrygm
+	 +gMGinjFsLSJbZ8roiikjNvMVvSNGk/eGLlZ2y533ScQGEq+L+XBDV9e9Iwfu9Xi93aJR
+	 o7k38nETEPVLb3kWRmwV6UQ+al0G8xnZ1Obcnzkf2brReQ8FTkcPfWwe8ghskanqPsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPFTTRtD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuFCLJv1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B937606A323
-	for <linux-leds@vger.kernel.org>; Thu, 10 Dec 2026 09:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E478B606A31D;
+	Thu, 10 Dec 2026 09:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPFTTRtD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE08A1F0092B;
-	Thu, 10 Dec 2026 09:17:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nuFCLJv1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351DF1F0092B;
+	Thu, 10 Dec 2026 09:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894227;
-	bh=yYbniFQIlWIG7AWBJGgxHd15pLtLX6uNhdc96qil2EY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cPFTTRtDGZX1zou1O6aVqMJHgKrDwdZKoA7H6YAtuFLencjK2fRSv7pzH8NlO5vnY
-	 ocuIt1PEOODkZU4UazWRiT7UHtPRTNZcJVqFmrhW0E3epf1TomafH+0HRIYivi5M6d
-	 lfjq6Q37sAMHHVaY/JUd8T4yENgANhJsM8JTSonwEYbhLR5CnDGIRoSoFiNFzk4VP0
-	 k4rULZgA1wgzDpMP/Gyr8ixBqSdwKHcgmbTi1EOCcAJEmsXuSDst7pj0qOPjDs+PqE
-	 +E7X+g7+h2T2V5ttyc+kedmoHH/d3YgtRyVGz6J2fHnr0jVxCXNcQXNHn1Z0FyUx65
-	 NqXG3mhUGXuXA==
-Message-ID: <sashiko-outbox-260650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 0/2] leds: Add StarFive JHB100 heartbeat LED driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261210090335.2656-1-lianfeng.ouyang@starfivetech.com>
-References: <20261210090335.2656-1-lianfeng.ouyang@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796895599;
+	bh=Go25bzfQZmNBmELN8LpYnxMKX99ZXVhEBoacg5wUx8U=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=nuFCLJv1/G5jIzNAzO2bi9MeMexMCxB99y1zTrNe/GSaZSACOO4WrRb08VsNwr8vA
+	 ic5wX4wHmdnefcpn/vH2ImZmHxxH9MkIEXSTTvet+IuEej3JRK77LLssVpRj9IUaKQ
+	 E8kAeU46T7WjZkAfccwroFv7mFmx/loN/eK0pB7Nlc//+ZMRkmc+jIQbMv73eZWcfc
+	 /VKAI0pqvuY0mXBMaf88oSHxFkSTRqvnRpTLZV+YOaWelqiGekeHE8vfO8w8OSS18O
+	 +beYLysg5VZdW57GixiDcMBwg6+OMiPY50QX5uEJH6aNsXf5sh7Ko0qcNYNL9SCDaz
+	 V/KNUlejD7qOw==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Lin Tzu Yang <rongh7426@gmail.com>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261201062037.880601-1-rongh7426@gmail.com>
+References: <20261201062037.880601-1-rongh7426@gmail.com>
+Subject: Re: (subset) [PATCH] leds: trigger: tty: fix overflow in ttyname
+ show
+Message-Id: <179689559613.42891.1452516798071408272.b4-ty@b4>
+Date: Thu, 10 Dec 2026 09:39:56 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,10 +60,27 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 09:17:06 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-Sashiko has reviewed this 2-patch series and found no issues.
+On Tue, 01 Dec 2026 14:20:37 +0800, Lin Tzu Yang wrote:
+> ttyname_store() keeps whatever the user writes, without a length
+> limit. sysfs passes up to PAGE_SIZE bytes to a store callback, so the
+> stored name can be 4096 characters long.
+> 
+> ttyname_show() prints it back with sprintf(buf, "%s\n", ...). With a
+> 4095-byte name that is 4097 bytes, with 4096 bytes it is 4098, both
+> past the PAGE_SIZE sysfs buffer. Reading the attribute after writing
+> a 4095-byte name gives:
+> 
+> [...]
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210090335.2656=
--1-lianfeng.ouyang@starfivetech.com
+Applied, thanks!
+
+[1/1] leds: trigger: tty: fix overflow in ttyname show
+      https://git.kernel.org/lee/leds/c/c9c2bd69ced6
+
+--
+Lee Jones [李琼斯]
+
