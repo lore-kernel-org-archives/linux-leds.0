@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797005420;
-	b=vb3jpIVvkwE0LzTcCwA3LRlSuxKikCVHd0PMudPuNvTfozxtooUnbL7MVFdrMUSqJS8T
-	 mInYdAhd00Jwcq8vf9MouZSnHYxG3RD5h2g4sFB/1fxHpUPW7uG15b2qVAPzr+7eyHE7L
-	 1okAQlGGNpfPKr1AxYloDP4d+2PjvwGpr6urmWhmaqc2YRD6TBXHGGZltgmG2uEU0Az7p
-	 ospD4gsD+J/7wxOBld+rt/jZeDmAptK/s7ZvswuDDlCu1OGrg/tE2Vxri3SZN9hbs1Fq1
-	 ue1brdTsvccj1l2ZE62ixsdx9+c+1PbczReEGNdSPntK/KvSsprRJD4ad102W7z0rgQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005420;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=;
-	b=OHl26CvuEfEP1p0V7pfWDDxP3LTmKdzzVXln55uFtSt9vGc9y6BnsAENbsjVKQnxWY+C
-	 l6ZzhuNvX5CsQATKPGbnikfxXl1bWobRUB+jCBh0nJiQ23tpEj+XV65s42xPujYz3CoM5
-	 7NsnyLAJkGzSKl4bX31rMgblStHFVQfAgnf8usZakXT4fFn2bJbQQBjU6NMYcwjhPkdyg
-	 ZqDs2V6HfVH5u4FoOjF3ZAp4fNWntzUTbKGYXvgRoy9PKFBG/PjNkar8hYLDKw+C0AN4l
-	 ll1X4hAKj7VPXNtstz02FPTb8K/Sq5k540XrSPWlr43amkDhoCzWatNS8+wWgfhKvgQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797008240;
+	b=zU2+vR9bOt6Rxoe44kKih40DR8tg0pqY2SCQsL1SkHWBZ3qIkXCqO+tIytGKGCAWpc6h
+	 ZuYVUTMJMCcCfhibLzIj4q2NQSAOjCopXXcI5Ihf4VlNVjpIAI5VtjcGfRxBO0MA3LhKt
+	 5AFnFjpLNtlqEiF6JvwBZXOEG2GHSa/qfnFScTwIBjODx+kueLi5jfzwnWPjksGeCJkod
+	 JBd/TA3ggB7ym/x/6A9ZpuuTbNaJUvL4PidH1THYZetUXS3ZFP3ShgeyAB0HtDha5Z3pT
+	 ftSeTrUXxOKhBZb1zTDsuX/6A2O3vbJQMrNLZjpEjNRfxCW3wRboC8VlaOD9WLeml8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008240;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=1MeYqtSAdcBLZJTOUwH8Oh8E4uiERcC135k5ipmQpVo=;
+	b=aMWmzmWybAG+0SGCmZUgykSHtWxGg9edRvXJnXGXmmbuM6+Z+Qt7pFl9vS/AOpncqOio
+	 EucQQ980T3skNyppjWmueJoRG8u1X5vYr87x6ISWpVnQ1wovC7U5Pdw2jWra9yePdSIuM
+	 5/tU4rRwqEcsc58QVJ0aoOuiI0UmgpH2eo+8j2yX9iPz3D4g4N2+io+oIpyHJHu0r94AN
+	 96Bj67IHBjAIIBhOYbCiuNWbLH+gRMj68NAqYuIQu7mxwEbqzhNqLYx81IOwS/0t0ZYoG
+	 IyNw/rzeMEAtZuPgLW+xu4gA7+pdevdK+v/FWAP3GKQg6r/QGlJ37fuNBGIn7wWTucQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRpL3h9d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76847606A334;
-	Fri, 11 Dec 2026 16:10:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76847606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1F5606A325;
+	Fri, 11 Dec 2026 16:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58
-ARC-Seal: i=1; a=rsa-sha256; t=1797005408; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=P+w/59MtQc7oi7CT8KcALFgEEifBIwrb/+o6LSYMi30k1IhKg/sGL4zEj+B0PB/JAZN1Rbl5Jy+jZrWhsvKXSTZ+4y54p5A7tNL3mEmub3ihUW5IKvH3vdLWhSybEEBqh7xjZoNxCFuLAaBwOhnlzkai23zqpYrbgr0Zzm4MoIY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797005408; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; 
-	b=RJ4xA0ep43cDBRakig9lop8RltncMISL7iUpY711Bjv+qiR1nb/vx85/qMkG5wwq/+aJVpOPKXwsvexSzkHQ6UsLk2GDYvR1UuMDBRdhTeiw4sMRPgcO1l5BO2r2WyzMYbEAekkqicpTFHqZ8SWKLcasJiAk1tubyISXz6bR7dQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VC2moQ5884fr2+DI+iwS6c46euQVb1FNUZgsYH/xjtUyfgi0CGowyivo+IZFflFnamF302cAX0Ta3Rtij12/eJ+XwYFrzb3RAUQcjAZbJwNADBFqNewmR6jt1wZmA7xjceNWun+zDvEx2bt0gAvxKxOn9xVCST6uecFB4gx7tU1uNaWSXrD58cMEFzjh+mmlGMtqGbAEsr/yWEV3kJykGRdtu6JABwBth0hxNODVCxqWsZRMMH7llJTyJGpDXZ8GN4y7PLXsKlJBjcMvm1vukYMnNu6cjScaxZE6KqfuDbcEA89YXNeIcxICpcUYp+5AMcs5h26dYKVg8TBxxexPlw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797005406237839.7076194261707;
-	Fri, 11 Dec 2026 08:10:06 -0800 (PST)
-Message-ID: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
-Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org, 
-	linux-leds@vger.kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, 
-	roman.gushchin@linux.dev, sashiko@lists.linux.dev
-In-Reply-To: <20261211000300.2073871-3-aambrozewicz@nvidia.com>
-References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
-	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
-	 <sashiko-outbox-260834@kernel.org>
-	 <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
-	 <20261211000300.2073871-3-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRpL3h9d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7921F01563;
+	Fri, 11 Dec 2026 16:57:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008240;
+	bh=1MeYqtSAdcBLZJTOUwH8Oh8E4uiERcC135k5ipmQpVo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dRpL3h9dzxvskFf/WcVHGfwnGHfaLgyj+CstWBRMob2nNe5784okkhJkjlWibBYpe
+	 K+g+6aKsRloCnMCvLr/nVoVKQlImYBxVckRc/MJzkK1xiEWsdY+WLinKbO/eTKE5Li
+	 hCYEGGTo6k+x7nFurCpzl5XI9NSYNuG3oQiz4TgNA7Rwb8UsqIYGQVCy+mN9+BTQNN
+	 ewCtMFVFB8aQ3Y9DQB/FBUc4LYgeab0LA5V/R6oWbRYh0ITYryKM/54jireieYNrQp
+	 /0XrULlPLUc0NgaI8I1cKgcXoTPzV9X8Yj+5I+SVtaaGs+OL0OXAkvNxzOg2wAgo1Q
+	 ymifiBHBYkRTA==
+Message-ID: <sashiko-outbox-264025@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next 1/4] dt-bindings: net: dsa: lan9303: document
+ LED subnodes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Paul Louvel" <paul.louvel@bootlin.com>
+Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
+References: <20261210-lan9303-leds-feature-v1-0-9919377d2b93@bootlin.com>
+ <20261210-lan9303-leds-feature-v1-1-9919377d2b93@bootlin.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 12 Dec 2026 00:04:59 +0800
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -72,43 +61,77 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Date: Fri, 11 Dec 2026 16:57:19 +0000
 
-Hi Adrian,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: net: dsa: port@[1-2] pattern leaves other ports
+  unvalidated
+- [Low] dt-bindings: net: dsa: inconsistent 2-space indent in 4-space
+  DTS example
+--
 
-On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
-> > Usually cleanness is preferred over backportability, as it's always
-> > possible to submit a dedicated backport patch afterward. Thus, I'd
-> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
-> > separated by `---' stating that it will be backported to v6.1 in a
-> > dedicated patch.
->=20
-> Thanks. I don't think a version limit is needed, because the build
-> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
-> have been backported to the older stable trees. include/linux/mutex.h
-> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
-> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
-> order, drivers/leds/led-class-multicolor.o builds without warnings on
-> all three.
+commit a527c01813ae68f9e0e1604f9fe47e6829516c82
+Author: Paul Louvel <paul.louvel@bootlin.com>
 
-Thanks for the clarification. So LTS kernels seem to have backported the
-cleanup helpers. I personally don't use LTS kernels at all so I didn't
-verify that myself.
+dt-bindings: net: dsa: lan9303: document LED subnodes
 
-+CC Roman, the Sashiko list
+This commit documents the leds subnodes for the external switch ports in
+the LAN9303 Device Tree binding and adds them to the MDIO example.
 
-Apparently Sashiko threw false positives on backportability without
-correct verification. Perhaps it only checked the commits reachable in
-mainline but not the ones in the stable tree?
+> diff --git a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml =
+b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> index 42f8473538a07..afb67b03823fa 100644
+> --- a/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> +++ b/Documentation/devicetree/bindings/net/dsa/smsc,lan9303.yaml
+> @@ -47,6 +47,42 @@ unevaluatedProperties: false
+>  allOf:
+>    - $ref: dsa.yaml#
+> =20
+> +patternProperties:
+> +  "^(ethernet-)?ports$":
+> +    type: object
+> +    additionalProperties: true
+> +    patternProperties:
+> +      "^(ethernet-)?port@[1-2]$":
+> +        type: object
+> +        description: Ethernet switch ports
+> +
+> +        $ref: dsa-port.yaml#
 
-Thanks,
-Rong
+[Severity: Low]
+Does combining additionalProperties: true with ^(ethernet-)?port@[1-2]$
+leave port@0 and out-of-range ports unvalidated?
 
->=20
-> So I plan to keep patch 3 and both stable tags unchanged in v3.
->=20
-> Adrian
+Because dsa.yaml# inherits ethernet-switch.yaml#, ports other than port@1
+and port@2 fall through to a bare port@[0-9a-f]+ object without
+unevaluatedProperties: false.  Out-of-range ports like port@3, or leds and
+unknown properties under port@0, are then silently accepted.
+
+Matching ^(ethernet-)?port@ with reg limited to 0..2 and handling port@0
+conditionally (disallowing leds while accounting for existing port@0 nodes
+such as arch/arm/boot/dts/nxp/imx/imx53-kp-hsc.dts that omit phy-mode)
+would validate all ports without breaking dtbs_check.
+
+[ ... ]
+
+> @@ -112,11 +149,50 @@ examples:
+>                  port@1 {
+>                      reg =3D <1>;
+>                      label =3D "lan1";
+> +
+> +                    leds {
+> +                      #address-cells =3D <1>;
+> +                      #size-cells =3D <0>;
+> +
+> +                      led@0 {
+> +                        reg =3D <0>;
+
+[Severity: Low]
+The new leds subnodes under port@1 and port@2 switch from 4-space to
+2-space indentation.  Mixing indentation widths in the same DTS example
+triggers dt-check-style indent-consistent warnings.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-lan9303-le=
+ds-feature-v1-0-9919377d2b93@bootlin.com?part=3D1
