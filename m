@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797025725;
-	b=P5q9DT+5ENCM4yCZFGuYwhTEtHFdZ5qzDoWGYD5GqbQGl8qGwjSkRzKRZJjiZkusHtHi
-	 Or1OIMdr4JYHNMr8+iqL+CdpmV+C9P0PGkOJ6/8KMTTm57ZT5a57uVbbnJ2wTI+SfusYw
-	 Iaqzc8hEWeZ8CphI1VBbKVY47q1ggVPsM7moz2NGreUJrTPIhGLftbZ9uKL650hylcEZS
-	 XNBQegp+ONrIvytAynns4N4HBkzWF2sj8hhGqq2kmKD0tITVoOvCUfNnPKkxAk8tpGvIl
-	 Z01PX3KxeQOKZOJH25a8t5uzzINbl54twjrQ4WwwQCUlD7+Tpt5Kuwix/q2Ds9ZueDA==
+	t=1797029990;
+	b=3ep8TraqOZnzgJkPrORhxpSCSgGUS1S/3OplUiEhyG0MOojlNN6yK8/NtG+DbzEABESK
+	 yccEqV6m2d8/ZgGvWXH2oD8cHbO/5VitZa2r6n9ECQ9igdJ4yJICod2FeJdwqZf9s+wPK
+	 vjo9rtD6afSc5gApXGpoZYphjku0FSHl2ZSpYpOt7r269ip7/dU8qVH7ITXwbWIA32Sg3
+	 q31AjW8OvOntnYMU1x17MvvZ6p0w6JIANRWaKOTqCEmOqFVTQ9QDqUHwxKJiEM0oQ815J
+	 kEbYp9JO/RjvHKI8Re4/O7+feBX7aVUEoR0cmsQ7ESJK/Qv/pr4iv1Stpz8PUO8lkDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797025725;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=g04H1UpoEiW508eZBoj82DII6TSXBkhODKyNqVixPMU=;
-	b=rJzlmRFjS35W8n0Pk2B2eb38MVS/mYpT6ksRAq0t2/I53laaXnxOfaxI0BOFa/+i8bv4
-	 UUFQpT1snSFHf/ovHDQ38gUDNap2OAjVKJ4fpEJ6FscfxvbqFXyYUF3Pb054FiLRwX3nD
-	 PxiEZl7WgGYJD+jVa+2XXycYfAJ+GA+tu8UC1b/VwYcatx0qNeirdX/9H802VsRj1K0C8
-	 Z8XyifFNPpRZNwdu9rkxC4ncy8MzmUKcV2LpMfKCjOd4r/v8CIjD4pe11aNhYeWe6MRiJ
-	 mYGZ8GGmnlHCcjD9kigJE7sC7goofP7jHrDgsNCYSmRLNGtoaEhNBv1WEnlfdZi6saw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797029990;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=boGDrxIpQRE7gHdBjN3NtcYfxD3bsGYEzC6/ucUZ7Yc=;
+	b=2iMhH4aj8kzbF6kQhlGW0kous8nAZscs+2Z2voaqFbR9bzreoxbu2NAnICtBWQIyDjb1
+	 iSkmZ/cOOzNnKFKkw8e/3Q+RffYEooel8idCtf+B42LMsERCSIQBfRwab00pIkCxkZONz
+	 ac5Ja5nnvpBza2jmPNa4QJ04dbfiyxOZxX0MxcijsRQgGZvQk/FKp9cYF01VH3KNRQr9i
+	 0SDGgB7uzXZzc5jstHvbS8bgoXKD6o4B4bNcLfpy+lyQ4G4THveZb8rIgxBPaUOIaro5a
+	 5CxWQFcxdmVJ5KHZolaP+7V6McJYWq14CW4CGFWlVaMMkK1iYuJXNYp3j0yF749s4/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0YMu5p3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=FiBTWVA8;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97558606A31A
-	for <linux-leds@vger.kernel.org>; Fri, 11 Dec 2026 21:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A85B8606A31A;
+	Fri, 11 Dec 2026 22:59:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A85B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0YMu5p3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 724C81F01563;
-	Fri, 11 Dec 2026 21:48:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797025725;
-	bh=g04H1UpoEiW508eZBoj82DII6TSXBkhODKyNqVixPMU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=G0YMu5p3yXZM25njWEWppThQ0mCtZ1maAj3uHWujkE8yweKWB9XsB9LKw/kg9NZ5e
-	 zmaavC6u+O/vX6nfJZR1r+sh1Pw5+lrxy5gpbjU2y4EGKZfPgUlcQ8i+MYQBTyVKsb
-	 HSu9xc1E+OEW98dcd16fFi+UZ/Nq7AozQlEo3Iz32DOyfTmxLcwYxhlYQvKgQuIcQv
-	 pGsKwr84x9QN9CNGNSnLGfAYspF1TsqaJcP7l28m0bGc0Li7Ejs8j6ltEHwMI2rEqG
-	 o5ryZm/R4h04/Fjs5LiE5gFnWCF6B0EloAsn0QJsU/Nztxlj5sLPvRPuQqVkxJhK2R
-	 nQ1YsjkociZAg==
-Message-ID: <sashiko-outbox-264652@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/1] leds: multicolor: Adjust maximum subled
- intensity during initialization
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Armin Wolf" <W_Armin@gmx.de>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261211213336.430872-2-W_Armin@gmx.de>
-References: <20261211213336.430872-1-W_Armin@gmx.de>
- <20261211213336.430872-2-W_Armin@gmx.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=FiBTWVA8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=boGDrxIpQRE7gHdBjN3NtcYfxD3bsGYEzC6/ucUZ7Yc=; b=FiBTWVA8MNA1CW7sthUcl8uDt9
+	JezrU7CinDbTuS1Sj5bK09dF79l4G3Q7iFgSKOLZFyXK5ZK/cDNrRhgVPgrFzJtaNplqBLwxB4lNo
+	TJTV0ubqgRBe+k8s0NBVPaUnPqt+uG20nADu1f2WDVX+DVGwLflyiJxtw7B+fEpqO5m0=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xc9aR-004guK-IU; Fri, 11 Dec 2026 23:59:35 +0100
+Date: Fri, 11 Dec 2026 23:59:35 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Joseph Telaak <joseph@telaak.dev>
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>,
+	linux-leds@vger.kernel.org
+Subject: Re: [PATCH net-next] net: dsa: b53: add LED support for BCM53125
+Message-ID: <30e1478a-1fbb-4ed1-9a03-d1686d097eaf@lunn.ch>
+References: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,60 +68,36 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:48:44 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] leds: NULL deref on subled_info in
-  led_classdev_multicolor_register_ext()
---
+> +static int b53_port_setup_leds(struct b53_device *dev, int port)
+> +{
+> +	struct dsa_port *dp = dsa_to_port(dev->ds, port);
+> +	struct b53_port *p = &dev->ports[port];
+> +	struct led_init_data init_data = { };
+> +	struct device_node *leds;
+> +	unsigned long seen = 0;
+> +	u8 num_leds = 0;
+> +	int ret = 0;
+> +	u32 reg;
+> +
+> +	/* The LED maps have bits for ports 0 to 5 only */
+> +	if (!dev->has_leds || !dp->dn || port >= B53_LED_PORTS)
+> +		return 0;
+> +
+> +	leds = of_get_child_by_name(dp->dn, "leds");
+> +	if (!leds)
+> +		return 0;
+> +
+> +	for_each_available_child_of_node_scoped(leds, np) {
+> +		if (of_property_read_u32(np, "reg", &reg) ||
+> +		    reg >= B53_LEDS_PER_PORT || test_and_set_bit(reg, &seen)) {
+> +			dev_warn(dev->dev, "port %d: ignoring invalid LED %pOF\n",
+> +				 port, np);
 
-commit 7015fd7a8a9d346229ce3602d44952626b961719
-Author: Armin Wolf <W_Armin@gmx.de>
+I would generally return an error here, so that the broken DT gets
+fixed.
 
-leds: multicolor: Adjust maximum subled intensity during initialization
-
-This commit moves the fallback from a zero subled max_intensity to the LED's
-max_brightness out of runtime sysfs callbacks and into
-led_classdev_multicolor_register_ext() after led_classdev_init() has run.
-
-> diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class=
--multicolor.c
-> index 8a74334a801a6..3a0be1fe75625 100644
-> --- a/drivers/leds/led-class-multicolor.c
-> +++ b/drivers/leds/led-class-multicolor.c
-
-[ ... ]
-
-> @@ -190,6 +170,17 @@ int led_classdev_multicolor_register_ext(struct devi=
-ce *parent,
->  	if (ret < 0)
->  		return ret;
-> =20
-> +	/*
-> +	 * The maximum global brightness value might have been changed by
-> +	 * led_classdev_init() using devicetree properties. Because of this
-> +	 * we can only adjust subled_info[X].max_intensity after said function
-> +	 * was called.
-> +	 */
-> +	for (int i =3D 0; i < mcled_cdev->num_colors; i++) {
-> +		if (!mcled_cdev->subled_info[i].max_intensity)
-> +			mcled_cdev->subled_info[i].max_intensity =3D led_cdev->max_brightness;
-> +	}
-
-[Severity: Medium]
-Can this dereference a NULL mcled_cdev->subled_info?
-
-led_classdev_multicolor_register_ext() validates mcled_cdev and num_colors
-but never checks subled_info.  In drivers/hid/hid-lg-g15.c,
-lg_g15_setup_led_rgb() sets num_colors to 3 and returns with subled_info
-NULL if allocation fails, and lg_g15_register_led() still registers mcdev.
-
-With this regression, registration hits an immediate NULL pointer
-dereference in the new loop.  Checking !mcled_cdev->subled_info alongside
-the existing parameter checks before led_classdev_init() would return
--EINVAL without leaking led_cdev->dev.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211213336.4308=
-72-1-W_Armin@gmx.de?part=3D1
+	Andrew
