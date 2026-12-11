@@ -1,82 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008454;
-	b=cE5QkQEYb1MXrjyoy54djEcsGy5RwdJBfMRN6XwmynLgj51gdvYlX/VNOgiCTJ3EfJmm
-	 rKbI9X+cVvES/g57QeOFwBTrv/6RQFWppSn+Agph6Bagxu3ydOYnf37/jxZo5n7eTfeul
-	 Iv9fyEUsszke6bFSe5wThgTlbpR3nTaCWDTEIznLcQyUes0MeQCQJihlqJtuQ9j+9pwSt
-	 3oidhDxgF8hAYvrTs7C8uAFTsUGHMy33NXYckFOo+sPZ0xr4/n1oMTeoZpmHWD+LrCcf/
-	 wXigw++drBEyuCA0eHrK8mfdZdf/C0peJ3n7cpOh+hOq4UNdZ0+3rbq3uvA9m63TIJA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008454;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-	b=fbBWSrU4FDUicsJF7xIGdvTVTzeKoEAvk6itUDPDBhwSrUp3SjxeO5QYtw6SHqHT3kWb
-	 yFzuAICG4a7xAdxEGHBWpzNcZAb/l/gsoIQYKL8ZFgPtjglrWNjEVBWNYkH1Ti2CMO6dU
-	 cpoFfwq7X9LcLRHonK8QGEprdPfU5zI0qzw57qJ5kHBVoYzTZM65xxxbZHFQToN/Il5SQ
-	 GqfGU+UA3oeGFsK9WwYj777sYaQDyltuRP8y+KAU4ipANnq7s35yuhEkICOtJ/38cbg2c
-	 /EOvOTzLYnhbRLTtN+2orePY1xFwqXoIK9zTk2IT6CuMBa3kBGfgYBOor/ExLyVFPKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797013519;
+	b=noirobz6DpiSOEXWd04oY9ub7nAxp6G/k/vM49lAKs5hUkqXl+eKwFtHuAR2EqpVrPbb
+	 96qMx73tb+quKxVxIcyyaYJs8SaLz94ANgvZ6KvK2SLXPliDd8KT+wLSvEk8OHEv81+uq
+	 mPgoNTEZdyqo7RDETxl5YMVWoYLYxAkjBbOOLM/Av9krab6WC8kf5jSSlwPk7Fd431eBK
+	 6sAk8O0P4vWuGwYxdJXkRMuC+XNSSr6qm/DODSazzq/+TakUR583Hftt8y3zVOjj14Xzc
+	 yGgqd2G5cuEiV+vzjGCdePsW2zTH4DTnLVw6P6DCUYkXg91uLph2apy0qC+ECHBCcMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013519;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=;
+	b=C+H1jfCkg/mjzp2ZjLKGJsN9gl20B5C5JcnmVZdnITCuINkIj3SeN6V8d125sTh5Omro
+	 49Qt9bLOeHZnXKJ8J9JRGY56Wi1wo8pi7Ct1WBRFxUjUv1gnTPoF0po3FOWfOv7RC7Tx1
+	 ZHgnae0yNsmus6TfDwo+WTDxOjC5DXtvh/rBDrm6ieBRL0DU28ZJA18tSCndN/RvKKTkQ
+	 Jk7SqAb09DMD9VJUkn+CMEdKVzF6qLHyG5SriKEpSVok1E12Fxc7y4iAUuObpKrzpnKQz
+	 HcPeJWlV966GWmkVQ4xN45b0m849XLVZY7ag93MbcXJ6rKV/Dl4dCiX89mHThaVIpcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EGSIfNXg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B74606A31A;
-	Fri, 11 Dec 2026 17:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0B74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2019A606B529;
+	Fri, 11 Dec 2026 18:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2019A606B529
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gB5KQRHK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797008454; x=1828544454;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=k/3VWgnFrhUR3BnrqAwb8ZhZCofVN/YuQnhaZ4jg8EY=;
-  b=gB5KQRHKGOQG6Uxv2nSmrqJVSOqHjfoPDtYj39UhJS0ou34hTrdS+Ww+
-   4jGv8yY4t3cokV2arH4ofVVO0vBUWkOsa4owJYQlTVGOW/MjbK751o2xc
-   z30pYs+tq7q/H52/fem1guCTUysGI4a9ZBGhhaD4822BxXHimGnGFtPmV
-   1+W0sajjTf+DPHzt5/bdIoKxkEYj7GHKn6qunpdyEz9zfnWWaEbDG3RWi
-   l6tRK0dNOZcOAH7n5jWCUkVsXu3v6qIEsvzzZ4CwobqQShvLOGJ9Qmvxy
-   WlcZrljCteJ6yGyrCQyE4B1MlalQbETZJchlIgg9xCghobrYTlCOk6O91
-   A==;
-X-CSE-ConnectionGUID: ako5YXPaTb6k6sb1Qhld0g==
-X-CSE-MsgGUID: 7nmruTQLQKuYBInvhW6DzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5885071"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5885071"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:53 -0800
-X-CSE-ConnectionGUID: sBlpAznBTvOXjU06jdnfxQ==
-X-CSE-MsgGUID: plaZhmMrTMyJlaPyv5BmFw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="15871678"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.215])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 09:00:48 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Fri, 11 Dec 2026 19:00:45 +0200 (EET)
-To: Qiling Zhu <kmatzkaczor244@gmail.com>
-cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
-    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
-    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
-    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
-    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
-    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
-    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=EGSIfNXg
+ARC-Seal: i=1; a=rsa-sha256; t=1797013490; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=VTnGFshSYQUgrHExuZGTNCuT5B5CS77SgzMxyMSHSmZ8gDzHNR2U2/u2LDaYaovi5+LaosHcAvPCj2QQyPO8I692lixpXlY9CPNcbeqeYcNmhIuFc+Z6Uu/ooybA0FSMRYsnxYL0qMyyX24b61x3727kmJFvf9bwmYwuALZQMJU=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797013490; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=; 
+	b=FIchkpzuFHLPyRoLNsCeRdFl1yra9xzdcNAS6HZ/W0PTZWFYGcULqIUSWLEYDSSpRiqDSYnHU2XQozMlsTT0JQBQDxFKXt+zL4lFf29GpNPzOLzJm6eB/QrsVw2Qz8Cpv8sfDce987RzZGFo0jZ+s2CU8qYdMLf6t927LNV4C/0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=EGSIfNXgdrVIoZBUQ36YnAPkIxE7KPpzPEWGi0lJVpvXGTr3hy9ABZH+kYv1o4x4UJjLDdQrOc644P8zYoUq30KN37eUFzvd4it0cNe66/KF5SEiUoOwhDY+yLxBwZGf13RuSoZ6zRte2aEp/dAZClRqyxRJ9ZDkoNWKBNJuBDyVZ0Jj5fgRHu2mS4gEDaGOy9uN3N2ZEpBqAhnycSrmAPdU7tmzTzeJ/xZ2q1iPQkFZNt0uRgphGvKHz8OQXy20Yq3+YRFSCENsCea/LP0WHXAyLvJAOu/4RxqPotSw7JnGJrfNAGjCS1VNaaIpSYlhYrrrpEayOLP8/B/xnzX/3Q==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=hwwaqngRKtpvwJWpbXIE8iK9CC3DdxpXcU2f/Fjtsvo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797013482250447.16864950899435;
+	Fri, 11 Dec 2026 10:24:42 -0800 (PST)
+Message-ID: <f65ff1526ca4f026ed28f7f5f5d4468a81f6d858.camel@rong.moe>
 Subject: Re: [PATCH v6 0/6] platform/x86: thinkpad_acpi: Add a keyboard
  backlight auto-mode trigger
+From: Rong Zhang <i@rong.moe>
+To: Qiling Zhu <kmatzkaczor244@gmail.com>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=
+	 <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark"	
+ <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, Henrique de
+ Moraes Holschuh	 <hmh@hmh.eng.br>, platform-driver-x86@vger.kernel.org,
+ LKML	 <linux-kernel@vger.kernel.org>, ibm-acpi-devel@lists.sourceforge.net,
+ Lee Jones	 <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman	 <griffin@kroah.com>, linux-leds@vger.kernel.org,
+ vishnuocv@gmail.com, 	vsankar@lenovo.com, Andrea Rabbaglietti
+ <rabbagliettiandrea@gmail.com>
 In-Reply-To: <axtLDAoUSROyFOeF@ThinkPad>
-Message-ID: <260a4a90-2017-7a87-a1a3-d32a87d611c6@linux.intel.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com> <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com> <axtLDAoUSROyFOeF@ThinkPad>
+References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+		 <3ece8cf6-46d1-0edf-e10f-f9b11e81d39b@linux.intel.com>
+		 <axtLDAoUSROyFOeF@ThinkPad>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 02:18:36 +0800
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -86,17 +77,12 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-932587720-1797008445=:1256"
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Hi Qiling, Ilpo,
 
---8323328-932587720-1797008445=:1256
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Fri, 11 Dec 2026, Qiling Zhu wrote:
-
+On Fri, 2026-12-11 at 09:05 +0800, Qiling Zhu wrote:
 > Hi Ilpo,
 >=20
 > On Thu, Dec 10, 2026 at 12:12:04PM +0200, Ilpo J=C3=A4rvinen wrote:=20
@@ -130,6 +116,9 @@ rong.moe/
 > stale hardware-initiated activation from a user's own trigger write.
 > The ideapad-laptop wiring uses the same deferred activation pattern,
 > so a fix in the trigger core would cover both drivers.
+
+Yeah, hardening the trigger core is on my todo list.
+
 >=20
 > 4/6:
 >=20
@@ -140,7 +129,8 @@ rong.moe/
 >    already left the turn-off to the firmware on machines with the auto
 >    mode (Mark reviewed that); Rong then suggested removing
 >    led_classdev_{suspend,resume}() on all models, with the driver
->    restoring the level itself, and Mark's reply went along with that:
+>    restoring the level itself,=C2=A0and Mark's reply went along with that=
+:
 >=20
 >    https://lore.kernel.org/r/8184c823-eb90-4b71-9892-4e8eeec143fd@app.fas=
 tmail.com/
@@ -165,10 +155,18 @@ tmail.com/
 >=20
 >    The above is about keeping the turn-off itself. On my machine a
 >    software write that changes the level comes back as the same 0x1012
->    event as Fn+Space, so a suspend callback that writes 0 and still
+>    event as Fn+Space,=C2=A0so a suspend callback that writes 0 and still
 >    wants the pre-sleep level back would need a second copy of the
 >    level and a flag to keep the live one from following that event.
 >    That is the bookkeeping I tried to remove.
+
+Ouch, the extra events really hurts.
+
+If not disabling the keyboard backlight on suspend were an issue, we
+could fix it afterward. For the time being I believe it'd be better to
+focus on the hardware behavior we've met, or else Sashiko is really good
+at pushing us down rabbit holes of various hypotheses.
+
 >=20
 > 2. set_brightness_work not flushed.
 >=20
@@ -180,7 +178,14 @@ tmail.com/
 >=20
 >    As for an LED_SUSPENDED gate: a check on the flag would have no
 >    effect in v6, since I don't see anything that sets it for this LED
->    once kbdlight_suspend() is gone. Using that gate would mean keeping
+>    once kbdlight_suspend() is gone.=C2=A0
+>=20
+
+IIUC, this situation can only occur if a (software) LED trigger is
+currently active. In this case, the LED core brightness is anyway
+volatile, so we lose nothing significant.
+
+> Using that gate would mean keeping
 >    a small suspend/resume callback, and my understanding of Rong's
 >    reply was that such a gate may not be needed.
 >=20
@@ -204,31 +209,29 @@ tmail.com/
 >    level is still restored. So I haven't seen this happen. If some EC
 >    does report its sleep transitions this way, a separate pre-sleep
 >    copy could protect the level used for resume.
->
+>=20
 > By the way, the functional behavior of the series is unchanged since
 > v4, and Sashiko's reviews of v4 and v5 came back without findings, so
 > its results seem to vary from one run to the next.
 
-It's LLM, so the results wary from run to another...
+That's because sashiko.dev recent switched from Gemini 4 Argon to Gemini
+4 Neon. The latter is really keen to push people down rabbit holes. It
+has pushed me down several rabbit holes elsewhere and made me very tired,
+sigh...
 
-=2E..And I do not assume sashiko is always right which is one of the=20
-reasons why it's not sending all its review to pdx86 contributors.
-I also do know it can write entirely bogus claims with convincing
-words so one really has to know the stuff well to discern where it goes=20
-off the rails (e.g., it often states things about HW it doesn't know, but=
-=20
-just extrapolates wildly and talks as if such thing exists like everyday=20
-things).
-
-If you think its findings were not useful(?), it's fine as a conclusion.
-
+>=20
 > If I've misunderstood anything above, corrections are very welcome,
 > as would be test results from other models, since my own machine is
 > all I could test on. And if any of it should be changed before
 > merging, I'd be glad to do a v7. Thank you all for your time and the
 > reviews so far.
 
---=20
- i.
+In conclusion, I think the series is good to go. If some models turned
+out to be fragile, we could work around them later.
 
---8323328-932587720-1797008445=:1256--
+Thanks,
+Rong
+
+>=20
+> Regards,
+> Qiling
