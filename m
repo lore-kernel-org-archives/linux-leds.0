@@ -1,83 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797062489;
-	b=WfKg08YWqyN6mJ5sy+9+EqEttrJJfjhelxISdAKSfTsYyPruqY/rvw8z1dETmZecQ3/Y
-	 qsJTDlFqP+qMxtNbnA22beX5enuwsaxrxrTzUnGiCuUnnBmg3DAYZHAnDHJ7D34eWoEd3
-	 JDaQI1nWCTuMIoKoCUXOzLhp6kGf/CcTOj5NYC+FRVM1Rd5CS+wM28Ayl2tUAVwUH61I5
-	 FkALT7tuh9nruj6TfqoZaXxbHBRHpqj7etk5ryhAFkuRsj8yuAwDGsnglTXt8Uf1pp9a9
-	 n6aT6TrvSZEfLCwGOiVcKSlDc5cr1KqXxK+lM4asWHqdjSXcT6ppBnplqgsf9KkMbhQ==
+	t=1797063073;
+	b=LuTwej2c/B7UxTNKEZ7L/G/o6VGD8NjOyR64RfV9JKotEymSFn+g2gPBmrCiS94v0hxk
+	 AH02y8PV/5KtNfZtQd1X4WhXnpqcfqBYUy9J9+Odk+88+FvPhL5DlH9VeqFVFP3QMaONo
+	 4GMoM4VPPK5P7U5T5Z/Q+A83JJpAktDXz/fwOmJi6PioyrMoLvY4gopEdZGi5soBypO1a
+	 iSAcJ4nHK4HQyHoulBElosPeeVKMusJpjxdldtkXboo8oAyOJvnp0fNsabVAO3w60Duai
+	 O2BxaFte9QP7amDalebMSWJEzJtV9+vQVZgpzVJjaqo0cYyIzk5NaUuLTVHYEiZ2JaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797062489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063073;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=;
-	b=pynjb65pmQqqNjq8sLV6in/d5smkuiHNHCo79vM1BCK7NEpwFDsZcsmTdP2xCmqiqQLN
-	 yq+be5tx72jvhlV0NlXgYzqXE5O7UFYxwIQyJWRITzcLEtWlzmzAr0bPMp4fwvMC4DOty
-	 CWuaxfbRtkLpyqj4ORtQ2Wd5TXrmFWCV00cCubguofzcMQSJQiZA71l0MuBfivcIyv3Gh
-	 pWivZPn8DlnaaXORu6MhRctxMayH2T0ltaZaF+b/qTcoqJDPY3Z7VBdCQKd9YwqXGhObw
-	 KYbkyPaFbdtPoQWcwJ3CLxLxO2pFAVYqzKOwcXY/bxvuvxpLjIRTNE/QLU3GhiPOUvA==
+	bh=67A0xF5wEhkyIk6Y71ytEfUxm0oBWdZNyPHimTNAbEg=;
+	b=qmlqOahPJzZssrkpkEjtBLTSP/n8TqV0FJvaq392ZY8IzcxfS9BoJsJynQc/hDp5sCpg
+	 hB4adO7hrzYPE4gTUWu8EzvZ75FZBezsvwPC3XWCtf51z0Lmoc19HuojTrvj1YXbZpgnH
+	 On8sHJUmQgTCtLA6EFNguettd4HV6KApEVwJwZJLT6E/dniYEJ7aNv+339QWu2N3MIlPE
+	 CkIIXFjqdWURXq3a43gl8SsKtX4xEFQlYruDVQdgmPogSr60hOx5Zjxi5yjqzGCgwsqUq
+	 a5dZtUP7mS9O4N0avu2CFQLhPblGjuP5nj33koxrX57ZEPhXSWKBCcEnXOvRdEPgFHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=foxmail.com;
 	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WjJPFYCV;
-	arc=none smtp.remote-ip=203.205.221.235
-Received: from out203-205-221-235.mail.qq.com (out203-205-221-235.mail.qq.com [203.205.221.235])
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=u8nJ0DCi;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6491606A32D
-	for <linux-leds@vger.kernel.org>; Sat, 12 Dec 2026 08:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6491606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C62606A31A
+	for <linux-leds@vger.kernel.org>; Sat, 12 Dec 2026 08:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C62606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WjJPFYCV
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=u8nJ0DCi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797062478;
-	bh=wc/bda8Zb5UBkFy5JiJ0WkvqyDZLyd7OeCckGAG68xY=;
+	s=s201512; t=1797063063;
+	bh=67A0xF5wEhkyIk6Y71ytEfUxm0oBWdZNyPHimTNAbEg=;
 	h=From:To:Cc:Subject:Date;
-	b=WjJPFYCV+Wgz3RTexlYeKuQ3dS0QEB4nfLpyDYfbbr7r1eyrhd0ZinjtrsUY2fKWU
-	 go0oQtImpEwYkZO0EBXTYdNwmHYwj4n1v/10ZHlLTyGYzVWm/BLnq4N9FM96GnRF1w
-	 K9HR/Vw8mKYi2qeIWTB/20L2rBb3v1JBW2U6A8Z0=
+	b=u8nJ0DCivh0XDG1IvKa17HO9ikDK8d2PCK34AkExQp/7aPjX5haiMsWV+SjzQk0ec
+	 CRGftfLip8kXJ1JcYKhNd9hphtMNaAx+M9JskF0GvXH1PcqL+42qnw2vT6crmT9ihn
+	 B2TOvVHwSLHKIFlQPWf2ElbBYPoMq/4nv5vr8Gds=
 Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id 4F2E6A5; Sat, 12 Dec 2026 16:01:15 +0800
-X-QQ-mid: xmsmtpt1797062475trg97qe6x
-Message-ID: <tencent_DFF68241E854891A603FF240C4E1FD10400A@qq.com>
-X-QQ-XMAILINFO: NMiAo2azIaDAGh9q0FIMml/vFlzJyDJAQkUTxMIDL/xG9r3ktvRlnTO6b2J1yn
-	 Qa7NChGFRVZ/B73kzIyOk+tLrnzCUZKm5t3lJ54B4jNHgl1tVopljizfU4BmilXWZ2ZXCpdlQU35
-	 ATN6Ugdy/YCDhMFu9ETsTZaVodw3QZT2crXJchSTabXBJ6r4vqSkXCfX8f+nQHr9tMi3UFmvHvce
-	 Z1ZNcvXYApPBc0z1mCVO557adFV8DU1d0u3ozAXmAeyXMXPGv8vueIyII3Tg1DeIMubhjXfkTvVL
-	 azUspw7cR0i0a96pa6TzfIs2LDZjHkvOiLjnJcSp59YBV1dXUBTS0EC/rWUQNkm7kRItiDHhMaQe
-	 dz0OdUTK4KyVoZYWNIODeNWiwFulufaqvv7wBVPCNMW/rUxaPcMi+t8LW/YnXOJW3QcspRqYDI4H
-	 wAguM+v+m8HvbViXToilFB5fzIFu0u0s7Fp2r7IfnxAgP9pySPdc5Z5W8cf08eZCecknYafV+ziu
-	 p/Wmm7GgOrhc7H55oeeqCvK54z4P5pHUyN03wr1Tn86B1qhgIZja6Lpg348fkJo/jajVdrPMP65C
-	 Du1zzlM4S96SVzcQqJq6bNEsHhQg7cppG4lM58zkd6rOujqu0ZkDMmRA2s2WkNTfuuGy7qPJhMeg
-	 kxP1Bcff4VQNu++3k4gbUvdJ/KvoRoNuqggjslpvdbjARW/buDC5gzG42I4AkAOO5IZSM60LX4ym
-	 7CRhvOMWBOfqxLqAKXhwf7B35RYCZVnhQq6rAiLNuvOpKg18h7fDHNSE3TtOa8N2/k0rLgjJ9IiF
-	 mDqNtGxcGc+1yGOjICiQJz3Y9X8sD8/5Fjvun30kSzwbZZCY3wUqb2uNm7sUeABuuA6PsKc2bSOQ
-	 3YJ07GcqxfsVE+6h2satToCg1LorOh0KmFAI6K9m9oioJPzzAgbMfPTJny2FYiWHoj5mBHr5AhHl
-	 ykHtp0yRGmktDlxnoOfQlHx4BTtQ/cHKwoglIJ5R0BHps7zQREaT7KmptHanqs2MIKvUC0j/a1gf
-	 IZhM//jVWSomt1EE4MXBkMlYyvDtA3IsitFclUnrxNILfNAzNbkK2TEFP3LQsGBdo2QuxdUmLlgN
-	 MzRyXC
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 2C098828; Sat, 12 Dec 2026 16:11:00 +0800
+X-QQ-mid: xmsmtpt1797063060trvsgewkq
+Message-ID: <tencent_6A4B1CD78F1EA40E588ACEA06800B62D8F06@qq.com>
+X-QQ-XMAILINFO: NhmQchj2HcYZoDAqJn7PVQxVbIQVQdnPRnxgcX5YyJNohfFuZ6WQtGnyslnH5L
+	 1KdSkh5A5y0d61th4gMmQZPUEx3uqnYfSsI8+Xhgb4NLg9XET7oVaYkHxVC1ODYT9oCX9xujl7le
+	 JZUhR+vjAnGYnu8exA/amI6TLijrtU0AG3Ja5pmxXtHWHOWkbr9YwU3DrGApRzcqZBv7Zw57M+nY
+	 cm2+PSSimqvr/CrU8F6gSWNRj6LNqb6kIfCMZgvgw6QIcdKfnNYwRVraniTLIgX18h5CjPtq+vjp
+	 fvRSwOkOlwcSsgECXRC6Ge7Px64VaUXZJR4VGF9fg+KeqoH1YeGxZgL+j3MDJ/oc+hYCjhE0TzLG
+	 TPwJdae/w9FxBw+h3mZbfSVxtXDHTcEUExD7sLY1cZYxuohf2PRpcanicjyupNlW7oF2HzDhuEUw
+	 UXhAV3kETXskYwZJ03wIzbaiKm1+lFI2D/haicO31CtFNBiEZfLq8bIiRpLjG2hSo8wMuIoi8GqP
+	 Y+3E2MlneGi24XrRmLiWHJ8/Tj2JpTW6C8XS2qgaK+AAUM6NSvRcFspAxHGwjdpzOBDCwSsTENWE
+	 5rUYbAP8CmdyMSIErGUzz+oUgyhbZItSev2YzO6xgrTBhjL9bz45qXK/OSN/bu1Xgr715JqWNHVM
+	 AzJHNhQTrwc9Bsm4uB1rCechK6ykWjbIGpeXeq7svVu/Dm4NUAOrygOHHn3ilG6wwQzGr20c0crh
+	 P6Io0mz7SMEHRwF8sbpN80Jz3IQFORC0U34W2K8PvwtRR8VUm0uOD2GX2fVbIvZbYNpkAlNdDmAD
+	 oK6hbbvdUabhtUF/5jnjQDJSd+eqGUNE4mkZpqqsFoNSsWm73NjoVsRP7bLTrWZiSgbI2jkL8uTi
+	 jcGqK7ytLuwf9BXD+Z+XGz6Hnzchj+5v0DL7mQAahFLWnsa7fIpvw6X+ystbNU/6McaP58rAOLQ3
+	 l+je0ibFe+A02VF/r/lg/hk93tZqkQfCPAEvRzF7rt9RDandkNv/i3Spcdl40lPnF+VY1mWoTwMC
+	 UF0FpwHf8V0FPamtiGSYHG7em6urOB/0tfyUn3P07N6z1GChTsJmrb5nzrPbng06tQFl+/GTqra/
+	 fbYdjdyC0eTP1GGhtRicQvUZGpLzKJoJlDR7hZ
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Sen Chu <sen.chu@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Macpaul Lin <macpaul.lin@mediatek.com>,
-	Lee Jones <lee@kernel.org>,
+To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-leds@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] leds: mt6323: Fix premature mutex destruction
-Date: Sat, 12 Dec 2026 08:01:13 +0000
-X-OQ-MSGID: <20261212080114.821648-1-chenglingfei@foxmail.com>
+Cc: linux-leds@vger.kernel.org,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH] leds: flash: leds-qcom-flash: Fix premature mutex destruction
+Date: Sat, 12 Dec 2026 08:10:55 +0000
+X-OQ-MSGID: <20261212081055.905437-1-chenglingfei@foxmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
@@ -90,63 +83,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt6323_led_remove() destroys leds->lock before devres unregisters the
-LED class devices. During unregistration, led_classdev_unregister()
-can queue a brightness update to turn off the LED. The worker calls
-mt6323_led_set_brightness(), which tries to acquire the destroyed
-mutex and triggers a warning when CONFIG_DEBUG_MUTEXES is enabled.
+qcom_flash_led_remove() destroys flash_data->lock before devres
+unregisters the LED class devices. During unregistration, the LED
+core can queue a brightness update to turn off the LED. This calls
+qcom_flash_led_brightness_set(), which acquires the destroyed mutex
+in set_flash_module_en(), triggering a warning with CONFIG_DEBUG_MUTEXES
+enabled.
 
-  DEBUG_LOCKS_WARN_ON(lock->magic != lock)
-  WARNING: kernel/locking/mutex.c:625 at __mutex_lock
-  Workqueue: leds set_brightness_delayed
-  Call Trace:
-   mutex_lock_nested
-   mt6323_led_set_brightness
-   set_brightness_delayed_set_brightness
-   set_brightness_delayed
-   process_one_work
-   worker_thread
+Use devm_mutex_init() before registering the LEDs so that the mutex
+remains valid until all LED class devices have been unregistered and
+their pending brightness work has been flushed.
 
-Use devm_mutex_init() before registering the LED class devices so
-that the mutex remains valid until all LEDs have been unregistered
-and their pending brightness work has been flushed. This also ensures
-proper cleanup on probe failure.
-
-Fixes: 216ec6cc4c19 ("leds: Add LED support for MT6323 PMIC")
+Fixes: 96a2e242a5dc ("leds: flash: Add driver to support flash LED module in QCOM PMICs")
 Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
-Tested on Linux v7.4-rc6 (292ac9b693fa) in QEMU with a simulated MT6323
-device, CONFIG_DEBUG_MUTEXES=y and CONFIG_DEBUG_TEST_DRIVER_REMOVE=y.
-The original driver warned during automatic removal after the first
-probe in all three runs. With the fix, the automatic remove/reprobe
-cycle and a subsequent manual unbind completed without warnings.
 
- drivers/leds/leds-mt6323.c | 6 +++---
+Tested in QEMU on Linux 7.4.0-rc6 (292ac9b693fa) with
+CONFIG_DEBUG_MUTEXES=y and CONFIG_DEBUG_TEST_DRIVER_REMOVE=y. The warning
+occurred in 3/3 unpatched runs during the remove/re-probe cycle after the
+first successful probe:
+
+DEBUG_LOCKS_WARN_ON(lock->magic != lock)
+WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x899/0x1180
+Workqueue: leds set_brightness_delayed
+ set_flash_module_en+0xfb/0x200 [leds_qcom_flash]
+ qcom_flash_led_brightness_set+0x101/0x200 [leds_qcom_flash]
+ set_brightness_delayed_set_brightness+0x7c/0x140
+ set_brightness_delayed+0x228/0x4c0
+
+The device stub sets leds_count to zero on entry to
+qcom_flash_led_remove() to bypass a separate out-of-bounds read
+in the V4L2 cleanup path. With the same stub and init script,
+the patched driver completed probe cleanup without the mutex
+warning.
+
+The reproducer is available privately on request.
+
+ drivers/leds/flash/leds-qcom-flash.c | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/leds/leds-mt6323.c b/drivers/leds/leds-mt6323.c
-index bac5c40985a2..f58938068fdc 100644
---- a/drivers/leds/leds-mt6323.c
-+++ b/drivers/leds/leds-mt6323.c
-@@ -553,7 +553,9 @@ static int mt6323_led_probe(struct platform_device *pdev)
- 	 * controlled.
- 	 */
- 	leds->hw = hw;
--	mutex_init(&leds->lock);
-+	ret = devm_mutex_init(dev, &leds->lock);
-+	if (ret)
-+		return ret;
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index 4e62a21..e33718b 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -923,7 +923,9 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	devm_kfree(dev, regs); /* devm_regmap_field_bulk_alloc() makes copies */
  
- 	status = RG_DRV_32K_CK_PDN;
- 	ret = regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
-@@ -637,8 +639,6 @@ static void mt6323_led_remove(struct platform_device *pdev)
- 	regmap_update_bits(leds->hw->regmap, regs->top_ckpdn[0],
- 			   RG_DRV_32K_CK_PDN_MASK,
- 			   RG_DRV_32K_CK_PDN);
+ 	platform_set_drvdata(pdev, flash_data);
+-	mutex_init(&flash_data->lock);
++	rc = devm_mutex_init(dev, &flash_data->lock);
++	if (rc)
++		return rc;
+ 
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+@@ -964,8 +966,6 @@ static void qcom_flash_led_remove(struct platform_device *pdev)
+ 
+ 	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+ 		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
 -
--	mutex_destroy(&leds->lock);
+-	mutex_destroy(&flash_data->lock);
  }
  
- static const struct mt6323_regs mt6323_registers = {
+ static const struct of_device_id qcom_flash_led_match_table[] = {
 
