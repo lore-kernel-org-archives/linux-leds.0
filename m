@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063699;
-	b=vHmKpHfEr3e8+5AZDqQjYDSDrU0kRJZ1FxMuwn5MHzya1HxP7/tHYV4hN/ziWnlbYcDg
-	 bNPHmTUy3JHhyEAZCpv3jB4OOl44upzToZy34Dmitz8swRzjmAbHr4EjMGXdYERZOBKz7
-	 i/BqfT8JHFdGz0V72TDcdXhJgoN0Nlh8q2U9rdOM5sM1iYLl2yBaL4KHii8A7mA66zjOv
-	 sHPljiJQvMUirRLIcfSSFVW20qRaB5Ewl0r9KyMASLTx5Qi/DRqlEa2vTW9REEtuo8G7/
-	 nvn3o+R2BfJqz4LnGp/7Q8uM0r8PuJsxXOWJpCr7BPj1eeuyC/9L0m3JVXBVtVdkQSg==
+	t=1797064341;
+	b=wIZTqJKGMHTO3YMRqn6mgKsP/qltn5dcYE8pMzdK+QnKPG8ytCLq67I9dBWj9Pl1ZLFi
+	 yyY0H8grkIecb6Vkyq1U2WRMeDhgL0y/6bFRw+AnjvFHhEvlosH5NqW8RY5BCE1Z9xK/5
+	 87bv64UlHfbKnbgrQVK48Fj/2Z/Qkw2Q5kZcEwXVgRaV3ZxbAoMG/Cg9UGhBms+GeYTgG
+	 Q0xJJv3AvB7dUIK8ps7Qf2OeRD4VRD2mTukSPcUFaCSK9qEDeQ9m8yb7gWfvyxaRGoFxi
+	 m8ZOXzKz9h357ZCgOH6hxDgqby4tG5sIVyPIY4bg6eTYJfYlPzi6qhMW7QNi/uvp9oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063699;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=X5in8L0KwEcoy59eDYy8F4uMF8XIfu6n2L1YSD6pEI4=;
-	b=AT5mF88W365ZgXY2zhOQAUDvJizBAW5xWr3l/4i+WVIEKm8bkKd/8yIXH0CStW0It1mr
-	 7tMnMV6EgQ6h7DPFhLqMMYvwN2AOCw9AolvuHYWORfI/+6lgWgxhDkjMqrp3h/UHPIlQs
-	 d/Pznfsggxbmfy5ul/Dl2zYONBeCtjX2zol5GcDLAvqAbFsMFRNY8PBNRl8EZiR7GUDmb
-	 c3EaSMbHhY1K9LP2yap3CA3zwfYk2q8EqTR/nP8Y5IrHZoDNjCr5deHLYOjP+Xz09TuZ7
-	 EPHy5ohh1xxsI8JtZPLfe9hhHTw8lapG4MRyEVupr+AMX9a37KPA3Wl1JuY14WZK02Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064341;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Z8S6FbckCXJr6kTyHgFrfOzdq+zu0UbYSt1TPewtSr8=;
+	b=QVyym7k5nuwhnYK7nDis/DXzs7nYMsXeZLhcFoRTLLSUpYnItbDxwQWwUt6YXulT6iPu
+	 RwPL6UArOsneEFi0j3eua8Nm5WD4C4uguc66OAt+tnrvW1iNFJR5TbINAlINVH+ORRZnd
+	 L0JVzKREnDsUtfJ5OnnD3jr32B4RNJ5mWtzMtxoqjUyPyK8WoSMMa3aHk3AkVIHL7AGXi
+	 bm8YRBao0JuBxC3Qbr+OnOyyZrkfW8jZydJ+/A/uDoGSrdKQm5LMuRJ3JJdtGmM1pgtEi
+	 ALZjLAK8OXc4jtzKL7BQhDUnEbXw2IDfFpmWYvHm7vHOOQmlaSLDsx/OG8S1sr83cjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ySpcZW3+;
-	arc=none smtp.remote-ip=203.205.221.233
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPBVKmzq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9A6606A31D
-	for <linux-leds@vger.kernel.org>; Sat, 12 Dec 2026 08:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF9A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1064A606A31D
+	for <linux-leds@vger.kernel.org>; Sat, 12 Dec 2026 08:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ySpcZW3+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797063689;
-	bh=X5in8L0KwEcoy59eDYy8F4uMF8XIfu6n2L1YSD6pEI4=;
-	h=From:To:Cc:Subject:Date;
-	b=ySpcZW3+FR5jzEfkqIS8/+Oed2530seyCGpwA5DiuAwS4yTp9dzpnwOtwFm8Knjls
-	 i7Vc33TB2FEBTzZkeIegJv6qYuTwE3ms/llxkclRFEdnIQDHsAwxKsh2vsP0AK0HXM
-	 LpE8W7zEkLpLrMNanN58Q4VBOHGOqU64l2P8/yhY=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 55AABA9B; Sat, 12 Dec 2026 16:21:26 +0800
-X-QQ-mid: xmsmtpt1797063686thka7vizr
-Message-ID: <tencent_335AA233D84A3C3371563F039007608E3A08@qq.com>
-X-QQ-XMAILINFO: MnyA3vAndR/VXJBwtyAGFChGpqJzubGe4fZO3wJKH3t3/qHJNJKVN8H86sHQrH
-	 zFpmXvLpd2PFi+Aswx4qbnz9UiLkZctV/UA6Lm52MxdUWF/asYQ7ceqQtEtSkr0g9wRqPVcxjYyh
-	 7wGOiiEBpGce4jr/hxbYBKuKlU9QMmnQiXsCjSpF23pKOTcgvSdQe9bYKZiRXByrHHyMOyrD/QU9
-	 RUvd78zFzjz/Vb52FD3x01L10EwwBXEI3MKBFtZw4A5M1bAglkUM942HaDt7JCoCg8nP0XiUXYpr
-	 ZCYgcgvZiz2S9RLB4x6DW9oewDzuBOId8mjob9hKETq7zJQ7RcIdLzSq4v6vo0EwsO5XZIyvbWfc
-	 z234pVTfhFabB+SOkSp7NAA8bigcsuOI2g/FMxD/502iH3XW3oZFl2Z3FSNCoW7Bux7xOqndvOA8
-	 EgD8455KWeDYDxp5srFSY2KYDXVBC/2GSDg66mTKCMWYac3DM+nDXhEj+kQDBmhr5rnju9fjrvJM
-	 /NaYw3gbkxkXNRCcdXwplTCwR51a6YrEKqLTuu4RSrdz8OBnCAyzomDAOFfImfA7ucUY3E3MrUoO
-	 aWIpjFP+VkiRH7ye2DgVPrOUdbvpKuMyAh+ThLFLDoCd4pUFi9LRTi+tzAEVcXSWuNLAtkcgMxMp
-	 Ra+nZeTbhJz4wpNtUiMNyjiheWjV9fYbeuae7jizQ+FeQaJqaKc0Yv934/fh68ND2fBccAehkBOc
-	 scotBITyNqButFZBSfcDlbCJGCQVXSpJFkzxem3UDRoZIxg/2HbKD17XbUyoukJUiEZgo8vlJccO
-	 tzmPyulF/c42DPTodumm5Di9uszdZ/JEMXAl2W0cB4NAe2zvUeIBtmO7Is/BpJq2ShkLd9rr6RLw
-	 KzE68OQIL+jjx/FRerS+AG69XMvuk5AdHxGmlheM2fElne35XIbV4/YNuA32innZ66ZWtACRL1mG
-	 eBfN+QXMbgzvhDtMdW4A6P0cYttOi4CjgMyQFuWaybHwjCh+rXuQ6iVCSwfd9QM/ZSxsbUZvqxzi
-	 F8cFlhajhBNF/PcAI3M6FXUVNlSRXl79VViKXx4coMHOE2h2pZOmZQwrwykVSKK38PSllJKG6rFt
-	 +qJ7qstPx7qwpNSJ2b8U9yUg3bOBQ9GOBjES3GySTdvehKbB4ZRKhae+/78Q==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-leds@vger.kernel.org
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Subject: [PATCH] leds: sc27xx: use managed mutex initialization
-Date: Sat, 12 Dec 2026 08:21:24 +0000
-X-OQ-MSGID: <20261212082125.1033236-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YPBVKmzq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A881F00936;
+	Sat, 12 Dec 2026 08:32:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797064340;
+	bh=Z8S6FbckCXJr6kTyHgFrfOzdq+zu0UbYSt1TPewtSr8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YPBVKmzqVwDw15mnvMzPKw9Y1v1PD/s9jdM5DJsO5qSm54zBqCuwns98nuQW7bWNI
+	 cwwYp1r0Ks3PoMT8GVzr5cnGKeGU1VZciGmEkDC5qiP/jFth/aB3PrWR6CLQbZ0s5F
+	 WNO+0cEz+gnsFG8AzczhCJLXiH7g1xkMpgovga75YZ550iHmn55Vq9/cOjhzL2t/0V
+	 PfASOFvYsv4p3abyrx4VfkVB/N0ppM2Zt1NoQGjUNsikwsuRffmFW739n4k9sTLX2z
+	 l+RyoH3tvUHos3J4pGRBOU5BP6VNflNd7XmzwuifPLw1hkfPhHH3d6SuJDbqnDtUji
+	 CREq+OVnyrE1g==
+Message-ID: <sashiko-outbox-265222@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] leds: sc27xx: use managed mutex initialization
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingfei Cheng" <chenglingfei@foxmail.com>, linux-leds@vger.kernel.org
+Cc: lee@kernel.org
+In-Reply-To: <tencent_335AA233D84A3C3371563F039007608E3A08@qq.com>
+References: <tencent_335AA233D84A3C3371563F039007608E3A08@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,70 +59,55 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 08:32:20 +0000
 
-sc27xx_led_probe() initializes priv->lock with mutex_init(), but
-sc27xx_led_remove() destroys it before the managed LED class devices are
-unregistered.  LED unregister queues a blocking brightness update and
-waits for it, so the worker can lock the destroyed mutex.  The probe error
-path destroys the mutex after partial registration with the same ordering
-problem.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] leds: sc27xx: commit subject description is not capitalized
+- [Low] leds: sc27xx: unused platform_set_drvdata() left in
+  sc27xx_led_probe()
+--
 
-Use devm_mutex_init() so devres destroys the mutex after the managed LED
-registrations have been released, including on partially completed probes.
-Remove both manual mutex_destroy() calls and the now-unnecessary remove
-callback.  Resources are released in reverse order: LED unregister, mutex
-destroy, then private state free.
+commit e43b4e7254090e664edd4bd9dc8a6316ae7672cb
+Author: Lingfei Cheng <chenglingfei@foxmail.com>
 
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Fixes: e081c49e30ec ("leds: Add Spreadtrum SC27xx breathing light controller driver")
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Tested on Linux 7.4-rc6 with DEBUG_TEST_DRIVER_REMOVE, DEBUG_MUTEXES and
-KASAN.  The unpatched driver reports DEBUG_LOCKS_WARN_ON in sc27xx_led_set
-during automatic test-remove.  The patched driver completes normal remove
-and an injected second-LED registration failure without KASAN, Oops, or
-lockdep warnings.
+leds: sc27xx: use managed mutex initialization
 
- drivers/leds/leds-sc27xx-bltc.c | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+This commit switches priv->lock to devm_mutex_init() so the mutex is
+destroyed after the managed LED class devices are unregistered, and
+removes sc27xx_led_remove() along with the manual mutex_destroy() calls.
 
-diff --git a/drivers/leds/leds-sc27xx-bltc.c b/drivers/leds/leds-sc27xx-bltc.c
-index 9a5977b..e520410 100644
---- a/drivers/leds/leds-sc27xx-bltc.c
-+++ b/drivers/leds/leds-sc27xx-bltc.c
-@@ -316,22 +316,15 @@ static int sc27xx_led_probe(struct platform_device *pdev)
- 		priv->leds[reg].active = true;
- 	}
- 
--	mutex_init(&priv->lock);
-+	err = devm_mutex_init(dev, &priv->lock);
-+	if (err)
-+		return err;
- 
- 	err = sc27xx_led_register(dev, priv);
--	if (err)
--		mutex_destroy(&priv->lock);
- 
- 	return err;
- }
- 
--static void sc27xx_led_remove(struct platform_device *pdev)
--{
--	struct sc27xx_led_priv *priv = platform_get_drvdata(pdev);
--
--	mutex_destroy(&priv->lock);
--}
--
- static const struct of_device_id sc27xx_led_of_match[] = {
- 	{ .compatible = "sprd,sc2731-bltc", },
- 	{ }
-@@ -344,7 +337,6 @@ static struct platform_driver sc27xx_led_driver = {
- 		.of_match_table = sc27xx_led_of_match,
- 	},
- 	.probe = sc27xx_led_probe,
--	.remove = sc27xx_led_remove,
- };
- 
- module_platform_driver(sc27xx_led_driver);
+> leds: sc27xx: use managed mutex initialization
 
+[Severity: Low]
+LED subsystem commit subjects capitalize the description after the
+prefix, so this should be "leds: sc27xx: Use managed mutex
+initialization".
+
+[ ... ]
+
+> diff --git a/drivers/leds/leds-sc27xx-bltc.c b/drivers/leds/leds-sc27xx-b=
+ltc.c
+> index 9a5977b62ca3d..e5204107a6b5e 100644
+> --- a/drivers/leds/leds-sc27xx-bltc.c
+> +++ b/drivers/leds/leds-sc27xx-bltc.c
+> @@ -316,22 +316,15 @@ static int sc27xx_led_probe(struct platform_device =
+*pdev)
+
+[ ... ]
+
+> -static void sc27xx_led_remove(struct platform_device *pdev)
+> -{
+> -	struct sc27xx_led_priv *priv =3D platform_get_drvdata(pdev);
+> -
+> -	mutex_destroy(&priv->lock);
+> -}
+
+[Severity: Low]
+With sc27xx_led_remove() gone, can platform_set_drvdata(pdev, priv) in
+sc27xx_led_probe() be removed as well?  Nothing else in the driver reads
+the platform driver data, so it is now unused.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_335AA233D84=
+A3C3371563F039007608E3A08@qq.com?part=3D1
