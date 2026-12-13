@@ -1,55 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797156716;
-	b=xZVfi3XpwNVX3hIUpZpj9GrOorg06AoMY/WituX+Evzp3IeCKsRQenOq/dpq8EP+WoTD
-	 2mNtDDVszhp1EdVtMdWEQz5nbHjDSvIoUED9VzFRBIVZkbMhz4Mw5gcQfALbHC8+Baz4b
-	 3wcJp5owxBMoBLDTCGQkPQPuLVnL8cWEgGgnfuSkhzGEbjy1GhFqdr9azlNKVegL2+deJ
-	 KKHrCF1GN1TUDxC1QY9ogWhMdv+3788KjD2foIk7MWwIra5TYD5MKxcDmNnFnQN8CfMCw
-	 iCxpjfrUGyzWVxGWWAscXUGYLm5cyEmeBZgwOMHhLwtgGzilI4wI8nnmauLKoJB3MWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797156716;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=REvtXE5eowyRSpByeiahws5WxO5Vi1fdLrZ6DQs8ff0=;
-	b=dEjfGe78qIkdHJ+GZMNYHKo8K9/jSrgMnKxgoKnTPqRZq/BKbRbYIwp3bKQNd2dE6uT9
-	 a7Xj+VL/3VOUH3vauBkz9cbQKnMAJfrB9puHcdZUJlGuN/0xgHuhYF3FR/OIZtuTsgH1E
-	 lP5eU9qkqwZuakM8+4PkSuwLDd7v7WyikGhdiLTxZdOelNb0PKQZQ5SlIo+IupJmheT1r
-	 CqEC/pjnOr+Dkq8+BP0K4tlctEkluqg9CtBBE7cFYOTQsgERQS+iPQw+uajeRKNyuWWc9
-	 eDrDdLIhrPhMsKvEBa/A2Q1OcT7N8PE4caNBOIs5+yGKKrfWwITrYEukC8uGpM8cguA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGgws8k8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797175373;
+	b=nAhLU1PQ8ObJ01ptxcJivA/Knd9eTTIwcz/iNwZsvNohUrKI+/YcyzA3jr8mVRtEOIzQ
+	 3L45SsxQBXuJ/1QJfHs9jBQyFSFDPDRJLBvrXcsYZGcQP4r2MWTQf8pNI9iizua38u7JG
+	 oIIy8FLw3YojP4HL8EAgnzcsII5N9LB7gFqIIp+eX8uZXBitNVsLXFvY+EcOgyddyaWWL
+	 QUuCLivgvGiuMshlZgJYWG3eXjC8vMRFjHdaeYXbjyoT9VUdH4oPhcFEnLgzAkqCO/SXi
+	 gfwm2lUov+jHxK51gjGDMbtbv1EHfcDaiz68r+dk8ly2fKBxHcX2TMfPw34d5musI3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797175373;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
+	b=oID4Z1uRsljTxD8loCaLYW5ghuHWriwNZ28+q8kKK/gIH55j33dcQ7EKa75O+Wl/+CF4
+	 q/GBtJ10cfP0kUpnmfPmfwe4qqdnoV06bK9s34PO+uSqIpAz3Np/3g/yRhz+XFa53LjsA
+	 ydcLqhgAvk4r68yLXnik3E4mjdmetdFSKNHxHWvfsbiIvVDHMIDwqsMn7vMLr+eOdt1pt
+	 fR2c45loB2+nUaTnwSbWZh8pSOUjtm2tDpp8B7s36MSSTLFA4kkwoX+w/DH0tG5QYx5+l
+	 ONiHzqY+gGONSi2b51I8rjBbik9jsf5njqnunC5pgxGg5TcpSdedOpPl46kR4yU9l+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmDVy6M;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E608606A6AD
-	for <linux-leds@vger.kernel.org>; Sun, 13 Dec 2026 10:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06511606A327
+	for <linux-leds@vger.kernel.org>; Sun, 13 Dec 2026 15:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06511606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGgws8k8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59DCF1F00936;
-	Sun, 13 Dec 2026 10:11:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797156716;
-	bh=REvtXE5eowyRSpByeiahws5WxO5Vi1fdLrZ6DQs8ff0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fGgws8k8q9olv87kcr2pbjw8F06wptQrxCiw3i82mbPqbbKeLwzrRx2s5b9ELMLMD
-	 M9ExPFH24kaOL5RGp6Bo8xAviALZt3ipJZmjS+OPvIJCgFVsSmSX6PgyMJUgfKcaHO
-	 090US854XotU+hztKep9Ujh0BytAUaX5dgSMKJ1g1miRDjUSHq2WPqO3ta8enFd2cx
-	 6pLdlB2iTnkjHjkwT4iRCTVvqChjE4SKsYo0wNsiP6Az28D5OW25ZzH84vDqN/Yb74
-	 VDxFHSof4BoDiabOskMskh7b6Pl4WWRVDtQ00gOCEDyGqD0S2SnZyHv297zGlMZS70
-	 FiVaZff3lwUFA==
-Message-ID: <sashiko-outbox-266611@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] leds: lp50xx: Fix premature mutex destruction
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingfei Cheng" <chenglingfei@foxmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <tencent_3E482430311D0BD1216C621E99B8A51F3F07@qq.com>
-References: <tencent_3E482430311D0BD1216C621E99B8A51F3F07@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HLmDVy6M
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2749398a12.0
+        for <linux-leds@vger.kernel.org>; Sun, 13 Dec 2026 07:22:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797175371; cv=none;
+        d=google.com; s=arc-20260327;
+        b=b1HvUWbVOtultY1iFUpNnIANA6t3A49d1JiNSfIw7SYyVRsxhKV4Tbw1tu44x5aoi1
+         mthWUt6dluVlhdI/GKZlJvs/3qXHv7KlGvKyDC5nnaCU2Pk4/ecvnCRg1covCN2orrV3
+         5ZCICpBxeOiLFfuhTMiiYKxgLt7+YaS+unoYCrDn3GmIjYtl+PU1u8MaHWL+3N7DFCqw
+         jy6JEateWvxa4xkUGYJ6d/aWAUhHiRlncHfWdVxCJtKWhN4pfvOxTNZk3Ovey2hAC/nx
+         C0V7yx/hgeY5zTcd77rqqVg0cx+mBffvMTQ2uMHMvkQw30t6zFbmu91Uo5phzWXnzYEu
+         oSkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
+        fh=fcsUipP5LOXDjO0yVvEjUjHhfC8GD7AM0ePf+QJZHBI=;
+        b=Cc8Wfy3xyQXwRqNmaS1OroPJCgaCSH1n9RIJ6KAOjf1LLS8EHNzcu3Gbn839hSHNte
+         /z2EPrROHoDSUUflOwKcwYVL6YdaI8leuW4TOyJvac4IFtLMblD4f93vK0RSKKzfrxcZ
+         C87TtBpjrt8/W2SouLV6jyg81deVrIDdclJFZVeIuiVOINk8h2q7C30gIjCX8kkoO4V+
+         y/t1CmPzwMIK9mH9u1YXWKlIxMRkmkjFMT8j4HcH8RaU2IuLzCPHB+NPj5y9pea32tPh
+         dCNbxwHvZxxIAQNArOw2OAo8Apvy7xyqMp/VkaDGkP9IsMttdSIh3Xc3hfR/vaDcvQeb
+         QBBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797175371; x=1797780171; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
+        b=HLmDVy6Ms81sGcKtQLo2giSMKBYpmzlgbhkCuQn/wyrgJLrb04aAcsfGjbjpAGab/b
+         kuXmlSQjl7oHY6b0k1YcMtqiFYK2uX5rrm4rFZPb+hDJ77dpPOgc6U1g9a5sm69KmJ+7
+         Vh8gDU5JmruRpRirImOno9eN5G+WOQAVMZ4bvUUf6eXTLUgl6LM/Lt+/ZntGbrohgt2U
+         6WShvKwGmrqPMG+wqttWMu7ESCcbHS4GJSDIgqxUJnChVdbxkBUIydzN8ZJkpIMKHg0f
+         le4HvtqC9hZSthDMzyM2gKls9UAhcSelPPHTVPeiHZa4UrI6XbptbAGg2n/G7bVn7OYZ
+         HvXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797175371; x=1797780171;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gb/+m9FNqomouRkQIz3Mdq5968zJD6OFiqVWi/vZM4o=;
+        b=jti/9CoedYd+dyfBbPj1DvQVU/CY48OrxqfnYzmJDzQVpBOZcngzKB01hCkUv0yGBu
+         TBQcPwoGexhMjEBFlyQWdaIocKZ7Lfq8oZ4HKaIxvK4h3qblO1gxlUzekEkFG3cfXHPA
+         SwfLNhaNRNgR0hPgk0RLUngG4BubYID8eakn8O6HbBiF4SC15xeVGTAJc64yrmhsjp1v
+         EnObdce3/ZWMyxeE0p01YOTl/JOCkPFgVyny0Yb3mMTGuoBwZigG0qulQxkhq4B5st47
+         GdvEOKJaW4RsfNGXYK3rdPF2M+Vk6gLmYo6c7TbXojTsvChVDfe6vvqVE8AM2F3kYplT
+         py7w==
+X-Forwarded-Encrypted: i=1; AL+hErHqJrYPDNdcF8WsNzbzVRmxmEFQRkW5l2uMbDZPdZg8Y4JzFwJUCJZL18Zg6ZsccmSKPFrNuPjJkSe1@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVo/D6jt9Ijjkz2E0gD24pmRrueSSh39b24JUH1LOjpCjFv+Mj
+	dZtUjjL3NBKQ/gSnJJuljsIAy1s1+oME3cznDQIA3u9kCNkAnt2naFmEqexerhPMHlvDXSUaEXF
+	vsoZpcPCYvoKe9e4Qbfvenh0cpYIVgy0=
+X-Gm-Gg: AZFdTZeENwhDiSyKbFmJ62lMoPI2BvXs6hrSiaPNJmc2MYagpy5issOQg0JM/9qZMSF
+	f/qBtHISsaQzkTHFUTnLxU0qxx/2P/k7H78sM9WyMxoPwe/lD5ageZJrrZX+vqHitW0b7ygdv/B
+	mBlCmLFuto0YK/zafUQotFwUX65SG2FELM8GvgXbT5pq98hC6wpNMaKnaUBtPIQlLo1ddcSmjBZ
+	qi1PrAokfmZMhyGcfIDj8VWl5BjBfW1p8QWXwTBcCW3+BE9pugFNkv/kocpJzRF4VbxbLkr8o2T
+	0BD3A6FDL1wXfjmkNsGJGMm4a42wpPt2wrD4RGle3+z7KdJq0h/02J3IuWtn3sBFCU3Zo6/PgkN
+	66ZS6iJY5DLzefHrIYduQxYZ0VQfdbCmwTm4LD4AVvciDRwwboo2Pp6BjFhGBlbWJrkA+BLo4Mz
+	LLkaw9g+nIhlwRadUdo29nZDsF8R6jCvaZ2Atk2CpOcLDWaO0EjJtr2ntpDYci3JO9a2PGj3MOA
+	q4=
+X-Received: by 2002:a17:907:d8d:b0:c52:4f39:534d with SMTP id
+ a640c23a62f3a-c55f3971af5mr198001566b.21.1797175371117; Sun, 13 Dec 2026
+ 07:22:51 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,36 +106,135 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 10:11:56 +0000
+References: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
+ <20261210101646.GC12361@kernel.org>
+In-Reply-To: <20261210101646.GC12361@kernel.org>
+From: Peter LaDow <pladow@gmail.com>
+Date: Sun, 13 Dec 2026 07:22:39 -0800
+X-Gm-Features: Aa3M54o-WGL0RRiC4rcsNBNIXKP8RRN_lgR9JfzLKMu7UfCubrelPGrmTZwMdVc
+Message-ID: <CAN8Q1EcPAPcQWTuau7a=J2kuR0dwGAGiywHnaN3iTgJ4=Dentg@mail.gmail.com>
+Subject: Re: [PATCH v2] leds: rgb: lp5860: Fix DOTONOFF register offsets
+To: Lee Jones <lee@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+	Steffen Trumtrar <s.trumtrar@pengutronix.de>, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> lp50xx_remove() destroys led->lock before devres unregisters the
-> multicolor LED. During unregistration, led_classdev_unregister()
-> sets the brightness to LED_OFF and flushes the pending brightness
-> work. The worker calls lp50xx_brightness_set(), which then locks
-> the destroyed mutex. With CONFIG_DEBUG_MUTEXES enabled, this
-> triggers the following warning during removal:
->=20
-> DEBUG_LOCKS_WARN_ON(lock->magic !=3D lock)
-> WARNING: kernel/locking/mutex.c:625 at __mutex_lock+0x899/0x1180
-> Workqueue: leds set_brightness_delayed
->  mutex_lock_nested+0x1f/0x40
->  lp50xx_brightness_set+0x5f/0x340 [leds_lp50xx]
->  set_brightness_delayed_set_brightness+0x7c/0x140
->  set_brightness_delayed+0x228/0x4c0
->  process_one_work+0xbd6/0x1040
->=20
-> Initialize the mutex with devm_mutex_init() and remove
-> mutex_destroy(). The managed mutex stays alive through LED
-> unregistration, and devres destroys it afterwards in reverse
-> registration order.
->=20
-> Fixes: 242b81170fb8a4a9d84ae183a8e0b1aaf2554d89 ("leds: lp50xx: Add the L=
-P50XX family of the RGB LED driver")
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+I'm happy to clean things up.  Just quick question on making things cleaner=
+.
 
-Sashiko has reviewed this patch and found no issues.
+Perhaps move DIV_ROUND_UP into it's own macro?  Something like:
+
+#define LP5860_REGS_PER_LINE DIV_ROUND_UP( LP5860_MAX_LED_CONSTANT,
+LP5860_MAX_DOT_ONOFF_GROUP_NUM)
+
+Then the code becomes:
+
++     unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
++     unsigned int channel =3D dot % LP5860_MAX_LED_CONSTANT;
++     unsigned int offset =3D line * LP5860_REGS_PER_LINE +
++                           channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
++     unsigned int mask =3D BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
+
+Or perhaps push all this calculation into a local function to
+calculate the offset and mask?  But I don't think that makes it any
+easier to read.
+
+I tried to stay in the lanes already defined with the existing macros.
+Alternatively, I could rework the macros and get something like:
+
+#define LP5860_BITS_PER_LINE 24
+
+        unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
+        unsigned int bit  =3D line * LP5860_BITS_PER_LINE +
+                            dot % LP5860_BITS_PER_LINE;
+        unsigned int offset =3D bit / BITS_PER_BYTE;
+        unsigned int mask =3D BIT(bit % BITS_PER_BYTE);
+
+Is this the cleaner?
+
+To love for the sake of being loved is human, but to love for the sake
+of loving is angelic. -- Alphonse de Lamartine.
+
+
+On Thu, Dec 10, 2026 at 2:16=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> On Wed, 02 Dec 2026, Peter LaDow via B4 Relay wrote:
+>
+> > From: Peter LaDow <pladow@gmail.com>
+> >
+> > In the TI LP5860, the 18 current sinks for each scan line are spread
+> > across three 8-bit registers (Dot_onoff0..2 for L0, Dot_onoff3..5 for
+> > L1, and so on, with bits [7:2] reserved in the third register of each
+> > line). The current driver assumes the dot enable bits are tightly
+> > packed across consecutive registers without padding, resulting in
+> > incorrect register offsets and bitmasks for lines after L0.
+> >
+> > Calculate the target scan line first to determine the base register
+> > offset for that line, then compute the sub-register offset and bitmask
+> > for the current sink.
+> >
+> > Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D222303
+> > Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
+> > Signed-off-by: Peter LaDow <pladow@gmail.com>
+> > ---
+> > Changes in v2:
+> > - Remove the long ASCII register table and inline comments
+> > - Wrap the register offset calculation to stay under 100 columns
+> > - Include <linux/math.h> for DIV_ROUND_UP
+> > - Add Closes: tag for Bugzilla #222303
+> > - Link to v1: https://lore.kernel.org/r/20261120-fix-lp5860-dotonoff-re=
+gister-offset-calculation-v1-1-ec1e78842380@gmail.com
+> > ---
+> >  drivers/leds/rgb/leds-lp5860-core.c | 10 ++++++++--
+> >  1 file changed, 8 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/leds/rgb/leds-lp5860-core.c b/drivers/leds/rgb/led=
+s-lp5860-core.c
+> > index e21d5f2302be..6310fb21894c 100644
+> > --- a/drivers/leds/rgb/leds-lp5860-core.c
+> > +++ b/drivers/leds/rgb/leds-lp5860-core.c
+> > @@ -8,6 +8,7 @@
+> >  #include <linux/led-class-multicolor.h>
+> >  #include <linux/module.h>
+> >  #include <linux/mutex.h>
+> > +#include <linux/math.h>
+>
+> Nit: Alphabetical.
+>
+> >  #include <linux/of_platform.h>
+> >  #include <linux/property.h>
+> >  #include <linux/regmap.h>
+> > @@ -21,8 +22,13 @@ static struct lp5860_led *mcled_cdev_to_led(struct l=
+ed_classdev_mc *mc_cdev)
+> >
+> >  static int lp5860_set_dot_onoff(struct lp5860_led *led, unsigned int d=
+ot, bool enable)
+> >  {
+> > -     unsigned int offset =3D dot / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
+> > -     unsigned int mask =3D BIT(dot % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
+> > +     unsigned int line =3D dot / LP5860_MAX_LED_CONSTANT;
+> > +     unsigned int channel =3D dot % LP5860_MAX_LED_CONSTANT;
+> > +     unsigned int reg_per_line =3D DIV_ROUND_UP(LP5860_MAX_LED_CONSTAN=
+T,
+> > +                                              LP5860_MAX_DOT_ONOFF_GRO=
+UP_NUM);
+> > +     unsigned int offset =3D line * reg_per_line +
+> > +                           channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
+> > +     unsigned int mask =3D BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NU=
+M);
+> >
+> >       if (dot > LP5860_MAX_LED)
+> >               return -EINVAL;
+>
+> Rest looks fine, if a little messy / hard to read.
+>
+> --
+> Lee Jones
+
+
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_3E482430311=
-D0BD1216C621E99B8A51F3F07@qq.com?part=3D1
+To love for the sake of being loved is human, but to love for the sake
+of loving is angelic. -- Alphonse de Lamartine.
