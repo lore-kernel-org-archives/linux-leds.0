@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150917;
-	b=q1Fg9q89dVCTv5Dq2pw8bl79vBFL9cNojVx3zY7ZtFPLSpkjftN/zx+pV7nZTS4rthMT
-	 BKsZvBoesj/Hpe8SFHGr5FJ7Kp+Xc/pgbnySf0FaVxppteHDDvrQTnvHtwaWxssE13w33
-	 mz8X9WJmhcgbU4P/nGnUqz1wSXiAXh3RNkSLg83bPd1xiHl4xjr0y+EeaRg9Xg3P6iEZq
-	 xjv+TVjr1uuPd2qCBu5MuD0FoKEDiYDHSunCah92GN8R7yaD05Om0uzsUSmskmtyL7PD/
-	 EfjlW/xmlgWwL88YI82x7oggxfrgaNQ0SGtFVSyQ987zNUSy6nR4BCTkwdokJVZCTSw==
+	t=1797150918;
+	b=mLlejzp0vvTeNap0MZbQyRJvmjV2IUlrKIjb3XsRSabvggCQvV+1qOEN+7STSbXcrIOr
+	 bpm6EEE+Oec2yXmjLwmbPaW4YyuDaZ8IGUQws+WPAJuGQqvwfVZJf+NVuoPi4lT177X42
+	 aJtTp0IOsO+ip5Jx3qKYFRssbG8Tn3veJPT9BizEzXNf4EAtUZDY7pAHT/S8W9kX9Fkt5
+	 TPDverWiaxM0DNMScx5QtQyuRP2or479GQCUvlyosxWvKK98fotWO5/pVGYPS8ywiS9OT
+	 DZ9SR5Zy9h2PXuw6Y2LOkRLocSsD5h3o//sgkUuQYnE2R4xDt/7bIXW6zSM6fA0AlTw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150918;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
-	b=Iuv9bVUJdza5pOTM8YmS/S9mINNrA/mm8cjTMfSm58tXG2VsQFIPRIHb2t752YEFZD9m
-	 S+LBrpjI4PcROxxlS85YWtEDAjQxFD9NbcrZzSMUAOuNd6HhnW62k0ngMtbrdELRU8819
-	 8qDOPKisn6vRijOy0n/dtk9Yk1qWa8ivXJWVNdlxWjro2q7ddV6xy25Z9uQuVJ1DXhIAl
-	 XgW0qBrpUk1KLWgIzKfQTJo994DNRKhLAiSQN1vg2zieXT0bPdiwB6aLWxEAzbPg423LH
-	 J8s7YJVSETOEDhrxBSeWf7HpQAOTrOR+bHehOPrQogzh0cbkjLrsa5oK6GhPWHPbiQg==
+	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
+	b=k1f45slUhcFYr5cW8muZ2K5/Aw1CxEk8Zvmump2iW8jRPhKHfQeA9XidoWK4+0my/TIo
+	 6DWcfSSikgsfpl0v3SYjIj+uYWe8tEPABFk28vNKD2cfHMZbPEFJT3qfW6/NnBVtB+re9
+	 m2XDumSL3WIGrX+K3jmOp6Y0Zxd45/veuL8i8kfP7ZKh9VsOqcB+ezWozmbHnTXQ1Ax7A
+	 TctYJXaI5e37bs3kNR1TbZthDct37T8NJGdCdNCOBw5z+IKCL65IobPCuTT0mn+OK2QkK
+	 qR9peYc7KwCy95mTZNdZMZmXi8bgIfXkdssuK1WAFnh4p7WTGyV9YesaATtQfKDtDpQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B532960A380C;
-	Sun, 13 Dec 2026 08:35:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73725608290F;
+	Sun, 13 Dec 2026 08:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P41gvi0h
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XhHwbUhJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797150917;
-	b=TDVl905Vpmz6WM+7PgxMV0DkXJl92NkLkijZ+udWzOVAwZFGTSD0ZWFI+l7vZ7fYquml
-	 Q0W8xR9/e6nU8Cf2Vic+6zd3ScGPWRkf8cYhEloeF7Xnd7NhhueO6IbyoIqJ9OuNKrYJk
-	 oYG4cBTPOMY5GXIJVqmxmGifeCUdPbtQNa6K+NdRFO4MxnrQo1rBjPZqLFNxzyFv5+19J
-	 SY9V2ieba6PhzITGyWp97x79tnsVnMwLE0BmPONd55XKOQEUfU8h91NM9GH/jJtpz2iv9
-	 gZlCsri65da4q/XQy0kEG0Dxwp5jddrdN1x5p9dIOnsi5KK1M51NurY8jC3m86X5Y6w==
+	t=1797150918;
+	b=z/mmccBBelF6OT9WiGXUa/Xh+mCQkNH6HidX1AIz5hyoceOsLGyHhpjkutsVcvWQ3su7
+	 ++vWzaNpxKgkwl/WLdzOrNB3zTtH5hhK0z/CjnmczeGpDZrT8RNQ3y1ploNQCplaU5j0x
+	 RZpMiI/nD0iwZeh6Xn90o/BFEQUoZ18YAzj/zDTcx63BDswcRDkuLdqPkbNxglMRgkOlm
+	 KryH1B98WFdWqRyxIGOigdrTePiDm+SGI6HG7BZGGt9vbFdhdJVy8q5Y/5iS59+FPZypr
+	 666Lv/5wR6+fAWtb36+zcuNNmaJYz1hkZnHJDsFuEfiTckhaRM/BHzsWvL+z19f+auQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797150917;
+	c=relaxed/relaxed; t=1797150918;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
-	b=RcQOg0f3U1D94ddUKLC0JAhF59JF1yQD7ViHa4ZPJO7vZMu6TQiMmAhZ2R20dupk+paT
-	 higK/6jTGWcoJLTaZGAmUqhKyTQEnljwP4iH0VtBiQm5GyQfwN59LyPZhjInLvUVnT/5Y
-	 Cvvzph20bCSc2lYTBC9ZnxFLLnp1IIcq4B97VBR0HDtrMZ+w23reGFRIvc1iHUkgqzsFO
-	 gtkRnIMdzht2ynoFTJS/ah1hjh2cw11cQUUhwm3I28aZKWMgzEMpYUSBzL1Yas2xXMbXi
-	 jUkHEPjIIm9O5Xu0P65NW0abuyaTxY1Kb6AVgLk95CYH+BWdjDMrh0xO68KqyYfc+Cg==
+	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
+	b=PWEsS8gOPMdfxcxYMrSBuf0VhiyHg3Ks0cvvyvYokQhMBxnD7Qkw1OLsyI2bAxskI7lI
+	 HN/7n2Pyd0JutkSvZhkYPpzNn4VIVpqCFANP/DQOdHlyQnVN3p9eeN45CLt9ldyvFevzl
+	 RzjJ2WUdXJ63RS3k+zUgwziTLNn+O2ZVSLrDkl5wXcFnr2fq0XDy/gkxspKNlxvFhkDJ4
+	 jkeAKskvSAdwPE+Hff/LEheEPr537oJy4HJbXsyOLVfgJMtf/IGGwGclzdJRsEllT69FB
+	 s7dIyxAr7WLE930m2gh81eWJGRXUMiKrULPukUSZGO3eq/xKlIjkx5QPBymj9RHCrjQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46C531F01567;
+	by smtp.kernel.org (Postfix) with ESMTPS id B2D421F0180B;
 	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150917;
-	bh=YN6q6ZFKlCzdmnelrONUtciw2n4Vfny1FIYX6ZmnBqE=;
+	s=k20260515; t=1797150918;
+	bh=yKjuL9rBn6+fiS4N5uzQdrcSt/PuEHdKRB0ceOyctfI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P41gvi0hW0R40G9WZ34foE3b0wcIjxMbo9QXX8n7tBDFjiVPzOGs9hsl5RrQFkIFD
-	 O/Hd9kc7+mMMOay5yoIhWRCnTmbJt9VNQyBsOgqwPxqhueW9zHJcH4y16+3ENzBLgn
-	 2P0v1vvzIPpvX+djIp5SXhIZh+P8U7CNt2a4Cv2ciW/tk3DRpclIzMSTAi+TWlP3kO
-	 7Km8VxKfuuBhNDCvWDLXwOMOPEnT1Md1Uqk7IJF4P+r+d3BOWFqh9D+Layo1PN+jrF
-	 6A4JeEVF125aYB1xhU1/HTxtkk9xeHlPxVMHOyjWdKTzKg934zPN15Ud2Ibxn4FCu/
-	 Liq2NAZ+BPzhQ==
+	b=XhHwbUhJuW7b1YF+pxjLjj9ewqeEebYJ5lnUfSYvdPdpsgvUoEzCuBbk3YKBmBGyD
+	 cNbzHrq0PrV13ZgnUdaFyY5ZWbZtfY4Uw/0F3AYiGpzEtLUgPXCZuPRKRsFgSq1bA+
+	 5bjydgeSWHq2Z3zI66l0t0xHxbCAvDFpy4SP9gF+xZFG5EyRJYGwQJMIzs3cbRx7ka
+	 eHZJ6pzmT/Jp8mZBztENAapR78UblBDI6yZZwWbkucJFAjCMC27pOiuBwa7DMmciOb
+	 vtURT/Z9KIFIH4ZOGZ7z3ijNS4gBxJNw27IS4ON3s5gNxNkr1glnghM0Nf0GmxDZ53
+	 AGF9CzCUnHZ2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C9D28533DF;
-	Sun, 13 Dec 2026 08:35:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 43385533E7;
+	Sun, 13 Dec 2026 08:35:02 +0000 (UTC)
 From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Sun, 13 Dec 2026 14:05:02 +0530
-Subject: [PATCH 4/6] media: i2c: Add SK Hynix HI1336
+Date: Sun, 13 Dec 2026 14:05:04 +0530
+Subject: [PATCH 6/6] media: mediatek: Add MT6983 raw camera capture
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-aries-camera-v1-4-88d84cb310dc@yahoo.com>
+Message-Id: <20261213-aries-camera-v1-6-88d84cb310dc@yahoo.com>
 References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
 In-Reply-To: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -99,11 +99,11 @@ Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  phone-devel@vger.kernel.org, Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51063;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797150899; l=51904;
  i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=eYEhrxM3KkLIyk9XUfKcU6aAlZYFilSFnJOvlEpgz/o=;
- b=lO2TJBxJb8OPaBzRumzAHr3Z7jtfOA4wu6skIIbW6umxUPRvmkWbc+Zuru3lXA4ZAxjZuvigw
- PNw3lBC0NvxCpLiz1hd6XLuklSXnN5e4SwFdfUxlaZYU/GlU/V/M3iM
+ bh=Rhk0kcGciKO8oT2h6jPWCxYe39saqofv/P6tv80tvlo=;
+ b=IEIwzdPFEt5m+rqstBtrvm6+UqxoXJZaPVrNeUZg1OkONB74H0V25CGDVGoeN+JxOz47lpBxd
+ V6eRxfbq11rCj9S75rOvPNvYwFodVqoeI/EzVTWR7yssVj5HtW3IREM
 X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
  pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
 X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
@@ -114,1579 +114,1562 @@ Content-Transfer-Encoding: 7bit
 
 From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 
-Add a driver for the SK Hynix HI1336 13 megapixel Bayer camera sensor,
-with a full resolution mode over four MIPI CSI-2 lanes, from a 24 MHz
-clock.
+Add a driver for raw capture on the MT6983 (Dimensity 9000): a SENINF
+CSI-2 receiver feeds a CAMSV DMA engine, which writes the Bayer frames
+of the sensor to memory. The image signal processor isn't used.
 
 Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 ---
- MAINTAINERS                     |    7 +
- drivers/media/i2c/Kconfig       |   11 +
- drivers/media/i2c/Makefile      |    1 +
- drivers/media/i2c/hi1336-regs.h | 1026 +++++++++++++++++++++++++++++++++++++++
- drivers/media/i2c/hi1336.c      |  470 ++++++++++++++++++
- 5 files changed, 1515 insertions(+)
+ MAINTAINERS                                        |    8 +
+ drivers/media/platform/mediatek/Kconfig            |    1 +
+ drivers/media/platform/mediatek/Makefile           |    1 +
+ drivers/media/platform/mediatek/isp7/Kconfig       |   14 +
+ drivers/media/platform/mediatek/isp7/Makefile      |    3 +
+ .../media/platform/mediatek/isp7/mtk-isp7-camsv.c  | 1036 ++++++++++++++++++++
+ .../media/platform/mediatek/isp7/mtk-isp7-seninf.c |  395 ++++++++
+ drivers/media/platform/mediatek/isp7/mtk-isp7.h    |   21 +
+ 8 files changed, 1479 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 15b5979c59c1..5e6e796b2cf0 100644
+index 5e6e796b2cf0..ba4dd9ce383b 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12597,6 +12597,13 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/usb/hynetek,husb320.yaml
- F:	drivers/usb/typec/husb320.c
+@@ -17408,6 +17408,14 @@ F:	include/dt-bindings/reset/mediatek,mt6735-mfgcfg.h
+ F:	include/dt-bindings/reset/mediatek,mt6735-pericfg.h
+ F:	include/dt-bindings/reset/mediatek,mt6735-vdecsys.h
  
-+HYNIX HI1336 SENSOR DRIVER
++MEDIATEK MT6983 CAMERA CAPTURE DRIVER
 +M:	Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 +L:	linux-media@vger.kernel.org
 +S:	Maintained
-+F:	Documentation/devicetree/bindings/media/i2c/hynix,hi1336.yaml
-+F:	drivers/media/i2c/hi1336*
++F:	Documentation/devicetree/bindings/media/mediatek,mt6983-camsv.yaml
++F:	Documentation/devicetree/bindings/media/mediatek,mt6983-seninf.yaml
++F:	drivers/media/platform/mediatek/isp7/
 +
- HYNIX HI556 SENSOR DRIVER
- M:	Sakari Ailus <sakari.ailus@linux.intel.com>
- L:	linux-media@vger.kernel.org
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..a078a98423a7 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -119,6 +119,17 @@ config VIDEO_HI556
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called hi556.
+ MEDIATEK MT76 WIRELESS LAN DRIVER
+ M:	Felix Fietkau <nbd@nbd.name>
+ M:	Lorenzo Bianconi <lorenzo@kernel.org>
+diff --git a/drivers/media/platform/mediatek/Kconfig b/drivers/media/platform/mediatek/Kconfig
+index 84104e2cd024..4ecc42f1ab46 100644
+--- a/drivers/media/platform/mediatek/Kconfig
++++ b/drivers/media/platform/mediatek/Kconfig
+@@ -2,6 +2,7 @@
  
-+config VIDEO_HI1336
-+	tristate "SK Hynix HI1336 sensor support"
-+	select V4L2_CCI_I2C
+ comment "Mediatek media platform drivers"
+ 
++source "drivers/media/platform/mediatek/isp7/Kconfig"
+ source "drivers/media/platform/mediatek/jpeg/Kconfig"
+ source "drivers/media/platform/mediatek/mdp/Kconfig"
+ source "drivers/media/platform/mediatek/vcodec/Kconfig"
+diff --git a/drivers/media/platform/mediatek/Makefile b/drivers/media/platform/mediatek/Makefile
+index 38e6ba917fe5..54e4306a466b 100644
+--- a/drivers/media/platform/mediatek/Makefile
++++ b/drivers/media/platform/mediatek/Makefile
+@@ -1,4 +1,5 @@
+ # SPDX-License-Identifier: GPL-2.0-only
++obj-y += isp7/
+ obj-y += jpeg/
+ obj-y += mdp/
+ obj-y += vcodec/
+diff --git a/drivers/media/platform/mediatek/isp7/Kconfig b/drivers/media/platform/mediatek/isp7/Kconfig
+new file mode 100644
+index 000000000000..f8c8670ae415
+--- /dev/null
++++ b/drivers/media/platform/mediatek/isp7/Kconfig
+@@ -0,0 +1,14 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config VIDEO_MEDIATEK_ISP7
++	tristate "MediaTek ISP7 camera capture"
++	depends on VIDEO_DEV && MEDIA_CONTROLLER && OF && PM
++	depends on ARCH_MEDIATEK || COMPILE_TEST
++	select V4L2_FWNODE
++	select VIDEOBUF2_DMA_CONTIG
++	select VIDEOBUF2_V4L2
 +	help
-+	  This is a Video4Linux2 sensor driver for the SK Hynix HI1336, a
-+	  13 megapixel Bayer camera sensor, connected over four MIPI CSI-2
-+	  data lanes.
++	  This driver supports raw camera capture through the MediaTek MT6983
++	  SENINF CSI-2 receiver and the CAMSV DMA capture engine, which write
++	  the raw Bayer frames of a sensor to memory without processing them.
 +
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called hi1336.
-+
- config VIDEO_HI846
- 	tristate "Hynix Hi-846 sensor support"
- 	help
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 338b67feb189..bd67f9fcbeea 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -45,6 +45,7 @@ obj-$(CONFIG_VIDEO_GC2145) += gc2145.o
- obj-$(CONFIG_VIDEO_HI556) += hi556.o
- obj-$(CONFIG_VIDEO_HI846) += hi846.o
- obj-$(CONFIG_VIDEO_HI847) += hi847.o
-+obj-$(CONFIG_VIDEO_HI1336) += hi1336.o
- obj-$(CONFIG_VIDEO_HM1246) += hm1246.o
- obj-$(CONFIG_VIDEO_I2C) += video-i2c.o
- obj-$(CONFIG_VIDEO_IMX111) += imx111.o
-diff --git a/drivers/media/i2c/hi1336-regs.h b/drivers/media/i2c/hi1336-regs.h
++	  To compile this driver as a module, choose M here.
+diff --git a/drivers/media/platform/mediatek/isp7/Makefile b/drivers/media/platform/mediatek/isp7/Makefile
 new file mode 100644
-index 000000000000..394e36d6d1f4
+index 000000000000..13371a5a0cff
 --- /dev/null
-+++ b/drivers/media/i2c/hi1336-regs.h
-@@ -0,0 +1,1026 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * SK Hynix HI1336 register tables from the OnePlus Pad vendor driver.
-+ * Copyright (C) 2015 MediaTek Inc.
-+ */
-+
-+#ifndef __HI1336_REGS_H__
-+#define __HI1336_REGS_H__
-+
-+static const struct cci_reg_sequence hi1336_init_regs[] = {
-+	{ CCI_REG16(0x0b00), 0x0000 },
-+	{ CCI_REG16(0x2000), 0x0021 },
-+	{ CCI_REG16(0x2002), 0x04a5 },
-+	{ CCI_REG16(0x2004), 0xb124 },
-+	{ CCI_REG16(0x2006), 0xc09c },
-+	{ CCI_REG16(0x2008), 0x0064 },
-+	{ CCI_REG16(0x200a), 0x088e },
-+	{ CCI_REG16(0x200c), 0x01c2 },
-+	{ CCI_REG16(0x200e), 0x00b4 },
-+	{ CCI_REG16(0x2010), 0x4020 },
-+	{ CCI_REG16(0x2012), 0x4292 },
-+	{ CCI_REG16(0x2014), 0xf00a },
-+	{ CCI_REG16(0x2016), 0x0310 },
-+	{ CCI_REG16(0x2018), 0x12b0 },
-+	{ CCI_REG16(0x201a), 0xc3f2 },
-+	{ CCI_REG16(0x201c), 0x425f },
-+	{ CCI_REG16(0x201e), 0x0282 },
-+	{ CCI_REG16(0x2020), 0xf35f },
-+	{ CCI_REG16(0x2022), 0xf37f },
-+	{ CCI_REG16(0x2024), 0x5f0f },
-+	{ CCI_REG16(0x2026), 0x4f92 },
-+	{ CCI_REG16(0x2028), 0xf692 },
-+	{ CCI_REG16(0x202a), 0x0402 },
-+	{ CCI_REG16(0x202c), 0x93c2 },
-+	{ CCI_REG16(0x202e), 0x82cc },
-+	{ CCI_REG16(0x2030), 0x2403 },
-+	{ CCI_REG16(0x2032), 0xf0f2 },
-+	{ CCI_REG16(0x2034), 0xffe7 },
-+	{ CCI_REG16(0x2036), 0x0254 },
-+	{ CCI_REG16(0x2038), 0x4130 },
-+	{ CCI_REG16(0x203a), 0x120b },
-+	{ CCI_REG16(0x203c), 0x120a },
-+	{ CCI_REG16(0x203e), 0x1209 },
-+	{ CCI_REG16(0x2040), 0x425f },
-+	{ CCI_REG16(0x2042), 0x0600 },
-+	{ CCI_REG16(0x2044), 0xf35f },
-+	{ CCI_REG16(0x2046), 0x4f4b },
-+	{ CCI_REG16(0x2048), 0x12b0 },
-+	{ CCI_REG16(0x204a), 0xc6ae },
-+	{ CCI_REG16(0x204c), 0x403d },
-+	{ CCI_REG16(0x204e), 0x0100 },
-+	{ CCI_REG16(0x2050), 0x403e },
-+	{ CCI_REG16(0x2052), 0x2bfc },
-+	{ CCI_REG16(0x2054), 0x403f },
-+	{ CCI_REG16(0x2056), 0x8020 },
-+	{ CCI_REG16(0x2058), 0x12b0 },
-+	{ CCI_REG16(0x205a), 0xc476 },
-+	{ CCI_REG16(0x205c), 0x930b },
-+	{ CCI_REG16(0x205e), 0x2009 },
-+	{ CCI_REG16(0x2060), 0x93c2 },
-+	{ CCI_REG16(0x2062), 0x0c0a },
-+	{ CCI_REG16(0x2064), 0x2403 },
-+	{ CCI_REG16(0x2066), 0x43d2 },
-+	{ CCI_REG16(0x2068), 0x0e1f },
-+	{ CCI_REG16(0x206a), 0x3c13 },
-+	{ CCI_REG16(0x206c), 0x43c2 },
-+	{ CCI_REG16(0x206e), 0x0e1f },
-+	{ CCI_REG16(0x2070), 0x3c10 },
-+	{ CCI_REG16(0x2072), 0x4039 },
-+	{ CCI_REG16(0x2074), 0x0e08 },
-+	{ CCI_REG16(0x2076), 0x492a },
-+	{ CCI_REG16(0x2078), 0x421c },
-+	{ CCI_REG16(0x207a), 0xf010 },
-+	{ CCI_REG16(0x207c), 0x430b },
-+	{ CCI_REG16(0x207e), 0x430d },
-+	{ CCI_REG16(0x2080), 0x12b0 },
-+	{ CCI_REG16(0x2082), 0xdfb6 },
-+	{ CCI_REG16(0x2084), 0x403d },
-+	{ CCI_REG16(0x2086), 0x000e },
-+	{ CCI_REG16(0x2088), 0x12b0 },
-+	{ CCI_REG16(0x208a), 0xc62c },
-+	{ CCI_REG16(0x208c), 0x4e89 },
-+	{ CCI_REG16(0x208e), 0x0000 },
-+	{ CCI_REG16(0x2090), 0x3fe7 },
-+	{ CCI_REG16(0x2092), 0x4139 },
-+	{ CCI_REG16(0x2094), 0x413a },
-+	{ CCI_REG16(0x2096), 0x413b },
-+	{ CCI_REG16(0x2098), 0x4130 },
-+	{ CCI_REG16(0x209a), 0xb0b2 },
-+	{ CCI_REG16(0x209c), 0x0020 },
-+	{ CCI_REG16(0x209e), 0xf002 },
-+	{ CCI_REG16(0x20a0), 0x2429 },
-+	{ CCI_REG16(0x20a2), 0x421e },
-+	{ CCI_REG16(0x20a4), 0x0256 },
-+	{ CCI_REG16(0x20a6), 0x532e },
-+	{ CCI_REG16(0x20a8), 0x421f },
-+	{ CCI_REG16(0x20aa), 0xf008 },
-+	{ CCI_REG16(0x20ac), 0x9e0f },
-+	{ CCI_REG16(0x20ae), 0x2c01 },
-+	{ CCI_REG16(0x20b0), 0x4e0f },
-+	{ CCI_REG16(0x20b2), 0x4f0c },
-+	{ CCI_REG16(0x20b4), 0x430d },
-+	{ CCI_REG16(0x20b6), 0x421e },
-+	{ CCI_REG16(0x20b8), 0x7300 },
-+	{ CCI_REG16(0x20ba), 0x421f },
-+	{ CCI_REG16(0x20bc), 0x7302 },
-+	{ CCI_REG16(0x20be), 0x5c0e },
-+	{ CCI_REG16(0x20c0), 0x6d0f },
-+	{ CCI_REG16(0x20c2), 0x821e },
-+	{ CCI_REG16(0x20c4), 0x830c },
-+	{ CCI_REG16(0x20c6), 0x721f },
-+	{ CCI_REG16(0x20c8), 0x830e },
-+	{ CCI_REG16(0x20ca), 0x2c0d },
-+	{ CCI_REG16(0x20cc), 0x0900 },
-+	{ CCI_REG16(0x20ce), 0x7312 },
-+	{ CCI_REG16(0x20d0), 0x421e },
-+	{ CCI_REG16(0x20d2), 0x7300 },
-+	{ CCI_REG16(0x20d4), 0x421f },
-+	{ CCI_REG16(0x20d6), 0x7302 },
-+	{ CCI_REG16(0x20d8), 0x5c0e },
-+	{ CCI_REG16(0x20da), 0x6d0f },
-+	{ CCI_REG16(0x20dc), 0x821e },
-+	{ CCI_REG16(0x20de), 0x830c },
-+	{ CCI_REG16(0x20e0), 0x721f },
-+	{ CCI_REG16(0x20e2), 0x830e },
-+	{ CCI_REG16(0x20e4), 0x2bf3 },
-+	{ CCI_REG16(0x20e6), 0x4292 },
-+	{ CCI_REG16(0x20e8), 0x8248 },
-+	{ CCI_REG16(0x20ea), 0x0a08 },
-+	{ CCI_REG16(0x20ec), 0x0c10 },
-+	{ CCI_REG16(0x20ee), 0x4292 },
-+	{ CCI_REG16(0x20f0), 0x8252 },
-+	{ CCI_REG16(0x20f2), 0x0a12 },
-+	{ CCI_REG16(0x20f4), 0x12b0 },
-+	{ CCI_REG16(0x20f6), 0xdc9c },
-+	{ CCI_REG16(0x20f8), 0xd0f2 },
-+	{ CCI_REG16(0x20fa), 0x0018 },
-+	{ CCI_REG16(0x20fc), 0x0254 },
-+	{ CCI_REG16(0x20fe), 0x4130 },
-+	{ CCI_REG16(0x2100), 0x120b },
-+	{ CCI_REG16(0x2102), 0x12b0 },
-+	{ CCI_REG16(0x2104), 0xcfc8 },
-+	{ CCI_REG16(0x2106), 0x4f4b },
-+	{ CCI_REG16(0x2108), 0x12b0 },
-+	{ CCI_REG16(0x210a), 0xcfc8 },
-+	{ CCI_REG16(0x210c), 0xf37f },
-+	{ CCI_REG16(0x210e), 0x108f },
-+	{ CCI_REG16(0x2110), 0xdb0f },
-+	{ CCI_REG16(0x2112), 0x413b },
-+	{ CCI_REG16(0x2114), 0x4130 },
-+	{ CCI_REG16(0x2116), 0x120b },
-+	{ CCI_REG16(0x2118), 0x12b0 },
-+	{ CCI_REG16(0x211a), 0xcfc8 },
-+	{ CCI_REG16(0x211c), 0x4f4b },
-+	{ CCI_REG16(0x211e), 0x108b },
-+	{ CCI_REG16(0x2120), 0x12b0 },
-+	{ CCI_REG16(0x2122), 0xcfc8 },
-+	{ CCI_REG16(0x2124), 0xf37f },
-+	{ CCI_REG16(0x2126), 0xdb0f },
-+	{ CCI_REG16(0x2128), 0x413b },
-+	{ CCI_REG16(0x212a), 0x4130 },
-+	{ CCI_REG16(0x212c), 0x120b },
-+	{ CCI_REG16(0x212e), 0x120a },
-+	{ CCI_REG16(0x2130), 0x1209 },
-+	{ CCI_REG16(0x2132), 0x1208 },
-+	{ CCI_REG16(0x2134), 0x4338 },
-+	{ CCI_REG16(0x2136), 0x40b2 },
-+	{ CCI_REG16(0x2138), 0x17fb },
-+	{ CCI_REG16(0x213a), 0x83be },
-+	{ CCI_REG16(0x213c), 0x12b0 },
-+	{ CCI_REG16(0x213e), 0xcfc8 },
-+	{ CCI_REG16(0x2140), 0xf37f },
-+	{ CCI_REG16(0x2142), 0x903f },
-+	{ CCI_REG16(0x2144), 0x0013 },
-+	{ CCI_REG16(0x2146), 0x244c },
-+	{ CCI_REG16(0x2148), 0x12b0 },
-+	{ CCI_REG16(0x214a), 0xf100 },
-+	{ CCI_REG16(0x214c), 0x4f82 },
-+	{ CCI_REG16(0x214e), 0x82a4 },
-+	{ CCI_REG16(0x2150), 0xb3e2 },
-+	{ CCI_REG16(0x2152), 0x0282 },
-+	{ CCI_REG16(0x2154), 0x240a },
-+	{ CCI_REG16(0x2156), 0x5f0f },
-+	{ CCI_REG16(0x2158), 0x5f0f },
-+	{ CCI_REG16(0x215a), 0x521f },
-+	{ CCI_REG16(0x215c), 0x83be },
-+	{ CCI_REG16(0x215e), 0x533f },
-+	{ CCI_REG16(0x2160), 0x4f82 },
-+	{ CCI_REG16(0x2162), 0x83be },
-+	{ CCI_REG16(0x2164), 0x43f2 },
-+	{ CCI_REG16(0x2166), 0x83c0 },
-+	{ CCI_REG16(0x2168), 0x4308 },
-+	{ CCI_REG16(0x216a), 0x4309 },
-+	{ CCI_REG16(0x216c), 0x9219 },
-+	{ CCI_REG16(0x216e), 0x82a4 },
-+	{ CCI_REG16(0x2170), 0x2c34 },
-+	{ CCI_REG16(0x2172), 0xb3e2 },
-+	{ CCI_REG16(0x2174), 0x0282 },
-+	{ CCI_REG16(0x2176), 0x242a },
-+	{ CCI_REG16(0x2178), 0x12b0 },
-+	{ CCI_REG16(0x217a), 0xf116 },
-+	{ CCI_REG16(0x217c), 0x4f0b },
-+	{ CCI_REG16(0x217e), 0x12b0 },
-+	{ CCI_REG16(0x2180), 0xf116 },
-+	{ CCI_REG16(0x2182), 0x4f0a },
-+	{ CCI_REG16(0x2184), 0x490f },
-+	{ CCI_REG16(0x2186), 0x5f0f },
-+	{ CCI_REG16(0x2188), 0x5f0f },
-+	{ CCI_REG16(0x218a), 0x4b8f },
-+	{ CCI_REG16(0x218c), 0x2bfc },
-+	{ CCI_REG16(0x218e), 0x4a8f },
-+	{ CCI_REG16(0x2190), 0x2bfe },
-+	{ CCI_REG16(0x2192), 0x5319 },
-+	{ CCI_REG16(0x2194), 0x9039 },
-+	{ CCI_REG16(0x2196), 0x0100 },
-+	{ CCI_REG16(0x2198), 0x2be9 },
-+	{ CCI_REG16(0x219a), 0x43d2 },
-+	{ CCI_REG16(0x219c), 0x83c0 },
-+	{ CCI_REG16(0x219e), 0x421e },
-+	{ CCI_REG16(0x21a0), 0x82a4 },
-+	{ CCI_REG16(0x21a2), 0x903e },
-+	{ CCI_REG16(0x21a4), 0x0080 },
-+	{ CCI_REG16(0x21a6), 0x2810 },
-+	{ CCI_REG16(0x21a8), 0x421f },
-+	{ CCI_REG16(0x21aa), 0x2d28 },
-+	{ CCI_REG16(0x21ac), 0x503f },
-+	{ CCI_REG16(0x21ae), 0x0014 },
-+	{ CCI_REG16(0x21b0), 0x4f82 },
-+	{ CCI_REG16(0x21b2), 0x82a0 },
-+	{ CCI_REG16(0x21b4), 0x903e },
-+	{ CCI_REG16(0x21b6), 0x00c0 },
-+	{ CCI_REG16(0x21b8), 0x2805 },
-+	{ CCI_REG16(0x21ba), 0x421f },
-+	{ CCI_REG16(0x21bc), 0x2e28 },
-+	{ CCI_REG16(0x21be), 0x503f },
-+	{ CCI_REG16(0x21c0), 0x0014 },
-+	{ CCI_REG16(0x21c2), 0x3c12 },
-+	{ CCI_REG16(0x21c4), 0x480f },
-+	{ CCI_REG16(0x21c6), 0x3c10 },
-+	{ CCI_REG16(0x21c8), 0x480f },
-+	{ CCI_REG16(0x21ca), 0x3ff2 },
-+	{ CCI_REG16(0x21cc), 0x12b0 },
-+	{ CCI_REG16(0x21ce), 0xf100 },
-+	{ CCI_REG16(0x21d0), 0x4f0a },
-+	{ CCI_REG16(0x21d2), 0x12b0 },
-+	{ CCI_REG16(0x21d4), 0xf100 },
-+	{ CCI_REG16(0x21d6), 0x4f0b },
-+	{ CCI_REG16(0x21d8), 0x3fd5 },
-+	{ CCI_REG16(0x21da), 0x430a },
-+	{ CCI_REG16(0x21dc), 0x430b },
-+	{ CCI_REG16(0x21de), 0x3fd2 },
-+	{ CCI_REG16(0x21e0), 0x40b2 },
-+	{ CCI_REG16(0x21e2), 0x1bfe },
-+	{ CCI_REG16(0x21e4), 0x83be },
-+	{ CCI_REG16(0x21e6), 0x3fb0 },
-+	{ CCI_REG16(0x21e8), 0x4f82 },
-+	{ CCI_REG16(0x21ea), 0x82a2 },
-+	{ CCI_REG16(0x21ec), 0x4138 },
-+	{ CCI_REG16(0x21ee), 0x4139 },
-+	{ CCI_REG16(0x21f0), 0x413a },
-+	{ CCI_REG16(0x21f2), 0x413b },
-+	{ CCI_REG16(0x21f4), 0x4130 },
-+	{ CCI_REG16(0x21f6), 0x43d2 },
-+	{ CCI_REG16(0x21f8), 0x0300 },
-+	{ CCI_REG16(0x21fa), 0x12b0 },
-+	{ CCI_REG16(0x21fc), 0xcf6a },
-+	{ CCI_REG16(0x21fe), 0x12b0 },
-+	{ CCI_REG16(0x2200), 0xcf0a },
-+	{ CCI_REG16(0x2202), 0xb3d2 },
-+	{ CCI_REG16(0x2204), 0x0267 },
-+	{ CCI_REG16(0x2206), 0x2404 },
-+	{ CCI_REG16(0x2208), 0x12b0 },
-+	{ CCI_REG16(0x220a), 0xf12c },
-+	{ CCI_REG16(0x220c), 0xc3d2 },
-+	{ CCI_REG16(0x220e), 0x0267 },
-+	{ CCI_REG16(0x2210), 0x12b0 },
-+	{ CCI_REG16(0x2212), 0xd0d4 },
-+	{ CCI_REG16(0x2214), 0x0261 },
-+	{ CCI_REG16(0x2216), 0x0000 },
-+	{ CCI_REG16(0x2218), 0x43c2 },
-+	{ CCI_REG16(0x221a), 0x0300 },
-+	{ CCI_REG16(0x221c), 0x4392 },
-+	{ CCI_REG16(0x221e), 0x732a },
-+	{ CCI_REG16(0x2220), 0x4130 },
-+	{ CCI_REG16(0x2222), 0x90f2 },
-+	{ CCI_REG16(0x2224), 0x0010 },
-+	{ CCI_REG16(0x2226), 0x0260 },
-+	{ CCI_REG16(0x2228), 0x2002 },
-+	{ CCI_REG16(0x222a), 0x12b0 },
-+	{ CCI_REG16(0x222c), 0xd4aa },
-+	{ CCI_REG16(0x222e), 0x12b0 },
-+	{ CCI_REG16(0x2230), 0xd5fa },
-+	{ CCI_REG16(0x2232), 0x4392 },
-+	{ CCI_REG16(0x2234), 0x732a },
-+	{ CCI_REG16(0x2236), 0x12b0 },
-+	{ CCI_REG16(0x2238), 0xf1f6 },
-+	{ CCI_REG16(0x223a), 0x4130 },
-+	{ CCI_REG16(0x223c), 0x120b },
-+	{ CCI_REG16(0x223e), 0x120a },
-+	{ CCI_REG16(0x2240), 0x1209 },
-+	{ CCI_REG16(0x2242), 0x1208 },
-+	{ CCI_REG16(0x2244), 0x1207 },
-+	{ CCI_REG16(0x2246), 0x1206 },
-+	{ CCI_REG16(0x2248), 0x1205 },
-+	{ CCI_REG16(0x224a), 0x1204 },
-+	{ CCI_REG16(0x224c), 0x8031 },
-+	{ CCI_REG16(0x224e), 0x000a },
-+	{ CCI_REG16(0x2250), 0x4291 },
-+	{ CCI_REG16(0x2252), 0x82d8 },
-+	{ CCI_REG16(0x2254), 0x0004 },
-+	{ CCI_REG16(0x2256), 0x411f },
-+	{ CCI_REG16(0x2258), 0x0004 },
-+	{ CCI_REG16(0x225a), 0x4fa1 },
-+	{ CCI_REG16(0x225c), 0x0006 },
-+	{ CCI_REG16(0x225e), 0x4257 },
-+	{ CCI_REG16(0x2260), 0x82e5 },
-+	{ CCI_REG16(0x2262), 0x4708 },
-+	{ CCI_REG16(0x2264), 0xd038 },
-+	{ CCI_REG16(0x2266), 0xff00 },
-+	{ CCI_REG16(0x2268), 0x4349 },
-+	{ CCI_REG16(0x226a), 0x4346 },
-+	{ CCI_REG16(0x226c), 0x90b2 },
-+	{ CCI_REG16(0x226e), 0x07d1 },
-+	{ CCI_REG16(0x2270), 0x0b94 },
-+	{ CCI_REG16(0x2272), 0x2806 },
-+	{ CCI_REG16(0x2274), 0x40b2 },
-+	{ CCI_REG16(0x2276), 0x0246 },
-+	{ CCI_REG16(0x2278), 0x0228 },
-+	{ CCI_REG16(0x227a), 0x40b2 },
-+	{ CCI_REG16(0x227c), 0x09fb },
-+	{ CCI_REG16(0x227e), 0x0232 },
-+	{ CCI_REG16(0x2280), 0x4291 },
-+	{ CCI_REG16(0x2282), 0x0422 },
-+	{ CCI_REG16(0x2284), 0x0000 },
-+	{ CCI_REG16(0x2286), 0x421f },
-+	{ CCI_REG16(0x2288), 0x0424 },
-+	{ CCI_REG16(0x228a), 0x812f },
-+	{ CCI_REG16(0x228c), 0x4f81 },
-+	{ CCI_REG16(0x228e), 0x0002 },
-+	{ CCI_REG16(0x2290), 0x4291 },
-+	{ CCI_REG16(0x2292), 0x8248 },
-+	{ CCI_REG16(0x2294), 0x0008 },
-+	{ CCI_REG16(0x2296), 0x4214 },
-+	{ CCI_REG16(0x2298), 0x0310 },
-+	{ CCI_REG16(0x229a), 0x421a },
-+	{ CCI_REG16(0x229c), 0x82a0 },
-+	{ CCI_REG16(0x229e), 0xf80a },
-+	{ CCI_REG16(0x22a0), 0x421b },
-+	{ CCI_REG16(0x22a2), 0x82a2 },
-+	{ CCI_REG16(0x22a4), 0xf80b },
-+	{ CCI_REG16(0x22a6), 0x4382 },
-+	{ CCI_REG16(0x22a8), 0x7334 },
-+	{ CCI_REG16(0x22aa), 0x0f00 },
-+	{ CCI_REG16(0x22ac), 0x7304 },
-+	{ CCI_REG16(0x22ae), 0x4192 },
-+	{ CCI_REG16(0x22b0), 0x0008 },
-+	{ CCI_REG16(0x22b2), 0x0a08 },
-+	{ CCI_REG16(0x22b4), 0x4382 },
-+	{ CCI_REG16(0x22b6), 0x040c },
-+	{ CCI_REG16(0x22b8), 0x4305 },
-+	{ CCI_REG16(0x22ba), 0x9382 },
-+	{ CCI_REG16(0x22bc), 0x7112 },
-+	{ CCI_REG16(0x22be), 0x2001 },
-+	{ CCI_REG16(0x22c0), 0x4315 },
-+	{ CCI_REG16(0x22c2), 0x421e },
-+	{ CCI_REG16(0x22c4), 0x7100 },
-+	{ CCI_REG16(0x22c6), 0xb2f2 },
-+	{ CCI_REG16(0x22c8), 0x0261 },
-+	{ CCI_REG16(0x22ca), 0x2406 },
-+	{ CCI_REG16(0x22cc), 0xb3d2 },
-+	{ CCI_REG16(0x22ce), 0x0b02 },
-+	{ CCI_REG16(0x22d0), 0x2403 },
-+	{ CCI_REG16(0x22d2), 0x42d2 },
-+	{ CCI_REG16(0x22d4), 0x0809 },
-+	{ CCI_REG16(0x22d6), 0x0b00 },
-+	{ CCI_REG16(0x22d8), 0x40b2 },
-+	{ CCI_REG16(0x22da), 0x00b6 },
-+	{ CCI_REG16(0x22dc), 0x7334 },
-+	{ CCI_REG16(0x22de), 0x0f00 },
-+	{ CCI_REG16(0x22e0), 0x7304 },
-+	{ CCI_REG16(0x22e2), 0x4482 },
-+	{ CCI_REG16(0x22e4), 0x0a08 },
-+	{ CCI_REG16(0x22e6), 0xb2e2 },
-+	{ CCI_REG16(0x22e8), 0x0b05 },
-+	{ CCI_REG16(0x22ea), 0x2404 },
-+	{ CCI_REG16(0x22ec), 0x4392 },
-+	{ CCI_REG16(0x22ee), 0x7a0e },
-+	{ CCI_REG16(0x22f0), 0x0800 },
-+	{ CCI_REG16(0x22f2), 0x7a10 },
-+	{ CCI_REG16(0x22f4), 0xf80e },
-+	{ CCI_REG16(0x22f6), 0x93c2 },
-+	{ CCI_REG16(0x22f8), 0x82de },
-+	{ CCI_REG16(0x22fa), 0x2468 },
-+	{ CCI_REG16(0x22fc), 0x9e0a },
-+	{ CCI_REG16(0x22fe), 0x2803 },
-+	{ CCI_REG16(0x2300), 0x9349 },
-+	{ CCI_REG16(0x2302), 0x2001 },
-+	{ CCI_REG16(0x2304), 0x4359 },
-+	{ CCI_REG16(0x2306), 0x9e0b },
-+	{ CCI_REG16(0x2308), 0x2802 },
-+	{ CCI_REG16(0x230a), 0x9369 },
-+	{ CCI_REG16(0x230c), 0x245c },
-+	{ CCI_REG16(0x230e), 0x421f },
-+	{ CCI_REG16(0x2310), 0x731a },
-+	{ CCI_REG16(0x2312), 0xc312 },
-+	{ CCI_REG16(0x2314), 0x100f },
-+	{ CCI_REG16(0x2316), 0x4f82 },
-+	{ CCI_REG16(0x2318), 0x7334 },
-+	{ CCI_REG16(0x231a), 0x0f00 },
-+	{ CCI_REG16(0x231c), 0x7304 },
-+	{ CCI_REG16(0x231e), 0x4192 },
-+	{ CCI_REG16(0x2320), 0x0008 },
-+	{ CCI_REG16(0x2322), 0x0a08 },
-+	{ CCI_REG16(0x2324), 0x421e },
-+	{ CCI_REG16(0x2326), 0x7100 },
-+	{ CCI_REG16(0x2328), 0x812e },
-+	{ CCI_REG16(0x232a), 0x425c },
-+	{ CCI_REG16(0x232c), 0x0419 },
-+	{ CCI_REG16(0x232e), 0x537c },
-+	{ CCI_REG16(0x2330), 0xfe4c },
-+	{ CCI_REG16(0x2332), 0x9305 },
-+	{ CCI_REG16(0x2334), 0x2003 },
-+	{ CCI_REG16(0x2336), 0x40b2 },
-+	{ CCI_REG16(0x2338), 0x0c78 },
-+	{ CCI_REG16(0x233a), 0x7100 },
-+	{ CCI_REG16(0x233c), 0x421f },
-+	{ CCI_REG16(0x233e), 0x731a },
-+	{ CCI_REG16(0x2340), 0xc312 },
-+	{ CCI_REG16(0x2342), 0x100f },
-+	{ CCI_REG16(0x2344), 0x503f },
-+	{ CCI_REG16(0x2346), 0x00b6 },
-+	{ CCI_REG16(0x2348), 0x4f82 },
-+	{ CCI_REG16(0x234a), 0x7334 },
-+	{ CCI_REG16(0x234c), 0x0f00 },
-+	{ CCI_REG16(0x234e), 0x7304 },
-+	{ CCI_REG16(0x2350), 0x4482 },
-+	{ CCI_REG16(0x2352), 0x0a08 },
-+	{ CCI_REG16(0x2354), 0x9e81 },
-+	{ CCI_REG16(0x2356), 0x0002 },
-+	{ CCI_REG16(0x2358), 0x2814 },
-+	{ CCI_REG16(0x235a), 0xf74c },
-+	{ CCI_REG16(0x235c), 0x434d },
-+	{ CCI_REG16(0x235e), 0x411f },
-+	{ CCI_REG16(0x2360), 0x0004 },
-+	{ CCI_REG16(0x2362), 0x4f1e },
-+	{ CCI_REG16(0x2364), 0x0002 },
-+	{ CCI_REG16(0x2366), 0x9381 },
-+	{ CCI_REG16(0x2368), 0x0006 },
-+	{ CCI_REG16(0x236a), 0x240b },
-+	{ CCI_REG16(0x236c), 0x4e6f },
-+	{ CCI_REG16(0x236e), 0xf74f },
-+	{ CCI_REG16(0x2370), 0x9c4f },
-+	{ CCI_REG16(0x2372), 0x2423 },
-+	{ CCI_REG16(0x2374), 0x535d },
-+	{ CCI_REG16(0x2376), 0x503e },
-+	{ CCI_REG16(0x2378), 0x0006 },
-+	{ CCI_REG16(0x237a), 0x4d4f },
-+	{ CCI_REG16(0x237c), 0x911f },
-+	{ CCI_REG16(0x237e), 0x0006 },
-+	{ CCI_REG16(0x2380), 0x2bf5 },
-+	{ CCI_REG16(0x2382), 0x9359 },
-+	{ CCI_REG16(0x2384), 0x2403 },
-+	{ CCI_REG16(0x2386), 0x9079 },
-+	{ CCI_REG16(0x2388), 0x0003 },
-+	{ CCI_REG16(0x238a), 0x2028 },
-+	{ CCI_REG16(0x238c), 0x434d },
-+	{ CCI_REG16(0x238e), 0x464f },
-+	{ CCI_REG16(0x2390), 0x5f0f },
-+	{ CCI_REG16(0x2392), 0x5f0f },
-+	{ CCI_REG16(0x2394), 0x4f9f },
-+	{ CCI_REG16(0x2396), 0x2dfc },
-+	{ CCI_REG16(0x2398), 0x8020 },
-+	{ CCI_REG16(0x239a), 0x4f9f },
-+	{ CCI_REG16(0x239c), 0x2dfe },
-+	{ CCI_REG16(0x239e), 0x8022 },
-+	{ CCI_REG16(0x23a0), 0x5356 },
-+	{ CCI_REG16(0x23a2), 0x9076 },
-+	{ CCI_REG16(0x23a4), 0x0040 },
-+	{ CCI_REG16(0x23a6), 0x2407 },
-+	{ CCI_REG16(0x23a8), 0x9076 },
-+	{ CCI_REG16(0x23aa), 0xff80 },
-+	{ CCI_REG16(0x23ac), 0x2404 },
-+	{ CCI_REG16(0x23ae), 0x535d },
-+	{ CCI_REG16(0x23b0), 0x926d },
-+	{ CCI_REG16(0x23b2), 0x2bed },
-+	{ CCI_REG16(0x23b4), 0x3c13 },
-+	{ CCI_REG16(0x23b6), 0x5359 },
-+	{ CCI_REG16(0x23b8), 0x3c11 },
-+	{ CCI_REG16(0x23ba), 0x4ea2 },
-+	{ CCI_REG16(0x23bc), 0x040c },
-+	{ CCI_REG16(0x23be), 0x4e92 },
-+	{ CCI_REG16(0x23c0), 0x0002 },
-+	{ CCI_REG16(0x23c2), 0x040e },
-+	{ CCI_REG16(0x23c4), 0x3fde },
-+	{ CCI_REG16(0x23c6), 0x4079 },
-+	{ CCI_REG16(0x23c8), 0x0003 },
-+	{ CCI_REG16(0x23ca), 0x3fa1 },
-+	{ CCI_REG16(0x23cc), 0x9a0e },
-+	{ CCI_REG16(0x23ce), 0x2803 },
-+	{ CCI_REG16(0x23d0), 0x9349 },
-+	{ CCI_REG16(0x23d2), 0x2001 },
-+	{ CCI_REG16(0x23d4), 0x4359 },
-+	{ CCI_REG16(0x23d6), 0x9b0e },
-+	{ CCI_REG16(0x23d8), 0x2b9a },
-+	{ CCI_REG16(0x23da), 0x3f97 },
-+	{ CCI_REG16(0x23dc), 0x9305 },
-+	{ CCI_REG16(0x23de), 0x2363 },
-+	{ CCI_REG16(0x23e0), 0x5031 },
-+	{ CCI_REG16(0x23e2), 0x000a },
-+	{ CCI_REG16(0x23e4), 0x4134 },
-+	{ CCI_REG16(0x23e6), 0x4135 },
-+	{ CCI_REG16(0x23e8), 0x4136 },
-+	{ CCI_REG16(0x23ea), 0x4137 },
-+	{ CCI_REG16(0x23ec), 0x4138 },
-+	{ CCI_REG16(0x23ee), 0x4139 },
-+	{ CCI_REG16(0x23f0), 0x413a },
-+	{ CCI_REG16(0x23f2), 0x413b },
-+	{ CCI_REG16(0x23f4), 0x4130 },
-+	{ CCI_REG16(0x23f6), 0x120b },
-+	{ CCI_REG16(0x23f8), 0x120a },
-+	{ CCI_REG16(0x23fa), 0x1209 },
-+	{ CCI_REG16(0x23fc), 0x1208 },
-+	{ CCI_REG16(0x23fe), 0x1207 },
-+	{ CCI_REG16(0x2400), 0x1206 },
-+	{ CCI_REG16(0x2402), 0x1205 },
-+	{ CCI_REG16(0x2404), 0x1204 },
-+	{ CCI_REG16(0x2406), 0x8221 },
-+	{ CCI_REG16(0x2408), 0x425f },
-+	{ CCI_REG16(0x240a), 0x0600 },
-+	{ CCI_REG16(0x240c), 0xf35f },
-+	{ CCI_REG16(0x240e), 0x4fc1 },
-+	{ CCI_REG16(0x2410), 0x0002 },
-+	{ CCI_REG16(0x2412), 0x43c1 },
-+	{ CCI_REG16(0x2414), 0x0003 },
-+	{ CCI_REG16(0x2416), 0x403f },
-+	{ CCI_REG16(0x2418), 0x0603 },
-+	{ CCI_REG16(0x241a), 0x4fe1 },
-+	{ CCI_REG16(0x241c), 0x0000 },
-+	{ CCI_REG16(0x241e), 0xb3ef },
-+	{ CCI_REG16(0x2420), 0x0000 },
-+	{ CCI_REG16(0x2422), 0x2431 },
-+	{ CCI_REG16(0x2424), 0x4344 },
-+	{ CCI_REG16(0x2426), 0x4445 },
-+	{ CCI_REG16(0x2428), 0x450f },
-+	{ CCI_REG16(0x242a), 0x5f0f },
-+	{ CCI_REG16(0x242c), 0x5f0f },
-+	{ CCI_REG16(0x242e), 0x403d },
-+	{ CCI_REG16(0x2430), 0x000e },
-+	{ CCI_REG16(0x2432), 0x4f1e },
-+	{ CCI_REG16(0x2434), 0x0632 },
-+	{ CCI_REG16(0x2436), 0x4f1f },
-+	{ CCI_REG16(0x2438), 0x0634 },
-+	{ CCI_REG16(0x243a), 0x12b0 },
-+	{ CCI_REG16(0x243c), 0xc62c },
-+	{ CCI_REG16(0x243e), 0x4e08 },
-+	{ CCI_REG16(0x2440), 0x4f09 },
-+	{ CCI_REG16(0x2442), 0x421e },
-+	{ CCI_REG16(0x2444), 0xf00c },
-+	{ CCI_REG16(0x2446), 0x430f },
-+	{ CCI_REG16(0x2448), 0x480a },
-+	{ CCI_REG16(0x244a), 0x490b },
-+	{ CCI_REG16(0x244c), 0x4e0c },
-+	{ CCI_REG16(0x244e), 0x4f0d },
-+	{ CCI_REG16(0x2450), 0x12b0 },
-+	{ CCI_REG16(0x2452), 0xdf96 },
-+	{ CCI_REG16(0x2454), 0x421a },
-+	{ CCI_REG16(0x2456), 0xf00e },
-+	{ CCI_REG16(0x2458), 0x430b },
-+	{ CCI_REG16(0x245a), 0x403d },
-+	{ CCI_REG16(0x245c), 0x0009 },
-+	{ CCI_REG16(0x245e), 0x12b0 },
-+	{ CCI_REG16(0x2460), 0xc62c },
-+	{ CCI_REG16(0x2462), 0x4e06 },
-+	{ CCI_REG16(0x2464), 0x4f07 },
-+	{ CCI_REG16(0x2466), 0x5a06 },
-+	{ CCI_REG16(0x2468), 0x6b07 },
-+	{ CCI_REG16(0x246a), 0x425f },
-+	{ CCI_REG16(0x246c), 0x0668 },
-+	{ CCI_REG16(0x246e), 0xf37f },
-+	{ CCI_REG16(0x2470), 0x9f08 },
-+	{ CCI_REG16(0x2472), 0x2c6b },
-+	{ CCI_REG16(0x2474), 0x4216 },
-+	{ CCI_REG16(0x2476), 0x06ca },
-+	{ CCI_REG16(0x2478), 0x4307 },
-+	{ CCI_REG16(0x247a), 0x5505 },
-+	{ CCI_REG16(0x247c), 0x4685 },
-+	{ CCI_REG16(0x247e), 0x065e },
-+	{ CCI_REG16(0x2480), 0x5354 },
-+	{ CCI_REG16(0x2482), 0x9264 },
-+	{ CCI_REG16(0x2484), 0x2bd0 },
-+	{ CCI_REG16(0x2486), 0x403b },
-+	{ CCI_REG16(0x2488), 0x0603 },
-+	{ CCI_REG16(0x248a), 0x416f },
-+	{ CCI_REG16(0x248c), 0xc36f },
-+	{ CCI_REG16(0x248e), 0x4fcb },
-+	{ CCI_REG16(0x2490), 0x0000 },
-+	{ CCI_REG16(0x2492), 0x12b0 },
-+	{ CCI_REG16(0x2494), 0xcd42 },
-+	{ CCI_REG16(0x2496), 0x41eb },
-+	{ CCI_REG16(0x2498), 0x0000 },
-+	{ CCI_REG16(0x249a), 0x421f },
-+	{ CCI_REG16(0x249c), 0x0256 },
-+	{ CCI_REG16(0x249e), 0x522f },
-+	{ CCI_REG16(0x24a0), 0x421b },
-+	{ CCI_REG16(0x24a2), 0xf008 },
-+	{ CCI_REG16(0x24a4), 0x532b },
-+	{ CCI_REG16(0x24a6), 0x9f0b },
-+	{ CCI_REG16(0x24a8), 0x2c01 },
-+	{ CCI_REG16(0x24aa), 0x4f0b },
-+	{ CCI_REG16(0x24ac), 0x9381 },
-+	{ CCI_REG16(0x24ae), 0x0002 },
-+	{ CCI_REG16(0x24b0), 0x2409 },
-+	{ CCI_REG16(0x24b2), 0x430a },
-+	{ CCI_REG16(0x24b4), 0x421e },
-+	{ CCI_REG16(0x24b6), 0x0614 },
-+	{ CCI_REG16(0x24b8), 0x503e },
-+	{ CCI_REG16(0x24ba), 0x000a },
-+	{ CCI_REG16(0x24bc), 0x421f },
-+	{ CCI_REG16(0x24be), 0x0680 },
-+	{ CCI_REG16(0x24c0), 0x9f0e },
-+	{ CCI_REG16(0x24c2), 0x2801 },
-+	{ CCI_REG16(0x24c4), 0x431a },
-+	{ CCI_REG16(0x24c6), 0xb0b2 },
-+	{ CCI_REG16(0x24c8), 0x0020 },
-+	{ CCI_REG16(0x24ca), 0xf002 },
-+	{ CCI_REG16(0x24cc), 0x241f },
-+	{ CCI_REG16(0x24ce), 0x93c2 },
-+	{ CCI_REG16(0x24d0), 0x82cc },
-+	{ CCI_REG16(0x24d2), 0x201c },
-+	{ CCI_REG16(0x24d4), 0x4b0e },
-+	{ CCI_REG16(0x24d6), 0x430f },
-+	{ CCI_REG16(0x24d8), 0x521e },
-+	{ CCI_REG16(0x24da), 0x7300 },
-+	{ CCI_REG16(0x24dc), 0x621f },
-+	{ CCI_REG16(0x24de), 0x7302 },
-+	{ CCI_REG16(0x24e0), 0x421c },
-+	{ CCI_REG16(0x24e2), 0x7316 },
-+	{ CCI_REG16(0x24e4), 0x421d },
-+	{ CCI_REG16(0x24e6), 0x7318 },
-+	{ CCI_REG16(0x24e8), 0x8c0e },
-+	{ CCI_REG16(0x24ea), 0x7d0f },
-+	{ CCI_REG16(0x24ec), 0x2c0f },
-+	{ CCI_REG16(0x24ee), 0x930a },
-+	{ CCI_REG16(0x24f0), 0x240d },
-+	{ CCI_REG16(0x24f2), 0x421f },
-+	{ CCI_REG16(0x24f4), 0x8248 },
-+	{ CCI_REG16(0x24f6), 0xf03f },
-+	{ CCI_REG16(0x24f8), 0xf7ff },
-+	{ CCI_REG16(0x24fa), 0x4f82 },
-+	{ CCI_REG16(0x24fc), 0x0a08 },
-+	{ CCI_REG16(0x24fe), 0x0c10 },
-+	{ CCI_REG16(0x2500), 0x421f },
-+	{ CCI_REG16(0x2502), 0x8252 },
-+	{ CCI_REG16(0x2504), 0xd03f },
-+	{ CCI_REG16(0x2506), 0x00c0 },
-+	{ CCI_REG16(0x2508), 0x4f82 },
-+	{ CCI_REG16(0x250a), 0x0a12 },
-+	{ CCI_REG16(0x250c), 0x4b0a },
-+	{ CCI_REG16(0x250e), 0x430b },
-+	{ CCI_REG16(0x2510), 0x421e },
-+	{ CCI_REG16(0x2512), 0x7300 },
-+	{ CCI_REG16(0x2514), 0x421f },
-+	{ CCI_REG16(0x2516), 0x7302 },
-+	{ CCI_REG16(0x2518), 0x5a0e },
-+	{ CCI_REG16(0x251a), 0x6b0f },
-+	{ CCI_REG16(0x251c), 0x421c },
-+	{ CCI_REG16(0x251e), 0x7316 },
-+	{ CCI_REG16(0x2520), 0x421d },
-+	{ CCI_REG16(0x2522), 0x7318 },
-+	{ CCI_REG16(0x2524), 0x8c0e },
-+	{ CCI_REG16(0x2526), 0x7d0f },
-+	{ CCI_REG16(0x2528), 0x2c1a },
-+	{ CCI_REG16(0x252a), 0x0900 },
-+	{ CCI_REG16(0x252c), 0x7312 },
-+	{ CCI_REG16(0x252e), 0x421e },
-+	{ CCI_REG16(0x2530), 0x7300 },
-+	{ CCI_REG16(0x2532), 0x421f },
-+	{ CCI_REG16(0x2534), 0x7302 },
-+	{ CCI_REG16(0x2536), 0x5a0e },
-+	{ CCI_REG16(0x2538), 0x6b0f },
-+	{ CCI_REG16(0x253a), 0x421c },
-+	{ CCI_REG16(0x253c), 0x7316 },
-+	{ CCI_REG16(0x253e), 0x421d },
-+	{ CCI_REG16(0x2540), 0x7318 },
-+	{ CCI_REG16(0x2542), 0x8c0e },
-+	{ CCI_REG16(0x2544), 0x7d0f },
-+	{ CCI_REG16(0x2546), 0x2bf1 },
-+	{ CCI_REG16(0x2548), 0x3c0a },
-+	{ CCI_REG16(0x254a), 0x460e },
-+	{ CCI_REG16(0x254c), 0x470f },
-+	{ CCI_REG16(0x254e), 0x803e },
-+	{ CCI_REG16(0x2550), 0x0800 },
-+	{ CCI_REG16(0x2552), 0x730f },
-+	{ CCI_REG16(0x2554), 0x2b92 },
-+	{ CCI_REG16(0x2556), 0x4036 },
-+	{ CCI_REG16(0x2558), 0x07ff },
-+	{ CCI_REG16(0x255a), 0x4307 },
-+	{ CCI_REG16(0x255c), 0x3f8e },
-+	{ CCI_REG16(0x255e), 0x5221 },
-+	{ CCI_REG16(0x2560), 0x4134 },
-+	{ CCI_REG16(0x2562), 0x4135 },
-+	{ CCI_REG16(0x2564), 0x4136 },
-+	{ CCI_REG16(0x2566), 0x4137 },
-+	{ CCI_REG16(0x2568), 0x4138 },
-+	{ CCI_REG16(0x256a), 0x4139 },
-+	{ CCI_REG16(0x256c), 0x413a },
-+	{ CCI_REG16(0x256e), 0x413b },
-+	{ CCI_REG16(0x2570), 0x4130 },
-+	{ CCI_REG16(0x2572), 0x7400 },
-+	{ CCI_REG16(0x2574), 0x2003 },
-+	{ CCI_REG16(0x2576), 0x72a1 },
-+	{ CCI_REG16(0x2578), 0x2f00 },
-+	{ CCI_REG16(0x257a), 0x7020 },
-+	{ CCI_REG16(0x257c), 0x2f21 },
-+	{ CCI_REG16(0x257e), 0x7800 },
-+	{ CCI_REG16(0x2580), 0x0040 },
-+	{ CCI_REG16(0x2582), 0x7400 },
-+	{ CCI_REG16(0x2584), 0x2005 },
-+	{ CCI_REG16(0x2586), 0x72a1 },
-+	{ CCI_REG16(0x2588), 0x2f00 },
-+	{ CCI_REG16(0x258a), 0x7020 },
-+	{ CCI_REG16(0x258c), 0x2f22 },
-+	{ CCI_REG16(0x258e), 0x7800 },
-+	{ CCI_REG16(0x2590), 0x7400 },
-+	{ CCI_REG16(0x2592), 0x2011 },
-+	{ CCI_REG16(0x2594), 0x72a1 },
-+	{ CCI_REG16(0x2596), 0x2f00 },
-+	{ CCI_REG16(0x2598), 0x7020 },
-+	{ CCI_REG16(0x259a), 0x2f21 },
-+	{ CCI_REG16(0x259c), 0x7800 },
-+	{ CCI_REG16(0x259e), 0x7400 },
-+	{ CCI_REG16(0x25a0), 0x2009 },
-+	{ CCI_REG16(0x25a2), 0x72a1 },
-+	{ CCI_REG16(0x25a4), 0x2f1f },
-+	{ CCI_REG16(0x25a6), 0x7021 },
-+	{ CCI_REG16(0x25a8), 0x3f40 },
-+	{ CCI_REG16(0x25aa), 0x7800 },
-+	{ CCI_REG16(0x25ac), 0x7400 },
-+	{ CCI_REG16(0x25ae), 0x2005 },
-+	{ CCI_REG16(0x25b0), 0x72a1 },
-+	{ CCI_REG16(0x25b2), 0x2f1f },
-+	{ CCI_REG16(0x25b4), 0x7021 },
-+	{ CCI_REG16(0x25b6), 0x3f40 },
-+	{ CCI_REG16(0x25b8), 0x7800 },
-+	{ CCI_REG16(0x25ba), 0x7400 },
-+	{ CCI_REG16(0x25bc), 0x2009 },
-+	{ CCI_REG16(0x25be), 0x72a1 },
-+	{ CCI_REG16(0x25c0), 0x2f00 },
-+	{ CCI_REG16(0x25c2), 0x7020 },
-+	{ CCI_REG16(0x25c4), 0x2f22 },
-+	{ CCI_REG16(0x25c6), 0x7800 },
-+	{ CCI_REG16(0x25c8), 0x0009 },
-+	{ CCI_REG16(0x25ca), 0xf572 },
-+	{ CCI_REG16(0x25cc), 0x0009 },
-+	{ CCI_REG16(0x25ce), 0xf582 },
-+	{ CCI_REG16(0x25d0), 0x0009 },
-+	{ CCI_REG16(0x25d2), 0xf590 },
-+	{ CCI_REG16(0x25d4), 0x0009 },
-+	{ CCI_REG16(0x25d6), 0xf59e },
-+	{ CCI_REG16(0x25d8), 0xf580 },
-+	{ CCI_REG16(0x25da), 0x0004 },
-+	{ CCI_REG16(0x25dc), 0x0009 },
-+	{ CCI_REG16(0x25de), 0xf590 },
-+	{ CCI_REG16(0x25e0), 0x0009 },
-+	{ CCI_REG16(0x25e2), 0xf5ba },
-+	{ CCI_REG16(0x25e4), 0x0009 },
-+	{ CCI_REG16(0x25e6), 0xf572 },
-+	{ CCI_REG16(0x25e8), 0x0009 },
-+	{ CCI_REG16(0x25ea), 0xf5ac },
-+	{ CCI_REG16(0x25ec), 0xf580 },
-+	{ CCI_REG16(0x25ee), 0x0004 },
-+	{ CCI_REG16(0x25f0), 0x0009 },
-+	{ CCI_REG16(0x25f2), 0xf572 },
-+	{ CCI_REG16(0x25f4), 0x0009 },
-+	{ CCI_REG16(0x25f6), 0xf5ac },
-+	{ CCI_REG16(0x25f8), 0x0009 },
-+	{ CCI_REG16(0x25fa), 0xf590 },
-+	{ CCI_REG16(0x25fc), 0x0009 },
-+	{ CCI_REG16(0x25fe), 0xf59e },
-+	{ CCI_REG16(0x2600), 0xf580 },
-+	{ CCI_REG16(0x2602), 0x0004 },
-+	{ CCI_REG16(0x2604), 0x0009 },
-+	{ CCI_REG16(0x2606), 0xf590 },
-+	{ CCI_REG16(0x2608), 0x0009 },
-+	{ CCI_REG16(0x260a), 0xf59e },
-+	{ CCI_REG16(0x260c), 0x0009 },
-+	{ CCI_REG16(0x260e), 0xf572 },
-+	{ CCI_REG16(0x2610), 0x0009 },
-+	{ CCI_REG16(0x2612), 0xf5ac },
-+	{ CCI_REG16(0x2614), 0xf580 },
-+	{ CCI_REG16(0x2616), 0x0004 },
-+	{ CCI_REG16(0x2618), 0x0212 },
-+	{ CCI_REG16(0x261a), 0x0217 },
-+	{ CCI_REG16(0x261c), 0x041f },
-+	{ CCI_REG16(0x261e), 0x1017 },
-+	{ CCI_REG16(0x2620), 0x0413 },
-+	{ CCI_REG16(0x2622), 0x0103 },
-+	{ CCI_REG16(0x2624), 0x010b },
-+	{ CCI_REG16(0x2626), 0x1c0a },
-+	{ CCI_REG16(0x2628), 0x0202 },
-+	{ CCI_REG16(0x262a), 0x0407 },
-+	{ CCI_REG16(0x262c), 0x0205 },
-+	{ CCI_REG16(0x262e), 0x0204 },
-+	{ CCI_REG16(0x2630), 0x0114 },
-+	{ CCI_REG16(0x2632), 0x0110 },
-+	{ CCI_REG16(0x2634), 0xffff },
-+	{ CCI_REG16(0x2636), 0x0048 },
-+	{ CCI_REG16(0x2638), 0x0090 },
-+	{ CCI_REG16(0x263a), 0x0000 },
-+	{ CCI_REG16(0x263c), 0x0000 },
-+	{ CCI_REG16(0x263e), 0xf618 },
-+	{ CCI_REG16(0x2640), 0x0000 },
-+	{ CCI_REG16(0x2642), 0x0000 },
-+	{ CCI_REG16(0x2644), 0x0060 },
-+	{ CCI_REG16(0x2646), 0x0078 },
-+	{ CCI_REG16(0x2648), 0x0060 },
-+	{ CCI_REG16(0x264a), 0x0078 },
-+	{ CCI_REG16(0x264c), 0x004f },
-+	{ CCI_REG16(0x264e), 0x0037 },
-+	{ CCI_REG16(0x2650), 0x0048 },
-+	{ CCI_REG16(0x2652), 0x0090 },
-+	{ CCI_REG16(0x2654), 0x0000 },
-+	{ CCI_REG16(0x2656), 0x0000 },
-+	{ CCI_REG16(0x2658), 0xf618 },
-+	{ CCI_REG16(0x265a), 0x0000 },
-+	{ CCI_REG16(0x265c), 0x0000 },
-+	{ CCI_REG16(0x265e), 0x0180 },
-+	{ CCI_REG16(0x2660), 0x0780 },
-+	{ CCI_REG16(0x2662), 0x0180 },
-+	{ CCI_REG16(0x2664), 0x0780 },
-+	{ CCI_REG16(0x2666), 0x04cf },
-+	{ CCI_REG16(0x2668), 0x0337 },
-+	{ CCI_REG16(0x266a), 0xf636 },
-+	{ CCI_REG16(0x266c), 0xf650 },
-+	{ CCI_REG16(0x266e), 0xf5c8 },
-+	{ CCI_REG16(0x2670), 0xf5dc },
-+	{ CCI_REG16(0x2672), 0xf5f0 },
-+	{ CCI_REG16(0x2674), 0xf604 },
-+	{ CCI_REG16(0x2676), 0x0100 },
-+	{ CCI_REG16(0x2678), 0xff8a },
-+	{ CCI_REG16(0x267a), 0xffff },
-+	{ CCI_REG16(0x267c), 0x0104 },
-+	{ CCI_REG16(0x267e), 0xff0a },
-+	{ CCI_REG16(0x2680), 0xffff },
-+	{ CCI_REG16(0x2682), 0x0108 },
-+	{ CCI_REG16(0x2684), 0xff02 },
-+	{ CCI_REG16(0x2686), 0xffff },
-+	{ CCI_REG16(0x2688), 0x010c },
-+	{ CCI_REG16(0x268a), 0xff82 },
-+	{ CCI_REG16(0x268c), 0xffff },
-+	{ CCI_REG16(0x268e), 0x0004 },
-+	{ CCI_REG16(0x2690), 0xf676 },
-+	{ CCI_REG16(0x2692), 0xe4e4 },
-+	{ CCI_REG16(0x2694), 0x4e4e },
-+	{ CCI_REG16(0x2ffe), 0xc114 },
-+	{ CCI_REG16(0x3224), 0xf222 },
-+	{ CCI_REG16(0x322a), 0xf23c },
-+	{ CCI_REG16(0x3230), 0xf03a },
-+	{ CCI_REG16(0x3238), 0xf09a },
-+	{ CCI_REG16(0x323a), 0xf012 },
-+	{ CCI_REG16(0x323e), 0xf3f6 },
-+	{ CCI_REG16(0x32a0), 0x0000 },
-+	{ CCI_REG16(0x32a2), 0x0000 },
-+	{ CCI_REG16(0x32a4), 0x0000 },
-+	{ CCI_REG16(0x32b0), 0x0000 },
-+	{ CCI_REG16(0x32c0), 0xf66a },
-+	{ CCI_REG16(0x32c2), 0xf66e },
-+	{ CCI_REG16(0x32c4), 0x0000 },
-+	{ CCI_REG16(0x32c6), 0xf66e },
-+	{ CCI_REG16(0x32c8), 0x0000 },
-+	{ CCI_REG16(0x32ca), 0xf68e },
-+	{ CCI_REG16(0x0a7e), 0x219c },
-+	{ CCI_REG16(0x3244), 0x8400 },
-+	{ CCI_REG16(0x3246), 0xe400 },
-+	{ CCI_REG16(0x3248), 0xc88e },
-+	{ CCI_REG16(0x324e), 0xfcd8 },
-+	{ CCI_REG16(0x3250), 0xa060 },
-+	{ CCI_REG16(0x325a), 0x7a37 },
-+	{ CCI_REG16(0x0734), 0x4b0b },
-+	{ CCI_REG16(0x0736), 0xd8b0 },
-+	{ CCI_REG16(0x0600), 0x1190 },
-+	{ CCI_REG16(0x0602), 0x0052 },
-+	{ CCI_REG16(0x0604), 0x1008 },
-+	{ CCI_REG16(0x0606), 0x0200 },
-+	{ CCI_REG16(0x0616), 0x0040 },
-+	{ CCI_REG16(0x0614), 0x0040 },
-+	{ CCI_REG16(0x0612), 0x0040 },
-+	{ CCI_REG16(0x0610), 0x0040 },
-+	{ CCI_REG16(0x06b2), 0x0500 },
-+	{ CCI_REG16(0x06b4), 0x3ff0 },
-+	{ CCI_REG16(0x0618), 0x0a80 },
-+	{ CCI_REG16(0x0668), 0x4303 },
-+	{ CCI_REG16(0x06ca), 0x02cc },
-+	{ CCI_REG16(0x066e), 0x0050 },
-+	{ CCI_REG16(0x0670), 0x0050 },
-+	{ CCI_REG16(0x113c), 0x0001 },
-+	{ CCI_REG16(0x11c4), 0x1080 },
-+	{ CCI_REG16(0x11c6), 0x0c34 },
-+	{ CCI_REG16(0x1104), 0x0160 },
-+	{ CCI_REG16(0x1106), 0x0138 },
-+	{ CCI_REG16(0x110a), 0x010e },
-+	{ CCI_REG16(0x110c), 0x021d },
-+	{ CCI_REG16(0x110e), 0xba2e },
-+	{ CCI_REG16(0x1110), 0x0056 },
-+	{ CCI_REG16(0x1112), 0x00ac },
-+	{ CCI_REG16(0x1114), 0x6907 },
-+	{ CCI_REG16(0x1122), 0x0011 },
-+	{ CCI_REG16(0x1124), 0x0022 },
-+	{ CCI_REG16(0x1126), 0x2e8c },
-+	{ CCI_REG16(0x1128), 0x0016 },
-+	{ CCI_REG16(0x112a), 0x002b },
-+	{ CCI_REG16(0x112c), 0x3483 },
-+	{ CCI_REG16(0x1130), 0x0200 },
-+	{ CCI_REG16(0x1132), 0x0200 },
-+	{ CCI_REG16(0x1102), 0x0028 },
-+	{ CCI_REG16(0x113e), 0x0200 },
-+	{ CCI_REG16(0x0d00), 0x4000 },
-+	{ CCI_REG16(0x0d02), 0x8004 },
-+	{ CCI_REG16(0x120a), 0x0a00 },
-+	{ CCI_REG16(0x0214), 0x0200 },
-+	{ CCI_REG16(0x0216), 0x0200 },
-+	{ CCI_REG16(0x0218), 0x0200 },
-+	{ CCI_REG16(0x021a), 0x0200 },
-+	{ CCI_REG16(0x1000), 0x0300 },
-+	{ CCI_REG16(0x1002), 0xc319 },
-+	{ CCI_REG16(0x105a), 0x0091 },
-+	{ CCI_REG16(0x105c), 0x0f08 },
-+	{ CCI_REG16(0x105e), 0x0000 },
-+	{ CCI_REG16(0x1060), 0x0008 },
-+	{ CCI_REG16(0x1062), 0x0000 },
-+	{ CCI_REG16(0x0202), 0x0100 },
-+	{ CCI_REG16(0x0b10), 0x400c },
-+	{ CCI_REG16(0x0212), 0x0000 },
-+	{ CCI_REG16(0x035e), 0x0701 },
-+	{ CCI_REG16(0x040a), 0x0000 },
-+	{ CCI_REG16(0x0420), 0x0003 },
-+	{ CCI_REG16(0x0424), 0x0c47 },
-+	{ CCI_REG16(0x0418), 0x1010 },
-+	{ CCI_REG16(0x0740), 0x004f },
-+	{ CCI_REG16(0x0354), 0x1000 },
-+	{ CCI_REG16(0x035c), 0x0303 },
-+	{ CCI_REG16(0x050e), 0x0000 },
-+	{ CCI_REG16(0x0510), 0x0058 },
-+	{ CCI_REG16(0x0512), 0x0058 },
-+	{ CCI_REG16(0x0514), 0x0050 },
-+	{ CCI_REG16(0x0516), 0x0050 },
-+	{ CCI_REG16(0x0260), 0x0003 },
-+	{ CCI_REG16(0x0262), 0x0700 },
-+	{ CCI_REG16(0x0266), 0x0007 },
-+	{ CCI_REG16(0x0250), 0x0000 },
-+	{ CCI_REG16(0x0258), 0x0002 },
-+	{ CCI_REG16(0x025c), 0x0002 },
-+	{ CCI_REG16(0x025a), 0x03e8 },
-+	{ CCI_REG16(0x0256), 0x0100 },
-+	{ CCI_REG16(0x0254), 0x0001 },
-+	{ CCI_REG16(0x0440), 0x000c },
-+	{ CCI_REG16(0x0908), 0x0003 },
-+	{ CCI_REG16(0x0708), 0x2f00 },
-+	{ CCI_REG16(0x027e), 0x0100 },
-+};
-+
-+static const struct cci_reg_sequence hi1336_4160x3120_regs[] = {
-+	{ CCI_REG16(0x3250), 0xa060 },
-+	{ CCI_REG16(0x0730), 0x770f },
-+	{ CCI_REG16(0x0732), 0xe0b0 },
-+	{ CCI_REG16(0x1118), 0x0006 },
-+	{ CCI_REG16(0x1200), 0x011f },
-+	{ CCI_REG16(0x1204), 0x1c01 },
-+	{ CCI_REG16(0x1240), 0x0100 },
-+	{ CCI_REG16(0x0b20), 0x8100 },
-+	{ CCI_REG16(0x0f00), 0x0000 },
-+	{ CCI_REG16(0x1002), 0xc319 },
-+	{ CCI_REG16(0x1004), 0x2bab },
-+	{ CCI_REG16(0x103e), 0x0000 },
-+	{ CCI_REG16(0x1020), 0xc10b },
-+	{ CCI_REG16(0x1022), 0x0a31 },
-+	{ CCI_REG16(0x1024), 0x030b },
-+	{ CCI_REG16(0x1026), 0x0d0f },
-+	{ CCI_REG16(0x1028), 0x1a0e },
-+	{ CCI_REG16(0x102a), 0x1311 },
-+	{ CCI_REG16(0x102c), 0x2400 },
-+	{ CCI_REG16(0x1010), 0x07d0 },
-+	{ CCI_REG16(0x1012), 0x018c },
-+	{ CCI_REG16(0x1014), 0x0072 },
-+	{ CCI_REG16(0x1016), 0x0072 },
-+	{ CCI_REG16(0x1018), 0x0040 },
-+	{ CCI_REG16(0x101a), 0x0072 },
-+	{ CCI_REG16(0x1038), 0x4100 },
-+	{ CCI_REG16(0x1042), 0x1108 },
-+	{ CCI_REG16(0x1048), 0x0080 },
-+	{ CCI_REG16(0x1044), 0x0100 },
-+	{ CCI_REG16(0x1046), 0x0004 },
-+	{ CCI_REG16(0x104c), 0x0000 },
-+	{ CCI_REG16(0x0404), 0x0008 },
-+	{ CCI_REG16(0x0406), 0x1087 },
-+	{ CCI_REG16(0x0220), 0x0008 },
-+	{ CCI_REG16(0x022a), 0x0017 },
-+	{ CCI_REG16(0x0222), 0x0c80 },
-+	{ CCI_REG16(0x022c), 0x0c89 },
-+	{ CCI_REG16(0x0224), 0x002e },
-+	{ CCI_REG16(0x022e), 0x0c61 },
-+	{ CCI_REG16(0x0f04), 0x0020 },
-+	{ CCI_REG16(0x0f06), 0x0000 },
-+	{ CCI_REG16(0x023a), 0x1111 },
-+	{ CCI_REG16(0x0234), 0x1111 },
-+	{ CCI_REG16(0x0238), 0x1111 },
-+	{ CCI_REG16(0x0246), 0x0020 },
-+	{ CCI_REG16(0x020a), 0x0cfe },
-+	{ CCI_REG16(0x021c), 0x0008 },
-+	{ CCI_REG16(0x0206), 0x05dd },
-+	{ CCI_REG16(0x020e), 0x0d02 },
-+	{ CCI_REG16(0x0b12), 0x1040 },
-+	{ CCI_REG16(0x0b14), 0x0c30 },
-+	{ CCI_REG16(0x0204), 0x0000 },
-+	{ CCI_REG16(0x0250), 0x0100 },
-+	{ CCI_REG16(0x0258), 0x0001 },
-+	{ CCI_REG16(0x025c), 0x0c5a },
-+	{ CCI_REG16(0x025a), 0x0000 },
-+	{ CCI_REG16(0x0256), 0x0000 },
-+	{ CCI_REG16(0x0254), 0x0010 },
-+	{ CCI_REG16(0x041c), 0x0048 },
-+	{ CCI_REG16(0x041e), 0x1047 },
-+	{ CCI_REG16(0x0b04), 0x037e },
-+};
-+
-+#endif
-diff --git a/drivers/media/i2c/hi1336.c b/drivers/media/i2c/hi1336.c
++++ b/drivers/media/platform/mediatek/isp7/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_VIDEO_MEDIATEK_ISP7) += mtk-isp7.o
++mtk-isp7-y := mtk-isp7-camsv.o mtk-isp7-seninf.o
+diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
 new file mode 100644
-index 000000000000..79486249246b
+index 000000000000..41c258c5ecfe
 --- /dev/null
-+++ b/drivers/media/i2c/hi1336.c
-@@ -0,0 +1,470 @@
++++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-camsv.c
+@@ -0,0 +1,1036 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * SK Hynix HI1336 MIPI CSI-2 camera sensor
-+ */
++/* MT6983 ISP7.1 CAMSV capture, based on MediaTek's CAMSV register definitions. */
 +
++#include <linux/bitfield.h>
 +#include <linux/clk.h>
 +#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
++#include <linux/dma-mapping.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
 +#include <linux/module.h>
++#include <linux/platform_device.h>
 +#include <linux/pm_runtime.h>
-+#include <linux/regulator/consumer.h>
-+
++#include <media/media-device.h>
 +#include <media/v4l2-async.h>
-+#include <media/v4l2-cci.h>
-+#include <media/v4l2-ctrls.h>
++#include <media/v4l2-common.h>
++#include <media/v4l2-device.h>
++#include <media/v4l2-fh.h>
 +#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-subdev.h>
++#include <media/v4l2-ioctl.h>
++#include <media/videobuf2-dma-contig.h>
++#include <media/videobuf2-v4l2.h>
 +
-+#include "hi1336-regs.h"
++#include "mtk-isp7.h"
 +
-+#define HI1336_REG_CHIP_ID_H		CCI_REG8(0x0716)
-+#define HI1336_REG_CHIP_ID_L		CCI_REG8(0x0717)
-+#define HI1336_CHIP_ID			0x1336
-+#define HI1336_REG_STREAM		CCI_REG16(0x0b00)
-+#define HI1336_STREAM_ON		0x0100
-+#define HI1336_REG_FRAME_LENGTH	CCI_REG16(0x020e)
-+#define HI1336_REG_EXPOSURE		CCI_REG16(0x020a)
-+#define HI1336_REG_ANALOGUE_GAIN	CCI_REG8(0x0213)
++#define CAMSV_FBC_ENQUEUE		0x0014
++#define CAMSV_FBC_INCREMENT		BIT(0)
++#define CAMSV_MODULE_EN			0x0040
++#define CAMSV_TG_ENABLE			BIT(0)
++#define CAMSV_PACK_ENABLE		BIT(2)
++#define CAMSV_IMGO_ENABLE		BIT(4)
++#define CAMSV_DB_LOAD_SRC		GENMASK(29, 28)
++#define CAMSV_DB_LOAD_SUB_SOF		2
++#define CAMSV_DB_ENABLE			BIT(30)
++#define CAMSV_FORMAT			0x0044
++#define CAMSV_FORMAT_RAW10		1
++#define CAMSV_INT_ENABLE		0x0048
++#define CAMSV_INT_STATUS		0x004c
++#define CAMSV_INT_TG_ERROR		(BIT(4) | BIT(5))
++#define CAMSV_INT_DMA_ERROR		(BIT(16) | BIT(17))
++#define CAMSV_INT_IMGO_DONE		BIT(20)
++#define CAMSV_INT_MASK			(CAMSV_INT_TG_ERROR | CAMSV_INT_DMA_ERROR | \
++					 CAMSV_INT_IMGO_DONE)
++#define CAMSV_SW_CTL			0x0050
++#define CAMSV_SW_RESET			BIT(0)
++#define CAMSV_RESET_ACK			BIT(1)
++#define CAMSV_HW_RESET			BIT(2)
++#define CAMSV_CLK_ENABLE		0x0060
++#define CAMSV_PIPE_CLOCKS		(BIT(0) | BIT(1) | BIT(2) | BIT(15))
++#define CAMSV_DCIF_SET			0x0074
++#define CAMSV_PACK			0x007c
++#define CAMSV_PACK_RAW10_CSI2		143
++#define CAMSV_PACK_PIX_MODE		GENMASK(9, 8)
++#define CAMSV_TG_SEN_MODE		0x0100
++#define CAMSV_TG_CMOS_ENABLE		BIT(0)
++#define CAMSV_TG_PIX_MODE		GENMASK(5, 4)
++#define CAMSV_TG_TIMESTAMP		BIT(16)
++#define CAMSV_TG_VF_CON			0x0104
++#define CAMSV_TG_VFDATA_ENABLE		BIT(0)
++#define CAMSV_TG_GRAB_WIDTH		0x0108
++#define CAMSV_TG_GRAB_HEIGHT		0x010c
++#define CAMSV_TG_PATH_CFG		0x0110
++#define CAMSV_TG_DB_LOAD_DISABLE	BIT(8)
++#define CAMSV_TG_FRAME_SIZE		0x0138
++#define CAMSV_TG_STATUS			0x013c
++#define CAMSV_TG_STATE			GENMASK(13, 8)
++#define CAMSV_TG_IDLE			BIT(8)
++#define CAMSV_PACK_CON			0x01c0
++#define CAMSV_PACK_INPUT_BITS		GENMASK(20, 16)
++#define CAMSV_IMGO_FBC_CTL		0x0240
++#define CAMSV_IMGO_FBC_ENABLE		BIT(15)
++#define CAMSV_IMGO_FBC_STATUS		0x0244
++#define CAMSV_DMA_FUNCTION		0x0600
++#define CAMSV_DMA_DCM			BIT(26)
++#define CAMSV_IMGO_ADDR			0x0700
++#define CAMSV_IMGO_ADDR_HIGH		0x0704
++#define CAMSV_IMGO_OFFSET		0x0708
++#define CAMSV_IMGO_OFFSET_HIGH		0x070c
++#define CAMSV_IMGO_WIDTH		0x0710
++#define CAMSV_IMGO_HEIGHT		0x0714
++#define CAMSV_IMGO_STRIDE		0x0718
++#define CAMSV_IMGO_CON0			0x0720
++#define CAMSV_IMGO_CON1			0x0724
++#define CAMSV_IMGO_CON2			0x0728
++#define CAMSV_IMGO_CON3			0x072c
++#define CAMSV_IMGO_CON4			0x0730
++#define CAMSV_IMGO_ERR			0x0734
++#define CAMSV_IMGO_CROP			0x074c
++#define CAMSV_FRAME_SEQ			0x075c
 +
-+#define HI1336_XCLK_RATE		24000000
-+#define HI1336_PIXEL_RATE		600000000
-+#define HI1336_LINK_FREQ		714000000
-+#define HI1336_WIDTH			4160
-+#define HI1336_HEIGHT			3120
-+#define HI1336_LINE_LENGTH		6004
-+#define HI1336_FRAME_LENGTH		3330
-+#define HI1336_EXPOSURE_MIN		4
-+#define HI1336_EXPOSURE_MARGIN		4
-+#define HI1336_CODE			MEDIA_BUS_FMT_SGBRG10_1X10
++#define CAMSV_A_MUX			3
++#define CAMSV_PIXEL_MODE		1 /* Two pixels per clock cycle */
++#define CAMSV_STRIDE_ALIGN		4
++#define CAMSV_MAX_STRIDE		round_down(U16_MAX, CAMSV_STRIDE_ALIGN)
 +
-+static const char *const hi1336_supply_names[] = {
-+	"vddio",
-+	"vdda",
-+	"vddd",
++struct camsv_input {
++	struct v4l2_subdev *sensor;
++	struct media_link *link;
++	unsigned int port;
++	unsigned int pad;
 +};
 +
-+static const s64 hi1336_link_freqs[] = { HI1336_LINK_FREQ };
++struct camsv_connection {
++	struct v4l2_async_connection asc;
++	unsigned int index;
++};
 +
-+struct hi1336 {
++struct camsv_buffer {
++	struct vb2_v4l2_buffer vb;
++	struct list_head queue;
++};
++
++struct mtk_camsv {
 +	struct device *dev;
-+	struct clk *xclk;
-+	struct gpio_desc *reset;
-+	struct regulator_bulk_data supplies[ARRAY_SIZE(hi1336_supply_names)];
-+	struct regmap *regmap;
-+	struct v4l2_subdev sd;
++	void __iomem *base;
++	struct mtk_seninf *seninf;
++	struct clk_bulk_data *clks;
++	unsigned int num_clks;
++	int irq;
++
++	struct media_device mdev;
 +	struct media_pad pad;
-+	struct v4l2_ctrl_handler ctrls;
-+	struct v4l2_ctrl *exposure;
++	struct v4l2_device v4l2_dev;
++	struct video_device vdev;
++	struct v4l2_async_notifier notifier;
++	struct vb2_queue queue;
++	struct mutex lock; /* ioctls, queue ownership and sensor binding */
++	struct camsv_input inputs[SENINF_NUM_PORTS];
++	unsigned int num_inputs;
++	unsigned int input;
++	struct v4l2_pix_format format;
++	bool switching_input; /* protected by mdev.graph_mutex */
++
++	/* Serialize FBC buffer submission and completion with the ISP IRQ. */
++	spinlock_t dma_lock;
++	struct list_head pending;
++	struct camsv_buffer *active;
++	u32 sequence;
++	bool running;
++	bool frame_error;
 +};
 +
-+static struct hi1336 *to_hi1336(struct v4l2_subdev *sd)
++static u32 camsv_fourcc(u32 mbus_code)
 +{
-+	return container_of(sd, struct hi1336, sd);
++	switch (mbus_code) {
++	case MEDIA_BUS_FMT_SBGGR10_1X10:
++		return V4L2_PIX_FMT_SBGGR10P;
++	case MEDIA_BUS_FMT_SGBRG10_1X10:
++		return V4L2_PIX_FMT_SGBRG10P;
++	case MEDIA_BUS_FMT_SGRBG10_1X10:
++		return V4L2_PIX_FMT_SGRBG10P;
++	case MEDIA_BUS_FMT_SRGGB10_1X10:
++		return V4L2_PIX_FMT_SRGGB10P;
++	default:
++		return 0;
++	}
 +}
 +
-+static int hi1336_power_on(struct device *dev)
++static unsigned int camsv_raw10_line_bytes(unsigned int width)
 +{
-+	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
-+	int i, ret;
++	return ALIGN(width * 5 / 4, CAMSV_STRIDE_ALIGN);
++}
 +
-+	gpiod_set_value_cansleep(sensor->reset, 1);
-+	fsleep(1000);
++static int camsv_fill_pix(struct v4l2_pix_format *pix,
++			  const struct v4l2_mbus_framefmt *mbus, unsigned int stride)
++{
++	u32 fourcc = camsv_fourcc(mbus->code);
++	unsigned int min_stride;
 +
-+	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++) {
-+		ret = regulator_enable(sensor->supplies[i].consumer);
-+		if (ret)
-+			goto disable_supplies;
-+		fsleep(1000);
-+	}
++	if (!fourcc || mbus->width > 8192 || mbus->height > 8192 ||
++	    !mbus->width || !mbus->height || mbus->width % 4)
++		return -EINVAL;
 +
-+	ret = clk_prepare_enable(sensor->xclk);
-+	if (ret)
-+		goto disable_supplies;
-+
-+	fsleep(1000);
-+	gpiod_set_value_cansleep(sensor->reset, 0);
-+	fsleep(3000);
-+
++	min_stride = camsv_raw10_line_bytes(mbus->width);
++	stride = clamp_t(unsigned int, stride, min_stride, CAMSV_MAX_STRIDE);
++	*pix = (struct v4l2_pix_format) {
++		.width = mbus->width,
++		.height = mbus->height,
++		.pixelformat = fourcc,
++		.field = V4L2_FIELD_NONE,
++		.bytesperline = ALIGN(stride, CAMSV_STRIDE_ALIGN),
++		.colorspace = V4L2_COLORSPACE_RAW,
++		.xfer_func = V4L2_XFER_FUNC_NONE,
++		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
++	};
++	pix->sizeimage = pix->bytesperline * pix->height;
 +	return 0;
++}
 +
-+disable_supplies:
-+	while (i--)
-+		regulator_disable(sensor->supplies[i].consumer);
++static int camsv_sensor_format(const struct camsv_input *input,
++			       struct v4l2_pix_format *pix)
++{
++	struct v4l2_subdev_format fmt = {
++		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
++		.pad = input->pad,
++	};
++	int ret;
++
++	if (!input->sensor)
++		return -ENOLINK;
++	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
++	return ret ? ret : camsv_fill_pix(pix, &fmt.format, 0);
++}
++
++static int camsv_reset(struct mtk_camsv *cam)
++{
++	void __iomem *base = cam->base;
++	u32 val;
++	int ret;
++
++	writel(0, base + CAMSV_SW_CTL);
++	writel(CAMSV_SW_RESET, base + CAMSV_SW_CTL);
++	ret = readl_poll_timeout(base + CAMSV_SW_CTL, val,
++				 val & CAMSV_RESET_ACK, 10, 100000);
++	writel(CAMSV_HW_RESET, base + CAMSV_SW_CTL);
++	writel(0, base + CAMSV_SW_CTL);
 +	return ret;
 +}
 +
-+static int hi1336_power_off(struct device *dev)
++static int camsv_config(struct mtk_camsv *cam)
 +{
-+	struct hi1336 *sensor = to_hi1336(dev_get_drvdata(dev));
++	void __iomem *base = cam->base;
++	const struct v4l2_pix_format *pix = &cam->format;
++	u32 sen_mode = CAMSV_TG_TIMESTAMP | FIELD_PREP(CAMSV_TG_PIX_MODE, CAMSV_PIXEL_MODE);
++	u32 modules = CAMSV_TG_ENABLE | CAMSV_PACK_ENABLE | CAMSV_IMGO_ENABLE |
++		      FIELD_PREP(CAMSV_DB_LOAD_SRC, CAMSV_DB_LOAD_SUB_SOF);
++	int ret;
 +
-+	gpiod_set_value_cansleep(sensor->reset, 1);
-+	clk_disable_unprepare(sensor->xclk);
-+	return regulator_bulk_disable(ARRAY_SIZE(sensor->supplies), sensor->supplies);
-+}
-+
-+static int hi1336_identify(struct hi1336 *sensor)
-+{
-+	u64 high, low;
-+	int ret = 0;
-+	u16 id;
-+
-+	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_H, &high, &ret);
-+	cci_read(sensor->regmap, HI1336_REG_CHIP_ID_L, &low, &ret);
++	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
++	ret = camsv_reset(cam);
 +	if (ret)
 +		return ret;
 +
-+	id = high << 8 | low;
-+	if (id != HI1336_CHIP_ID)
-+		return dev_err_probe(sensor->dev, -ENODEV, "unexpected chip ID %#04x\n", id);
++	writel(0, base + CAMSV_INT_ENABLE);
++	readl(base + CAMSV_INT_STATUS);
++	writel(CAMSV_PIPE_CLOCKS, base + CAMSV_CLK_ENABLE);
++	writel(modules, base + CAMSV_MODULE_EN);
++	writel(CAMSV_FORMAT_RAW10, base + CAMSV_FORMAT);
++	writel(0, base + CAMSV_DCIF_SET);
++	writel(CAMSV_PACK_RAW10_CSI2 |
++	       FIELD_PREP(CAMSV_PACK_PIX_MODE, CAMSV_PIXEL_MODE), base + CAMSV_PACK);
++	writel(FIELD_PREP(CAMSV_PACK_INPUT_BITS, 14), base + CAMSV_PACK_CON);
++	writel(sen_mode, base + CAMSV_TG_SEN_MODE);
++	writel(pix->width << 16, base + CAMSV_TG_GRAB_WIDTH);
++	writel(pix->height << 16, base + CAMSV_TG_GRAB_HEIGHT);
++	writel(CAMSV_TG_DB_LOAD_DISABLE, base + CAMSV_TG_PATH_CFG);
++	writel(CAMSV_DMA_DCM, base + CAMSV_DMA_FUNCTION);
++	writel(0, base + CAMSV_IMGO_CROP);
++	writel(0, base + CAMSV_IMGO_OFFSET);
++	writel(0, base + CAMSV_IMGO_OFFSET_HIGH);
++	writel(camsv_raw10_line_bytes(pix->width) - 1, base + CAMSV_IMGO_WIDTH);
++	writel(pix->height - 1, base + CAMSV_IMGO_HEIGHT);
++	writel(pix->bytesperline, base + CAMSV_IMGO_STRIDE);
 +
-+	dev_dbg(sensor->dev, "detected sensor %#04x\n", id);
++	/* FIFO size and thresholds for the large CAMSV A DMA channel. */
++	writel(0x10000300, base + CAMSV_IMGO_CON0);
++	writel(0x00c00060, base + CAMSV_IMGO_CON1);
++	writel(0x01800120, base + CAMSV_IMGO_CON2);
++	writel(0x820001a0, base + CAMSV_IMGO_CON3);
++	writel(0x812000c0, base + CAMSV_IMGO_CON4);
++
++	writel(CAMSV_IMGO_FBC_ENABLE, base + CAMSV_IMGO_FBC_CTL);
++	writel(modules | CAMSV_DB_ENABLE, base + CAMSV_MODULE_EN);
++	writel(sen_mode | CAMSV_TG_CMOS_ENABLE, base + CAMSV_TG_SEN_MODE);
 +	return 0;
 +}
 +
-+static int hi1336_set_ctrl(struct v4l2_ctrl *ctrl)
++static void camsv_disable(struct mtk_camsv *cam)
 +{
-+	struct hi1336 *sensor = container_of(ctrl->handler, struct hi1336, ctrls);
-+	u32 frame_length = HI1336_HEIGHT + ctrl->val;
-+	int ret = 0;
++	void __iomem *base = cam->base;
++	u32 status;
++	int ret;
 +
-+	if (ctrl->id == V4L2_CID_VBLANK)
-+		__v4l2_ctrl_modify_range(sensor->exposure, HI1336_EXPOSURE_MIN,
-+					 frame_length - HI1336_EXPOSURE_MARGIN,
-+					 1, sensor->exposure->default_value);
++	writel(0, base + CAMSV_TG_VF_CON);
++	ret = readl_poll_timeout(base + CAMSV_TG_STATUS, status,
++				 (status & CAMSV_TG_STATE) == CAMSV_TG_IDLE,
++				 10, 100000);
++	if (ret)
++		dev_warn(cam->dev, "timing generator did not go idle: %#x\n", status);
++	dev_dbg(cam->dev, "stream stopped: IRQ %08x, TG %08x, frame %08x, FBC %08x, DMA %08x\n",
++		readl(base + CAMSV_INT_STATUS), status, readl(base + CAMSV_TG_FRAME_SIZE),
++		readl(base + CAMSV_IMGO_FBC_STATUS), readl(base + CAMSV_IMGO_ERR));
++	ret = camsv_reset(cam);
++	if (ret)
++		dev_warn(cam->dev, "DMA reset timed out\n");
++	writel(0, base + CAMSV_MODULE_EN);
++	writel(0, base + CAMSV_IMGO_FBC_CTL);
++	writel(0, base + CAMSV_TG_SEN_MODE);
++	writel(0, base + CAMSV_CLK_ENABLE);
++}
 +
-+	if (pm_runtime_get_if_in_use(sensor->dev) <= 0)
++static void camsv_submit_locked(struct mtk_camsv *cam)
++{
++	void __iomem *base = cam->base;
++	struct camsv_buffer *buf;
++	dma_addr_t addr;
++
++	if (!cam->running || cam->active || list_empty(&cam->pending))
++		return;
++	buf = list_first_entry(&cam->pending, struct camsv_buffer, queue);
++	list_del(&buf->queue);
++	cam->active = buf;
++	cam->frame_error = false;
++	addr = vb2_dma_contig_plane_dma_addr(&buf->vb.vb2_buf, 0);
++	writel(cam->sequence + 1, base + CAMSV_FRAME_SEQ);
++	writel(lower_32_bits(addr), base + CAMSV_IMGO_ADDR);
++	writel(upper_32_bits(addr), base + CAMSV_IMGO_ADDR_HIGH);
++	writel(CAMSV_FBC_INCREMENT, base + CAMSV_FBC_ENQUEUE);
++}
++
++static irqreturn_t camsv_irq(int irq, void *data)
++{
++	struct mtk_camsv *cam = data;
++	struct camsv_buffer *done = NULL;
++	enum vb2_buffer_state result = VB2_BUF_STATE_DONE;
++	u32 status = readl(cam->base + CAMSV_INT_STATUS);
++
++	if (!status)
++		return IRQ_NONE;
++
++	spin_lock(&cam->dma_lock);
++	if (status & (CAMSV_INT_DMA_ERROR | CAMSV_INT_TG_ERROR)) {
++		cam->frame_error = true;
++		dev_dbg_ratelimited(cam->dev, "status %08x, frame %08x, FBC %08x, DMA %08x\n",
++				    status, readl(cam->base + CAMSV_TG_FRAME_SIZE),
++				    readl(cam->base + CAMSV_IMGO_FBC_STATUS),
++				    readl(cam->base + CAMSV_IMGO_ERR));
++	}
++	if (cam->running && cam->active && status & CAMSV_INT_IMGO_DONE) {
++		done = cam->active;
++		cam->active = NULL;
++		done->vb.sequence = cam->sequence++;
++		done->vb.field = V4L2_FIELD_NONE;
++		done->vb.vb2_buf.timestamp = ktime_get_ns();
++		if (cam->frame_error)
++			result = VB2_BUF_STATE_ERROR;
++		camsv_submit_locked(cam);
++	}
++	spin_unlock(&cam->dma_lock);
++
++	if (done)
++		vb2_buffer_done(&done->vb.vb2_buf, result);
++	return IRQ_HANDLED;
++}
++
++static int camsv_queue_setup(struct vb2_queue *q, unsigned int *buffers,
++			     unsigned int *planes, unsigned int sizes[],
++			     struct device *alloc_devs[])
++{
++	struct mtk_camsv *cam = vb2_get_drv_priv(q);
++	unsigned int size = cam->format.sizeimage;
++
++	if (!size)
++		return -ENOLINK;
++	if (*planes)
++		return *planes == 1 && sizes[0] >= size ? 0 : -EINVAL;
++	*planes = 1;
++	sizes[0] = size;
++	return 0;
++}
++
++static int camsv_buffer_prepare(struct vb2_buffer *vb)
++{
++	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
++	unsigned int size = cam->format.sizeimage;
++
++	if (vb2_plane_size(vb, 0) < size)
++		return -EINVAL;
++	vb2_set_plane_payload(vb, 0, size);
++	return 0;
++}
++
++static void camsv_buffer_queue(struct vb2_buffer *vb)
++{
++	struct mtk_camsv *cam = vb2_get_drv_priv(vb->vb2_queue);
++	struct camsv_buffer *buf = container_of(to_vb2_v4l2_buffer(vb),
++					      struct camsv_buffer, vb);
++	unsigned long flags;
++
++	spin_lock_irqsave(&cam->dma_lock, flags);
++	list_add_tail(&buf->queue, &cam->pending);
++	camsv_submit_locked(cam);
++	spin_unlock_irqrestore(&cam->dma_lock, flags);
++}
++
++static void camsv_return_buffers(struct mtk_camsv *cam, enum vb2_buffer_state state)
++{
++	struct camsv_buffer *buf, *next;
++	unsigned long flags;
++	LIST_HEAD(pending);
++
++	spin_lock_irqsave(&cam->dma_lock, flags);
++	cam->running = false;
++	if (cam->active) {
++		list_add(&cam->active->queue, &cam->pending);
++		cam->active = NULL;
++	}
++	list_splice_init(&cam->pending, &pending);
++	spin_unlock_irqrestore(&cam->dma_lock, flags);
++
++	list_for_each_entry_safe(buf, next, &pending, queue) {
++		list_del(&buf->queue);
++		vb2_buffer_done(&buf->vb.vb2_buf, state);
++	}
++}
++
++static int camsv_start_streaming(struct vb2_queue *q, unsigned int count)
++{
++	struct mtk_camsv *cam = vb2_get_drv_priv(q);
++	struct camsv_input *input = &cam->inputs[cam->input];
++	struct v4l2_subdev *sensor = input->sensor;
++	unsigned long flags;
++	s64 freq;
++	int ret;
++
++	if (!sensor || !(input->link->flags & MEDIA_LNK_FL_ENABLED)) {
++		ret = -ENOLINK;
++		goto return_buffers;
++	}
++	freq = v4l2_get_link_freq(&sensor->entity.pads[input->pad], 10, 8);
++	if (freq <= 0) {
++		ret = freq ? freq : -EINVAL;
++		dev_err(cam->dev, "%s link frequency unavailable: %d\n", sensor->name, ret);
++		goto return_buffers;
++	}
++
++	ret = pm_runtime_resume_and_get(cam->dev);
++	if (ret < 0)
++		goto return_buffers;
++	ret = clk_bulk_prepare_enable(cam->num_clks, cam->clks);
++	if (ret)
++		goto suspend;
++	ret = camsv_config(cam);
++	if (ret)
++		goto disable_clocks;
++	ret = mtk_seninf_start(cam->seninf, input->port, cam->format.width,
++			       cam->format.height, CAMSV_PIXEL_MODE, CAMSV_A_MUX, freq);
++	if (ret)
++		goto disable_camsv;
++
++	spin_lock_irqsave(&cam->dma_lock, flags);
++	cam->sequence = 0;
++	cam->running = true;
++	camsv_submit_locked(cam);
++	spin_unlock_irqrestore(&cam->dma_lock, flags);
++	writel(CAMSV_INT_MASK, cam->base + CAMSV_INT_ENABLE);
++	enable_irq(cam->irq);
++	writel(CAMSV_TG_VFDATA_ENABLE, cam->base + CAMSV_TG_VF_CON);
++	writel(0, cam->base + CAMSV_TG_PATH_CFG);
++	ret = v4l2_subdev_enable_streams(sensor, input->pad, BIT_ULL(0));
++	if (!ret)
++		return 0;
++	dev_err(cam->dev, "%s stream start failed: %d\n", sensor->name, ret);
++
++	disable_irq(cam->irq);
++	writel(0, cam->base + CAMSV_INT_ENABLE);
++	spin_lock_irqsave(&cam->dma_lock, flags);
++	cam->running = false;
++	spin_unlock_irqrestore(&cam->dma_lock, flags);
++	camsv_disable(cam);
++	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
++	goto disable_clocks;
++
++disable_camsv:
++	camsv_disable(cam);
++disable_clocks:
++	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
++suspend:
++	pm_runtime_put(cam->dev);
++return_buffers:
++	camsv_return_buffers(cam, VB2_BUF_STATE_QUEUED);
++	return ret;
++}
++
++static void camsv_stop_streaming(struct vb2_queue *q)
++{
++	struct mtk_camsv *cam = vb2_get_drv_priv(q);
++	struct camsv_input *input = &cam->inputs[cam->input];
++	unsigned long flags;
++
++	disable_irq(cam->irq);
++	writel(0, cam->base + CAMSV_INT_ENABLE);
++	spin_lock_irqsave(&cam->dma_lock, flags);
++	cam->running = false;
++	spin_unlock_irqrestore(&cam->dma_lock, flags);
++	camsv_disable(cam);
++	v4l2_subdev_disable_streams(input->sensor, input->pad, BIT_ULL(0));
++	mtk_seninf_stop(cam->seninf, input->port, CAMSV_A_MUX);
++	clk_bulk_disable_unprepare(cam->num_clks, cam->clks);
++	pm_runtime_put(cam->dev);
++	camsv_return_buffers(cam, VB2_BUF_STATE_ERROR);
++}
++
++static const struct vb2_ops camsv_queue_ops = {
++	.queue_setup = camsv_queue_setup,
++	.buf_prepare = camsv_buffer_prepare,
++	.buf_queue = camsv_buffer_queue,
++	.start_streaming = camsv_start_streaming,
++	.stop_streaming = camsv_stop_streaming,
++};
++
++static int camsv_querycap(struct file *file, void *priv, struct v4l2_capability *cap)
++{
++	strscpy(cap->driver, "mtk-isp7", sizeof(cap->driver));
++	strscpy(cap->card, "MT6983 CAMSV", sizeof(cap->card));
++	return 0;
++}
++
++static int camsv_enum_input(struct file *file, void *priv, struct v4l2_input *info)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++	const struct camsv_input *input;
++
++	if (info->index >= cam->num_inputs)
++		return -EINVAL;
++	input = &cam->inputs[info->index];
++	info->type = V4L2_INPUT_TYPE_CAMERA;
++	if (input->sensor) {
++		strscpy(info->name, input->sensor->name, sizeof(info->name));
++	} else {
++		snprintf(info->name, sizeof(info->name), "CSI-%u", input->port);
++		info->status = V4L2_IN_ST_NO_SIGNAL;
++	}
++	return 0;
++}
++
++static int camsv_g_input(struct file *file, void *priv, unsigned int *index)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++
++	*index = cam->input;
++	return 0;
++}
++
++static int camsv_s_input(struct file *file, void *priv, unsigned int index)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++	struct media_link *previous = cam->inputs[cam->input].link;
++	struct media_link *next;
++	int ret;
++
++	if (index >= cam->num_inputs)
++		return -EINVAL;
++	next = cam->inputs[index].link;
++	if (!next)
++		return -ENOLINK;
++	if (next->flags & MEDIA_LNK_FL_ENABLED)
++		return 0;
++	if (vb2_is_busy(&cam->queue))
++		return -EBUSY;
++
++	mutex_lock(&cam->mdev.graph_mutex);
++	cam->switching_input = true;
++	if (previous && previous->flags & MEDIA_LNK_FL_ENABLED) {
++		ret = __media_entity_setup_link(previous, previous->flags & ~MEDIA_LNK_FL_ENABLED);
++		if (ret)
++			goto unlock;
++	} else {
++		previous = NULL;
++	}
++
++	ret = __media_entity_setup_link(next, next->flags | MEDIA_LNK_FL_ENABLED);
++	if (ret && previous)
++		__media_entity_setup_link(previous, previous->flags | MEDIA_LNK_FL_ENABLED);
++
++unlock:
++	cam->switching_input = false;
++	mutex_unlock(&cam->mdev.graph_mutex);
++	return ret;
++}
++
++static int camsv_enum_fmt(struct file *file, void *priv, struct v4l2_fmtdesc *fmt)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++
++	if (fmt->index || !cam->format.pixelformat)
++		return -EINVAL;
++	fmt->pixelformat = cam->format.pixelformat;
++	return 0;
++}
++
++static int camsv_g_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++
++	if (!cam->format.sizeimage)
++		return -ENOLINK;
++	fmt->fmt.pix = cam->format;
++	return 0;
++}
++
++static int camsv_set_fmt(struct mtk_camsv *cam, struct v4l2_pix_format *pix, bool active)
++{
++	struct camsv_input *input = &cam->inputs[cam->input];
++	static struct lock_class_key key;
++	struct v4l2_subdev_state *state;
++	struct v4l2_subdev_format fmt = {
++		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
++		.pad = input->pad,
++	};
++	int ret;
++
++	if (!input->sensor)
++		return -ENOLINK;
++	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
++	if (ret)
++		return ret;
++	fmt.which = active ? V4L2_SUBDEV_FORMAT_ACTIVE : V4L2_SUBDEV_FORMAT_TRY;
++	fmt.format.width = pix->width;
++	fmt.format.height = pix->height;
++	if (active) {
++		state = v4l2_subdev_get_unlocked_active_state(input->sensor);
++	} else {
++		state = __v4l2_subdev_state_alloc(input->sensor, "mtk-camsv:try", &key);
++		if (IS_ERR(state))
++			return PTR_ERR(state);
++	}
++	if (state)
++		v4l2_subdev_lock_state(state);
++	ret = v4l2_subdev_call(input->sensor, pad, set_fmt, NULL, state, &fmt);
++	if (state)
++		v4l2_subdev_unlock_state(state);
++	if (!active)
++		__v4l2_subdev_state_free(state);
++	return ret ? ret : camsv_fill_pix(pix, &fmt.format, pix->bytesperline);
++}
++
++static int camsv_try_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	return camsv_set_fmt(video_drvdata(file), &fmt->fmt.pix, false);
++}
++
++static int camsv_s_fmt(struct file *file, void *priv, struct v4l2_format *fmt)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++	int ret;
++
++	if (vb2_is_busy(&cam->queue))
++		return -EBUSY;
++	ret = camsv_set_fmt(cam, &fmt->fmt.pix, true);
++	if (!ret)
++		cam->format = fmt->fmt.pix;
++	return ret;
++}
++
++static int camsv_enum_framesizes(struct file *file, void *priv,
++				 struct v4l2_frmsizeenum *fsize)
++{
++	struct mtk_camsv *cam = video_drvdata(file);
++	struct camsv_input *input = &cam->inputs[cam->input];
++	struct v4l2_subdev_format fmt = { .which = V4L2_SUBDEV_FORMAT_ACTIVE };
++	struct v4l2_subdev_frame_size_enum size = {
++		.index = fsize->index,
++		.pad = input->pad,
++		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
++	};
++	int ret;
++
++	if (!input->sensor || fsize->pixel_format != cam->format.pixelformat)
++		return -EINVAL;
++	fmt.pad = input->pad;
++	ret = v4l2_subdev_call_state_active(input->sensor, pad, get_fmt, &fmt);
++	if (ret)
++		return ret;
++	size.code = fmt.format.code;
++	ret = v4l2_subdev_call_state_active(input->sensor, pad, enum_frame_size, &size);
++	if (ret)
++		return ret;
++	fsize->type = V4L2_FRMSIZE_TYPE_DISCRETE;
++	fsize->discrete.width = size.max_width;
++	fsize->discrete.height = size.max_height;
++	return 0;
++}
++
++static const struct v4l2_ioctl_ops camsv_ioctl_ops = {
++	.vidioc_querycap = camsv_querycap,
++	.vidioc_enum_input = camsv_enum_input,
++	.vidioc_g_input = camsv_g_input,
++	.vidioc_s_input = camsv_s_input,
++	.vidioc_enum_fmt_vid_cap = camsv_enum_fmt,
++	.vidioc_g_fmt_vid_cap = camsv_g_fmt,
++	.vidioc_s_fmt_vid_cap = camsv_s_fmt,
++	.vidioc_try_fmt_vid_cap = camsv_try_fmt,
++	.vidioc_enum_framesizes = camsv_enum_framesizes,
++	.vidioc_reqbufs = vb2_ioctl_reqbufs,
++	.vidioc_create_bufs = vb2_ioctl_create_bufs,
++	.vidioc_prepare_buf = vb2_ioctl_prepare_buf,
++	.vidioc_querybuf = vb2_ioctl_querybuf,
++	.vidioc_qbuf = vb2_ioctl_qbuf,
++	.vidioc_dqbuf = vb2_ioctl_dqbuf,
++	.vidioc_expbuf = vb2_ioctl_expbuf,
++	.vidioc_streamon = vb2_ioctl_streamon,
++	.vidioc_streamoff = vb2_ioctl_streamoff,
++};
++
++static const struct v4l2_file_operations camsv_fops = {
++	.owner = THIS_MODULE,
++	.open = v4l2_fh_open,
++	.release = vb2_fop_release,
++	.poll = vb2_fop_poll,
++	.mmap = vb2_fop_mmap,
++	.unlocked_ioctl = video_ioctl2,
++};
++
++static int camsv_link_notify(struct media_link *link, u32 flags, unsigned int notification)
++{
++	struct mtk_camsv *cam = container_of(link->graph_obj.mdev, struct mtk_camsv, mdev);
++
++	/* VIDIOC_S_INPUT already holds the video lock. */
++	if (cam->switching_input)
 +		return 0;
 +
-+	switch (ctrl->id) {
-+	case V4L2_CID_VBLANK:
-+		ret = cci_write(sensor->regmap, HI1336_REG_FRAME_LENGTH, frame_length, NULL);
-+		break;
-+	case V4L2_CID_EXPOSURE:
-+		ret = cci_write(sensor->regmap, HI1336_REG_EXPOSURE, ctrl->val, NULL);
-+		break;
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		ret = cci_write(sensor->regmap, HI1336_REG_ANALOGUE_GAIN, ctrl->val, NULL);
-+		break;
-+	}
++	/*
++	 * V4L2 ioctls can take the graph mutex under the video lock.
++	 * An MC link change holds the graph mutex first.
++	 */
++	if (notification == MEDIA_DEV_NOTIFY_PRE_LINK_CH)
++		return mutex_trylock(&cam->lock) ? 0 : -EBUSY;
 +
-+	pm_runtime_put(sensor->dev);
-+	return ret;
++	mutex_unlock(&cam->lock);
++	return 0;
 +}
 +
-+static const struct v4l2_ctrl_ops hi1336_ctrl_ops = {
-+	.s_ctrl = hi1336_set_ctrl,
++static const struct media_device_ops camsv_media_ops = {
++	.link_notify = camsv_link_notify,
 +};
 +
-+static int hi1336_init_controls(struct hi1336 *sensor)
++static int camsv_link_setup(struct media_entity *entity, const struct media_pad *local,
++			    const struct media_pad *remote, u32 flags)
 +{
-+	unsigned int hblank = HI1336_LINE_LENGTH - HI1336_WIDTH;
-+	unsigned int vblank = HI1336_FRAME_LENGTH - HI1336_HEIGHT;
-+	struct v4l2_fwnode_device_properties props;
-+	struct v4l2_ctrl_handler *ctrls = &sensor->ctrls;
-+	struct v4l2_ctrl *link_freq, *hblank_ctrl;
-+	int ret;
-+
-+	v4l2_ctrl_handler_init(ctrls, 8);
-+	link_freq = v4l2_ctrl_new_int_menu(ctrls, NULL, V4L2_CID_LINK_FREQ,
-+					   0, 0, hi1336_link_freqs);
-+	if (link_freq)
-+		link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_PIXEL_RATE, HI1336_PIXEL_RATE,
-+			  HI1336_PIXEL_RATE, 1, HI1336_PIXEL_RATE);
-+	hblank_ctrl = v4l2_ctrl_new_std(ctrls, NULL, V4L2_CID_HBLANK, hblank,
-+					hblank, 1, hblank);
-+	if (hblank_ctrl)
-+		hblank_ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_VBLANK, vblank,
-+			  U16_MAX - HI1336_HEIGHT, 1, vblank);
-+	sensor->exposure = v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops,
-+					     V4L2_CID_EXPOSURE, HI1336_EXPOSURE_MIN,
-+					     HI1336_FRAME_LENGTH - HI1336_EXPOSURE_MARGIN,
-+					     1, 0x100);
-+	v4l2_ctrl_new_std(ctrls, &hi1336_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  0, 240, 1, 0);
-+	if (ctrls->error)
-+		return ctrls->error;
-+
-+	ret = v4l2_fwnode_device_parse(sensor->dev, &props);
-+	if (ret)
-+		return ret;
-+
-+	ret = v4l2_ctrl_new_fwnode_properties(ctrls, &hi1336_ctrl_ops, &props);
-+	if (ret)
-+		return ret;
-+
-+	sensor->sd.ctrl_handler = ctrls;
-+	return 0;
-+}
-+
-+static void hi1336_fill_format(struct v4l2_mbus_framefmt *format)
-+{
-+	*format = (struct v4l2_mbus_framefmt) {
-+		.width = HI1336_WIDTH,
-+		.height = HI1336_HEIGHT,
-+		.code = HI1336_CODE,
-+		.field = V4L2_FIELD_NONE,
-+		.colorspace = V4L2_COLORSPACE_RAW,
-+		.quantization = V4L2_QUANTIZATION_FULL_RANGE,
-+		.xfer_func = V4L2_XFER_FUNC_NONE,
-+	};
-+}
-+
-+static int hi1336_init_state(struct v4l2_subdev *sd, struct v4l2_subdev_state *state)
-+{
-+	hi1336_fill_format(v4l2_subdev_state_get_format(state, 0));
-+	return 0;
-+}
-+
-+static int hi1336_set_fmt(struct v4l2_subdev *sd,
-+			  const struct v4l2_subdev_client_info *ci,
-+			  struct v4l2_subdev_state *state,
-+			  struct v4l2_subdev_format *fmt)
-+{
-+	hi1336_fill_format(&fmt->format);
-+	*v4l2_subdev_state_get_format(state, fmt->pad) = fmt->format;
-+	return 0;
-+}
-+
-+static int hi1336_enum_code(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+			    struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	if (code->index)
-+		return -EINVAL;
-+	code->code = HI1336_CODE;
-+	return 0;
-+}
-+
-+static int hi1336_enum_size(struct v4l2_subdev *sd, struct v4l2_subdev_state *state,
-+			    struct v4l2_subdev_frame_size_enum *size)
-+{
-+	if (size->index || size->code != HI1336_CODE)
-+		return -EINVAL;
-+	size->min_width = HI1336_WIDTH;
-+	size->max_width = HI1336_WIDTH;
-+	size->min_height = HI1336_HEIGHT;
-+	size->max_height = HI1336_HEIGHT;
-+	return 0;
-+}
-+
-+static int hi1336_enable_streams(struct v4l2_subdev *sd,
-+				 struct v4l2_subdev_state *state,
-+				 u32 pad, u64 mask)
-+{
-+	struct hi1336 *sensor = to_hi1336(sd);
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(sensor->dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = cci_multi_reg_write(sensor->regmap, hi1336_init_regs,
-+				  ARRAY_SIZE(hi1336_init_regs), NULL);
-+	cci_multi_reg_write(sensor->regmap, hi1336_4160x3120_regs,
-+			    ARRAY_SIZE(hi1336_4160x3120_regs), &ret);
-+	if (!ret)
-+		ret = __v4l2_ctrl_handler_setup(sd->ctrl_handler);
-+	cci_write(sensor->regmap, HI1336_REG_STREAM, HI1336_STREAM_ON, &ret);
-+	if (ret) {
-+		pm_runtime_put(sensor->dev);
-+		return ret;
-+	}
-+
-+	fsleep(10000);
-+	return 0;
-+}
-+
-+static int hi1336_disable_streams(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state,
-+				  u32 pad, u64 mask)
-+{
-+	struct hi1336 *sensor = to_hi1336(sd);
-+	int ret;
-+
-+	ret = cci_write(sensor->regmap, HI1336_REG_STREAM, 0, NULL);
-+	if (ret)
-+		dev_err(sensor->dev, "failed to stop streaming: %d\n", ret);
-+	fsleep(10000);
-+	pm_runtime_put(sensor->dev);
-+	return 0;
-+}
-+
-+static const struct v4l2_subdev_video_ops hi1336_video_ops = {
-+	.s_stream = v4l2_subdev_s_stream_helper,
-+};
-+
-+static const struct v4l2_subdev_pad_ops hi1336_pad_ops = {
-+	.enum_mbus_code = hi1336_enum_code,
-+	.enum_frame_size = hi1336_enum_size,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = hi1336_set_fmt,
-+	.enable_streams = hi1336_enable_streams,
-+	.disable_streams = hi1336_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_ops hi1336_ops = {
-+	.video = &hi1336_video_ops,
-+	.pad = &hi1336_pad_ops,
-+};
-+
-+static const struct v4l2_subdev_internal_ops hi1336_internal_ops = {
-+	.init_state = hi1336_init_state,
-+};
-+
-+static const struct media_entity_operations hi1336_entity_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
-+};
-+
-+static int hi1336_check_bus(struct device *dev)
-+{
-+	struct v4l2_fwnode_endpoint bus = { .bus_type = V4L2_MBUS_CSI2_DPHY };
-+	struct fwnode_handle *endpoint;
-+	unsigned long freq_bitmap;
-+	int ret;
-+
-+	endpoint = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
-+	if (!endpoint)
-+		return -EINVAL;
-+
-+	ret = v4l2_fwnode_endpoint_alloc_parse(endpoint, &bus);
-+	fwnode_handle_put(endpoint);
-+	if (ret)
-+		return ret;
-+
-+	if (bus.bus.mipi_csi2.num_data_lanes != 4)
-+		ret = -EINVAL;
-+	else
-+		ret = v4l2_link_freq_to_bitmap(dev, bus.link_frequencies,
-+					       bus.nr_of_link_frequencies,
-+					       hi1336_link_freqs,
-+					       ARRAY_SIZE(hi1336_link_freqs),
-+					       &freq_bitmap);
-+	v4l2_fwnode_endpoint_free(&bus);
-+	return ret;
-+}
-+
-+static int hi1336_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct hi1336 *sensor;
++	struct mtk_camsv *cam = video_get_drvdata(media_entity_to_video_device(entity));
 +	unsigned int i;
 +	int ret;
 +
-+	ret = hi1336_check_bus(dev);
++	lockdep_assert_held(&cam->lock);
++	lockdep_assert_held(&cam->mdev.graph_mutex);
++
++	if (vb2_is_busy(&cam->queue))
++		return -EBUSY;
++	if (!(flags & MEDIA_LNK_FL_ENABLED))
++		return 0;
++	if (media_pad_remote_pad_first(local))
++		return -EBUSY;
++
++	for (i = 0; i < cam->num_inputs; i++) {
++		struct camsv_input *input = &cam->inputs[i];
++
++		if (!input->sensor || remote != &input->sensor->entity.pads[input->pad])
++			continue;
++		ret = camsv_sensor_format(input, &cam->format);
++		if (!ret)
++			cam->input = i;
++		return ret;
++	}
++
++	return -ENOLINK;
++}
++
++static const struct media_entity_operations camsv_entity_ops = {
++	.link_setup = camsv_link_setup,
++};
++
++static int camsv_bound(struct v4l2_async_notifier *notifier,
++		       struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
++{
++	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
++	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
++	struct camsv_input *input = &cam->inputs[conn->index];
++	u32 flags = 0;
++	int pad, ret = 0;
++
++	pad = media_entity_get_fwnode_pad(&sd->entity, asc->match.fwnode, MEDIA_PAD_FL_SOURCE);
++	if (pad < 0)
++		return pad;
++	mutex_lock(&cam->lock);
++	mutex_lock(&cam->mdev.graph_mutex);
++	input->sensor = sd;
++	input->pad = pad;
++	if (conn->index == cam->input && !vb2_is_busy(&cam->queue)) {
++		ret = camsv_sensor_format(input, &cam->format);
++		flags = MEDIA_LNK_FL_ENABLED;
++	}
++	if (!ret)
++		ret = media_create_pad_link(&sd->entity, pad, &cam->vdev.entity, 0, flags);
 +	if (ret)
-+		return dev_err_probe(dev, ret, "invalid CSI-2 endpoint\n");
-+
-+	sensor = devm_kzalloc_obj(dev, *sensor);
-+	if (!sensor)
-+		return -ENOMEM;
-+
-+	sensor->dev = dev;
-+	sensor->xclk = devm_v4l2_sensor_clk_get(dev, NULL);
-+	if (IS_ERR(sensor->xclk))
-+		return dev_err_probe(dev, PTR_ERR(sensor->xclk), "sensor clock\n");
-+	if (clk_get_rate(sensor->xclk) != HI1336_XCLK_RATE)
-+		return dev_err_probe(dev, -EINVAL, "sensor clock must be 24 MHz\n");
-+
-+	sensor->reset = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	if (IS_ERR(sensor->reset))
-+		return dev_err_probe(dev, PTR_ERR(sensor->reset), "reset GPIO\n");
-+
-+	for (i = 0; i < ARRAY_SIZE(sensor->supplies); i++)
-+		sensor->supplies[i].supply = hi1336_supply_names[i];
-+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(sensor->supplies), sensor->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "sensor supplies\n");
-+
-+	sensor->regmap = devm_cci_regmap_init_i2c(client, 16);
-+	if (IS_ERR(sensor->regmap))
-+		return PTR_ERR(sensor->regmap);
-+
-+	v4l2_i2c_subdev_init(&sensor->sd, client, &hi1336_ops);
-+	ret = hi1336_power_on(dev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "sensor power-on\n");
-+
-+	ret = hi1336_identify(sensor);
-+	if (ret)
-+		goto power_off;
-+
-+	ret = hi1336_init_controls(sensor);
-+	if (ret)
-+		goto free_ctrls;
-+
-+	sensor->sd.internal_ops = &hi1336_internal_ops;
-+	sensor->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	sensor->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+	sensor->sd.entity.ops = &hi1336_entity_ops;
-+	sensor->sd.state_lock = sensor->ctrls.lock;
-+	sensor->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&sensor->sd.entity, 1, &sensor->pad);
-+	if (ret)
-+		goto free_ctrls;
-+
-+	ret = v4l2_subdev_init_finalize(&sensor->sd);
-+	if (ret)
-+		goto cleanup_entity;
-+
-+	pm_runtime_set_active(dev);
-+	pm_runtime_enable(dev);
-+	ret = v4l2_async_register_subdev_sensor(&sensor->sd);
-+	if (ret)
-+		goto disable_pm;
-+
-+	pm_runtime_idle(dev);
-+	return 0;
-+
-+disable_pm:
-+	pm_runtime_disable(dev);
-+	pm_runtime_set_suspended(dev);
-+	v4l2_subdev_cleanup(&sensor->sd);
-+cleanup_entity:
-+	media_entity_cleanup(&sensor->sd.entity);
-+free_ctrls:
-+	v4l2_ctrl_handler_free(&sensor->ctrls);
-+power_off:
-+	hi1336_power_off(dev);
++		input->sensor = NULL;
++	else
++		input->link = media_entity_find_link(&sd->entity.pads[pad], &cam->pad);
++	mutex_unlock(&cam->mdev.graph_mutex);
++	mutex_unlock(&cam->lock);
 +	return ret;
 +}
 +
-+static void hi1336_remove(struct i2c_client *client)
++static void camsv_unbind(struct v4l2_async_notifier *notifier,
++			 struct v4l2_subdev *sd, struct v4l2_async_connection *asc)
 +{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct device *dev = &client->dev;
++	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
++	struct camsv_connection *conn = container_of(asc, struct camsv_connection, asc);
++	struct camsv_input *input = &cam->inputs[conn->index];
 +
-+	v4l2_async_unregister_subdev(sd);
-+	v4l2_subdev_cleanup(sd);
-+	media_entity_cleanup(&sd->entity);
-+	v4l2_ctrl_handler_free(sd->ctrl_handler);
-+	pm_runtime_disable(dev);
-+	if (!pm_runtime_status_suspended(dev))
-+		hi1336_power_off(dev);
-+	pm_runtime_set_suspended(dev);
++	mutex_lock(&cam->lock);
++	if (conn->index == cam->input && vb2_is_streaming(&cam->queue))
++		vb2_streamoff(&cam->queue, cam->queue.type);
++	input->sensor = NULL;
++	input->link = NULL;
++	mutex_unlock(&cam->lock);
 +}
 +
-+static DEFINE_RUNTIME_DEV_PM_OPS(hi1336_pm_ops, hi1336_power_off, hi1336_power_on, NULL);
++static int camsv_complete(struct v4l2_async_notifier *notifier)
++{
++	struct mtk_camsv *cam = container_of(notifier, struct mtk_camsv, notifier);
++	int ret;
 +
-+static const struct of_device_id hi1336_of_match[] = {
-+	{ .compatible = "hynix,hi1336" },
++	ret = v4l2_device_register_subdev_nodes(&cam->v4l2_dev);
++	if (ret || cam->mdev.devnode)
++		return ret;
++
++	return media_device_register(&cam->mdev);
++}
++
++static const struct v4l2_async_notifier_operations camsv_notify_ops = {
++	.bound = camsv_bound,
++	.unbind = camsv_unbind,
++	.complete = camsv_complete,
++};
++
++static int camsv_add_sensors(struct mtk_camsv *cam)
++{
++	struct device *seninf = mtk_seninf_dev(cam->seninf);
++	struct fwnode_handle *endpoint;
++	unsigned int port;
++
++	/* Enumerate CSI inputs in port order regardless of DT source order. */
++	for (port = 0; port < SENINF_NUM_PORTS; port++) {
++		struct v4l2_fwnode_endpoint local = { .bus_type = V4L2_MBUS_CSI2_DPHY };
++		struct camsv_connection *conn;
++		int ret;
++
++		endpoint = fwnode_graph_get_endpoint_by_id(dev_fwnode(seninf), port, 0, 0);
++		if (!endpoint)
++			continue;
++		ret = v4l2_fwnode_endpoint_parse(endpoint, &local);
++		if (ret || local.bus.mipi_csi2.num_data_lanes != 4) {
++			fwnode_handle_put(endpoint);
++			return ret ? ret : -EINVAL;
++		}
++		conn = v4l2_async_nf_add_fwnode_remote(&cam->notifier, endpoint,
++						       struct camsv_connection);
++		fwnode_handle_put(endpoint);
++		if (IS_ERR(conn))
++			return PTR_ERR(conn);
++		conn->index = cam->num_inputs;
++		cam->inputs[cam->num_inputs++].port = port;
++	}
++	return cam->num_inputs ? 0 : -ENODEV;
++}
++
++static void camsv_release(struct v4l2_device *v4l2_dev)
++{
++	struct mtk_camsv *cam = container_of(v4l2_dev, struct mtk_camsv, v4l2_dev);
++
++	media_entity_cleanup(&cam->vdev.entity);
++	media_device_cleanup(&cam->mdev);
++	mutex_destroy(&cam->lock);
++	kfree(cam);
++}
++
++static int camsv_register(struct mtk_camsv *cam)
++{
++	int ret;
++
++	v4l2_async_nf_init(&cam->notifier, &cam->v4l2_dev);
++	cam->notifier.ops = &camsv_notify_ops;
++	ret = camsv_add_sensors(cam);
++	if (ret)
++		goto cleanup_notifier;
++	cam->queue = (struct vb2_queue) {
++		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
++		.io_modes = VB2_MMAP | VB2_DMABUF,
++		.drv_priv = cam,
++		.buf_struct_size = sizeof(struct camsv_buffer),
++		.ops = &camsv_queue_ops,
++		.mem_ops = &vb2_dma_contig_memops,
++		.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC,
++		.lock = &cam->lock,
++		.min_queued_buffers = 1,
++		.dev = cam->dev,
++	};
++	ret = vb2_queue_init(&cam->queue);
++	if (ret)
++		goto cleanup_notifier;
++	cam->vdev = (struct video_device) {
++		.name = "mtk-camsv",
++		.v4l2_dev = &cam->v4l2_dev,
++		.fops = &camsv_fops,
++		.ioctl_ops = &camsv_ioctl_ops,
++		.release = video_device_release_empty,
++		.lock = &cam->lock,
++		.queue = &cam->queue,
++		.device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_STREAMING,
++	};
++	cam->vdev.entity.ops = &camsv_entity_ops;
++	cam->pad.flags = MEDIA_PAD_FL_SINK | MEDIA_PAD_FL_MUST_CONNECT;
++	ret = media_entity_pads_init(&cam->vdev.entity, 1, &cam->pad);
++	if (ret)
++		goto release_queue;
++
++	video_set_drvdata(&cam->vdev, cam);
++	ret = video_register_device(&cam->vdev, VFL_TYPE_VIDEO, -1);
++	if (ret)
++		goto release_queue;
++
++	ret = v4l2_async_nf_register(&cam->notifier);
++	if (!ret)
++		return 0;
++
++	vb2_video_unregister_device(&cam->vdev);
++	goto cleanup_notifier;
++release_queue:
++	vb2_queue_release(&cam->queue);
++cleanup_notifier:
++	v4l2_async_nf_cleanup(&cam->notifier);
++	return ret;
++}
++
++static int camsv_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct mtk_camsv *cam;
++	int ret;
++
++	cam = kzalloc_obj(*cam);
++	if (!cam)
++		return -ENOMEM;
++	cam->dev = dev;
++	cam->v4l2_dev.release = camsv_release;
++	cam->v4l2_dev.mdev = &cam->mdev;
++	cam->mdev.dev = dev;
++	cam->mdev.ops = &camsv_media_ops;
++	strscpy(cam->mdev.driver_name, "mtk-isp7", sizeof(cam->mdev.driver_name));
++	strscpy(cam->mdev.model, "MT6983 CAMSV", sizeof(cam->mdev.model));
++	media_device_init(&cam->mdev);
++	mutex_init(&cam->lock);
++	spin_lock_init(&cam->dma_lock);
++	INIT_LIST_HEAD(&cam->pending);
++	cam->seninf = mtk_seninf_get(dev);
++	if (IS_ERR(cam->seninf)) {
++		ret = PTR_ERR(cam->seninf);
++		goto free_cam;
++	}
++	cam->base = devm_platform_ioremap_resource_byname(pdev, "camsv");
++	if (IS_ERR(cam->base)) {
++		ret = PTR_ERR(cam->base);
++		goto free_cam;
++	}
++	ret = devm_clk_bulk_get_all(dev, &cam->clks);
++	if (ret < 0)
++		goto free_cam;
++	cam->num_clks = ret;
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(34));
++	if (ret)
++		goto free_cam;
++	cam->irq = platform_get_irq(pdev, 0);
++	if (cam->irq < 0) {
++		ret = cam->irq;
++		goto free_cam;
++	}
++	ret = devm_request_irq(dev, cam->irq, camsv_irq, IRQF_NO_AUTOEN, dev_name(dev), cam);
++	if (ret)
++		goto free_cam;
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		goto free_cam;
++	ret = v4l2_device_register(dev, &cam->v4l2_dev);
++	if (ret)
++		goto free_cam;
++	ret = camsv_register(cam);
++	if (ret) {
++		v4l2_device_unregister(&cam->v4l2_dev);
++		v4l2_device_put(&cam->v4l2_dev);
++		return dev_err_probe(dev, ret, "failed to register CAMSV\n");
++	}
++	platform_set_drvdata(pdev, cam);
++	return 0;
++
++free_cam:
++	camsv_release(&cam->v4l2_dev);
++	return dev_err_probe(dev, ret, "failed to register CAMSV\n");
++}
++
++static void camsv_remove(struct platform_device *pdev)
++{
++	struct mtk_camsv *cam = platform_get_drvdata(pdev);
++
++	vb2_video_unregister_device(&cam->vdev);
++	v4l2_async_nf_unregister(&cam->notifier);
++	v4l2_async_nf_cleanup(&cam->notifier);
++	media_device_unregister(&cam->mdev);
++	v4l2_device_unregister(&cam->v4l2_dev);
++	v4l2_device_put(&cam->v4l2_dev);
++}
++
++static const struct of_device_id camsv_of_match[] = {
++	{ .compatible = "mediatek,mt6983-camsv" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, hi1336_of_match);
++MODULE_DEVICE_TABLE(of, camsv_of_match);
 +
-+static struct i2c_driver hi1336_driver = {
++static struct platform_driver mtk_camsv_driver = {
++	.probe = camsv_probe,
++	.remove = camsv_remove,
 +	.driver = {
-+		.name = "hi1336",
-+		.of_match_table = hi1336_of_match,
-+		.pm = pm_ptr(&hi1336_pm_ops),
++		.name = "mtk-isp7-camsv",
++		.of_match_table = camsv_of_match,
 +	},
-+	.probe = hi1336_probe,
-+	.remove = hi1336_remove,
 +};
-+module_i2c_driver(hi1336_driver);
 +
-+MODULE_DESCRIPTION("SK Hynix HI1336 camera sensor");
++static struct platform_driver * const mtk_isp7_drivers[] = {
++	&mtk_seninf_driver,
++	&mtk_camsv_driver,
++};
++
++static int __init mtk_isp7_init(void)
++{
++	return platform_register_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
++}
++module_init(mtk_isp7_init);
++
++static void __exit mtk_isp7_exit(void)
++{
++	platform_unregister_drivers(mtk_isp7_drivers, ARRAY_SIZE(mtk_isp7_drivers));
++}
++module_exit(mtk_isp7_exit);
++
++MODULE_DESCRIPTION("MediaTek MT6983 SENINF and CAMSV camera capture");
 +MODULE_LICENSE("GPL");
+diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
+new file mode 100644
+index 000000000000..d007cc37b586
+--- /dev/null
++++ b/drivers/media/platform/mediatek/isp7/mtk-isp7-seninf.c
+@@ -0,0 +1,395 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* MT6983 SENINF 3.0 receiver, based on MediaTek's ISP7.1 SENINF driver. */
++
++#include <linux/bitfield.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/io.h>
++#include <linux/math64.h>
++#include <linux/of.h>
++#include <linux/of_graph.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <media/mipi-csi2.h>
++
++#include "mtk-isp7.h"
++
++#define SENINF_TOP_MUX			0x0010
++#define SENINF_TOP_MUX_INPUT		GENMASK(4, 0)
++#define SENINF_TOP_PHY(p)		(0x0040 + (p) * 4)
++#define SENINF_TOP_DPHY_EN		BIT(0)
++#define SENINF_TOP_CPHY_EN		BIT(1)
++#define SENINF_TOP_SPLIT_MODE		GENMASK(9, 8)
++#define SENINF_CTRL(i)			(0x0200 + (i) * 0x1000)
++#define SENINF_EN			BIT(0)
++#define SENINF_CSI2_CTRL(i)		(0x0210 + (i) * 0x1000)
++#define SENINF_CSI2_ENABLE		BIT(0)
++#define SENINF_CSI2_RESET		BIT(4)
++
++#define SENINF_CSI2(i)			(0x0a00 + (i) * 0x1000)
++#define CSI2_EN				0x0000
++#define CSI2_OPT			0x0004
++#define CSI2_OPT_ECC_ENABLE		BIT(1)
++#define CSI2_OPT_BYTE_TO_PIXEL		BIT(2)
++#define CSI2_OPT_IMAGE_ENABLE		BIT(4)
++#define CSI2_OPT_FIFO_PUSH_ENABLE	GENMASK(21, 16)
++#define CSI2_HDR			0x0008
++#define CSI2_RESYNC			0x0010
++#define CSI2_RESYNC_DMY_CNT		GENMASK(31, 28)
++#define CSI2_RESYNC_DMY_CYCLE		GENMASK(27, 16)
++#define CSI2_RESYNC_DMY_EN		GENMASK(15, 12)
++#define CSI2_DI0			0x0020
++#define CSI2_DI_DT			GENMASK(21, 16)
++#define CSI2_DI_DT_INTERLEAVE		BIT(4)
++#define CSI2_DI_VC_INTERLEAVE		BIT(0)
++#define CSI2_CH0			0x0060
++#define CSI2_DI0_ENABLE			BIT(8)
++#define CSI2_IRQ_STATUS			0x00c8
++#define CSI2_LINE_FRAME			0x00d0
++#define CSI2_LAST_PACKET		0x00d4
++#define CSI2_PACKET_COUNT		0x00dc
++#define CSI2_DEBUG			0x00e0
++#define CSI2_DEBUG_PACKET_COUNT		BIT(17)
++
++#define SENINF_MUX1_CTRL		0x0d00
++#define SENINF_MUX1_ENABLE		BIT(0)
++#define SENINF_MUX1_RESET		GENMASK(2, 1)
++#define SENINF_MUX1_SOURCE		0x0d04
++#define SENINF_MUX_PIX_MODE		GENMASK(9, 8)
++#define SENINF_MUX_FIFO_ENABLE		GENMASK(20, 16)
++#define SENINF_MUX_CHAN0		8
++#define SENINF_MUX1_IRQ_STATUS		0x0d18
++#define SENINF_CAMMUX(i)		(0x0400 + (i) * 0x20)
++#define CAMMUX_CTRL			0x00
++#define CAMMUX_PIX_MODE			GENMASK(9, 8)
++#define CAMMUX_ENABLE			BIT(7)
++#define CAMMUX_CHECK			BIT(15)
++#define CAMMUX_OPT			0x04
++#define CAMMUX_DT			GENMASK(13, 8)
++#define CAMMUX_DT_ENABLE		BIT(15)
++#define CAMMUX_VC_ENABLE		BIT(7)
++#define CAMMUX_IRQ_STATUS		0x0c
++#define CAMMUX_EXPECTED			0x14
++#define CAMMUX_MEASURED			0x18
++
++#define RX_ANA0				0x0000
++#define RX_BG_CORE_EN			BIT(0)
++#define RX_BG_LPF_EN			BIT(1)
++#define RX_HS_MODE			GENMASK(7, 6)
++#define RX_CLOCK_SEL			GENMASK(10, 8)
++#define RX_CLOCK_MODE			GENMASK(14, 12)
++#define RX_CPHY_EN			BIT(20)
++#define RX_THRESHOLD			0x0004
++#define RX_THRESHOLD_MASK		0x00070f77
++#define RX_THRESHOLD_DEFAULT		0x00020844
++#define RX_TERM_MASK			0x00001f1f
++#define RX_TERM_50_OHM			0x00001010
++#define RX_TERM0			0x0008
++#define RX_TERM0_ALP_MASK		0x77000000
++#define RX_TERM0_ALP_DEFAULT		0x44000000
++#define RX_TERM1			0x000c
++#define RX_TERM2			0x0010
++#define RX_EQUALIZER			0x0014
++#define RX_EQ_MASK			GENMASK(10, 0)
++#define RX_EQ_LOW_RATE			(BIT(6) | BIT(2))
++#define RX_CALIBRATION			0x0020
++#define RX_EQ_OFFSET_CAL_EN		GENMASK(21, 16)
++#define RX_ASYNC_FIFO			0x00f4
++#define RX_DUMMY_ENABLE			BIT(2)
++#define RX_ASYNC_MODE			GENMASK(7, 4)
++#define RX_DUMMY_PREPARE		GENMASK(19, 16)
++#define RX_DUMMY_COUNT			GENMASK(23, 20)
++
++#define DPHY_LANE_ENABLE		0x0000
++#define DPHY_CLOCK0_ENABLE		BIT(0)
++#define DPHY_DATA_ENABLE		GENMASK(11, 8)
++#define DPHY_LANE_ROUTE			0x0004
++#define DPHY_ROUTE_MUX_ENABLE		BIT(31)
++#define DPHY_ROUTE_CLK0			GENMASK(2, 0)
++#define DPHY_ROUTE_D0			GENMASK(10, 8)
++#define DPHY_ROUTE_D1			GENMASK(14, 12)
++#define DPHY_ROUTE_D2			GENMASK(18, 16)
++#define DPHY_ROUTE_D3			GENMASK(22, 20)
++#define DPHY_CLOCK0_HS			0x0010
++#define DPHY_CLOCK1_HS			0x0014
++#define DPHY_DATA_HS(lane)		(0x0020 + (lane) * 4)
++#define DPHY_SETTLE			GENMASK(23, 16)
++#define DPHY_TRAIL			GENMASK(15, 8)
++#define DPHY_TRAIL_EN			BIT(29)
++#define DPHY_RX_SPARE			0x00f0
++
++struct mtk_seninf {
++	struct device *dev;
++	void __iomem *base;
++	void __iomem *rx;
++	struct clk *core;
++	struct clk *timing;
++	struct clk_bulk_data port_clks[SENINF_NUM_PORTS];
++};
++
++static const unsigned int rx_offsets[SENINF_NUM_PORTS] = {
++	0, 0x10000, 0x4000, 0x14000, 0x8000, 0xc000,
++};
++
++static void seninf_update(void __iomem *reg, u32 mask, u32 value)
++{
++	writel((readl(reg) & ~mask) | value, reg);
++}
++
++static void seninf_rx_power(void __iomem *rx, bool on)
++{
++	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, 0);
++	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN | RX_BG_CORE_EN, 0);
++	fsleep(200);
++	if (!on)
++		return;
++
++	seninf_update(rx + RX_ANA0, RX_BG_CORE_EN, RX_BG_CORE_EN);
++	fsleep(30);
++	seninf_update(rx + RX_ANA0, RX_BG_LPF_EN, RX_BG_LPF_EN);
++	udelay(1);
++	seninf_update(rx + RX_CALIBRATION, RX_EQ_OFFSET_CAL_EN, RX_EQ_OFFSET_CAL_EN);
++}
++
++static void seninf_rx_config(void __iomem *rx, bool clock_lane)
++{
++	u32 conf = RX_CLOCK_SEL | RX_HS_MODE;
++
++	if (clock_lane)
++		conf |= BIT(14);
++	seninf_update(rx + RX_ANA0, RX_CPHY_EN | RX_CLOCK_SEL | RX_CLOCK_MODE |
++		      RX_HS_MODE, conf);
++	seninf_update(rx + RX_THRESHOLD, RX_THRESHOLD_MASK, RX_THRESHOLD_DEFAULT);
++	seninf_update(rx + RX_TERM0, RX_TERM_MASK | RX_TERM0_ALP_MASK,
++		      RX_TERM_50_OHM | RX_TERM0_ALP_DEFAULT);
++	seninf_update(rx + RX_TERM1, RX_TERM_MASK, RX_TERM_50_OHM);
++	seninf_update(rx + RX_TERM2, RX_TERM_MASK, RX_TERM_50_OHM);
++	seninf_update(rx + RX_EQUALIZER, RX_EQ_MASK, RX_EQ_LOW_RATE);
++}
++
++static void seninf_dphy_config(void __iomem *rx, unsigned long clock, u64 rate)
++{
++	void __iomem *dphy = rx + 0x2000;
++	unsigned int settle, trail, lane;
++	u64 max_trail_ns = div64_u64(224ULL * NSEC_PER_SEC, rate);
++	u32 hs;
++
++	/* Use a 100 ns settle time and the stock sensors' ~75 ns TX trail. */
++	settle = DIV_ROUND_UP_ULL((u64)clock * 100, NSEC_PER_SEC);
++	hs = FIELD_PREP(DPHY_SETTLE, settle);
++	if (max_trail_ns > 75) {
++		trail = DIV_ROUND_UP_ULL(clock * (max_trail_ns - 75), NSEC_PER_SEC);
++		hs |= FIELD_PREP(DPHY_TRAIL, min(trail, 255U)) | DPHY_TRAIL_EN;
++	}
++
++	for (lane = 0; lane < 4; lane++)
++		writel(hs, dphy + DPHY_DATA_HS(lane));
++	writel(0, dphy + DPHY_CLOCK0_HS);
++	writel(0, dphy + DPHY_CLOCK1_HS);
++	writel(DPHY_ROUTE_MUX_ENABLE | FIELD_PREP(DPHY_ROUTE_CLK0, 2) |
++	       FIELD_PREP(DPHY_ROUTE_D0, 1) | FIELD_PREP(DPHY_ROUTE_D1, 3) |
++	       FIELD_PREP(DPHY_ROUTE_D2, 0) | FIELD_PREP(DPHY_ROUTE_D3, 4),
++	       dphy + DPHY_LANE_ROUTE);
++	writel(DPHY_CLOCK0_ENABLE | DPHY_DATA_ENABLE, dphy + DPHY_LANE_ENABLE);
++	writel(0xf1, dphy + DPHY_RX_SPARE);
++
++	seninf_rx_config(rx, true);
++	seninf_rx_config(rx + 0x1000, false);
++	writel(RX_DUMMY_ENABLE | FIELD_PREP(RX_ASYNC_MODE, 5) |
++	       FIELD_PREP(RX_DUMMY_PREPARE, 4) | FIELD_PREP(RX_DUMMY_COUNT, 1),
++	       rx + RX_ASYNC_FIFO);
++	seninf_rx_power(rx, true);
++	seninf_rx_power(rx + 0x1000, true);
++}
++
++int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
++		     unsigned int width, unsigned int height,
++		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq)
++{
++	void __iomem *base = seninf->base;
++	void __iomem *mux = base + SENINF_CAMMUX(cammux);
++	unsigned int input = port * 2;
++	void __iomem *csi = base + SENINF_CSI2(input);
++	u64 rate = link_freq * 2;
++	unsigned long clock;
++	u32 cycles;
++	int ret;
++
++	if (port >= SENINF_NUM_PORTS || !link_freq || rate >= 2500000000ULL)
++		return -EINVAL;
++
++	ret = pm_runtime_resume_and_get(seninf->dev);
++	if (ret < 0)
++		return ret;
++	ret = clk_prepare_enable(seninf->core);
++	if (ret)
++		goto suspend;
++	ret = clk_prepare_enable(seninf->timing);
++	if (ret)
++		goto disable_core;
++	ret = clk_prepare_enable(seninf->port_clks[port].clk);
++	if (ret)
++		goto disable_timing;
++
++	clock = clk_get_rate(seninf->port_clks[port].clk);
++	cycles = div64_u64(64ULL * clock, rate) + 1;
++	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET,
++		      SENINF_CSI2_RESET);
++	udelay(1);
++	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_RESET, 0);
++	writel(0, csi + CSI2_EN);
++	writel(CSI2_OPT_ECC_ENABLE | CSI2_OPT_BYTE_TO_PIXEL |
++	       CSI2_OPT_IMAGE_ENABLE | CSI2_OPT_FIFO_PUSH_ENABLE, csi + CSI2_OPT);
++	writel(0, csi + CSI2_HDR);
++	writel(FIELD_PREP(CSI2_RESYNC_DMY_CNT, 3) |
++	       FIELD_PREP(CSI2_RESYNC_DMY_CYCLE, cycles) |
++	       FIELD_PREP(CSI2_RESYNC_DMY_EN, 15) | 0x106, csi + CSI2_RESYNC);
++	writel(FIELD_PREP(CSI2_DI_DT, MIPI_CSI2_DT_RAW10) |
++	       CSI2_DI_DT_INTERLEAVE | CSI2_DI_VC_INTERLEAVE, csi + CSI2_DI0);
++	writel(CSI2_DI0_ENABLE, csi + CSI2_CH0);
++	writel(CSI2_DEBUG_PACKET_COUNT, csi + CSI2_DEBUG);
++	writel(U32_MAX, csi + CSI2_IRQ_STATUS);
++	seninf_update(base + SENINF_TOP_PHY(port),
++		      SENINF_TOP_DPHY_EN | SENINF_TOP_CPHY_EN | SENINF_TOP_SPLIT_MODE,
++		      SENINF_TOP_DPHY_EN);
++	seninf_dphy_config(seninf->rx + rx_offsets[port], clock, rate);
++	writel(0xf, csi + CSI2_EN);
++	seninf_update(base + SENINF_CSI2_CTRL(input), SENINF_CSI2_ENABLE,
++		      SENINF_CSI2_ENABLE);
++	writel(SENINF_EN, base + SENINF_CTRL(input));
++
++	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
++	writel(SENINF_MUX_FIFO_ENABLE | FIELD_PREP(SENINF_MUX_PIX_MODE, pixel_mode) |
++	       SENINF_MUX_CHAN0, base + SENINF_MUX1_SOURCE);
++	writel(SENINF_MUX1_ENABLE | SENINF_MUX1_RESET, base + SENINF_MUX1_CTRL);
++	udelay(1);
++	writel(SENINF_MUX1_ENABLE, base + SENINF_MUX1_CTRL);
++	seninf_update(base + SENINF_TOP_MUX, SENINF_TOP_MUX_INPUT,
++		      FIELD_PREP(SENINF_TOP_MUX_INPUT, input));
++	writel(FIELD_PREP(CAMMUX_DT, MIPI_CSI2_DT_RAW10) |
++	       CAMMUX_DT_ENABLE | CAMMUX_VC_ENABLE, mux + CAMMUX_OPT);
++	writel(height << 16 | width, mux + CAMMUX_EXPECTED);
++	writel(CAMMUX_CHECK | CAMMUX_ENABLE |
++	       FIELD_PREP(CAMMUX_PIX_MODE, pixel_mode), mux + CAMMUX_CTRL);
++	return 0;
++
++disable_timing:
++	clk_disable_unprepare(seninf->timing);
++disable_core:
++	clk_disable_unprepare(seninf->core);
++suspend:
++	pm_runtime_put(seninf->dev);
++	return ret;
++}
++
++void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
++		     unsigned int cammux)
++{
++	void __iomem *base = seninf->base;
++	void __iomem *rx = seninf->rx + rx_offsets[port];
++	void __iomem *csi = base + SENINF_CSI2(port * 2);
++	void __iomem *mux = base + SENINF_CAMMUX(cammux);
++
++	dev_dbg(seninf->dev,
++		"CSI%u packets %08x status %08x opt %08x last %08x line/frame %08x, cammux %08x size %08x\n",
++		port, readl(csi + CSI2_PACKET_COUNT), readl(csi + CSI2_IRQ_STATUS),
++		readl(csi + CSI2_OPT), readl(csi + CSI2_LAST_PACKET),
++		readl(csi + CSI2_LINE_FRAME),
++		readl(mux + CAMMUX_IRQ_STATUS), readl(mux + CAMMUX_MEASURED));
++	dev_dbg(seninf->dev, "mux top %08x, control %08x, source %08x, status %08x, cammux control %08x option %08x\n",
++		readl(base + SENINF_TOP_MUX), readl(base + SENINF_MUX1_CTRL),
++		readl(base + SENINF_MUX1_SOURCE), readl(base + SENINF_MUX1_IRQ_STATUS),
++		readl(mux + CAMMUX_CTRL), readl(mux + CAMMUX_OPT));
++	writel(0, mux + CAMMUX_CTRL);
++	writel(0, base + SENINF_MUX1_CTRL);
++	writel(0, base + SENINF_CTRL(port * 2));
++	seninf_update(base + SENINF_CSI2_CTRL(port * 2), SENINF_CSI2_ENABLE, 0);
++	writel(0, csi + CSI2_EN);
++	writel(0, rx + 0x2000 + DPHY_LANE_ENABLE);
++	seninf_rx_power(rx, false);
++	seninf_rx_power(rx + 0x1000, false);
++	clk_disable_unprepare(seninf->port_clks[port].clk);
++	clk_disable_unprepare(seninf->timing);
++	clk_disable_unprepare(seninf->core);
++	pm_runtime_put(seninf->dev);
++}
++
++struct mtk_seninf *mtk_seninf_get(struct device *consumer)
++{
++	struct device_node *of_node;
++	struct platform_device *pdev;
++	struct mtk_seninf *seninf;
++
++	of_node = of_graph_get_remote_node(consumer->of_node, 0, 0);
++	if (!of_node)
++		return ERR_PTR(-ENODEV);
++	pdev = of_find_device_by_node(of_node);
++	of_node_put(of_node);
++	if (!pdev)
++		return ERR_PTR(-EPROBE_DEFER);
++
++	seninf = platform_get_drvdata(pdev);
++	if (!seninf || !device_link_add(consumer, &pdev->dev, DL_FLAG_AUTOREMOVE_CONSUMER))
++		seninf = ERR_PTR(-EPROBE_DEFER);
++	put_device(&pdev->dev);
++	return seninf;
++}
++
++struct device *mtk_seninf_dev(struct mtk_seninf *seninf)
++{
++	return seninf->dev;
++}
++
++static int mtk_seninf_probe(struct platform_device *pdev)
++{
++	static const char * const port_names[SENINF_NUM_PORTS] = {
++		"csi0", "csi1", "csi2", "csi3", "csi4", "csi5",
++	};
++	struct device *dev = &pdev->dev;
++	struct mtk_seninf *seninf;
++	unsigned int i;
++	int ret;
++
++	seninf = devm_kzalloc(dev, sizeof(*seninf), GFP_KERNEL);
++	if (!seninf)
++		return -ENOMEM;
++	seninf->dev = dev;
++	seninf->base = devm_platform_ioremap_resource_byname(pdev, "seninf");
++	if (IS_ERR(seninf->base))
++		return PTR_ERR(seninf->base);
++	seninf->rx = devm_platform_ioremap_resource_byname(pdev, "rx");
++	if (IS_ERR(seninf->rx))
++		return PTR_ERR(seninf->rx);
++	seninf->core = devm_clk_get(dev, "seninf");
++	if (IS_ERR(seninf->core))
++		return dev_err_probe(dev, PTR_ERR(seninf->core), "failed to get core clock\n");
++	seninf->timing = devm_clk_get(dev, "camtm");
++	if (IS_ERR(seninf->timing))
++		return dev_err_probe(dev, PTR_ERR(seninf->timing), "failed to get timing clock\n");
++	for (i = 0; i < SENINF_NUM_PORTS; i++)
++		seninf->port_clks[i].id = port_names[i];
++	ret = devm_clk_bulk_get(dev, SENINF_NUM_PORTS, seninf->port_clks);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get CSI clocks\n");
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++	platform_set_drvdata(pdev, seninf);
++	return 0;
++}
++
++static const struct of_device_id mtk_seninf_of_match[] = {
++	{ .compatible = "mediatek,mt6983-seninf" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, mtk_seninf_of_match);
++
++struct platform_driver mtk_seninf_driver = {
++	.probe = mtk_seninf_probe,
++	.driver = {
++		.name = "mtk-isp7-seninf",
++		.of_match_table = mtk_seninf_of_match,
++	},
++};
+diff --git a/drivers/media/platform/mediatek/isp7/mtk-isp7.h b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
+new file mode 100644
+index 000000000000..9f4c36581b84
+--- /dev/null
++++ b/drivers/media/platform/mediatek/isp7/mtk-isp7.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef __MTK_ISP7_H__
++#define __MTK_ISP7_H__
++
++struct device;
++struct mtk_seninf;
++struct platform_driver;
++
++#define SENINF_NUM_PORTS 6
++
++extern struct platform_driver mtk_seninf_driver;
++
++struct mtk_seninf *mtk_seninf_get(struct device *consumer);
++struct device *mtk_seninf_dev(struct mtk_seninf *seninf);
++int mtk_seninf_start(struct mtk_seninf *seninf, unsigned int port,
++		     unsigned int width, unsigned int height,
++		     unsigned int pixel_mode, unsigned int cammux, u64 link_freq);
++void mtk_seninf_stop(struct mtk_seninf *seninf, unsigned int port,
++		     unsigned int cammux);
++
++#endif
 
 -- 
 2.56.1
