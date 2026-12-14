@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234160;
-	b=2ylkF7e1Z07Hd5L4ejD9inhfRO83MafpOWcqS6JyOF1r/tB/DOh9495r6Qz/s4vCwo/2
-	 UqJ13f4/QI3mVsKNv01zz8nv82eTcX4AElzGQB8WnOyRkS/1js03iBKKiOCcua0ylmksU
-	 Zh0+xQH+G+J46mTxx+h7JG4w4dwXVPCAXMJFEOjJwv+dybB689Gj7EEQOyKac+sCZ2Kie
-	 0aw31y50cVoUINcYzcp4UvjJ7XCbcP07UoU/6e1cjOO+DHynYZZ1WL9CBjPSKIPEPOcTm
-	 rzcTL805u0+cnz0HY0/eDhjLQEk1FsPoMHLGhduv7/EBhVWgspvRPLM/+OTTQyNe1Og==
+	t=1797239287;
+	b=BReK7PUxtpgv8+QE4ThPuimqWyBGvAmC6uj5MHTLfaM8daszGO4gWoA4eb31VXfsNYVZ
+	 qgrhOkUDEnk8sxvuRsiDO5SdnDn9hcqQly8cUXFgG0qUydUOgYaqkkoxORUHagUvVjfS9
+	 zZNmZ80Bd3d9DHjUSCOO8nymetx3M8k83vZhqm5R4cAd0zJtcVWhoNh3GH5siYotLO6lw
+	 L+J2Q3DynXH9xDZZMGkkk6vnSxlSfU7Prj8wi/frjRsRMuL6JhQLgMDjXOMEkZ9CWKrRQ
+	 HTfZujucHCYwqIVwicnV/EwDWxpcNxQC5U1811auxPbktxrf9g0sPrPz/Ebnlq7z8Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234160;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BCU8r0CKU1bCG1zueATE/2qaM5rloeohCd0peyLAPts=;
-	b=ZTMpBr2KOBWVG6BPvE/BYAzDH1TF6tCyfp3x9fQbaSYUSX/MeZGc3MHn5hfOKZM4su/S
-	 xBpP6yMd6aJzls7MSUbsT4VTeQ7EJBCROvww6DTPGup7XjIWXLPntEh3PdhNsQKUC0E90
-	 6GIjPBo7oxu7au/ib0oWd+jMIKt3ohvU53gYqHx4sAUATekiiP9RyttgPhiAR2MYrL0jZ
-	 7wCIcfr5J5pWNq4vO/848c867pUB8Ul2Mq1AiWHvwIT+JqVPVbE2rdQWQ5A1np5M3uwea
-	 Jibwva7cSsBR/59JEmARx1ZgmQDMPET4BsYRctznXAg8LKj/Gv2j8NQaXYZnhYJC7ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
+	b=yKYl7d4x5OL9GCDBbsoUMUKfgrEiE+lAS01mjE0m3RdPElqGp3iVbt4qtDlUAAsZ+E6v
+	 r4qcnDabZHhYMxlsiQtE0AVsmUHD4w4urHykevdX4tFxVlE3nWz3hhiEuUzMYYOC002Vc
+	 wSnjoAbYLSqKZnH0JrxM15aDSpirLcT8Y/a9V4kJVoL1mLK1pn7iwvFOOJ4PvL3kkMXrz
+	 PxoHLMwtrDwM+UaiE+u+vKeWqfk/A7f6F5bP4w6b4fyubtmr4ZBZ66QYHVdfLdh+PHdFe
+	 uI5yqQWOqsrdvyaKmvjzFhQNVNGjV8iZRfMvAZ2BNYZ+6DCxM1NBpFRyPted4TIzFVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fN7p5RLC;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64F6606A31D
-	for <linux-leds@vger.kernel.org>; Mon, 14 Dec 2026 07:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C64F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78906075CE5;
+	Mon, 14 Dec 2026 09:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fN7p5RLC
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797234142; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=BCU8r0CKU1bCG1zueATE/2qaM5rloeohCd0peyLAPts=;
-	b=fN7p5RLCbfAq3lHGFoh3IwGxrsg+B3qXMMfdZxv+FdwHMcnb0ZSXq7y1FRjlx+qbEepdEb3ZBxsPCe8hIaS6+AYw9l2jCWRtNJM2br29UtmBqtV+fI7fXvoyYHbQQtFNHdARWG1gnewOKJyz03+SfBPHROQH8s0YYDim95iXNxw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XH82pNS_1797234141;
-Received: from 30.74.144.164(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XH82pNS_1797234141 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 15:42:22 +0800
-Message-ID: <5faf5a9f-c753-4751-ac05-925f8b18925d@linux.alibaba.com>
-Date: Mon, 14 Dec 2026 15:42:20 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hv1H5hth
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A5D1F01822;
+	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239287;
+	bh=1Ib98+lpkGKN5ExslwkTikmzj9MzxeLfyMkxLz7N7fA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hv1H5hth7n3vUH8AOCMV/pxTuAKWadsFAsE48rWWiKl9ylnUIxywCD1Y468884Wy/
+	 ZzeOta67VI3yb2sgF5l8kZrvrWNeCJxL/vMfGrKIjSML1JAhRftw3al6tkbkkQva9t
+	 9y5V5DyuSd3Carybo1Cv+mYf8UWglj8PHOALGwDHxJaCRCpeTPHzk2YGQEFDCPSkZz
+	 42FSZh0NxRxzV+kYsKDBmqAXwWZCJJDClkp402vI63RKex5ZsBNpdTySJfvI+4zOPQ
+	 7Hdx4VPsH9ciKQTw/hUr2Zb/vO1B+BMHwELDcFkN85D/aDEUGnqXKnHMgr5F+nb3s6
+	 CmtUTodDY1aZA==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
+	stable@vger.kernel.org, Nam Tran <trannamatk@gmail.com>, Pavel Machek <pavel@kernel.org>, 
+	Lee Jones <lee@kernel.org>
+Subject: Re: [PATCH] leds: lp5812: fix NULL deref on early brightness write
+Message-ID: <20261214-bold-encouraging-bird-ebd9ec@quoll>
+References: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -53,41 +57,102 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] leds: sc27xx: Use managed mutex initialization
-To: Lingfei Cheng <chenglingfei@foxmail.com>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Orson Zhai <orsonzhai@gmail.com>,
- linux-leds@vger.kernel.org
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-References: <sashiko-outbox-265222@kernel.org>
- <tencent_EAD1B8919F27480FB0721D58D1156C151E07@qq.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <tencent_EAD1B8919F27480FB0721D58D1156C151E07@qq.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <10746364-6322-4263-B8A8-CB1DD21CE184@stu.pku.edu.cn>
 
 
-
-On 12/12/26 5:44 PM, Lingfei Cheng wrote:
-> sc27xx_led_probe() initializes priv->lock with mutex_init(), but
-> sc27xx_led_remove() destroys it before the managed LED class devices are
-> unregistered.  LED unregister queues a blocking brightness update and
-> waits for it, so the worker can lock the destroyed mutex.  The probe error
-> path destroys the mutex after partial registration with the same ordering
-> problem.
+On Thu, 10 Dec 2026 04:38:26 +0800, Yuanfu Xie wrote:
+> lp5812_register_leds() creates the LED class devices one by one via
+> lp5812_init_led(), which calls devm_led_classdev_register() or
+> devm_led_classdev_multicolor_register().  From that point on, a write
+> to /sys/class/leds/<name>/brightness reaches lp5812_set_brightness()
+> or lp5812_set_mc_brightness(), and both dereference led->chip.  The
+> assignment led->chip = chip only happens after lp5812_init_led()
+> returns, so a write landing in that window dereferences a NULL
+> pointer.  leds comes from a zeroed devm allocation and nothing writes
+> led->chip before the assignment, so the field is NULL in the window.
 > 
-> Use devm_mutex_init() so devres destroys the mutex after the managed LED
-> registrations have been released, including on partially completed probes.
-> Remove both manual mutex_destroy() calls and the now-unnecessary remove
-> callback.  Also remove platform_set_drvdata(), whose only reader was the
-> deleted callback.  Resources are released in reverse order: LED unregister,
-> mutex destroy, then private state free.
+> Trace from a v7.3 KASAN test kernel with an unmodified leds-lp5812
+> module probing a stub I2C adapter with an OF-described ti,lp5812
+> client; a test module holds the probe for 1.5 s right after
+> led_classdev_register_ext() returns and a write to the new LED's
+> brightness attribute lands in that window:
 > 
-> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> Fixes: e081c49e30ec ("leds: Add Spreadtrum SC27xx breathing light controller driver")
-> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+>  BUG: KASAN: null-ptr-deref in lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+>  Read of size 8 at addr 0000000000000098 by task kworker/u8:2/36
+>  Workqueue: leds set_brightness_delayed
+>  Call Trace:
+>   <TASK>
+>   lp5812_set_brightness+0x46/0xd0 [leds_lp5812]
+>   set_brightness_delayed_set_brightness+0x4b/0xa0
+>   set_brightness_delayed+0x1d7/0x220
+>   process_one_work+0x59e/0xd00
+>   worker_thread+0x30f/0x5b0
+>   kthread+0x1dc/0x220
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000098
+>  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+> 
+> 0x98 is the offset of the led_config member of struct lp5812_chip in
+> the test kernel: the first dereference is the load of chip->led_config
+> in lp5812_led_brightness() (leds-lp5812.c:296, inlined into
+> lp5812_set_brightness()); the guard(mutex) at :298 never runs.  On a
+> kernel without KASAN the same load faults.
+> 
+> Move led->chip = chip to the top of the per-channel loop, before the
+> lp5812_init_led() call.  The assignment depends only on led and chip,
+> both ready at the top of the loop, and the failure path (err_init_led
+> returns the error; leds and chip are devm resources) is unchanged.
+> 
+> Fixes: a0309dc699bc ("leds: Add basic support for TI/National Semiconductor LP5812 LED Driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
+>  drivers/leds/rgb/leds-lp5812.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with an
+> unmodified leds-lp5812 module built from the v7.3 source probing a stub
+> I2C adapter with an OF-described ti,lp5812 client (the guest has no
+> LP5812 hardware), and a test module holding the probe for 1.5 s right
+> after led_classdev_register_ext() returns: a write to the new LED's
+> brightness attribute inside the window produced the report above in
+> 3/3 runs; with this patch applied the same test gave no report in 1/1
+> run.  On master b83b037f934ea2bc the patch applies, checkpatch --strict
+> is clean and git am applies it.
+> 
+> A reproducer is available privately on request.
+> 
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
+
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
