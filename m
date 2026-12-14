@@ -1,73 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198965;
-	b=mS1rbpbRvcGhDtVd1MRTHQZ0H1Mnk/zJ9H4w4WNHwtx4xbPxjfOg+i1VBliRFRyNfNtl
-	 YRYDs+K3A7ahhIVQkQgasAHQKv/oxp4IEOJwdYATqiPQWkXwKtW2XQC3PFx963DNV1Bp2
-	 rlnp4K4+zZPuD08GAHNuIdqimoR/ZN+5X3iEhKdYNPefLtp/5gpJ7Rqj82q3FkKSbfVNu
-	 SxWQYRYen9JNIH7RrQ80Wt0SP1g3IHbrtKHc0V6pKwY7vp4XgeaHnt63aaIge6dNt8jwh
-	 NRbrz7Gm1L3oHFoPvrQ6B+/Fpf9V2Kr55Cb9B2+JwKMJzZVrso7Qsve9X+XmpOcllwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198965;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=WPgDfJwn9zz/avISWTvkYxXWa1KbtMiQad5MieahpBw=;
-	b=FkZN7TzSG7RsSfMuR3fclD247ZcIJT3kNrydbia2R3LMvpKvlUQ6D9cAXwfcOJLfJwPl
-	 EYPeQ9iBaJfPul3qwOKoefwThorqsB7HbJjXXK7JGVjuU7OkdeyxHrRXM1KYuzG6o0w3q
-	 AiNamMp+bfjolc4PKijMlNYhdx4/D3J+T16MTCTLAPhn2KPslEvRVtyURYAyMmp0meIh5
-	 yb9rBOO1cRCyWZggIrTMX6EZqOsv/eUTzcH88MPBV727dMKbU+17yVshCAPEftf26aL3u
-	 zdome2AiYZSTQJoFujat+dMUUA4DMYDtiyPaKgdzFHZ4bcJUvOhLdQUIDxtOTFyxkdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.127
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797212316;
+	b=R7gZQKdO93dLfBWgX4/Rm26OotYGR0c6JcVOYLpYo1eefvXalSEAk0yd2DHXrOPr90Sh
+	 +MpxObz5I0oQV9BNS3LINEhQvftwAg3vaPPKCJqvNp0ermpjVcEi8Wqd3xURWkYhpCY4s
+	 pI9uIpAyTv5IOcxX3pQ+FbbJyWA3x3lwKiqjsTVgqwOTS6NAYEPaJ/c0uhyY7i9fXLexa
+	 Z3+8M06AnJd8vSPwBcv5bCXeJc7yK5zWCFrDqTmiPXR0IxbDFH7dYkRgURkoAZsk67wIO
+	 ScrIvjyDXpmYe2v2pbBfyYg2pYZ+grSIIQHhtxGKKM++md9zhZsRiU5GFbh2F6CjJOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797212316;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=88qQAP81fPlNy/bHaivqHgteRF3BOsC6KLBrTa4bdAg=;
+	b=PDBkFNmVTftUc4/XdpNPQZ77tRoBx0BBGpA51zpxHqdJdOQsWWm5kluccBH+UJqgr53/
+	 cfKHs0ijCKydHRHlhGqzgLFdydwGC5KEe9pHw0k2tbMr4Mj0B7YCKtt8JfdVCKE/bP9Az
+	 ncxJwMiEZ3I8IHpBZCOeiPtE6f6Ce4PLvz0ebg2C0xmZF5iMEEBmL36nr7005stT7Z5vy
+	 7JBXIyshLgXYmGZRMS+4clz5L9v2gWhvrAxgLbw7JBTXz1tm1nJnBVB3tlj6zvA1/wgwj
+	 NKMzNdN2kXBNMwa2VE68GGERjz4O/7zOeY9rPv9OfbNwdayVvEpemqldhmpsJw7qRPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.127
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2127.outbound.protection.partner.outlook.cn [139.219.146.127])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C8C3606A329
-	for <linux-leds@vger.kernel.org>; Sun, 13 Dec 2026 21:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C8C3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d2b4a99d4so28921831cf.1
-        for <linux-leds@vger.kernel.org>; Sun, 13 Dec 2026 13:56:04 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198963; x=1797803763;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=WPgDfJwn9zz/avISWTvkYxXWa1KbtMiQad5MieahpBw=;
-        b=2UhZaVLzSDgJLW/s51Xf8bnh9DR9MEa3+1UcdnT9iqSMG7+3yanAoDr+awkObXEYQw
-         D/FtpGoxi2rOIMTIRXvern/9LdFyDzjO2xg2RWd8NbqxPhkixrJxFAex4TKAa/pWMdYF
-         T6jDsC53Qidg4aaaXtqfKyzKOrZ6PeZCYX40ncDqEOVaN8xvnvO46HLZT84p0P/sCeVu
-         +o8b6H8UB+E8MFOYTw4/LpjRxbe1c8hJ8UbtiWqcvqDpfQgBVanD1FYvfg99wFzP8nE+
-         BHszuCmYiajUSrcWUC9MSUym/HGzF8nkMdlxA5HenEgMFNYOCIGpojb3apQ8saEQq2Vj
-         kIDA==
-X-Forwarded-Encrypted: i=1; AL+hErFE4mNuvxZNdLgiZxtkwbG+Ic4OFvHV6IEUouCg11viNRlLtd+PL4i4mRf03iJBihRO0iabGrzlvmVn@vger.kernel.org
-X-Gm-Message-State: APuU4Z+h9MZGqJTKCCYNHIrpL5TQQk1xqSxPv3t6gYuoo7jtFOlbfZ9C
-	sdyazxiia+p15jI6/bgSNLju0bCc4mljC1sv0nlYzVv4/flaLATaZulE
-X-Gm-Gg: AZFdTZem/WeopFHpF0LQuzJnH+DHvvZfkAyclkmhKKMw10KXCgEbH/AIoIwG9bhO1F/
-	+bV9QSfAogA0wBvnq3mKBh+eLeZruHlSmsxjPNipWvbn6zLUhQENi+crgbJ9znzUeg40iwDU1g/
-	nbGalSWh3SCmOssnjJLFAF7NXXF6PpHl70cZSHT3hCEdDfmNMaDzdWGph0lQlDFj7tWybbrbhGB
-	B5zXedz++s5TcdlWJNX93voF3ot2dmdat3s1VjHD1VaMU5O4apDG7WDbLInH4a7O04bfRo5gK3X
-	uPjMzj6PKBkATYXzyBv08Z+YhWi3ggjTT8gvj8+oy1swVUUICBkTjaSx+WCKvG00756rXv2Vdvq
-	CRm0lDPJqzFFdAgUz8cUxFdqQSIW5eKd18dcdMEHuNf7gf97SjKP3xNcpkgrpxdMN1mfr6Edqwt
-	OJXioDrvN6Zv+4eHFSWLR/9QPXoIdqNhZaz+8VBai119QFo+co2Ke/6vlU/EQ9ljOY4OBU802vU
-	wfiaVtPVXyCuT707WcVNv2Vrzc3+3I2UlzWDYwoXQPrH+CAOhJIia4dP4b8SPpinX9q7TUI7uPq
-	PUwL7RhgmfW4W6fERH0gqoefbFBj2nKegQm1qe++hwCyu8jeCk1sYB3mVgfViU0cItex6b34CW0
-	1kY+vG5CiXpBvcGeng3SmFHvnE/vyCYaVuYHwKPK11tAr1CSxqNQR44Azxbn1CRuCk0RqF+yaP5
-	+tb524fVPONt8eX1lpWB9ogFEoiPkMDVqd8x+/qhTBAJr2cA==
-X-Received: by 2002:a05:622a:13d1:b0:535:1368:4582 with SMTP id d75a77b69052e-55ea9dfbeb8mr77765061cf.46.1797198963365;
-        Sun, 13 Dec 2026 13:56:03 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd875fesm24863241cf.26.2026.12.13.13.56.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 13:56:02 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Sun, 13 Dec 2026 16:55:57 -0500
-Subject: [PATCH net-next v2] net: dsa: b53: add LED support for BCM53125
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D88AB606A327;
+	Mon, 14 Dec 2026 01:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D88AB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=A7ljsnU01Yc+nJTAs5nqj3Iefa2S0R7WfTsgUrRxyGP17xWyYCOZn98jZrCgHIg5zSj9WvEFc3nibyha7BdY1lbc+oKh22+NwzJhSMYP9tXMDL7FOm0MMVyHe+IAA6Bz4PK5Q47uXubz/+N8cEaj1SgvgL0xK62c9J465wHZEnEM6ZyVK5Iy4k52QTp49R1OYMerXHxG/sAZHP37nSMcghcHrhFNOEEvn3SLRnjsCRhwXmY2taGOdGiMn4Yzymzr6goLciG7yANDKvLjg7iQdw3PNIvLrKvnD8C6S6AZcrVPfn9Y5o9dnc+CU0STko3XX4wcxfinrkyF9UO7wt8qZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=88qQAP81fPlNy/bHaivqHgteRF3BOsC6KLBrTa4bdAg=;
+ b=aQuj29R/2Z+SqeSmcNzI1oRVPtSX3VkFgUQiW8OXJh6mswXtaahBJGKm7nCNLlDpYs8HkYNO6Zow/2VuhIs92P/cqQwfgycj+gotPYAHqXIlnT4whF09a5EV8yRcaYCuiW3JgnY6I845DGCkS0SrqrOxYvzEoC7mNy9PDtvJSqzm0q5O7FkYSp4JDVWAjDRoLqI3MiSxGbTPw0biEPdnX9j5i+2KT7yUbmhASjrSKheact0jLfAxAYcFrIq7QBwsKFrRqbQcqAiLqaBh1nnZCkB3+U+ysfAyjDtavVU2WQFYgmoRw0HvULl0bZSNl/A3M6eZUFQUnEa4iJ714lY6jA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:1f::11) by BJSPR01MB0884.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:10::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.19; Mon, 14 Dec
+ 2026 01:38:21 +0000
+Received: from BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d75f:eae6:f1d7:efe9]) by
+ BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn ([fe80::d75f:eae6:f1d7:efe9%6])
+ with mapi id 15.21.0688.013; Mon, 14 Dec 2026 01:38:21 +0000
+From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+To: Markus Elfring <Markus.Elfring@web.de>, "linux-leds@vger.kernel.org"
+	<linux-leds@vger.kernel.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, Conor Dooley <conor+dt@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Philipp Zabel
+	<p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>
+CC: LKML <linux-kernel@vger.kernel.org>
+Subject:
+ =?utf-8?B?5Zue5aSNOiBbUEFUQ0ggdjIgMi8yXSBsZWRzOiBBZGQgU3RhckZpdmUgSkhC?=
+ =?utf-8?Q?100_heartbeat_LED_driver?=
+Thread-Topic: [PATCH v2 2/2] leds: Add StarFive JHB100 heartbeat LED driver
+Thread-Index: AQHdiIVbmwSu6IBxz0+l8jMkkUOiuLdWdKuAgAVRHWA=
+Date: Mon, 14 Dec 2026 01:38:21 +0000
+Message-ID:
+ <BJSPR01MB07564CDF3845D1108E3E6F5982502@BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn>
+References: <20261210090335.2656-3-lianfeng.ouyang@starfivetech.com>
+ <29b38e97-87bb-42f9-963a-eb4c75ff5c0f@web.de>
+In-Reply-To: <29b38e97-87bb-42f9-963a-eb4c75ff5c0f@web.de>
+Accept-Language: en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BJSPR01MB0756:EE_|BJSPR01MB0884:EE_
+x-ms-office365-filtering-correlation-id: 9600794f-e790-478b-ca9b-08df5982efcb
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|4143699003|261009223027099003|921020|38070700021|18002099003|22082099003|261026121527099003|56012099006|10067099003;
+x-microsoft-antispam-message-info:
+ ClPwNcEdCLksLatwDWuJBW0gZvl+eAW7Fm1B9FyrAMLjuLdiuGDA4FACIZdB8ldELTW3Q0PC+0qxYITTtO3dFJQN3y0jrO3tr3zbi4eO9aNMpf+KTmYLrfWqAlvqlaig1pHvY0JlDGKLIKCpDKTOO/FFWqar/rdUc/J5+gk4lbwrV1ONaSEzE0M/v2WdzT8S1BsBedexK0NX5yCJQ9EGc1tXz7ZxNN0fWMD03JZH7cxsTge46hB/YgSqc/t/8Q3Kj27XZMCETFYq5iYCtERTYcpQskVPCZVtKj/queB6crxnzuGQ0tzRjk45/k2HVYp6nfF1yKN1Ia2nzIjV8NKyiNdNmf7Pvt7tbtZGmbnWo+x0g/HKzWYMO+ifcJ0pEsBwouLlelnbd7pSo6jMgSrAf5TSPK1eN8wghAqHG3G67K2ByrBK1Oqpw+tJkt7LN3GxHB6cbhCNYKDI5BDB3X8oStA6hoWgpg+IwXH0en0BUYS3N5RFzSo/8n7yYTL5jjj6Ekh3yp5meyKK5wLdxsJpLvNNhx/DHQKNrwv/Wp7eCvGZtRzwgcOUpev+2nwJDDv8H601adDp/teAhsVijZL8eQ==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(4143699003)(261009223027099003)(921020)(38070700021)(18002099003)(22082099003)(261026121527099003)(56012099006)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?UHdCZldUSDJjY3NIQ0RYRkZLUm5XdUY1TDNJcll2d0pXM0drUWVVaVhNakwv?=
+ =?utf-8?B?d1ZkVkhqenNaWldCdmkwR0hJZE94eUJTcVJOY0hiajdlZmhXYXJXMEw1aVBh?=
+ =?utf-8?B?eVJLWnd1VC9XLzJaYTgyQkVZQzNMR08ralR0ZDhnb2VaQXRxN3RUaThKSjgv?=
+ =?utf-8?B?VjNrOXVOYk9SSUZLVW5QQ0dQK1JzbzJrTzVqc0F5RVBVbnFMSlAvT2Y3UzF4?=
+ =?utf-8?B?Y1VGY3ZPdDN5SHQya1A1c1dFMTNLQlhoKzZpT1dwNktZREhIV2Y4cHlqRVZB?=
+ =?utf-8?B?M0o4STR1MmFpdUxVNHlZdFJQUnhyVFd0RmRPNzdOL2N1eDJsejVpQTczZTJq?=
+ =?utf-8?B?cmVsczl6Wm42M1ZaZnJXQUtJaHllSGx4Z0pya1I3OGduRGVDRXYwamlwTWVm?=
+ =?utf-8?B?R094L2x0MC8raG5CblBqMnVITlMxbUpUL2IzekwwQytZajBGdlFLeWF2b090?=
+ =?utf-8?B?VzNUcjhTWHI5OExhS3hwN0o2RDQ4a3ZGanRTRkIrN3VRTDFraG0ybGE5Rklv?=
+ =?utf-8?B?QnRFWE1GTXEwZkt2ait5eXRjNUQ5VmdCdjQ3SUszQTRNUHhBV3ZKY0t4VFk5?=
+ =?utf-8?B?Sm1hYlkxazdFcS9lUDJUKzN3WEJMWmJGMStIUnNPd3ZVVDZXeUlITjlXSzEw?=
+ =?utf-8?B?SXdvY0JxZjRERUxxeEd0NmJydUZSSk5GVjRQOGVxQkFFbUJySDJXZUJUUk5m?=
+ =?utf-8?B?ZEtMdHh4QjVEelFlT0RQeG1hWm9iaGU0NVZBLzF4OXIrdXVvS3VSRXBTYWND?=
+ =?utf-8?B?T2R5SXYwWkZGcmh1NG9PVE13NVErSy9YVmRlUTZoNU9wTWdUNFpNY0N1KzV6?=
+ =?utf-8?B?VEo0YnR5aXZUWUtsN1I1VGR2QllaZDFVbm5jc1drT3VjTzB1Vys1YVB5RnNh?=
+ =?utf-8?B?cWV4UVJXS1VQNGE2SlBVZXRWWEN4eU9iaTdkejZPZm1Dek9vMVJmbFdjbUtz?=
+ =?utf-8?B?NWduNTlOeDlUbWdmNXRGV21sa3pCKzl3ZUdZdUpCYkowS2lpY2J4QWtpT1Bu?=
+ =?utf-8?B?ZWFMbWUvbXV2TnYrRE9OU2lnei9LeHgvNlFJKzAzMVhQMzFHL0ZVTzBYVm1V?=
+ =?utf-8?B?eVV3Z0NWbkxaa09PZUFYcHpxRkpSQXpBYjdic0ZIMGhHN3d5eG5reDQwNnBU?=
+ =?utf-8?B?UGNxd2paM05HKzJJMzA2VzlHcGJTY2E1NWxzVWZ5RXIwVkprb1kySUxQV1h6?=
+ =?utf-8?B?enhReXVrTEIzR2JIbGg3UXYwODBaNGRFd1Y1ekxFSkFYSjl6Zy9XUjFLK29N?=
+ =?utf-8?B?dG12dHR4YUVPcGRhT0tLNXM1amtnZkV2K2x0dGUwa0JDS2lKWThTeGR1TkI2?=
+ =?utf-8?B?RFRieitvWmsxNjNyeWhwOVM4RFhLZzlWL1VXcG83NXFId084bzd4MjdBaGxN?=
+ =?utf-8?B?dnRUV2p1T1pMTEl6a2EzWWsxNXVjZ2pDczRjTk94RzZaOEQrcWZ4c1pQbjJz?=
+ =?utf-8?B?TUxLR3BUQlk5ZGc2VW1iQ3VEWDkwUExDb242OVpkRnVmUHZjbVViZ1pSZlNk?=
+ =?utf-8?B?dkhmenJqSUJjUGpSRGlvZllCNU5acm5KQjg0Q3JvcW9weTVPQ2E5VlBwdG9t?=
+ =?utf-8?B?ckdnOWRpdldrcmNDVjZFYVlmVk13a3ZKRVR4dkx5RUgyZ1VjYk1YOFQvMGxI?=
+ =?utf-8?B?VFRnYm1ja3FBVWdKMVE2Z0VHb083N1RRUWpZdUY1bExSWFNYb1kzZGZ3Q3lG?=
+ =?utf-8?B?dWJ2WWlDbmpUWDVWU1dVQ0FLb3FwL0lKdWpjalIxdysvaUZlckQwcU5mTitk?=
+ =?utf-8?B?Uy81NHRXTE1ZSW5UYzBITEduRmVwZldwL1RhU3dLWm5kZFliQlVtTkdJZktP?=
+ =?utf-8?B?Vm9rR0hyUXdXTk9NNEk3cVk5Tm5GdUYvelVQRkEyekhQYjZoaVRJdUFUTk5N?=
+ =?utf-8?B?YkVYVHMyeERMZ2tZN0hVVFkyWXFCU0c5dC9waVVlMHN2TXhUL2dFV2tkMDJa?=
+ =?utf-8?B?Wis5dldhcDk3MlQrbkxMS3pHRzlwN2xqRkpGaXZGMG1wKzJQaFJka0g5SjBa?=
+ =?utf-8?B?QjBZSUJJcHBwcTF5NEl6aXZGUy95cGljL2lJT1Y5clUwM2RKVGhWVnpKbjJm?=
+ =?utf-8?B?a21wN0g4TXF5VXF3YWRycHMxUW11czRuWnVCaGtBcGpXQWZsdlE3amFITUU3?=
+ =?utf-8?B?b3lLZTN0M21BbDNQakJCRzR0bG5WLzVaeGYrQ1BlVDZBVG9IQ1Y5U2JocFE2?=
+ =?utf-8?B?QWFJa0Vta0hPUEpVTE0zeHNrcFJmYStLcGt0cUtURVBrRmNPYWpvQUE4bGd0?=
+ =?utf-8?B?NXlRSmF0dXdnVm1JeFVmUVllTHVKc01MQjZENy9XNlpnRHMvaUp0QkZHTXp4?=
+ =?utf-8?B?R0lIczdkaGowUGM3WG5jK084bStKTnIrRVdtajhpT20zYkNOeW84cEFuRnVY?=
+ =?utf-8?Q?xzz3634dcwcSpE58=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -77,695 +150,41 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/0WNTQ7CIBBGr2JmLaaDUNSV9zBdQJlatKEGkNQ0v
- bstLly+fD9vhkjBUYTLboZA2UU3+hX4fgdtr/2dmLMrA694jYg1M/LIBrKRiVpIYThJhWdY669
- AnZvK1Q08JeZpStD8kvg2D2rT9rR1exfTGD7FmrEsioAj/gUZGTIlVdVZYVCf1DXRoPXzYClDs
- yzLF/6j+gK9AAAA
-X-Change-ID: 20261116-b53-leds-46454b2e5719
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org, 
- Joseph Telaak <joseph@telaak.dev>
-X-Mailer: b4 0.16.0
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BJSPR01MB0756.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9600794f-e790-478b-ca9b-08df5982efcb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 14 Dec 2026 01:38:21.3002
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: tLVFukSM08Kh+QpO8H9zz740DHnfkCVYk8kY6q85CEfHDw1+5TgyUlUqzRxOHfjskW2o5wAViy8qnZtGJhk/rdpqJvXWvwaUdJTTQGfJlwwy+1wIaH2kdInV2Mypk+4R
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJSPR01MB0884
 
-The BCM53125 drives its port LEDs from one controller in the control
-page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
-of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
-put a port's LEDs off, on, blinking or under control of the functions. A
-port shifts out the functions set in its word, highest bit first, so LED
-n of a port shows the n-th highest function, up to four LEDs per port.
-b53 leaves all of this at its strap defaults.
-
-Register the LEDs under a user port's "leds" node as LED class devices
-the netdev trigger can offload: link, activity, link and activity, full
-duplex, and link or link and activity at given speeds. A request is
-supported only if the port's LED order can show it and a word can hold
-the port's new word: one that already does, else one no other port uses,
-else one only ports without LED nodes use, which then show the new
-functions too. A word another port with LED nodes uses is never
-rewritten. Only chips flagged as having this controller register LEDs,
-today the BCM53125.
-
-The mode maps act per port, so one LED cannot be switched on, off or
-made to blink alone: there are no brightness or blink operations,
-default-state is not applied, and an LED keeps its hardware function
-when its trigger is removed.
-
-Tested on a BCM53125 with two user ports' LEDs offloaded to the netdev
-trigger (link; link and activity).
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
----
-Hardware-offloaded port LEDs through the netdev trigger, following
-qca8k and mv88e6xxx. Only the BCM53125 is enabled, the chip I could
-test.
-
-It is independent of my b53 CPU mirror patch, v4 of which is on the
-list; the two apply in either order.
-
-Sashiko's other v1 points are left as they are. The LEDs can reach the
-user port's netdev before it is registered or after it is freed, as in
-mv88e6xxx and qca8k, so a fix belongs in DSA. Two LEDs set at once can
-leave one of them reported as offloaded while it isn't: the driver
-rechecks under its lock and warns, but the netdev trigger ignores what
-hw_control_set() returns.
----
-Changes in v2:
-- Fail setup on an LED node with a missing, out of range or duplicate
-  reg instead of skipping it (Andrew)
-- Find every port's LEDs in b53_setup(), before any LED registers, so
-  an earlier port can't take a word a later port needs, and a leds node
-  without LEDs claims no word (Sashiko)
-- A word whose first functions already show the rules counts as a
-  match for a port with fewer LEDs (Sashiko)
-- Link to v1: https://patch.msgid.link/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev
----
- drivers/net/dsa/b53/Kconfig      |  10 +
- drivers/net/dsa/b53/b53_common.c | 436 +++++++++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  12 ++
- drivers/net/dsa/b53/b53_regs.h   |  21 ++
- 4 files changed, 479 insertions(+)
-
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff5..ac177b4987fb 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -12,6 +12,16 @@ menuconfig B53
- 	  BCM5325E, BCM5365, BCM539x, BCM53115 and BCM53125 as well as BCM63XX
- 	  integrated switches.
- 
-+config B53_LEDS
-+	bool "LED support for BCM53125 switches"
-+	depends on B53
-+	depends on LEDS_CLASS=y || LEDS_CLASS=B53
-+	depends on LEDS_TRIGGERS
-+	help
-+	  Register the port LEDs described in the device tree as LED class
-+	  devices that the netdev trigger can offload to the switch's LED
-+	  controller.
-+
- config B53_SPI_DRIVER
- 	tristate "B53 SPI connected switch driver"
- 	depends on B53 && SPI
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c..98c527cfe99a 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -21,9 +21,11 @@
- #include <linux/export.h>
- #include <linux/gpio/consumer.h>
- #include <linux/kernel.h>
-+#include <linux/leds.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/platform_data/b53.h>
- #include <linux/phy.h>
- #include <linux/phylink.h>
-@@ -664,6 +666,422 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
- 	b53_write16(dev, B53_EEE_PAGE, B53_EEE_EN_CTRL, reg);
- }
- 
-+#if IS_ENABLED(CONFIG_B53_LEDS)
-+struct b53_led {
-+	struct led_classdev cdev;
-+	struct b53_device *dev;
-+	int port;
-+	u8 index;
-+};
-+
-+#define B53_LED_RXTX	(BIT(TRIGGER_NETDEV_RX) | BIT(TRIGGER_NETDEV_TX))
-+
-+/* What each LED function shows, in netdev trigger terms */
-+static const struct {
-+	u16 func;
-+	unsigned long rules;
-+} b53_led_funcs[] = {
-+	{ B53_LED_LNK, BIT(TRIGGER_NETDEV_LINK) },
-+	{ B53_LED_DPX, BIT(TRIGGER_NETDEV_FULL_DUPLEX) },
-+	{ B53_LED_ACT, B53_LED_RXTX },
-+	{ B53_LED_LNK_ACT, BIT(TRIGGER_NETDEV_LINK) | B53_LED_RXTX },
-+	{ B53_LED_SPD10M, BIT(TRIGGER_NETDEV_LINK_10) },
-+	{ B53_LED_SPD100M, BIT(TRIGGER_NETDEV_LINK_100) },
-+	{ B53_LED_SPD1G, BIT(TRIGGER_NETDEV_LINK_1000) },
-+	{ B53_LED_10M_ACT, BIT(TRIGGER_NETDEV_LINK_10) | B53_LED_RXTX },
-+	{ B53_LED_100M_ACT, BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
-+	{ B53_LED_10_100M_ACT, BIT(TRIGGER_NETDEV_LINK_10) |
-+			       BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
-+	{ B53_LED_1G_ACT, BIT(TRIGGER_NETDEV_LINK_1000) | B53_LED_RXTX },
-+};
-+
-+static int b53_led_rules_to_func(unsigned long rules)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++)
-+		if (b53_led_funcs[i].rules == rules)
-+			return b53_led_funcs[i].func;
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+/* A port shifts out the functions set in its word, highest bit first:
-+ * LED n of the port shows the n-th highest set bit.
-+ */
-+static u16 b53_led_nth_func(u16 word, unsigned int n)
-+{
-+	while (word) {
-+		u16 bit = BIT(__fls(word));
-+
-+		if (!n--)
-+			return bit;
-+		word &= ~bit;
-+	}
-+
-+	return 0;
-+}
-+
-+struct b53_led_plan {
-+	u16 word;	/* function word the port needs */
-+	int set;	/* function word register to use */
-+	bool rewrite;	/* that register needs the new word */
-+	u16 map;	/* function map with the port selecting it */
-+};
-+
-+/* The first @n functions of @word: a port with @n LEDs shows these */
-+static u16 b53_led_head(u16 word, unsigned int n)
-+{
-+	u16 head = 0;
-+
-+	while (word && n--) {
-+		u16 bit = BIT(__fls(word));
-+
-+		head |= bit;
-+		word &= ~bit;
-+	}
-+
-+	return head;
-+}
-+
-+/* Rank a function word whose first functions are @head for a port that
-+ * needs @new, where @users are the other ports selecting it and
-+ * @led_users those of them with LED nodes: 0 shows @new already, 1 is
-+ * free, 2 is used only by ports without LED nodes, which then show the
-+ * new functions too.
-+ */
-+static int b53_led_word_rank(u16 head, u16 new, u16 users, u16 led_users)
-+{
-+	if (head == new)
-+		return 0;
-+	if (!users)
-+		return 1;
-+	if (!led_users)
-+		return 2;
-+
-+	return 3;
-+}
-+
-+/* Work out how to show @rules on @led without writing anything: the
-+ * port's word with the new function in its LED's place, and a function
-+ * word for it, the best ranked of the two, this port's on a tie. A word
-+ * another port with LED nodes uses is never rewritten.
-+ */
-+static int b53_led_plan(struct b53_led *led, unsigned long rules,
-+			struct b53_led_plan *plan)
-+{
-+	u16 map, en, word[2], users[2], led_users[2], all, prev = 0;
-+	struct b53_device *dev = led->dev;
-+	unsigned int num_leds;
-+	int func, cur, ret, i;
-+	int rank[2];
-+
-+	lockdep_assert_held(&dev->led_mutex);
-+
-+	func = b53_led_rules_to_func(rules);
-+	if (func < 0)
-+		return func;
-+
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(0), &word[0]) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(1), &word[1]);
-+	if (ret)
-+		return ret;
-+	cur = !!(map & BIT(led->port));
-+
-+	/* The order of the LEDs fixes the order of the bits */
-+	num_leds = dev->ports[led->port].num_leds;
-+	plan->word = 0;
-+	for (i = 0; i < num_leds; i++) {
-+		u16 bit = i == led->index ? func :
-+				b53_led_nth_func(word[cur], i);
-+
-+		if (!bit) {
-+			if (i < led->index)
-+				return -EOPNOTSUPP;
-+			break;
-+		}
-+		if (prev && bit >= prev)
-+			return -EOPNOTSUPP;
-+		plan->word |= bit;
-+		prev = bit;
-+	}
-+
-+	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
-+	      ~BIT(led->port);
-+	users[0] = all & ~map;
-+	users[1] = all & map;
-+	for (i = 0; i < 2; i++) {
-+		led_users[i] = users[i] & dev->led_ports;
-+		rank[i] = b53_led_word_rank(b53_led_head(word[i], num_leds),
-+					    plan->word, users[i], led_users[i]);
-+	}
-+	if (rank[cur] == 3 && rank[!cur] == 3)
-+		return -EOPNOTSUPP;
-+
-+	plan->set = rank[!cur] < rank[cur] ? !cur : cur;
-+	plan->rewrite = rank[plan->set] != 0;
-+	plan->map = plan->set ? map | BIT(led->port) : map & ~BIT(led->port);
-+
-+	return 0;
-+}
-+
-+static int b53_led_hw_control_is_supported(struct led_classdev *ldev,
-+					   unsigned long rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_led_plan plan;
-+	int ret;
-+
-+	mutex_lock(&led->dev->led_mutex);
-+	ret = b53_led_plan(led, rules, &plan);
-+	mutex_unlock(&led->dev->led_mutex);
-+
-+	return ret;
-+}
-+
-+static int b53_led_hw_control_set(struct led_classdev *ldev,
-+				  unsigned long rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_device *dev = led->dev;
-+	struct b53_led_plan plan;
-+	int i, ret;
-+	u16 val;
-+
-+	mutex_lock(&dev->led_mutex);
-+	ret = b53_led_plan(led, rules, &plan);
-+	if (ret) {
-+		dev_warn_ratelimited(dev->dev,
-+				     "port %d LED %u: rules %#lx not offloaded\n",
-+				     led->port, led->index, rules);
-+		goto out;
-+	}
-+
-+	if (plan.rewrite) {
-+		ret = b53_write16(dev, B53_CTRL_PAGE,
-+				  B53_LED_FUNC_CTL(plan.set), plan.word);
-+		if (ret)
-+			goto out;
-+	}
-+	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
-+	if (ret)
-+		goto out;
-+
-+	/* The mode is per port, not per LED: auto lets the function drive */
-+	for (i = 0; i < 2; i++) {
-+		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
-+		if (ret)
-+			goto out;
-+		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
-+				  val | BIT(led->port));
-+		if (ret)
-+			goto out;
-+	}
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val);
-+	if (!ret)
-+		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
-+				  val | BIT(led->port));
-+out:
-+	mutex_unlock(&dev->led_mutex);
-+	return ret;
-+}
-+
-+static int b53_led_hw_control_get(struct led_classdev *ldev,
-+				  unsigned long *rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_device *dev = led->dev;
-+	u16 map, mode0, mode1, word, en;
-+	int i, func, ret;
-+
-+	mutex_lock(&dev->led_mutex);
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(0), &mode0) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(1), &mode1) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE,
-+			 B53_LED_FUNC_CTL(!!(map & BIT(led->port))), &word);
-+	mutex_unlock(&dev->led_mutex);
-+	if (ret)
-+		return ret;
-+
-+	if (!(en & mode0 & mode1 & BIT(led->port)))
-+		return -EINVAL;
-+
-+	func = b53_led_nth_func(word, led->index);
-+	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++) {
-+		if (b53_led_funcs[i].func == func) {
-+			*rules = b53_led_funcs[i].rules;
-+			return 0;
-+		}
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct dsa_port *dp = dsa_to_port(led->dev->ds, led->port);
-+
-+	return dp && dp->user ? &dp->user->dev : NULL;
-+}
-+
-+static void b53_port_teardown_leds(struct b53_device *dev, int port)
-+{
-+	struct b53_port *p = &dev->ports[port];
-+	int i;
-+
-+	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
-+		if (!p->leds[i])
-+			continue;
-+		led_classdev_unregister(&p->leds[i]->cdev);
-+		kfree(p->leds[i]);
-+		p->leds[i] = NULL;
-+	}
-+	p->num_leds = 0;
-+
-+	mutex_lock(&dev->led_mutex);
-+	dev->led_ports &= ~BIT(port);
-+	mutex_unlock(&dev->led_mutex);
-+}
-+
-+/* Claim the words of all LED ports before any LED can be offloaded */
-+static int b53_setup_leds(struct b53_device *dev)
-+{
-+	struct dsa_port *dp;
-+	u16 led_ports = 0;
-+
-+	if (!dev->has_leds)
-+		return 0;
-+
-+	dsa_switch_for_each_user_port(dp, dev->ds) {
-+		struct device_node *leds;
-+		unsigned long seen = 0;
-+		u8 num_leds = 0;
-+		u32 reg;
-+
-+		/* The LED maps have bits for ports 0 to 5 only */
-+		if (!dp->dn || dp->index >= B53_LED_PORTS)
-+			continue;
-+
-+		leds = of_get_child_by_name(dp->dn, "leds");
-+		if (!leds)
-+			continue;
-+
-+		for_each_available_child_of_node_scoped(leds, np) {
-+			if (of_property_read_u32(np, "reg", &reg) ||
-+			    reg >= B53_LEDS_PER_PORT ||
-+			    __test_and_set_bit(reg, &seen)) {
-+				dev_err(dev->dev, "port %d: invalid LED %pOF\n",
-+					dp->index, np);
-+				of_node_put(leds);
-+				return -EINVAL;
-+			}
-+			num_leds = max_t(u8, num_leds, reg + 1);
-+		}
-+		of_node_put(leds);
-+
-+		dev->ports[dp->index].num_leds = num_leds;
-+		if (num_leds)
-+			led_ports |= BIT(dp->index);
-+	}
-+
-+	mutex_lock(&dev->led_mutex);
-+	dev->led_ports = led_ports;
-+	mutex_unlock(&dev->led_mutex);
-+
-+	return 0;
-+}
-+
-+static int b53_port_setup_leds(struct b53_device *dev, int port)
-+{
-+	struct dsa_port *dp = dsa_to_port(dev->ds, port);
-+	struct b53_port *p = &dev->ports[port];
-+	struct led_init_data init_data = { };
-+	struct device_node *leds;
-+	int ret = 0;
-+	u32 reg;
-+
-+	/* b53_setup_leds() found this port's LEDs */
-+	if (!dev->has_leds || !p->num_leds)
-+		return 0;
-+
-+	leds = of_get_child_by_name(dp->dn, "leds");
-+	if (!leds)
-+		return 0;
-+
-+	init_data.default_label = ":port";
-+	init_data.devname_mandatory = true;
-+
-+	for_each_available_child_of_node_scoped(leds, np) {
-+		struct b53_led *led;
-+
-+		/* Checked by b53_setup_leds() */
-+		of_property_read_u32(np, "reg", &reg);
-+
-+		led = kzalloc_obj(*led);
-+		if (!led) {
-+			ret = -ENOMEM;
-+			break;
-+		}
-+
-+		led->dev = dev;
-+		led->port = port;
-+		led->index = reg;
-+		led->cdev.max_brightness = 1;
-+		led->cdev.hw_control_trigger = "netdev";
-+		led->cdev.hw_control_is_supported =
-+					b53_led_hw_control_is_supported;
-+		led->cdev.hw_control_set = b53_led_hw_control_set;
-+		led->cdev.hw_control_get = b53_led_hw_control_get;
-+		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
-+		init_data.fwnode = of_fwnode_handle(np);
-+		init_data.devicename = kasprintf(GFP_KERNEL,
-+						 "b53-%u.%u:%02d:%u",
-+						 dev->ds->dst->index,
-+						 dev->ds->index, port, reg);
-+		if (!init_data.devicename) {
-+			kfree(led);
-+			ret = -ENOMEM;
-+			break;
-+		}
-+
-+		ret = led_classdev_register_ext(dev->dev, &led->cdev,
-+						&init_data);
-+		kfree(init_data.devicename);
-+		if (ret) {
-+			dev_err(dev->dev, "port %d: failed to register %pOF\n",
-+				port, np);
-+			kfree(led);
-+			break;
-+		}
-+		p->leds[reg] = led;
-+	}
-+
-+	if (ret)
-+		b53_port_teardown_leds(dev, port);
-+	of_node_put(leds);
-+	return ret;
-+}
-+#else
-+static int b53_setup_leds(struct b53_device *dev)
-+{
-+	return 0;
-+}
-+
-+static int b53_port_setup_leds(struct b53_device *dev, int port)
-+{
-+	return 0;
-+}
-+
-+static void b53_port_teardown_leds(struct b53_device *dev, int port)
-+{
-+}
-+#endif
-+
- int b53_setup_port(struct dsa_switch *ds, int port)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -693,10 +1111,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
- 		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
- 	}
- 
-+	if (dsa_is_user_port(ds, port))
-+		return b53_port_setup_leds(dev, port);
-+
- 	return 0;
- }
- EXPORT_SYMBOL(b53_setup_port);
- 
-+static void b53_teardown_port(struct dsa_switch *ds, int port)
-+{
-+	b53_port_teardown_leds(ds->priv, port);
-+}
-+
- int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -1360,6 +1786,11 @@ static int b53_setup(struct dsa_switch *ds)
- 		return ret;
- 	}
- 
-+	/* After the reset, which clears dev->ports */
-+	ret = b53_setup_leds(dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = b53_mirror_init(ds);
- 	if (ret)
- 		return ret;
-@@ -2901,6 +3332,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
- 	.phy_write		= b53_phy_write16,
- 	.phylink_get_caps	= b53_phylink_get_caps,
- 	.port_setup		= b53_setup_port,
-+	.port_teardown		= b53_teardown_port,
- 	.port_enable		= b53_enable_port,
- 	.port_disable		= b53_disable_port,
- 	.support_eee		= b53_support_eee,
-@@ -2963,6 +3395,7 @@ struct b53_chip_data {
- 	u8 duplex_reg;
- 	u8 jumbo_pm_reg;
- 	u8 jumbo_size_reg;
-+	bool leds;
- 	const struct b53_arl_ops *arl_ops;
- };
- 
-@@ -3083,6 +3516,7 @@ static const struct b53_chip_data b53_switch_chips[] = {
- 	{
- 		.chip_id = BCM53125_DEVICE_ID,
- 		.dev_name = "BCM53125",
-+		.leds = true,
- 		.vlans = 4096,
- 		.enabled_ports = 0x1ff,
- 		.arl_bins = 4,
-@@ -3306,6 +3740,7 @@ static int b53_switch_init(struct b53_device *dev)
- 			dev->num_arl_bins = chip->arl_bins;
- 			dev->num_arl_buckets = chip->arl_buckets;
- 			dev->arl_ops = chip->arl_ops;
-+			dev->has_leds = chip->leds;
- 			break;
- 		}
- 	}
-@@ -3407,6 +3842,7 @@ struct b53_device *b53_switch_alloc(struct device *base,
- 	mutex_init(&dev->reg_mutex);
- 	mutex_init(&dev->stats_mutex);
- 	mutex_init(&dev->arl_mutex);
-+	mutex_init(&dev->led_mutex);
- 
- 	return dev;
- }
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index df00a5ae46c9..5bbce8ae5b98 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -118,12 +118,19 @@ struct b53_pcs {
- #define B53_N_PORTS_25	6
- #define B53_N_PCS	2
- 
-+#define B53_LEDS_PER_PORT	4
-+#define B53_LED_PORTS		6
-+
-+struct b53_led;
-+
- struct b53_port {
- 	/* References to each egress/ingress mirror source mask bit. */
- 	unsigned int mirror_count[2];
- 	u16		vlan_ctl_mask;
- 	u16		pvid;
- 	struct ethtool_keee eee;
-+	struct b53_led	*leds[B53_LEDS_PER_PORT];
-+	u8		num_leds;
- };
- 
- struct b53_vlan {
-@@ -140,6 +147,8 @@ struct b53_device {
- 	struct mutex reg_mutex;
- 	struct mutex stats_mutex;
- 	struct mutex arl_mutex;
-+	/* LED function words and maps, shared by all ports */
-+	struct mutex led_mutex;
- 	const struct b53_io_ops *ops;
- 	const struct b53_arl_ops *arl_ops;
- 
-@@ -158,6 +167,9 @@ struct b53_device {
- 
- 	/* used ports mask */
- 	u16 enabled_ports;
-+	/* LED controller of the BCM53125 layout, and ports with LEDs */
-+	bool has_leds;
-+	u16 led_ports;
- 	unsigned int imp_port;
- 
- 	/* connect specific data */
-diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index ee049927a63a..825d6ada5a98 100644
---- a/drivers/net/dsa/b53/b53_regs.h
-+++ b/drivers/net/dsa/b53/b53_regs.h
-@@ -109,6 +109,27 @@
- /* Bit 0 also powers down the switch. */
- #define  PD_MODE_POWER_DOWN_PORT(i)	BIT(i)
- 
-+/* LED controller of the BCM53125 (16 bit, one bit per port in the maps) */
-+#define B53_LED_FUNC_CTL(i)		(0x10 + 2 * (i))
-+#define  B53_LED_PHYLED4		BIT(0)
-+#define  B53_LED_LNK			BIT(1)
-+#define  B53_LED_DPX			BIT(2)
-+#define  B53_LED_ACT			BIT(3)
-+#define  B53_LED_COL			BIT(4)
-+#define  B53_LED_LNK_ACT		BIT(5)
-+#define  B53_LED_DPX_COL		BIT(6)
-+#define  B53_LED_SPD10M		BIT(7)
-+#define  B53_LED_SPD100M		BIT(8)
-+#define  B53_LED_SPD1G			BIT(9)
-+#define  B53_LED_10M_ACT		BIT(10)
-+#define  B53_LED_100M_ACT		BIT(11)
-+#define  B53_LED_10_100M_ACT		BIT(12)
-+#define  B53_LED_1G_ACT		BIT(13)
-+#define  B53_LED_PHYLED3		BIT(15)
-+#define B53_LED_FUNC_MAP		0x14
-+#define B53_LED_EN_MAP			0x16
-+#define B53_LED_MODE_MAP(i)		(0x18 + 2 * (i))
-+
- /* IP Multicast control (8 bit) */
- #define B53_IP_MULTICAST_CTRL		0x21
- #define  B53_IP_MC			BIT(0)
-
----
-base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
-change-id: 20261116-b53-leds-46454b2e5719
-
-Best regards,
---  
-Joseph Telaak <joseph@telaak.dev>
-
+DQoNCj4gLS0tLS3pgq7ku7bljp/ku7YtLS0tLQ0KPiDlj5Hku7bkuro6IE1hcmt1cyBFbGZyaW5n
+IDxNYXJrdXMuRWxmcmluZ0B3ZWIuZGU+DQo+IOWPkemAgeaXtumXtDogMjAyNuW5tDEy5pyIMTHm
+l6UgMDoyNA0KPiDmlLbku7bkuro6IExpYW5mZW5nIE91eWFuZyA8bGlhbmZlbmcub3V5YW5nQHN0
+YXJmaXZldGVjaC5jb20+Ow0KPiBsaW51eC1sZWRzQHZnZXIua2VybmVsLm9yZzsgZGV2aWNldHJl
+ZUB2Z2VyLmtlcm5lbC5vcmc7IENvbm9yIERvb2xleQ0KPiA8Y29ub3IrZHRAa2VybmVsLm9yZz47
+IEdyaWZmaW4gS3JvYWgtSGFydG1hbiA8Z3JpZmZpbkBrcm9haC5jb20+OyBLcnp5c3p0b2YNCj4g
+S296bG93c2tpIDxrcnprK2R0QGtlcm5lbC5vcmc+OyBMZWUgSm9uZXMgPGxlZUBrZXJuZWwub3Jn
+PjsgUGF2ZWwgTWFjaGVrDQo+IDxwYXZlbEBrZXJuZWwub3JnPjsgUGhpbGlwcCBaYWJlbCA8cC56
+YWJlbEBwZW5ndXRyb25peC5kZT47IFJvYiBIZXJyaW5nDQo+IDxyb2JoQGtlcm5lbC5vcmc+DQo+
+IOaKhOmAgTogTEtNTCA8bGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZz4NCj4g5Li76aKYOiBS
+ZTogW1BBVENIIHYyIDIvMl0gbGVkczogQWRkIFN0YXJGaXZlIEpIQjEwMCBoZWFydGJlYXQgTEVE
+IGRyaXZlcg0KPiANCj4g4oCmDQo+ID4gKysrIGIvZHJpdmVycy9sZWRzL2xlZHMtc3RhcmZpdmUt
+amhiMTAwLmMNCj4gPiBAQCAtMCwwICsxLDI5NyBAQA0KPiDigKYNCj4gPiArc3RhdGljIHZvaWQg
+amhiMTAwX2xlZF9jb250cm9sKHN0cnVjdCBqaGIxMDBfbGVkICpsZWQsDQo+ID4gKwkJCSAgICAg
+ICBjb25zdCBzdHJ1Y3QgamhiMTAwX2xlZF9jbnQgKmNudCwgYm9vbCBlbmFibGUpDQo+ID4gK3sN
+Cj4g4oCmDQo+ID4gKwlzcGluX2xvY2tfaXJxc2F2ZSgmbGVkLT5sb2NrLCBmbGFncyk7DQo+ID4g
+Kw0KPiA+ICsJaWYgKGNudCkNCj4gPiArCQlsZWQtPmNudCA9ICpjbnQ7DQo+IOKApg0KPiA+ICsJ
+d3JpdGVsKGN0cmwsIGxlZC0+YmFzZSArIEhFQVJUQkVBVF9TWVNDRkcwKTsNCj4gPiArDQo+ID4g
+KwlzcGluX3VubG9ja19pcnFyZXN0b3JlKCZsZWQtPmxvY2ssIGZsYWdzKTsNCj4gPiArfQ0KPiDi
+gKYNCj4gDQo+IFVuZGVyIHdoaWNoIGNpcmN1bXN0YW5jZXMgd291bGQgeW91IGJlY29tZSBpbnRl
+cmVzdGVkIHRvIGFwcGx5IGEgc3RhdGVtZW50DQo+IGxpa2Ug4oCcZ3VhcmQoc3BpbmxvY2tfaXJx
+c2F2ZSkoJmxlZC0+bG9jayk74oCdPw0KPiBodHRwczovL2VsaXhpci5ib290bGluLmNvbS9saW51
+eC92Ny40LXJjMi9zb3VyY2UvaW5jbHVkZS9saW51eC9zcGlubG9jay5oI0w2NDItTDYNCj4gNDUN
+Cj4gDQo+IFJlZ2FyZHMsDQo+IE1hcmt1cw0KDQpIaSBNYXJrdXMsDQpUaGFua3MgZm9yIHRoZSBy
+ZXZpZXcsDQoNCkknbGwgc3dpdGNoIHRvIGd1YXJkIGluIHYzDQoNCkJlc3QgUmVnYXJkcywNCkxp
+YW5mZW5nIE91eWFuZw0K
