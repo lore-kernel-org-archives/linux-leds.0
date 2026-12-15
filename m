@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341104;
-	b=gfXkOte41+PSjj/S2SNqY5iC4ICleCELiWW1oCHvGEP1h72p6q7wKG3OQNeSRkIgFGwH
-	 3oDge/oRQ+8A3VfDuCE3v1z3w5XL4hcbfN+KuIgxvZ+dV1xyGaY5n3nnZlk6q2k1cWRex
-	 7H9YmcW8MHQBuI03IDxxEOQjYMdzO0QYMzFmEM842AiYka7/xr8cZbXRjvD3LV4f99kjA
-	 xkft/eE3uHJDhy+jxEdBpscUk+SPQNHTkLA9IZQhI/aUw0iKlFHjIXKn/fAqr2iy6b7uA
-	 G4TSkOMwiDD8GxS4jaE7FF8SI21rV1CjI/Hfu0oEg6gOy3bwWxELn1Y+/vGPlyWN0cA==
+	t=1797341305;
+	b=vUJ6Hd1TJPuiPFsR9+QAOmd2JcqBxGlL9GW6DphFe0rbA5hS5E9diFrIUukVBVFYX8TN
+	 cEpR6IHx5FcjBFCnenBIT1T9YIweebhOXTsPpA1+a4j1zi4rXB6cSjoi6eh2garJTbYJd
+	 hOSccxqW4obVc3odm82fgS5jgcPbG4Zg8vBbXNgA8RpL44FCvYrNE8EwFwLIYNHgKPPrm
+	 ntONLRQnYCZVIjIpzWNKCDAxThHwDDDr8VRBQPr18cxn8V9eGBMlxEjBFszrBEjgJ1g5t
+	 +hfKnf2YfwsecvowVKAL2AiGba/BylY/QeCW56Qjs6/bnXUQYdyf4Ev3LKF53K7GjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341104;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eYaBk4qgmDfFyJ8dhq1M+Zng8qWJY4K8JauAGPJC7TU=;
-	b=EGw8rjWwaMLKhA3o9++u6urmGEKVWSKo75fzC8SnSHzxBsNLVeE3/4fF8dFRj/WJCA/C
-	 +YT7U/ItR+a5utg/sqgMsv6aQGTwQHHTwDwS24aO6JiF6WEg5w5UBED4dtjQvCdCXJeFX
-	 aU6MkNR+hZVO1782tZx70GhSl+5kviO2gcyQFM2IW/ZI9mCoSrwqFl76k47eeEQgKZ4ph
-	 awF/oFDDuDtQLN4PYyvCgcjqOwrs2zvoJ4/CKGqr642UQJacyr1ytrHdJNmTanuSzd2Hb
-	 Kj0TqJKwULoVB0Own7tCcz5LP+bkDo7M5OZLDMZNpIcjgoa/qJFLJd8iDuS0aICn+XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341305;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=J6ERQnnNAHehmS6xH9Rm3Kr5hpetOqLgvkT4r+p9fQ4=;
+	b=m66X+wirArwamfMm0NcyydkjBV0fmVZ0mYUqZYyekmAG4lHeghTO1J72lcoO5K/iYL9t
+	 UKG9iT9nDph8VcnELWPh/LJzR/U2OJ9fzNLczEWMYJ5bDQtdrZMKr/v8kZ1erudfugiVM
+	 SFYyFoLv1Q9BMM8G1IcsrXUH8+G6bx4GInGDWNnCIs9TPrCARZsRas4qJg45qzwvEMh46
+	 EJmTS6OMwNQZ1hNYiChw+twQNW02UQ911hAaJP/SHUc2Q4UrAXk5BIYU7wdIVqdly+OO4
+	 WnpbV0f+Egm5iztqwfDk/GnF8xDn3re+SZGVOD0U3KD87i04uxOIUVVg31T+tlBvndQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBnf3Szs;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGE7uG7z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C60606A33A
-	for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 13:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C60606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C9060A3808
+	for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 13:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kBnf3Szs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341105; x=1828877105;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=eYaBk4qgmDfFyJ8dhq1M+Zng8qWJY4K8JauAGPJC7TU=;
-  b=kBnf3SzsfVjITTdL/KYSBS0TIqu1Z3+bpr3LDMbQULb9AuB0aXAwrX+q
-   7S/0xoeqkwvqaPrPl4KCRZ4JM2bKmaEpBVAtAU20/D36iaAB2gSiyYnUX
-   H6pr0NEs6xw5QCw/srJ4vSCcvbG3E3mc91w6ar6jfmaXo7gZjAUMkFIi7
-   wLTmVeDqCQIRyABrjIUZ7lMGAkyJ8fF0jR6wxEaQ3woNCeb8X/ZA1nLnd
-   dVSZhFr98qkKnekiitB7oRmi4QJjGfigaaxnD5U3poRUKZm5TCLqzy09w
-   hHLvHgwJZGMTc8dbuN9MRftFfYViU0FaanERRK+WgxXv8PbDuBEu0qlvZ
-   Q==;
-X-CSE-ConnectionGUID: ahJTiPXtTnmvFrlQ/h98tg==
-X-CSE-MsgGUID: ouBrja5+SjCoNFA+p54SuA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6416660"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6416660"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:25:04 -0800
-X-CSE-ConnectionGUID: 1b325IzQRYSTvLZ8sFq0Aw==
-X-CSE-MsgGUID: TJKp4pK4SLKJQyU+qsJAaQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16803267"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 15 Dec 2026 05:25:02 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1003)
-	id 4C5899B; Tue, 15 Dec 2026 14:25:01 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: linux-leds@vger.kernel.org
-Cc: Vadim Pasternak <vadimp@nvidia.com>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: [PATCH v2 1/1] leds: mlxcpld: Unify the close of the comment block
-Date: Tue, 15 Dec 2026 14:24:36 +0100
-Message-ID: <20261215132458.3460928-1-andriy.shevchenko@linux.intel.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGE7uG7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3B9F1F0157F;
+	Tue, 15 Dec 2026 13:28:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341305;
+	bh=J6ERQnnNAHehmS6xH9Rm3Kr5hpetOqLgvkT4r+p9fQ4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XGE7uG7zqTT68iaUcDN1C5SJBwDEtcJIOXRfL8KDGEuQ3vmB6EllbJzzSW2ffn4Ce
+	 1iu9m+kv4MBZXMZur6AWbYANhaQPIkSfZ71mbsziIQgdJyffflmuEAB+oaPoQgJLiO
+	 iKlbrUF0kVTkJfICJYMn5vOxNFmcm2Ir/MP3dTlB6v2mcd4WDYCQFYNrDk9gWjw1Oa
+	 KkALna/fcOO8Rh0wS3j8P46RvE7UC58AR2WApebhABlz9Um3XoHQ3XGDK4Kp3UrJSV
+	 a1eku6G/MzZTpDyU9dZPrtrTzTveITtbGlpO43ggGbzN8vr2nlrETfcGRe4B+ClyDe
+	 Fq6p2KohpuUhg==
+Message-ID: <sashiko-outbox-270666@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/1] leds: mlxcpld: Unify the close of the comment
+ block
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Andy Shevchenko" <andriy.shevchenko@linux.intel.com>, linux-leds@vger.kernel.org
+Cc: lee@kernel.org
+In-Reply-To: <20261215132458.3460928-1-andriy.shevchenko@linux.intel.com>
+References: <20261215132458.3460928-1-andriy.shevchenko@linux.intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,59 +60,15 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 13:28:24 +0000
 
-Unify the close of the comment block by indenting it as it's done
-in more than 5500 other cases in the kernel.
+> Unify the close of the comment block by indenting it as it's done
+> in more than 5500 other cases in the kernel.
+>=20
+> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
----
+Sashiko has reviewed this patch and found no issues.
 
-v2: dropped double star (Lee)
-
- drivers/leds/leds-mlxcpld.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/leds/leds-mlxcpld.c b/drivers/leds/leds-mlxcpld.c
-index abb416364c0e..52f48d4ca619 100644
---- a/drivers/leds/leds-mlxcpld.c
-+++ b/drivers/leds/leds-mlxcpld.c
-@@ -66,7 +66,7 @@
-  * @offset: offset for LED access in CPLD device
-  * @mask: mask for LED access in CPLD device
-  * @base_color: base color code for LED
--**/
-+ */
- struct mlxcpld_param {
- 	u8 offset;
- 	u8 mask;
-@@ -77,7 +77,7 @@ struct mlxcpld_param {
-  * struct mlxcpld_led_priv - LED private data:
-  * @cdev: LED class device instance
-  * @param: LED CPLD access parameters
--**/
-+ */
- struct mlxcpld_led_priv {
- 	struct led_classdev cdev;
- 	struct mlxcpld_param param;
-@@ -92,7 +92,7 @@ struct mlxcpld_led_priv {
-  * @base_color: base color code
-  * @brightness: default brightness setting (on/off)
-  * @name: LED name
--**/
-+ */
- struct mlxcpld_led_profile {
- 	u8 offset;
- 	u8 mask;
-@@ -108,7 +108,7 @@ struct mlxcpld_led_profile {
-  * @profile: system configuration profile
-  * @num_led_instances: number of LED instances
-  * @lock: device access lock
--**/
-+ */
- struct mlxcpld_led_pdata {
- 	struct platform_device *pdev;
- 	struct mlxcpld_led_priv *pled;
--- 
-2.50.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215132458.3460=
+928-1-andriy.shevchenko@linux.intel.com?part=3D1
