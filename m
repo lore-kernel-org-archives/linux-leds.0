@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797325490;
-	b=sz33vqfa/FTJnSkrWiw9hLjqqkXLiyhpePVxhXuLDW6mOyqmr/y5fYx9Ud6omzrALsqq
-	 y4lUbCvJjgeCHq/WZngJyEkriE6cPzMHIgutwNPw//pi55pOItZuo8aEu3Nub/NTd/wMm
-	 lIIXqurRVuDsQ5PrfFkwFAgosTqTPJFczfD7NBjuGIgid2+EiAU3kaSU+QLx0TUE7XeDj
-	 KqTNYk729TEOOEbh+FA37lRSFAGKqnX9VrqfYwEq7jaDwUyUemHBhrjHccBPAmqsLmpWh
-	 wYhtxjx5JSTbt+/slBQsENFbWrcTItt/ZbAZnEo4AG2KdFMDGfpYyFQn7BltQaL/kkw==
+	b=KcIdebKFD0+ELaolTKwo1QeHMU4EDfLQ0zG3XgyNyqbWRXo/T8IU8N/dgA3OSoZ5MxUD
+	 qkBu6Gc0OCUOnHOFAOPj/Y+bHdkAxe6oXrvn6OxT7/Y5oINa04cytCQLsB4+TnLMqTqxz
+	 6c0GNxrxwWiVWJ9B0/h2yCX7WpTm/yIr1+qw5aDd0yhbL4pjb8+wIsehFH4ctmIb5XNT0
+	 wrAdCvvcRRlQXfRZpis6fdnoZcNQyIfJKlSvlGfQT3DMUxx5KlsXRpPW56cst++7FVg0t
+	 QKSnsLpIM6KTSexu/CqpdfqPiX+i2Dv8Qq1gPRSjEj3Yum31psXfFZBtDYah3Av4PoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797325490;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ZRUrO7wPY9r8Wbt7SJysMer6tIAzw/QvtHHah4OzOHU=;
-	b=hV5sYMcXPkSzZ62tgwSS2S+cahEvCYGwrYwa+LMLpVcsnu9zFKXbM9+k+2Q6IKgYcDga
-	 12eWFumlSWXw7Gy2yR0bxw6o9oEHWwqMk5IReE63vGQOOIzL7P4u1cNc3D/5jYxc8iCBR
-	 MBj43oKLk+3e8X2x6MHYys83u8DjIrf/5fFQNf6PFAZ+5AFTU0Ury9CIyZqkqDm03SBdG
-	 GTb5AzTIU1CjOvH8iCQ5lHAxQhicIiyFtNC2LLtXM5cn5EmIj0cXvxt5mXGPkqixdhjZB
-	 LhCSPscE5wudX5OclIexfp9WWuTSue8VMnoOselWyAzoE22qXxE4SAnahZ/SRpqc6Wg==
+	bh=LQxJSOj9kQfoa5UuJAjpg4jL9fhRXbS6f7MtSwteI84=;
+	b=fkxsi2LSjwNISR3+60VCtocAruRQ+dtx3F7GvRX3DoL5aQpDGuw6yA5Y1k9DG7iVaBUC
+	 hlRkA1YbwhS/8fEsBbL+6KH9rHEZpaygLLgwOIpEIzsFBMxFCgvBSugNgm79OXuB9fi37
+	 hwAI49XfPy7xLapWYbvD4ssAkAyYxUo6AwdT9iviCL03zd0BkTZ/PdgwUtsheqsRFciio
+	 fva6qGJBCNDb737ZRC/mq7wa61nYsl0i1Egepvv3KVBXb0JRVF1SaDNqk4B/YRQV7dyGp
+	 EBXWr27Qah9XKYdDH1lfXm5FdN6eiQtQYV+qLvOXa8VGmjBPBZBLirWXDE4GINTA0zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IpQ6/rid";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjaNcNDd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA2D606A31D;
-	Tue, 15 Dec 2026 09:04:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79308606A332
+	for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 09:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IpQ6/rid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4510F1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NjaNcNDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0915D1F01564;
 	Tue, 15 Dec 2026 09:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797325489;
-	bh=ZRUrO7wPY9r8Wbt7SJysMer6tIAzw/QvtHHah4OzOHU=;
+	s=k20260515; t=1797325490;
+	bh=LQxJSOj9kQfoa5UuJAjpg4jL9fhRXbS6f7MtSwteI84=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IpQ6/ridL31/YYEWZtQoEDAAFLDK6mGXbb9FKumMmmsUC0teEhrZj7K3enVYOlsgc
-	 j1eeh72JAnnW3UwPZv14GZwDSjKKaypghIpQ81B0ZlH/c84/eL+aoOGJbTs9xGWAYh
-	 fGvnjkX4sHxnK9Ry1L0HFN3xsCUabV7IZFQKtCG7rBq/u3C2j7aR1k7zBTwfUMbzgm
-	 V6eqIOwkmeqnCyEioem2iq7QW7GfBmXl/XoTbrib2U9nECiiJMK1wM7Dpv6itUoUjS
-	 naH967fTsdBXcFTuiOp182pfODy/J+H7M2NaY66prF3YnHj8DMi+STZWOwVnmzxeAH
-	 XNwWkj5iGH0Cw==
-Message-ID: <sashiko-outbox-270270@kernel.org>
+	b=NjaNcNDd7MH06/6WADgPP6VcfgerbMvZmWkY+HbLiOjaEilUx6IBTuTKCWK1GeZDO
+	 NI5eHKWGQUgG4gnm3iBK7LvEnW8WiDkqX/XGZv6oxvWx60dtYBEF6ynz1Pr8tlMxCq
+	 6SQq7sfacs+w/RXbYdfwl+6NrrWDjujiRxgZy9n5t9MdJjF1D7ziopoQAWEzZnBrQe
+	 Az+ZdyM4sy2znmd/7ssVvPT1BIjCeAh58iuSntq3evjTottw04ZWm87L/jFh8fmPFj
+	 jl13WfmdgxF+Rp/HWJ4jfTva75jX8aLE4wmtTDChneleX6GYpSS4tHXuSwYaMonLET
+	 Gwh47nWmbN/BQ==
+Message-ID: <sashiko-outbox-270271@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] leds: Add StarFive JHB100 heartbeat LED driver
+Subject: Re: [PATCH v3 0/2] leds: Add StarFive JHB100 heartbeat LED driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: lianfeng.ouyang <lianfeng.ouyang@starfivetech.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261215085612.4260-3-lianfeng.ouyang@starfivetech.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261215085612.4260-1-lianfeng.ouyang@starfivetech.com>
 References: <20261215085612.4260-1-lianfeng.ouyang@starfivetech.com>
- <20261215085612.4260-3-lianfeng.ouyang@starfivetech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -60,29 +59,16 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 09:04:48 +0000
+Date: Tue, 15 Dec 2026 09:04:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] leds: commit subject omits required driver prefix
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit c32572687984ad24a86bb1dc9d00f50705eac63c
-Author: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
+- Patch 1: no issues found.
+- Patch 2 ("leds: Add StarFive JHB100 heartbeat LED driver"): 1
+  potential issue (1 Low)
 
-leds: Add StarFive JHB100 heartbeat LED driver
-
-This commit adds a driver for the hardware heartbeat LED controller on
-the StarFive JHB100 SoC, supporting hardware blink timing configuration,
-default-state handling, and clock rate locking.
-
-> leds: Add StarFive JHB100 heartbeat LED driver
-
-[Severity: Low]
-LED subsystem commit subjects use the form "leds: <driver>: <Capitalized
-description>".  Should this include the driver prefix, such as
-"leds: starfive-jhb100: Add StarFive JHB100 heartbeat LED driver"?
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215085612.4260=
--1-lianfeng.ouyang@starfivetech.com?part=3D2
+-1-lianfeng.ouyang@starfivetech.com
