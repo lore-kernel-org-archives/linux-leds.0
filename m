@@ -1,70 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345985;
-	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
-	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
-	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
-	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
-	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
+	t=1797346782;
+	b=DQFsFuY+KF5fPPCHm2fOAjYtJOUSB6hxWlo+GyGAjo6zTH8mkEB+i3LXN9ej+RZO2rei
+	 DphrkZTzKO5PFfziQnHujEX1zrGJ0lV0mmPcaHV3bqvlwdUPeD30nti63lFkXORMG54Hd
+	 xEm9IosNJP7S6M+P84e7DePTkQGLNOX7r8DWbhD3lACgrXFCEbujWP8v4cE6tagpNwG0s
+	 zCDg90Mb/Z6T0rxbl1jpIPOnBlz8aKjA08sSAoepd7p82iz+lKEAAdLt7ujgJ4fUHDGO/
+	 3ilAza9TtOSjdrzRZhrgDnOmeqMoA4bm5Mk4m5+y7qIyzzDi0iDUNS2rk26j9UmZskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346782;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
-	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
-	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
-	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
-	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
+	b=en4M0TOgoC31TJ6ficTg3yUSydxj4NC5qX/Bws8EFWSQhzhB9e2n/Lwym8qE7fNRELBS
+	 w09VgSbgvWSi8nXqvJZr43brRQhg1Rj3ZxuFmQsysJLESlm8mPGV9HpeAKKJz+54Rcsex
+	 lgctHm7Ygd/QaKKVF284xWKxRmK6LRoV5RZ3WqQNDW02ermFu0Sw/nmYmyKMvI+lLVc0K
+	 ujrPwbA/nhucjq0E8ks7n1Ya/aTlZEaDSZXbpDe+Ny5E2KNzIajWfmZliqQ4mbZDdJZH7
+	 wZhpqvWXNpR0lZIH6du6+iLxeZdd3iIAjHpgbL+XiKfkUajdzOPr9hQjigx1Z95AsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
-	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54492606A31D;
+	Tue, 15 Dec 2026 14:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
-	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgBTAY+9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037B31F00936;
+	Tue, 15 Dec 2026 14:59:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345985;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
+	s=k20260515; t=1797346782;
+	bh=akQESVYKwPGN7S9XB+YQBUQgfOeYnRZBZIIsTFl4mgc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
-	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
-	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
-	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
-	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
-	 oKEqelUhwmNnw==
-Date: Tue, 15 Dec 2026 14:46:17 +0000
+	b=BgBTAY+9sWs+hVwUVkYdd0WqmQU/W84zIvsDfE87v/zeHGS1UYG6U5+Njs3EzXg3F
+	 N5nvpfVyFEK/UnlKqZdbiH44a/SHFaFQWG6VTnHDfgyFKCOQ7EpObnn/Mm1TALQibG
+	 L6Xr+oF3d8h91iRAF4fkenCLxC//5hJX+VHIo7/UHYR729T3D/BOBCfYpzoklZH7/O
+	 8nplD6Rx4nxYQfzYRisRyFyng3n7d1yxTG68yJ6xbo+k+qs0m7SKK2Khnas15V1BC9
+	 MChkVFRr7bYKHDs/gn4iN34tFzSZtuHcqHvZX6E7EjW1wHQP7WHHqUHQGmQ1o+qVnN
+	 vp9mRu8NaN09g==
+Date: Tue, 15 Dec 2026 14:59:38 +0000
 From: Lee Jones <lee@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>
-Cc: Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
-Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+	mfd@lists.linux.dev, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v8 3/4] mfd: aat2870: Convert to use OF bindings
+Message-ID: <20261215145938.GC4353@kernel.org>
+References: <20261204060605.20688-1-clamor95@gmail.com>
+ <20261204060605.20688-4-clamor95@gmail.com>
+ <sashiko-outbox-249210@kernel.org>
+ <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -74,93 +60,90 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n38607froq2HMBi_A8zzbyeviU4dbAp8eKy7szX_Fhahg@mail.gmail.com>
 
---- checkpatch.pl (1 issue) ---
-Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
-----------------------------------
+On Sat, 05 Dec 2026, Svyatoslav Ryhel wrote:
 
-On Fri, 04 Dec 2026, Markus Probst wrote:
+> пт, 4 груд. 2026 р. о 08:26 <sashiko-bot@kernel.org> пише:
+> >
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] mfd: aat2870: unchecked NULL of_node in aat2870_i2c_probe()
+> > - [Low] mfd: aat2870: unused MFD_CORE select and missing OF Kconfig
+> >   dependency
+> > --
+> >
+> > commit 8eae6697bf7acb1c55037a0723f2cae6756c9ef2
+> > Author: Svyatoslav Ryhel <clamor95@gmail.com>
+> >
+> > mfd: aat2870: Convert to use OF bindings
+> >
+> > This commit converts the AAT2870 MFD core, regulator, and backlight drivers
+> > to use Device Tree bindings and gpiod helpers, removing platform data
+> > support and the MFD cell registration table.
+> >
+> > > diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> > > index c7ff8997beb15..889155282b82f 100644
+> > > --- a/drivers/mfd/Kconfig
+> > > +++ b/drivers/mfd/Kconfig
+> > > @@ -130,7 +130,6 @@ config MFD_AAT2870_CORE
+> > >       select MFD_CORE
+> > >       depends on I2C=y
+> > >       depends on GPIOLIB || COMPILE_TEST
+> > > -     depends on GPIOLIB_LEGACY
+> > >       help
+> > >         If you say yes here you get support for the AAT2870.
+> > >         This driver provides common support for accessing the device,
+> >
+> > [Severity: Low]
+> > Should MFD_AAT2870_CORE drop select MFD_CORE and add a dependency on OF
+> > (or OF || COMPILE_TEST)?
+> >
+> > The driver no longer uses the MFD core API after switching to
+> > devm_of_platform_populate().  Without CONFIG_OF_ADDRESS,
+> > devm_of_platform_populate() compiles to a stub that unconditionally
+> > returns -ENODEV, causing aat2870_i2c_probe() to always fail.
+> >
+> > > diff --git a/drivers/mfd/aat2870-core.c b/drivers/mfd/aat2870-core.c
+> > > index 5d43fd1da96e9..f5409dd91efb3 100644
+> > > --- a/drivers/mfd/aat2870-core.c
+> > > +++ b/drivers/mfd/aat2870-core.c
+> >
+> > [ ... ]
+> >
+> > > @@ -347,60 +307,27 @@ static int aat2870_i2c_probe(struct i2c_client *client)
+> >
+> > [ ... ]
+> >
+> > > +     ret = devm_of_platform_populate(&client->dev);
+> > > +     if (ret) {
+> > > +             gpiod_set_value_cansleep(aat2870->en_pin, 0);
+> > > +             return dev_err_probe(&client->dev, ret, "Failed to populate cells\n");
+> > >       }
+> >
+> > [Severity: Medium]
+> > Can this populate the root Device Tree node and leak child devices if
+> > client->dev.of_node is NULL?
+> >
+> > Because aat2870_i2c_driver retains .id_table, an I2C client can still bind
+> > without a Device Tree node (for example via sysfs new_device).  When root
+> > is NULL, of_platform_populate() falls back to of_find_node_by_path("/")
+> > and populates top-level DT nodes under &client->dev.
+> >
+> > On unbind, of_platform_depopulate() skips cleanup when parent->of_node is
+> > NULL, leaking any devices populated during probe.  Dropping .id_table or
+> > returning an error when client->dev.of_node is NULL would prevent this.
+> >
+> 
+> Should I drop .id_table? Since this driver was set for removal due to
+> lack of in-kernel users I see no benefit in keeping .id_table. The new
+> device using this driver (LG Optimus 2X P990) I am going to upstream
+> relies on device tree.
 
-> Synology uses an atmega1608 microcontroller as led controller for disk
-> leds via the I2C bus on its NAS devices. This adds the driver to control
-> those leds.
->
-> Successfully tested on a Synology DS923+.
->
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
-> ---
->  MAINTAINERS                        |   7 +
->  drivers/leds/Kconfig               |   9 +
->  drivers/leds/Makefile              |   1 +
->  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
->  4 files changed, 470 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d4fc9f48db34..ef1db5f95a37 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
->  F:	include/linux/sync_file.h
->  F:	include/uapi/linux/sync_file.h
->
-> +SYNOLOGY DISK LED CONTROLLER DRIVER
-> +M:	Markus Probst <markus.probst@posteo.de>
-> +L:	linux-leds@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> +F:	drivers/leds/leds_synology_disk.rs
-> +
->  SYNOPSYS ARC ARCHITECTURE
->  M:	Vineet Gupta <vgupta@kernel.org>
->  L:	linux-snps-arc@lists.infradead.org
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78542..f8d543971847 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -332,6 +332,15 @@ config LEDS_WRAP
->  	help
->  	  This option enables support for the PCEngines WRAP programmable LEDs.
->
-> +config LEDS_SYNOLOGY_DISK
-> +	tristate "LED Support for disk leds used in Synology devices"
-> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
-> +	depends on I2C=y
-> +	depends on RUST
-> +	help
-> +	  This option enables support for the led controller for disk leds in
-> +	  synology devices.
-
-Please capitalise 'LED' and 'Synology' here, and consider expanding the
-help text a little to describe the hardware (e.g.  the ATmega1608 I2C
-controller) and the module name.
-
-> +
->  config LEDS_COBALT_QUBE
->  	tristate "LED Support for the Cobalt Qube series front LED"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b089156e2..0c53186e819a 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
->  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
->  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
->  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
-> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
->  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
->  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
->  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
-> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
-> new file mode 100644
-> index 000000000000..6ae60bc89cac
-> --- /dev/null
-> +++ b/drivers/leds/leds_synology_disk.rs
-
-This needs a Rust review.
+No complaints from me.
 
 -- 
 Lee Jones
