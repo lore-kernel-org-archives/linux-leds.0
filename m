@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286773;
-	b=wQj58kQAEJPYNXX/dycVL94XgCkQK/9CzZIXaEFNaJTHJ5DULHbcbKgGvTw+oEHNqnfN
-	 pAIuaupdf6oTREkGGHOC+PKdDzBQxuDl/OPEIBoTeCQhoZucElB0UHAo7vIjHozsOxZjQ
-	 FQqBQhjE9c/0tdRp8GbyT1IZwfOSBbYlSxqcJ6UTU51AcqkLZ4wZBQNm2GRlYnaeoQvxy
-	 6kuPEwhMK7BRyfASVRbnnMuC/mlYOgtwNkSJBdsBGlvh4EF58xaacJ+HWGEdZTa0Mku1S
-	 tIuJ6hPFK2BBdD5fwW/kcHo+bj+hRlMQQ4JGb6ugzVW2v58SNv0XPkcv4gttveoXCfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286773;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=+pHkOL437lvTICEVqB12aQJxoMGUVfINEUMhafQhMm0=;
-	b=aJaI7aN3+u3SZg2TnwrezwpHmbF883HFgQk77zB/NWrFlmCjP/c5AEI8rjF50n6GTxdj
-	 DFokUnRyPF7xuqVKHkivzXYO/r3KYmb3vF7/qp3TztA2scxmXXgWCzTttnBh+2ta3YP6G
-	 qjTJoPxcCUWo+7g0LZqtDmtBkpTAY8vgoPVZ4570quAZ+mz4WsU+ObhDrG9JAhXaINe6Z
-	 TEYBfn2yDSU0Vt83zmBJh/DGRVCLcu/F6d4+XBySbHlClHmJElPbHMTx40Y/jAMboAqEJ
-	 P9bi4/pfu2DmRFqrfrV1bk1znp7gEWJTJ0c+BmQ1UG3Kk+EfIOnrIS3B8gTiz6fPHpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797302080;
+	b=0Pl9duoZUKzmOKjr8Lo/jdV3217VgnJYBuHwrpOG92WRYHJwbe7Rn9D8gcjpTyAeTWtR
+	 FpVAt44t5aOiVk4GRKXH8cWGLWaVGYitDIeN6u549wZa+jN9wgGayySSIolzn46GmIHD4
+	 XDF4nKkKVBvU+BOyuCulFh3fYZuucD4qOpSLXq4Tp4uJsrv5zVI7710iOeVgSQMPT5A5W
+	 4D/UTCjXrA15cLF7+1b7x7vbxXJFuBcsSttqnmYzel0VcCySEUoP9QTSpkk5gGbi6+XPk
+	 +v7+MXZLz7UzIkExJhZFGXd5mIjYQeNuDFxvVDH1KCEd0Au0wyJXrT5E8qkX0ILKoDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302080;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
+	b=aUz8fxc0LOa4NifFZeJBlzHcsgLC9C+XCtpvIqK5F503HM67ptJj8vuhMye4h7skAu3s
+	 pGMsxeMopxxjf9CMll3IJBRCYPQHRrMVsl6R6xfffhjI+Vj6fDIM1J7SFmyIOXMJ80hoc
+	 9qWPAjxxdrMK9cPe0ec0idHSSKZiIn6JUVJe+i4DJzrQ8uzjxJhNgEVSJl/hbVRupbmzW
+	 d3TCoc7e9Jjn1r36vKTnCdWzjoCzFYStBaiElz6jmfvfuQE6xe6JqpqRNP/ls/ptifFvi
+	 xtrxtL88+2CLum5Q/HOJ5a6N1wKnwO9rN5hrKU5euj/hrOMS32TuqBnG3A9zGSv53bA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4nbFjmj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E34606A31D;
+	Tue, 15 Dec 2026 02:34:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4nbFjmj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797302080;
+	b=S26GC59y06rx1ybYwU/mqBn37rlTUYj1WsdzoteQb6PypypQ3ayCzoJvwKL9sIjvGGwI
+	 N6KkP9xZKYXnKOKGO2ETqSIWWIsikw3Ll68lvEPQBvcucdktu1ZpB6QIofOq1BPwwJWxM
+	 3vCeDyn7fWJs0Mfve3HRVJmFnVXJzRlp9Z7shITvmiex/4+zWSZDXwcUK2mq+3JeLiNi8
+	 Kqz/eH+Nn+xGczxd5xwKitt43k4U5FfeUuAz5boF1pZql6gWMQK/O3aHhUjWIvy9Y2aRH
+	 M3DeOgbRidRuMU/5ZUMJDWQ9Lgu0DkfzvlyXLrVIdxhXyus4BZZu6RG256dXC8WU7Yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797302080;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
+	b=t4APuwSpGlGdWOBvB1mYNgCG0Z20HvSuKWIF7sMVwDDR0Hw12zfOLm6sA6SuTXzg9U+l
+	 5PS5HG+3rD5+ma6r8VpubnOx/eI9Wf6kLiafpqTlIEtwTsLmKq28KOeSSInSREsEMdfP5
+	 Ol57fQDvOl3Y70jQ0zUA06l4gFrURx/A0DZCPxhbRu5j96qfz5MfUMZJJlU/5LbVKIM8M
+	 gb/s0kvkz6nH8ihBDJdGyLvyar4daCKt70A5Q5hqebaA1/joLYTlZmVS9r9bFFGvKpNoB
+	 rin0RWLzRxKkUZMg2EWKYsz9NJ07xPIud/WfSeSCmdddXDfEKTAqdcyUGPU8HuAXvBg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CBA606A327
-	for <linux-leds@vger.kernel.org>; Mon, 14 Dec 2026 22:19:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CBA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53634b8328eso317421cf.0
-        for <linux-leds@vger.kernel.org>; Mon, 14 Dec 2026 14:19:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797286771; x=1797891571;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+pHkOL437lvTICEVqB12aQJxoMGUVfINEUMhafQhMm0=;
-        b=hLTaCFDNATit/32g7eXGPhReB21v0p2DptimRrTuVbvdd5aUxVUZ3m5NOXiFgI/ShY
-         PIVGDWAO4hSfnFLHxdRakEBdwweMmmfkGuaGe0TOY82H9T2NBfypKOyXR2dgWuPE9q2C
-         QOHQ56f525NBzOY6RXfZNnLwGqmyhc2X6haZf3YiHpHGrQFEvJTyn89HUgDSPKsawv2l
-         STyWzowUEHpLzrA1RKtWYzlIz2ahR0fXRgL7AKiyPqvLV7np03G4pD6iyMJ4zylRqGro
-         2mSFSPECuBXvOZ4uyGDPDGEtay96i7E47hY5TCCBRhQPKu6tWDKqMFxjjok00hjo6mvt
-         1sZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGaMI8891lZNc1630n3V8sDtevSFWTu6uP0sx7Gu+ZVLAPSUl++6C5V9tXIY9sxQ8nlWZcOSU4tuFRh@vger.kernel.org
-X-Gm-Message-State: APuU4Z/saWFWT+PTjMWl9MjrTlxU3QzZp3W+lqReGGwpYiZkhwFOir9B
-	Cv5U6oSYp5szJBr5JaHZzSle+jJEc2elfWMm5Bw+ymHq0BAAgq21KgL/
-X-Gm-Gg: AZFdTZcWJFRv5zxsI1o8HAz2+t2Y7G9l47qHhVLOci+wwsZzqyEUvVsFoW7NHbGlBiA
-	P2vhG/XBywgajHTdmfcW3DO3yNmRQ3NbkA0Hmi44D8ybEsiJAmHIzUkEDrs7D2o7tr+WKJtgRCY
-	zKPQHPus4FlwwcjNNOEHl4A6cXKDKslvGEUnK02tN+U9dd/dIGQ6sCtzQSMJ7M6XWel95gxQIHD
-	jUwDFQsPiCbo0VLHrF/ynlPwNG7J7HCZ3F/PxNOutDLkagIp+SVtX4O7D9vXX6n5xVnBh/4uMca
-	f8enWWoM8KSJUcO8zIkMI7Rp24D0SScJFj3qgVs/KZOzekM4tmGLx2n1kkUC+7n2Pj575jqHEiT
-	B0zzh0l9wrGcVMBYBsKEsTFDjK9/nOryj2VeJmTk3jVO7xcbTVGFIEav1koc+2REkdAxzR2Z+D3
-	jOepIOGTxno5CR+qInI5Uz9Wf/YVyIHJsBykq2C3Bb3367oKDu+LjUm57mkuUS+HKuzscd0AATO
-	p9VR2L9d2ndSE2tHhBniQP3jzkSy4+XSbAOXx4391AIT9JEnpeiJCS0LxV9q2Ss/XBTMzqad8RW
-	GIdbDtHe83u75lojBsXqVS0Hs97Ewt+ElmS0bZF/yv6lhzOqJ276YQ99i55FG0kYrc04TtQ1n0B
-	XCG/W0ep9/hzaY9gbD/luk7WYeztJ4MZUfWDv/NJ0eWHPQHNRvGt0RDU=
-X-Received: by 2002:ac8:4448:0:b0:55e:b00b:5cd5 with SMTP id d75a77b69052e-55eb00b6345mr105011831cf.75.1797286770818;
-        Mon, 14 Dec 2026 14:19:30 -0800 (PST)
-Received: from Josephs-Mac-mini.local ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56030f6bb63sm556861cf.10.2026.12.14.14.19.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:19:28 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-Date: Mon, 14 Dec 2026 17:19:24 -0500
-Subject: [PATCH net-next v3] net: dsa: b53: add LED support for BCM53125
+	by smtp.kernel.org (Postfix) with ESMTPS id CB9E81F01564;
+	Tue, 15 Dec 2026 02:34:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302080;
+	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=D4nbFjmjdulbSz/cVFTyupRnbc8u0NFYa60wehCELgXOUfpY6brg3QbivGU+V5YgF
+	 Y69GKNL7en8kXdSO6KjHfpgdsQ9ifcXOrbdSkmP3PmmAa9S8P6JdMeJBgACza/P56B
+	 RzP672QbCzvrfwH/jyT9kfQmgKGn+qkWOBpSui+1cnlPWneGMYzrYrmAA/2sTXb5jo
+	 DMlT2sWZcu98X1349WP6WDgm7qeLBo3ll1pALLdlh7goRrU/jx7a7UR+tquVN7XmzG
+	 2rqKB6ZxVr52e08SrED23mkh+lNz/FFCKTUaW6/60pZubwlu9wPr2AMyfv6iBDTlAu
+	 aQVwjzxi1KEQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 586CE53F13;
+	Tue, 15 Dec 2026 02:34:39 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 20:34:39 -0600
+Subject: [PATCH] leds: lp55xx: NUL-terminate the firmware before parsing it
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -77,799 +83,99 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/1WNQQ6CMBREr0K6toZfWgquvIdx0dKPVEkxtDYYw
- t2FuhCXk5n3ZiYeR4uenLKZjBitt4NbQ3HISNMpd0NqzZoJy1kJACXVoqA9Gk95yQXXDIWEmqz
- z54itnZLqQhwG6nAK5Ppt/EvfsQmbadt21odhfKfXCIlIBwzgdxCBApVC5q3hGlQlzwF7pR5Hg
- zF5I9uTxY5kK4lQV60xIpf6n1yW5QP3MDmj9wAAAA==
-X-Change-ID: 20261116-b53-leds-46454b2e5719
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Lee Jones <lee@kernel.org>, linux-leds@vger.kernel.org, 
- Joseph Telaak <joseph@telaak.dev>
+Message-Id: <20261214-kbug-l2421-v1-1-5f129dda9bdc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAD6nIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMTI0PdtCRTY7NUMwtTMzNTJaCGgqLUtMwKsGHRsRB
+ +cWlSVmpyCcgEpdpaACvMMhBuAAAA
+X-Change-ID: 20261214-kbug-l2421-fb536e685665
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bryan Wu <cooloney@gmail.com>, "Milo(Woogyom) Kim" <milo.kim@ti.com>, 
+ linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302079; l=2342;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=vZ1LzSDc1PXVYqcJ03EmIYMPSqyscCvP5+nXlC61F+E=;
+ b=PUAQIPC2e94lOAkvRVZn1DsRS2G/lX5dMvLGHn9ZOnbHzVnfl/PgHRDQKlEiFoVaAygLHUUZT
+ a9wW/2FqNBUD/8Kk6Q5sVJaxlNx3zMH6dwKoMsaCMYvVlKI+ps4wQvS
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The BCM53125 drives its port LEDs from one controller in the control
-page: two 16-bit function words (0x10, 0x12), a per-port map choosing one
-of them (0x14), an enable map (0x16) and two mode maps (0x18, 0x1a) that
-put a port's LEDs off, on, blinking or under control of the functions. A
-port shifts out the functions set in its word, highest bit first, so LED
-n of a port shows the n-th highest function, up to four LEDs per port.
-b53 leaves all of this at its strap defaults.
+From: Zijie Zhao <zzjas98@gmail.com>
 
-Register the LEDs under a user port's "leds" node as LED class devices
-the netdev trigger can offload: link, activity, link and activity, full
-duplex, and link or link and activity at given speeds. A request is
-supported only if its function fits in order with those the trigger
-holds on the port's other LEDs, and a word can hold the port's new
-word: one that already does, else one no other port uses, else one that
-shows the held functions, else one only ports without LED nodes use,
-which then show the new functions too. A word another port with LED
-nodes uses is never rewritten. The port's other LEDs, which may have no
-DT node, keep their functions if the order allows, else take others
-that fit. Only chips flagged as having this controller register LEDs,
-today the BCM53125.
+lp55xx_firmware_loaded_cb() passes fw->data to
+lp55xx_update_program_memory(), which parses it with sscanf(). The
+firmware buffer is fw->size bytes with no terminating NUL, so parsing
+the last byte of the program reads past the end of the buffer.
 
-The mode maps act per port, so one LED cannot be switched on, off or
-made to blink alone: there are no brightness or blink operations,
-default-state is not applied, and an LED keeps its hardware function,
-and its place in the order, when its trigger is removed.
+Parse a NUL-terminated copy of the firmware instead.
 
-Tested on a BCM53125 with the two LEDs of two user ports offloaded to
-the netdev trigger from the strap defaults, one port's LEDs set first
-to last and the other's last to first.
+Found by a static analysis tool.
 
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+Fixes: 9ce7cb170f97 ("leds-lp5521: use generic firmware interface")
+Fixes: db6eaf8388a4 ("leds-lp5523: use generic firmware interface")
+Fixes: ff45262a85db ("leds: add new LP5562 LED driver")
+Fixes: 33b3a561f417 ("leds: support new LP8501 device - another LP55xx common")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
-Hardware-offloaded port LEDs through the netdev trigger, following
-qca8k and mv88e6xxx. Only the BCM53125 is enabled, the chip I could
-test.
+The fix and the changelog were drafted with AI assistance (Claude Code),
+then reviewed by the submitter.
 
-It is independent of my b53 CPU mirror patch, which is on the list;
-the two apply in either order.
-
-Sashiko's points on v1 and v2 that this doesn't change are left as they
-are. As in mv88e6xxx and qca8k, the LEDs register before the user port's
-netdev exists, so a "netdev" default trigger can't bind to it at boot,
-and the trigger can reach the netdev before it is registered or after it
-is freed; a fix belongs in DSA. Two LEDs set at once can leave one of
-them reported as offloaded while it isn't: the driver rechecks under its
-lock and warns, but the netdev trigger ignores what hw_control_set()
-returns.
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/leds/leds-lp55xx-common.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
 ---
-Changes in v3:
-- Only the functions the trigger holds on a port's other LEDs limit a
-  new one, so a port's LEDs can be set in any order (Florian)
-- A port's other LEDs keep their functions if the order allows, else
-  take others that fit, so LEDs without a DT node no longer go dark
-  (Florian)
-- Link to v2: https://patch.msgid.link/20261213-b53-leds-v2-1-e198fdd507b7@telaak.dev
+ drivers/leds/leds-lp55xx-common.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Fail setup on an LED node with a missing, out of range or duplicate
-  reg instead of skipping it (Andrew)
-- Find every port's LEDs in b53_setup(), before any LED registers, so
-  an earlier port can't take a word a later port needs, and a leds node
-  without LEDs claims no word (Sashiko)
-- A word whose first functions already show the rules counts as a
-  match for a port with fewer LEDs (Sashiko)
-- Link to v1: https://patch.msgid.link/20261211-b53-leds-v1-1-7570fd4b1a87@telaak.dev
----
- drivers/net/dsa/b53/Kconfig      |  10 +
- drivers/net/dsa/b53/b53_common.c | 525 +++++++++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  14 ++
- drivers/net/dsa/b53/b53_regs.h   |  21 ++
- 4 files changed, 570 insertions(+)
-
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 915008e8eff53..ac177b4987fb4 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -12,6 +12,16 @@ menuconfig B53
- 	  BCM5325E, BCM5365, BCM539x, BCM53115 and BCM53125 as well as BCM63XX
- 	  integrated switches.
+diff --git a/drivers/leds/leds-lp55xx-common.c b/drivers/leds/leds-lp55xx-common.c
+index e2c55ce5d92b..a3be76318681 100644
+--- a/drivers/leds/leds-lp55xx-common.c
++++ b/drivers/leds/leds-lp55xx-common.c
+@@ -244,6 +244,7 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
+ 	const struct lp55xx_device_config *cfg = chip->cfg;
+ 	const struct firmware *fw = chip->fw;
+ 	int program_length;
++	char *prog;
  
-+config B53_LEDS
-+	bool "LED support for BCM53125 switches"
-+	depends on B53
-+	depends on LEDS_CLASS=y || LEDS_CLASS=B53
-+	depends on LEDS_TRIGGERS
-+	help
-+	  Register the port LEDs described in the device tree as LED class
-+	  devices that the netdev trigger can offload to the switch's LED
-+	  controller.
-+
- config B53_SPI_DRIVER
- 	tristate "B53 SPI connected switch driver"
- 	depends on B53 && SPI
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c8..05d1329448d22 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -21,9 +21,11 @@
- #include <linux/export.h>
- #include <linux/gpio/consumer.h>
- #include <linux/kernel.h>
-+#include <linux/leds.h>
- #include <linux/math.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/platform_data/b53.h>
- #include <linux/phy.h>
- #include <linux/phylink.h>
-@@ -664,6 +666,511 @@ static void b53_eee_enable_set(struct dsa_switch *ds, int port, bool enable)
- 	b53_write16(dev, B53_EEE_PAGE, B53_EEE_EN_CTRL, reg);
- }
- 
-+#if IS_ENABLED(CONFIG_B53_LEDS)
-+struct b53_led {
-+	struct led_classdev cdev;
-+	struct b53_device *dev;
-+	int port;
-+	u8 index;
-+};
-+
-+#define B53_LED_RXTX	(BIT(TRIGGER_NETDEV_RX) | BIT(TRIGGER_NETDEV_TX))
-+
-+/* What each LED function shows, in netdev trigger terms */
-+static const struct {
-+	u16 func;
-+	unsigned long rules;
-+} b53_led_funcs[] = {
-+	{ B53_LED_LNK, BIT(TRIGGER_NETDEV_LINK) },
-+	{ B53_LED_DPX, BIT(TRIGGER_NETDEV_FULL_DUPLEX) },
-+	{ B53_LED_ACT, B53_LED_RXTX },
-+	{ B53_LED_LNK_ACT, BIT(TRIGGER_NETDEV_LINK) | B53_LED_RXTX },
-+	{ B53_LED_SPD10M, BIT(TRIGGER_NETDEV_LINK_10) },
-+	{ B53_LED_SPD100M, BIT(TRIGGER_NETDEV_LINK_100) },
-+	{ B53_LED_SPD1G, BIT(TRIGGER_NETDEV_LINK_1000) },
-+	{ B53_LED_10M_ACT, BIT(TRIGGER_NETDEV_LINK_10) | B53_LED_RXTX },
-+	{ B53_LED_100M_ACT, BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
-+	{ B53_LED_10_100M_ACT, BIT(TRIGGER_NETDEV_LINK_10) |
-+			       BIT(TRIGGER_NETDEV_LINK_100) | B53_LED_RXTX },
-+	{ B53_LED_1G_ACT, BIT(TRIGGER_NETDEV_LINK_1000) | B53_LED_RXTX },
-+};
-+
-+static int b53_led_rules_to_func(unsigned long rules)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++)
-+		if (b53_led_funcs[i].rules == rules)
-+			return b53_led_funcs[i].func;
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+/* A port shifts out the functions set in its word, highest bit first:
-+ * LED n of the port shows the n-th highest set bit.
-+ */
-+static u16 b53_led_nth_func(u16 word, unsigned int n)
-+{
-+	while (word) {
-+		u16 bit = BIT(__fls(word));
-+
-+		if (!n--)
-+			return bit;
-+		word &= ~bit;
-+	}
-+
-+	return 0;
-+}
-+
-+/* Every function a word can hold */
-+#define B53_LED_FUNCS	(GENMASK(13, 0) | B53_LED_PHYLED3)
-+
-+/* The functions below @hi and above @lo, where 0 is no bound */
-+static u16 b53_led_between(u16 lo, u16 hi)
-+{
-+	u16 mask = B53_LED_FUNCS;
-+
-+	if (hi)
-+		mask &= hi - 1;
-+	if (lo)
-+		mask &= ~(lo | (lo - 1));
-+
-+	return mask;
-+}
-+
-+/* Whether @word shows each function in @funcs on its LED */
-+static bool b53_led_word_shows(u16 word, const u16 *funcs)
-+{
-+	int i;
-+
-+	for (i = 0; i < B53_LEDS_PER_PORT; i++)
-+		if (funcs[i] && b53_led_nth_func(word, i) != funcs[i])
-+			return false;
-+
-+	return true;
-+}
-+
-+/* Build a word that shows @funcs, the functions held on a port's LEDs,
-+ * from @cur, the port's word now. Any other LED keeps its function if
-+ * the order allows, else takes one of @cur's that fits, else any that
-+ * does: it needs one if a later LED is held, and keeps one if it had
-+ * one, as it may have no DT node.
-+ */
-+static int b53_led_build_word(const u16 *funcs, u16 cur, u16 *word)
-+{
-+	u16 prev = 0;
-+	int last, i, j;
-+
-+	for (last = B53_LEDS_PER_PORT - 1; last >= 0; last--)
-+		if (funcs[last])
-+			break;
-+
-+	*word = 0;
-+	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
-+		u16 bit = funcs[i], keep, next = 0, fits = 0, avail;
-+		int gap = 0;
-+
-+		if (bit && prev && bit >= prev)
-+			return -EOPNOTSUPP;
-+
-+		keep = b53_led_nth_func(cur, i);
-+		if (!bit && (i < last || keep)) {
-+			/* Leave room for the LEDs before the next held one */
-+			for (j = i + 1; j <= last; j++) {
-+				if (funcs[j]) {
-+					next = funcs[j];
-+					gap = j - i - 1;
-+					break;
-+				}
-+			}
-+			for (avail = b53_led_between(next, prev); avail;
-+			     avail &= avail - 1) {
-+				u16 b = avail & -avail;
-+
-+				if (hweight16(b53_led_between(next, b)) >= gap)
-+					fits |= b;
-+			}
-+
-+			if (keep & fits)
-+				bit = keep;
-+			else if (cur & fits)
-+				bit = BIT(__fls(cur & fits));
-+			else if (fits)
-+				bit = BIT(__fls(fits));
-+			else if (i < last)
-+				return -EOPNOTSUPP;
-+		}
-+		if (!bit)
-+			break;
-+
-+		*word |= bit;
-+		prev = bit;
-+	}
-+
-+	return 0;
-+}
-+
-+struct b53_led_plan {
-+	u16 func;	/* the LED's new function */
-+	u16 word;	/* function word the port needs */
-+	int set;	/* function word register to use */
-+	bool rewrite;	/* that register needs the new word */
-+	u16 map;	/* function map with the port selecting it */
-+};
-+
-+/* The first @n functions of @word: a port with @n LEDs shows these */
-+static u16 b53_led_head(u16 word, unsigned int n)
-+{
-+	u16 head = 0;
-+
-+	while (word && n--) {
-+		u16 bit = BIT(__fls(word));
-+
-+		head |= bit;
-+		word &= ~bit;
-+	}
-+
-+	return head;
-+}
-+
-+/* Rank a function word for a port that needs @new to show @funcs, where
-+ * @users are the other ports selecting it and @led_users those of them
-+ * with LED nodes: 0 shows @new already, 1 is free, 2 shows @funcs but
-+ * not the port's other LEDs' functions, 3 is used only by ports without
-+ * LED nodes, which then show the new functions too.
-+ */
-+static int b53_led_word_rank(u16 word, u16 new, const u16 *funcs,
-+			     u16 users, u16 led_users)
-+{
-+	if (b53_led_head(word, hweight16(new)) == new)
-+		return 0;
-+	if (!users)
-+		return 1;
-+	if (b53_led_word_shows(word, funcs))
-+		return 2;
-+	if (!led_users)
-+		return 3;
-+
-+	return 4;
-+}
-+
-+/* Work out how to show @rules on @led without writing anything: a word
-+ * with the new function in its LED's place and the port's other held
-+ * functions in theirs, and a function word for it, the best ranked of
-+ * the two, this port's on a tie. A word another port with LED nodes
-+ * uses is never rewritten.
-+ */
-+static int b53_led_plan(struct b53_led *led, unsigned long rules,
-+			struct b53_led_plan *plan)
-+{
-+	u16 map, en, word[2], users[2], led_users[2], all;
-+	struct b53_device *dev = led->dev;
-+	u16 funcs[B53_LEDS_PER_PORT];
-+	int func, cur, ret, i;
-+	int rank[2];
-+
-+	lockdep_assert_held(&dev->led_mutex);
-+
-+	func = b53_led_rules_to_func(rules);
-+	if (func < 0)
-+		return func;
-+
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(0), &word[0]) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_CTL(1), &word[1]);
-+	if (ret)
-+		return ret;
-+	cur = !!(map & BIT(led->port));
-+
-+	memcpy(funcs, dev->ports[led->port].led_funcs, sizeof(funcs));
-+	funcs[led->index] = func;
-+	ret = b53_led_build_word(funcs, word[cur], &plan->word);
-+	if (ret)
-+		return ret;
-+	plan->func = func;
-+
-+	all = (en | dev->led_ports) & GENMASK(B53_LED_PORTS - 1, 0) &
-+	      ~BIT(led->port);
-+	users[0] = all & ~map;
-+	users[1] = all & map;
-+	for (i = 0; i < 2; i++) {
-+		led_users[i] = users[i] & dev->led_ports;
-+		rank[i] = b53_led_word_rank(word[i], plan->word, funcs,
-+					    users[i], led_users[i]);
-+	}
-+	if (rank[cur] == 4 && rank[!cur] == 4)
-+		return -EOPNOTSUPP;
-+
-+	plan->set = rank[!cur] < rank[cur] ? !cur : cur;
-+	plan->rewrite = rank[plan->set] == 1 || rank[plan->set] == 3;
-+	plan->map = plan->set ? map | BIT(led->port) : map & ~BIT(led->port);
-+
-+	return 0;
-+}
-+
-+static int b53_led_hw_control_is_supported(struct led_classdev *ldev,
-+					   unsigned long rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_led_plan plan;
-+	int ret;
-+
-+	mutex_lock(&led->dev->led_mutex);
-+	ret = b53_led_plan(led, rules, &plan);
-+	mutex_unlock(&led->dev->led_mutex);
-+
-+	return ret;
-+}
-+
-+static int b53_led_hw_control_set(struct led_classdev *ldev,
-+				  unsigned long rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_device *dev = led->dev;
-+	struct b53_led_plan plan;
-+	int i, ret;
-+	u16 val;
-+
-+	mutex_lock(&dev->led_mutex);
-+	ret = b53_led_plan(led, rules, &plan);
-+	if (ret) {
-+		dev_warn_ratelimited(dev->dev,
-+				     "port %d LED %u: rules %#lx not offloaded\n",
-+				     led->port, led->index, rules);
-+		goto out;
-+	}
-+
-+	if (plan.rewrite) {
-+		ret = b53_write16(dev, B53_CTRL_PAGE,
-+				  B53_LED_FUNC_CTL(plan.set), plan.word);
-+		if (ret)
-+			goto out;
-+	}
-+	ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, plan.map);
-+	if (ret)
-+		goto out;
-+
-+	/* The mode is per port, not per LED: auto lets the function drive */
-+	for (i = 0; i < 2; i++) {
-+		ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i), &val);
-+		if (ret)
-+			goto out;
-+		ret = b53_write16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(i),
-+				  val | BIT(led->port));
-+		if (ret)
-+			goto out;
-+	}
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &val) ?:
-+	      b53_write16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP,
-+			  val | BIT(led->port));
-+	if (!ret)
-+		dev->ports[led->port].led_funcs[led->index] = plan.func;
-+out:
-+	mutex_unlock(&dev->led_mutex);
-+	return ret;
-+}
-+
-+static int b53_led_hw_control_get(struct led_classdev *ldev,
-+				  unsigned long *rules)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct b53_device *dev = led->dev;
-+	u16 map, mode0, mode1, word, en;
-+	int i, func, ret;
-+
-+	mutex_lock(&dev->led_mutex);
-+	ret = b53_read16(dev, B53_CTRL_PAGE, B53_LED_EN_MAP, &en) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(0), &mode0) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_MODE_MAP(1), &mode1) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE, B53_LED_FUNC_MAP, &map) ?:
-+	      b53_read16(dev, B53_CTRL_PAGE,
-+			 B53_LED_FUNC_CTL(!!(map & BIT(led->port))), &word);
-+	if (ret)
-+		goto out;
-+
-+	ret = -EINVAL;
-+	if (!(en & mode0 & mode1 & BIT(led->port)))
-+		goto out;
-+
-+	ret = -EOPNOTSUPP;
-+	func = b53_led_nth_func(word, led->index);
-+	for (i = 0; i < ARRAY_SIZE(b53_led_funcs); i++) {
-+		if (b53_led_funcs[i].func == func) {
-+			*rules = b53_led_funcs[i].rules;
-+			/* The trigger takes it over: hold it */
-+			dev->ports[led->port].led_funcs[led->index] = func;
-+			ret = 0;
-+			break;
-+		}
-+	}
-+out:
-+	mutex_unlock(&dev->led_mutex);
-+	return ret;
-+}
-+
-+static struct device *b53_led_hw_control_get_device(struct led_classdev *ldev)
-+{
-+	struct b53_led *led = container_of(ldev, struct b53_led, cdev);
-+	struct dsa_port *dp = dsa_to_port(led->dev->ds, led->port);
-+
-+	return dp && dp->user ? &dp->user->dev : NULL;
-+}
-+
-+static void b53_port_teardown_leds(struct b53_device *dev, int port)
-+{
-+	struct b53_port *p = &dev->ports[port];
-+	int i;
-+
-+	for (i = 0; i < B53_LEDS_PER_PORT; i++) {
-+		if (!p->leds[i])
-+			continue;
-+		led_classdev_unregister(&p->leds[i]->cdev);
-+		kfree(p->leds[i]);
-+		p->leds[i] = NULL;
-+	}
-+	p->num_leds = 0;
-+
-+	mutex_lock(&dev->led_mutex);
-+	memset(p->led_funcs, 0, sizeof(p->led_funcs));
-+	dev->led_ports &= ~BIT(port);
-+	mutex_unlock(&dev->led_mutex);
-+}
-+
-+/* Claim the words of all LED ports before any LED can be offloaded */
-+static int b53_setup_leds(struct b53_device *dev)
-+{
-+	struct dsa_port *dp;
-+	u16 led_ports = 0;
-+
-+	if (!dev->has_leds)
-+		return 0;
-+
-+	dsa_switch_for_each_user_port(dp, dev->ds) {
-+		struct device_node *leds;
-+		unsigned long seen = 0;
-+		u8 num_leds = 0;
-+		u32 reg;
-+
-+		/* The LED maps have bits for ports 0 to 5 only */
-+		if (!dp->dn || dp->index >= B53_LED_PORTS)
-+			continue;
-+
-+		leds = of_get_child_by_name(dp->dn, "leds");
-+		if (!leds)
-+			continue;
-+
-+		for_each_available_child_of_node_scoped(leds, np) {
-+			if (of_property_read_u32(np, "reg", &reg) ||
-+			    reg >= B53_LEDS_PER_PORT ||
-+			    __test_and_set_bit(reg, &seen)) {
-+				dev_err(dev->dev, "port %d: invalid LED %pOF\n",
-+					dp->index, np);
-+				of_node_put(leds);
-+				return -EINVAL;
-+			}
-+			num_leds = max_t(u8, num_leds, reg + 1);
-+		}
-+		of_node_put(leds);
-+
-+		dev->ports[dp->index].num_leds = num_leds;
-+		if (num_leds)
-+			led_ports |= BIT(dp->index);
-+	}
-+
-+	mutex_lock(&dev->led_mutex);
-+	dev->led_ports = led_ports;
-+	mutex_unlock(&dev->led_mutex);
-+
-+	return 0;
-+}
-+
-+static int b53_port_setup_leds(struct b53_device *dev, int port)
-+{
-+	struct dsa_port *dp = dsa_to_port(dev->ds, port);
-+	struct b53_port *p = &dev->ports[port];
-+	struct led_init_data init_data = { };
-+	struct device_node *leds;
-+	int ret = 0;
-+	u32 reg;
-+
-+	/* b53_setup_leds() found this port's LEDs */
-+	if (!dev->has_leds || !p->num_leds)
-+		return 0;
-+
-+	leds = of_get_child_by_name(dp->dn, "leds");
-+	if (!leds)
-+		return 0;
-+
-+	init_data.default_label = ":port";
-+	init_data.devname_mandatory = true;
-+
-+	for_each_available_child_of_node_scoped(leds, np) {
-+		struct b53_led *led;
-+
-+		/* Checked by b53_setup_leds() */
-+		of_property_read_u32(np, "reg", &reg);
-+
-+		led = kzalloc_obj(*led);
-+		if (!led) {
-+			ret = -ENOMEM;
-+			break;
-+		}
-+
-+		led->dev = dev;
-+		led->port = port;
-+		led->index = reg;
-+		led->cdev.max_brightness = 1;
-+		led->cdev.hw_control_trigger = "netdev";
-+		led->cdev.hw_control_is_supported =
-+					b53_led_hw_control_is_supported;
-+		led->cdev.hw_control_set = b53_led_hw_control_set;
-+		led->cdev.hw_control_get = b53_led_hw_control_get;
-+		led->cdev.hw_control_get_device = b53_led_hw_control_get_device;
-+		init_data.fwnode = of_fwnode_handle(np);
-+		init_data.devicename = kasprintf(GFP_KERNEL,
-+						 "b53-%u.%u:%02d:%u",
-+						 dev->ds->dst->index,
-+						 dev->ds->index, port, reg);
-+		if (!init_data.devicename) {
-+			kfree(led);
-+			ret = -ENOMEM;
-+			break;
-+		}
-+
-+		ret = led_classdev_register_ext(dev->dev, &led->cdev,
-+						&init_data);
-+		kfree(init_data.devicename);
-+		if (ret) {
-+			dev_err(dev->dev, "port %d: failed to register %pOF\n",
-+				port, np);
-+			kfree(led);
-+			break;
-+		}
-+		p->leds[reg] = led;
-+	}
-+
-+	if (ret)
-+		b53_port_teardown_leds(dev, port);
-+	of_node_put(leds);
-+	return ret;
-+}
-+#else
-+static int b53_setup_leds(struct b53_device *dev)
-+{
-+	return 0;
-+}
-+
-+static int b53_port_setup_leds(struct b53_device *dev, int port)
-+{
-+	return 0;
-+}
-+
-+static void b53_port_teardown_leds(struct b53_device *dev, int port)
-+{
-+}
-+#endif
-+
- int b53_setup_port(struct dsa_switch *ds, int port)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -693,10 +1200,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
- 		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
+ 	program_length = LP55xx_BYTES_PER_PAGE;
+ 	if (cfg->pages_per_engine)
+@@ -259,6 +260,11 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
+ 		return;
  	}
  
-+	if (dsa_is_user_port(ds, port))
-+		return b53_port_setup_leds(dev, port);
++	/* The firmware data is not NUL-terminated, the parser needs a string */
++	prog = kmemdup_nul(fw->data, fw->size, GFP_KERNEL);
++	if (!prog)
++		return;
 +
- 	return 0;
+ 	/*
+ 	 * Program memory sequence
+ 	 *  1) set engine mode to "LOAD"
+@@ -266,7 +272,8 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
+ 	 */
+ 
+ 	lp55xx_load_engine(chip);
+-	lp55xx_update_program_memory(chip, fw->data, fw->size);
++	lp55xx_update_program_memory(chip, prog, fw->size);
++	kfree(prog);
  }
- EXPORT_SYMBOL(b53_setup_port);
+ EXPORT_SYMBOL_GPL(lp55xx_firmware_loaded_cb);
  
-+static void b53_teardown_port(struct dsa_switch *ds, int port)
-+{
-+	b53_port_teardown_leds(ds->priv, port);
-+}
-+
- int b53_enable_port(struct dsa_switch *ds, int port, struct phy_device *phy)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -1360,6 +1875,11 @@ static int b53_setup(struct dsa_switch *ds)
- 		return ret;
- 	}
- 
-+	/* After the reset, which clears dev->ports */
-+	ret = b53_setup_leds(dev);
-+	if (ret)
-+		return ret;
-+
- 	ret = b53_mirror_init(ds);
- 	if (ret)
- 		return ret;
-@@ -2901,6 +3421,7 @@ static const struct dsa_switch_ops b53_switch_ops = {
- 	.phy_write		= b53_phy_write16,
- 	.phylink_get_caps	= b53_phylink_get_caps,
- 	.port_setup		= b53_setup_port,
-+	.port_teardown		= b53_teardown_port,
- 	.port_enable		= b53_enable_port,
- 	.port_disable		= b53_disable_port,
- 	.support_eee		= b53_support_eee,
-@@ -2963,6 +3484,7 @@ struct b53_chip_data {
- 	u8 duplex_reg;
- 	u8 jumbo_pm_reg;
- 	u8 jumbo_size_reg;
-+	bool leds;
- 	const struct b53_arl_ops *arl_ops;
- };
- 
-@@ -3083,6 +3605,7 @@ static const struct b53_chip_data b53_switch_chips[] = {
- 	{
- 		.chip_id = BCM53125_DEVICE_ID,
- 		.dev_name = "BCM53125",
-+		.leds = true,
- 		.vlans = 4096,
- 		.enabled_ports = 0x1ff,
- 		.arl_bins = 4,
-@@ -3306,6 +3829,7 @@ static int b53_switch_init(struct b53_device *dev)
- 			dev->num_arl_bins = chip->arl_bins;
- 			dev->num_arl_buckets = chip->arl_buckets;
- 			dev->arl_ops = chip->arl_ops;
-+			dev->has_leds = chip->leds;
- 			break;
- 		}
- 	}
-@@ -3407,6 +3931,7 @@ struct b53_device *b53_switch_alloc(struct device *base,
- 	mutex_init(&dev->reg_mutex);
- 	mutex_init(&dev->stats_mutex);
- 	mutex_init(&dev->arl_mutex);
-+	mutex_init(&dev->led_mutex);
- 
- 	return dev;
- }
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index df00a5ae46c9d..23390517ba401 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -118,12 +118,21 @@ struct b53_pcs {
- #define B53_N_PORTS_25	6
- #define B53_N_PCS	2
- 
-+#define B53_LEDS_PER_PORT	4
-+#define B53_LED_PORTS		6
-+
-+struct b53_led;
-+
- struct b53_port {
- 	/* References to each egress/ingress mirror source mask bit. */
- 	unsigned int mirror_count[2];
- 	u16		vlan_ctl_mask;
- 	u16		pvid;
- 	struct ethtool_keee eee;
-+	struct b53_led	*leds[B53_LEDS_PER_PORT];
-+	/* Function the trigger holds on each LED, 0 if none */
-+	u16		led_funcs[B53_LEDS_PER_PORT];
-+	u8		num_leds;
- };
- 
- struct b53_vlan {
-@@ -140,6 +149,8 @@ struct b53_device {
- 	struct mutex reg_mutex;
- 	struct mutex stats_mutex;
- 	struct mutex arl_mutex;
-+	/* LED function words and maps, shared by all ports */
-+	struct mutex led_mutex;
- 	const struct b53_io_ops *ops;
- 	const struct b53_arl_ops *arl_ops;
- 
-@@ -158,6 +169,9 @@ struct b53_device {
- 
- 	/* used ports mask */
- 	u16 enabled_ports;
-+	/* LED controller of the BCM53125 layout, and ports with LEDs */
-+	bool has_leds;
-+	u16 led_ports;
- 	unsigned int imp_port;
- 
- 	/* connect specific data */
-diff --git a/drivers/net/dsa/b53/b53_regs.h b/drivers/net/dsa/b53/b53_regs.h
-index ee049927a63ae..825d6ada5a984 100644
---- a/drivers/net/dsa/b53/b53_regs.h
-+++ b/drivers/net/dsa/b53/b53_regs.h
-@@ -109,6 +109,27 @@
- /* Bit 0 also powers down the switch. */
- #define  PD_MODE_POWER_DOWN_PORT(i)	BIT(i)
- 
-+/* LED controller of the BCM53125 (16 bit, one bit per port in the maps) */
-+#define B53_LED_FUNC_CTL(i)		(0x10 + 2 * (i))
-+#define  B53_LED_PHYLED4		BIT(0)
-+#define  B53_LED_LNK			BIT(1)
-+#define  B53_LED_DPX			BIT(2)
-+#define  B53_LED_ACT			BIT(3)
-+#define  B53_LED_COL			BIT(4)
-+#define  B53_LED_LNK_ACT		BIT(5)
-+#define  B53_LED_DPX_COL		BIT(6)
-+#define  B53_LED_SPD10M		BIT(7)
-+#define  B53_LED_SPD100M		BIT(8)
-+#define  B53_LED_SPD1G			BIT(9)
-+#define  B53_LED_10M_ACT		BIT(10)
-+#define  B53_LED_100M_ACT		BIT(11)
-+#define  B53_LED_10_100M_ACT		BIT(12)
-+#define  B53_LED_1G_ACT		BIT(13)
-+#define  B53_LED_PHYLED3		BIT(15)
-+#define B53_LED_FUNC_MAP		0x14
-+#define B53_LED_EN_MAP			0x16
-+#define B53_LED_MODE_MAP(i)		(0x18 + 2 * (i))
-+
- /* IP Multicast control (8 bit) */
- #define B53_IP_MULTICAST_CTRL		0x21
- #define  B53_IP_MC			BIT(0)
 
 ---
-base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
-change-id: 20261116-b53-leds-46454b2e5719
+base-commit: b59f5b4ad729d93bdee9fb7fdad39427241c7e92
+change-id: 20261214-kbug-l2421-fb536e685665
 
 Best regards,
 --  
-Joseph Telaak <joseph@telaak.dev>
+Zijie Zhao <zzjas98@gmail.com>
+
 
