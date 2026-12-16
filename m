@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373176;
-	b=j/Q/jKI+kG94rGIJbJMJpwwgQzD0mBnmu8rb0ZkbExXqRVGxPWDSqPuCz2Cac2EcHaz/
-	 XFH84u0t4pLVJQhgyW6aCz2s0FLtQDzB02B4N6hzWBACW9D19UOk/yxOefG8ou06BFLsV
-	 ep/uT2JB9eNvZIQn4J2bKpZmFJSndZtyID0cO9wm7zkT3Bi2QkVJBIAHjkkRlWpGXSENn
-	 MPF7n0PjRsF4LVnJnbB3wDk+yIUDxzcB3KDCj2fG3e6LThlBcNr71ITIhaJuOXYFLLAbu
-	 r7ZrDjV8yHDuKa0rHxAvj5uFFyBXy1xW4jiZb612kMBqB+3Yoq43Lntymvn+wMMXHfg==
+	t=1797400128;
+	b=o8jkqOIpIAMebm4XnNpEFVtwpMSzIIG6RRmJWacG4tjyXbGOrIqiFNF0NccABZKxoUS0
+	 TAESK2LpTpud/Cy0277in1dMglgaBpRQxBQCfI9nsZTwWHKaJRCfJGtREcRUS7EMuMSKA
+	 sD+ybkTkCHHroLrnuSR5YLdqJd2FwarN9+DzyXcnZ1uKwXB/j8pjmfdMwaqrOUNQN6S91
+	 suZ4zrs9QboUQTng98XoXt5PiO5Fp7P9lijRsltO+SmLfxJI3gG7pHHQveZHS/jaK/IFa
+	 jxCndgXnfWn2P5PEEJ2Ga3sLdPct1c555FraxJhjrGnz4nZ1XPwRABo1kfKKxguNVmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373176;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hniTKOV8NJcCElWQ5hnKywyHfxc6QhYrv1ZetTGxBYg=;
-	b=cyxehc7nhL1lKB0sV5GgiK8n9irKkWIeDpyuH9WrS1JIOhX1mSa72ZiFL0VPxTcpfcv5
-	 oJuBajriPZEaD1oPDVRLNxmquy8RNZYgVmzNrBDUP1ZzHapbEacpGzjl1eQe9QuwoCk1W
-	 5vedRkKIBsawlvqG6/CniNsVKRJxXtr9nS9Ofui8j/SUv0xfrq3DaFu4hPkoKRAiKAXSC
-	 dGPFcvVxkSd52acWGEyxMqNjPIYolR5YAP/+/h8aM+f5QiGPLFpSVff/xKsLgzV1i7JW1
-	 3lFi2j/Q8FWZh0Hnlj2OBpMukLxI7FtKX082t4fNGWW2BLwdBm03ZZqh+Dr/hmnpTbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400128;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XRP0tXUsLieepAy/p0LD1b2jN6fL8b3BH8nzQz5c+Co=;
+	b=EgVgcc1ulWdFaAnrsg1hhZbKIDUf0JaivxhEcdtdpcuxFDPZZthIqOrtYOAbaMi5kpY+
+	 I+g1dfI+SoD9zcPZsOk47jvTX/uP/Pc39aDzWs+gMd/LRIi+W1K7dCV3l51daRPhE32aw
+	 bUmUc5d6bWgkEPCeQN5dsXqMJZOzUAr5rakM8Qo4Lxwdr3+XnMLxaWGo/2ryQYXYMSn2B
+	 DpPAmW0ZfE966Owi89YhpFMhGL90D1/8RVjtMf8zIsRL+GAj/KqvTuPmeMSyJ6OeB86bU
+	 SxwQ/OyDqRJg3KdqdjERJKpYhTe2QQeZk1i6YRzPX92ASjkadxyNNbIJ68CR+CS3mSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM9MtOtZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=D96fM4d8;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02B6606A31D
-	for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 22:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683CB606A31D
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 683CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM9MtOtZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9607D1F00936;
-	Tue, 15 Dec 2026 22:19:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373175;
-	bh=hniTKOV8NJcCElWQ5hnKywyHfxc6QhYrv1ZetTGxBYg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DM9MtOtZHtYL6R4sl2fKe774jl6KY4T8jmVX9oGXrUQa3ERe9LGp9zTu/v1hUHbPw
-	 P0S080kruveFIMDQ/8M4OqLbhGQm8utzw7i9lgrueEPYMgQN1z+zxqjjyFiFbavVnt
-	 6WJbiXIgLULzDAAVcPskCC3cgaMHFjM2L6RWtMmROs/y36WwpjEzhtEu661A1ZK+dU
-	 EHKUlgIAZLi8NW6/bi3dmwJGxfhbJlk0yGZwkgIYk066Ez07IUIfSVuiDWBZV6EVGb
-	 TpxMfakFAZXOhbm5hCt7/sXr3mvRbseCrTZUnTu+rxWoTt279eKhZOR2XrvNge2tov
-	 VbZc3IL/6oWug==
-Message-ID: <sashiko-outbox-271511@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3] net: dsa: b53: add LED support for BCM53125
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Joseph Telaak" <joseph@telaak.dev>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
-References: <20261214-b53-leds-v3-1-df831e90b502@telaak.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=D96fM4d8
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id A1EEC3FC9F
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797400124;
+	bh=XRP0tXUsLieepAy/p0LD1b2jN6fL8b3BH8nzQz5c+Co=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+	b=D96fM4d8uqE1iSHv+8txQm26JiXKDrKxOype0Nz4yuwTpvMKGbEuBi5pu+20w7pCK
+	 wuDGOlV65tHRFgSB+4IlCuekj9rjCAr0+A/InCHhAHSg6+FvcjEhf+BGcvY4+84ZlZ
+	 NIp2HHAkinkdQCngpIqp3nhiR7mkpPGcLWJpkvC1PDJ/jPKs8lcAwKBSnk3Sh6hFDb
+	 Vb3cJKnQAVZPlo0sqf2aJFeaVjjNCuPBihI39aGQouZFdxsueQXC/dUVojlnp7Di+l
+	 MtqbIjBXOZJtPRJ/o2K7wBz5ftl08FbituqGI3hgumIz7D9mBsh5WxMiosXyfLQBNO
+	 q2cgzxUBWQ7h3gYZgIzYJI7y3gCgdaG81npuzwV6qiaK7c0cwpjgMH9vKwngZ5hmk/
+	 xlAogl9VdqSxCPanYsx6XtBSZosJLrfrlE4rXbcAKbmHsMibj6nT1oJOH8FYeXCrGv
+	 o/osZ4v+LObHMKJ0thBnNlMrRvTPsNDlBPRqTaY1NMxfqSikszKGVrN9i6C2gnOf16
+	 AznbejdU36hg/AOAkHHlqk+RA4BHKqFP+ZUeA+Cfz8RpHuqC/2IcPg3cZfgNWIsm2c
+	 +RBnkV0qIWRCSFZCul+SLBgGrC+Y8OwES1tRiNNpBTtRGQq+9RNCDLCn+Kdtm/yczc
+	 sX6tlnui1rrlpzmEyu/w5q0U=
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b9136bc02fso1605290a91.1
+        for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 21:48:44 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797400123; x=1798004923;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XRP0tXUsLieepAy/p0LD1b2jN6fL8b3BH8nzQz5c+Co=;
+        b=hXo41U5hkFfiwIzmqito2xwpoQ9QRS4fRelmmFBwxPaaCmNuXRHxsi1aWfh9ws3sDP
+         ZFe4lmE4W08hS15resaCjZJMn9qLUoVnPRLs9qh1b2lUnjI6uafJ3JUV5/AMNj5K5ToD
+         oBwgRB4OzyQM+xUWWszbNZ4jMC/qXNZwfd73xQPaeBM5AAUY+xTfeU0VBLjMnl+KfJFx
+         x+tqkK35a8ZrGyFd4bSnoopsThw+vExotQe4dgR5CchpuTVhYo69Dk7bs/y/bcfni2ya
+         EGeNjSAP2i2H27gdO9keUXnYj1h1aOY0s39PFvectualDLwLGQQVIn9NaEtEN3lutgTE
+         jAdg==
+X-Forwarded-Encrypted: i=1; AL+hErEbvUc5LN8BzqVw/bVpVNPXMf9LuLxwwxKACT9sb6TYr15Sc3tL2qWK6/pQLpuC+f7262wChNuCpOeS@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOb8We6j8hsRj0Kl/X2ysk3MIB1k3Im5SHPYFQWPO5jJLCkfB8
+	167TnLQrFZdTBwSYnZZg5xG3vO/8u2xe9v3ygGOo+bIlsyotPpchI/FY4bWCmUCMQVOKJ1Gwq+y
+	I3sChquskgQ9C5DPZ9KEWkyLt8DLEXd83WYo1U1H62ZI81DmbAMGYBw3UFGkNTNTiPRC2eWBS6A
+	VTvmE=
+X-Gm-Gg: AZFdTZe5bj+i2PMuVk2AZ1Cq57a3jIMv/5JPowGeRYyX7G33N46ySF9W4kN5m3VOFDv
+	9TP7qkrWvSGbzB1H95EytUyck2R1J3lqVLcGMf4X9Ba9wktmKfpX5h0w21lEEbFzPypH3r3LDq8
+	AF2EMKzmZxrdLlXeiUcevu+6kCW38YSMy0UhdXL7INp32ErBg155z3Y+/Pz0FiPGNov5PPgs1e/
+	SXQW4RX2M0ninGDYq1+KcIsNzjGzckBhVq0MYWJr4hJ0F5tCh+ww1Ix3VQkYEngnAc+qHqiU6gg
+	JVfgTuhohj8CMYud+LxDJ7DjXOcXtaYOELjmFUli4U00LOc9CUHYIlfMmkBJi3JZHcJBoaRnGbi
+	RZsCXJ8SwHUs/P/nAeXeu4GmH8yNRlqmSrJMltXskdRJQJDV+sWb/ii70vYsV+CSXZNtNe1/y8K
+	t8VxgJcSgzGlD5VaXC3Y4YQG0Q/ZQf
+X-Received: by 2002:a17:90a:e70b:b0:3ac:9ad9:6afe with SMTP id 98e67ed59e1d1-3b94d20408fmr575933a91.39.1797400122705;
+        Tue, 15 Dec 2026 21:48:42 -0800 (PST)
+X-Received: by 2002:a17:90a:e70b:b0:3ac:9ad9:6afe with SMTP id 98e67ed59e1d1-3b94d20408fmr575927a91.39.1797400122313;
+        Tue, 15 Dec 2026 21:48:42 -0800 (PST)
+Received: from localhost.localdomain ([2001:67c:1560:8007::aac:c1a2])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:48:41 -0800 (PST)
+From: Chris Chiu <chris.chiu@canonical.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	Chris Chiu <chris.chiu@canonical.com>
+Subject: [PATCH v4 0/3] ASoC: rt712-sdca: register mute and mic mute LEDs
+Date: Wed, 16 Dec 2026 13:47:09 +0800
+Message-ID: <20261216054712.178992-1-chris.chiu@canonical.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,184 +108,76 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 22:19:35 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: dsa: b53: UAF on dp->user in
-  b53_led_hw_control_get_device() on teardown
-- [Medium] net: dsa: b53: NULL deref on dp->user in
-  b53_led_hw_control_get_device()
-- [Medium] net: dsa: b53: DT default netdev trigger fails to bind in
-  b53_setup_port()
-- [Medium] net: dsa: b53: TOCTOU race between LED
-  hw_control_is_supported() and set()
---
+Some laptops wire the mute and mic mute LEDs to GPIO3 and GPIO4 of the
+RT712. This series registers LED class devices for them in the codec
+driver, using board specific properties in the SDCA function expansion
+node. Patches 1 and 2 fix problems in the existing GPIO callbacks that
+the LED code would otherwise trigger.
 
-commit f8ba231b541ccb15e47b63957c9dee4715e616a6
-Author: Joseph Telaak <joseph@telaak.dev>
+Changes in v4:
+ - Patch 1: reword the comment and commit message, gc_lock must not be
+   held across a runtime PM transition; there is no deadlock today
+ - Patch 2: add the Fixes tag; drop request() and enable the pin in
+   direction_output() instead; add get_direction() so gpiolib knows
+   that the pins are inputs after a reset
+ - Patch 3: claim the LED GPIOs when the LEDs are registered instead of
+   when they are first used
+ - Patch 3: resume the codec before taking led_lock, and take led_lock
+   in rt712_sdca_io_init() and when hw_init is cleared on unattach, so
+   the LED callbacks cannot race with the codec (re-)initialization or
+   access an unattached slave
+ - Patch 3: drop LED_CORE_SUSPENDRESUME, which woke a runtime suspended
+   codec on system suspend; cancel the restore work on system suspend and
+   restore LEDs that could not be updated during the sleep on resume
+ - Patch 3: only restore the LEDs that need it, and only schedule the
+   work when LEDs are registered
+ - Patch 3: use dev_name() of the LED instead of the unset cdev.name
+ - Patch 3: make the file-local LED helpers static and keep only the
+   functions used by rt712-sdca-sdw.c in the header
+ - Not changed: regcache_sync() on resume still writes the GPIO
+   registers in address order, so an active-low LED may flash until the
+   restore work runs; the existing regmap cache cannot order the writes
+   and the platform this is for (Y90) uses active-high LEDs
 
-net: dsa: b53: add LED support for BCM53125
+Changes in v3:
+ - Split the output level/direction ordering out of the LED patch
+   (new patch 2)
+ - Claim the LED GPIO lines through gpiolib with
+   gpiochip_request_own_desc() and drive them with gpiod_*()
+ - Register the LED class devices without devm at the end of init and
+   unregister them from the SoundWire remove callback before runtime PM
+   is disabled
+ - Keep the requested brightness in the driver under a mutex and
+   restore it from a work item after (re-)initialization
+ - Read realtek,mute-led-active-low as an integer when it has a value
+ - Use READ_ONCE()/WRITE_ONCE() for hw_init
+ - Select LEDS_CLASS and SND_CTL_LED only if GPIOLIB is enabled
 
-This commit registers port LEDs described in the device tree on BCM53125
-switches as LED class devices with hardware offload support for the netdev
-trigger.
+Changes in v2:
+ - Check the LED properties with fwnode_property_present()
+ - select LEDS_CLASS instead of implying it
+ - Resume runtime PM outside gc_lock in the gpiochip callbacks and
+   only put the runtime PM reference when the get succeeded
+ - Program the GPIO output level before enabling the pin as an output
+ - Reject both LEDs being assigned to the same GPIO
+ - Split the gpiochip fixes into their own patch
 
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_c=
-ommon.c
-> index ee2d27732c0c8..05d1329448d22 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
+v1 was a separate leds-rt712 driver:
+https://lore.kernel.org/linux-leds/20261119055755.1714527-1-chris.chiu@canonical.com/
 
-[ ... ]
+Chris Chiu (3):
+  ASoC: rt712-sdca: fix runtime PM and locking in the GPIO callbacks
+  ASoC: rt712-sdca: set the GPIO output level before the direction
+  ASoC: rt712-sdca: register mute and mic mute LEDs
 
-> @@ -664,6 +666,511 @@ static void b53_eee_enable_set(struct dsa_switch *d=
-s, int port, bool enable)
+ sound/soc/codecs/Kconfig          |   2 +
+ sound/soc/codecs/rt712-sdca-sdw.c |  15 +-
+ sound/soc/codecs/rt712-sdca.c     | 453 +++++++++++++++++++++++++-----
+ sound/soc/codecs/rt712-sdca.h     |  21 ++
+ 4 files changed, 424 insertions(+), 67 deletions(-)
 
-[ ... ]
+-- 
+2.43.0
 
-> +static int b53_led_hw_control_is_supported(struct led_classdev *ldev,
-> +					   unsigned long rules)
-> +{
-> +	struct b53_led *led =3D container_of(ldev, struct b53_led, cdev);
-> +	struct b53_led_plan plan;
-> +	int ret;
-> +
-> +	mutex_lock(&led->dev->led_mutex);
-> +	ret =3D b53_led_plan(led, rules, &plan);
-> +	mutex_unlock(&led->dev->led_mutex);
-> +
-> +	return ret;
-> +}
-> +
-> +static int b53_led_hw_control_set(struct led_classdev *ldev,
-> +				  unsigned long rules)
-> +{
-> +	struct b53_led *led =3D container_of(ldev, struct b53_led, cdev);
-> +	struct b53_device *dev =3D led->dev;
-> +	struct b53_led_plan plan;
-> +	int i, ret;
-> +	u16 val;
-> +
-> +	mutex_lock(&dev->led_mutex);
-> +	ret =3D b53_led_plan(led, rules, &plan);
-> +	if (ret) {
-> +		dev_warn_ratelimited(dev->dev,
-> +				     "port %d LED %u: rules %#lx not offloaded\n",
-> +				     led->port, led->index, rules);
-> +		goto out;
-> +	}
-
-[Severity: Medium]
-Can concurrent writes to two LEDs on the same switch leave one reported as
-offloaded even though hardware programming was rejected?
-
-b53_led_hw_control_is_supported() drops dev->led_mutex before
-b53_led_hw_control_set() runs, and ledtrig-netdev only holds a per-LED
-lock across can_hw_control() and set_baseline_state().  Two concurrent
-netdev_led_attr_store() calls competing for the same shared function word
-or conflicting bit order on one port can both pass
-b53_led_hw_control_is_supported(), after which the second fails
-b53_led_plan() in b53_led_hw_control_set().
-
-Because set_baseline_state() discards the return value of
-hw_control_set(), netdev_led_attr_store() still returns success to
-userspace with trigger_data->hw_control set to true (sysfs offloaded reads
-1) while trigger_data->mode diverges from the switch registers.
-
-[ ... ]
-
-> +static struct device *b53_led_hw_control_get_device(struct led_classdev =
-*ldev)
-> +{
-> +	struct b53_led *led =3D container_of(ldev, struct b53_led, cdev);
-> +	struct dsa_port *dp =3D dsa_to_port(led->dev->ds, led->port);
-> +
-> +	return dp && dp->user ? &dp->user->dev : NULL;
-> +}
-
-[Severity: Medium]
-Can b53_led_hw_control_get_device() cause a NULL pointer dereference in
-netdev_trig_activate() during port probe?
-
-b53_setup_port() registers the port LEDs before dsa_user_create() runs, so
-the LED class devices are already live in sysfs while the user netdev is
-being initialized:
-
-CPU0                              CPU1
-dsa_user_create()
-  port->user =3D user_dev
-  dsa_user_phy_setup()  (sleeps)
-                                  netdev_trig_activate()
-                                    b53_led_hw_control_get_device()
-                                      returns &dp->user->dev
-                                    name =3D dev_name(dev)  (NULL)
-                                    strlen(name)  <-- NULL deref
-  register_netdevice(user_dev)
-    netdev_register_kobject()
-      dev_set_name(...)
-
-Until netdev_register_kobject() runs, dev_name(&user_dev->dev) is NULL.
-If a udev rule or request_module_nowait("ledtrig:netdev") activates the
-netdev trigger in that window, strlen(name) crashes the kernel.
-
-[ ... ]
-
-> @@ -693,10 +1200,18 @@ int b53_setup_port(struct dsa_switch *ds, int port)
->  		b53_write8(dev, B53_CTRL_PAGE, B53_PD_MODE_CTRL_25, reg);
->  	}
-> =20
-> +	if (dsa_is_user_port(ds, port))
-> +		return b53_port_setup_leds(dev, port);
-> +
->  	return 0;
->  }
->  EXPORT_SYMBOL(b53_setup_port);
-
-[Severity: Medium]
-Will a device tree linux,default-trigger =3D "netdev" property fail to bind
-at boot when LEDs are registered here?
-
-dsa_port_setup() calls ds->ops->port_setup() before dsa_user_create(), so
-dp->user is still NULL when led_classdev_register_ext() runs
-led_trigger_set_default().  When the netdev trigger is already built in or
-loaded, netdev_trig_activate() gets NULL from
-b53_led_hw_control_get_device(), leaves trigger_data->device_name empty
-and hw_control false, and skips b53_led_hw_control_get().  Subsequent
-NETDEV_REGISTER events are then ignored by netdev_trig_notify(), so the
-LED never binds automatically.
-
-> +static void b53_teardown_port(struct dsa_switch *ds, int port)
-> +{
-> +	b53_port_teardown_leds(ds->priv, port);
-> +}
-
-[Severity: Medium]
-Is there a use-after-free on dp->user if the netdev trigger is activated
-concurrently with port teardown?
-
-dsa_port_teardown() destroys and frees dp->user before clearing dp->user
-and before calling dsa_port_devlink_teardown() -> b53_teardown_port(),
-while b53_led_hw_control_get_device() reads dp->user without a lock or
-net_device reference:
-
-CPU0                              CPU1
-dsa_port_teardown()
-  dsa_user_destroy(dp->user)
-    unregister_netdevice(user_dev)
-    free_netdev(user_dev)
-                                  netdev_trig_activate()
-                                    b53_led_hw_control_get_device()
-                                      returns &dp->user->dev
-                                    dev_name(dev)  <-- use-after-free
-  dp->user =3D NULL
-  dsa_port_devlink_teardown()
-    b53_teardown_port()
-      led_classdev_unregister()
-
-A sysfs write activating the netdev trigger in this window dereferences
-the freed struct net_device in dev_name() and strlen().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b53-leds-v=
-3-1-df831e90b502@telaak.dev?part=3D1
