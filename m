@@ -1,56 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428935;
-	b=qgSKMxSJUEY7bviGdEmpFfQ0b1ikRnuTII4T4V2HfrGyJe71Io/3rpOdnpZw7tVpjv9O
-	 ZzbsBS2t+/UxuZazSbTAA4r2kl0sN50Vow4QVQLbuTBk6jrtLeGQ2ypeQw+zpxnSFh7XN
-	 1jsARQrvNSwbghvsJNY7vUtLKRxwV+54dRqaob/OHLCznBUp3iwW2fc5zywaU8lYdVFju
-	 9kWvxwPlSRmhfDU5uKo4RLD5u4DzoW3Vnyd3J7y+hQ3TBpZRDc/FgIFVJblYtv/tWt5OG
-	 QMZKyQpRMzmq2V5YyAViti/0x782RbunPGBz0GaZNHuTmBN4NbHsK4N228LOonmlVgw==
+	t=1797431580;
+	b=jqmejvWUorFVV2qq1NvggNSxdUrfYQbD+3atFzw3a9jbB7rn52MJi2ZteoUpfF/4ui8v
+	 4Ov46Ki/mn4rh6MVdfQl1DgRCab2fIfmZ8sicSITEbwcQ7fufgyRO4I/mv5LmAao5HLsa
+	 9/egl5Fk/EKW0XBXDgbTcsUM1LnHxivA0rwAV70ypGwB49dXrkfKJUwrYVACa5uNopX8J
+	 umTE89bwRxlnB3Y8Tp+PEQdcUwSfuZ9cnqU8yveLj8u1DNqMEm3Djrno5H57vzMwn9LWm
+	 xlg9C4YDlPhp776+slGpWi499tjZzRn7SSgMjFAEZ2L25iAwQRrPHkmCq2ALVzCsCAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428935;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=IbLc6BGmIcs9Lq2dpRk+g1rNjo4tZhNEqjMXSZgJ8VM=;
-	b=0jgvaFBxEl0T8bN7hs3CyXPH7T9OOmQjIkPE/9HSv8+z9O0WYydkCHpHxEiT3Ycev+Ix
-	 dZDmT7uHnRxeT6bYtlqV779dyzCWYiE5V6tq3BodVVl5B2GXuDTDujanh8R4B2a1E/aGF
-	 dNXMK6yHvRJa+pnTlM4yIOKPFxvt9rlikcahGomdCttzTPpHxmhHAFtI38Js7X2p+056H
-	 AFpHgoOYq3CJlW1CK0eDEUTFup8GtDwyW9UBOyfz6lyFGCqyGM/YZac2EBYVsZ++OSypP
-	 evcNhM5k4FaQCTerfk/RDNwU2/yKQVIYdkVaj4mHftRYcP5iL8Qa8adDp514AxPAoaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431580;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=;
+	b=vih5HcY8OFa1B45FLCj7ZPa+H1iR3ZQrg4Afux25x6mFLKadDPMuoBurOk5l17X+qb/r
+	 sYLTXZaCy5NSa6JvDkUHXEghC49+tmO7dLY6q9vWoy/ilksHwLwRhjL65n9airsaEjqcA
+	 E4RiRcGIj+ZU0X9BGWkoM9XPfYbjRQGfHZ2enuNBSFmZyyzRO7xr0WwSkE0Zfv2BgsSS0
+	 mVTTZwOfmqrJaOvuJp3XVvyRcyPTAN+mo8HH71KU0Q/mdU0K2AED3/vTpcAVmpidA8yje
+	 ht2X0j4GMQcooNouLo+ashiT4spZEEqUwiEE0Ngqte9NzNujfhjAYd3dRzhxcTAWHqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZK1B5ku;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ri8r4uQ9;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E940B606A338
-	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 13:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559C4606A31D;
+	Wed, 16 Dec 2026 14:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 559C4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZK1B5ku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19FC1F01566;
-	Wed, 16 Dec 2026 13:48:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428934;
-	bh=IbLc6BGmIcs9Lq2dpRk+g1rNjo4tZhNEqjMXSZgJ8VM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DZK1B5kuuiztaYaVOcV1RPO5VWqFFd5d2MfpgiatUkUWPdxGrBWrSzWntodtvUVgl
-	 nZhsBBM2cCeVYD0KVtOGTpQE/go+4VJkYX54zylKasNfqi+/tWxPjg7J3Rz8MDD1kL
-	 td/Um4KGQ+/ZpmXy4B8L1v/kOLIeUekQX7DQZtqMXmRDJlqrlqmxKdWv51Q/6DupEt
-	 IsV20nWCu7cO73897DJyC54Hcz85RS9ywNq24d0PI8DZu7/fLn5V5Y18i1o+65ljAu
-	 BR57d71mCUenHx/XtTz2K5+7Zgey2yTedvKwzWCCU99E/bamDv+NZptceRtIMqHlNo
-	 tsu9yR5vtOVWg==
-Message-ID: <sashiko-outbox-273108@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] leds: lp8864: release the child device node on every
- probe path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minwoo Choi" <binast.c@proton.me>
-Cc: =?utf-8?b?bGludXgtbGVkc0B2Z2VyLmtlcm5lbC5vcmc=?= <linux-leds@vger.kernel.org>, lee@kernel.org
-In-Reply-To: <ol8tQzWgAoSVv9t-hs2TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10cXokCIVgJPy05I=@proton.me>
-References: <ol8tQzWgAoSVv9t-hs2TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10cXokCIVgJPy05I=@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ri8r4uQ9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=zaoQv16XB+Twgq/JAMEs6dHy9L4GWcZ7rC3L+YfI/6Q=; t=1797431580; x=1798641180; 
+	b=ri8r4uQ9TuMVdTDzb50RPsyXyvtqAbzxUknDjp8EuiXfuBTQtvZjlSGaLktXRtpNnVdx3eaLo1V
+	EfXJ506QHw64g3ORx0rFPBgMOO/Zc0iKU3aOraPi8EVw9tMfCQwFOSxHw5i/oCoKr7yNQ6ND+rMjW
+	Wuztz0tcVyLEhM4KVi+wrYEprRKpfSPLK3UEuZdRzbzMUu0XP2edHYPY98dO4O4wpxSEBj3FZdte+
+	NhOCdpY8Ju5LQ+UyElXAoEM/cl0Gq7Bk9NxNE7uULOC41dWS8YteXE3ZPCx0V3A6nnIGxjlQ2xzeo
+	6okCFqyUdNFuxjAkBDq2pxzAZ0xXCvnPOV7Q==;
+Date: Wed, 16 Dec 2026 15:32:39 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Lee Jones <lee@kernel.org>
+Cc: Daniel Thompson <danielt@kernel.org>, Jingoo Han <jingoohan1@gmail.com>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Helge Deller <deller@gmx.de>, Frank Li
+ <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix
+ Kernel Team <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
+Message-ID: <20261216153239.4107a2ef@kemnade.info>
+In-Reply-To: <179681574315.43862.5332645907446183833@kernel.org>
+References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
+	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
+	<179681574315.43862.5332645907446183833@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,59 +71,25 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 13:48:54 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] leds: lp8864: Commit subject description is not capitalized
-- [Low] leds: lp8864: Split declaration and initialization of __free()
-  child_node
---
+On Tue, 15 Dec 2026 13:20:50 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-commit 4ad564a8a5e54bb6777a758a36243b9ca15301ae
-Author: Minwoo Choi <binast.c@proton.me>
+> --- checkpatch.pl (1 issue) ---
+> Line 497: WARNING: DT compatible string "awinic,aw99703" appears un-documented -- check ./Documentation/devicetree/bindings/
+> ----------------------------------
+> 
+hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
+end mess up with the parallel submission of two drivers for the same chip?
 
-leds: lp8864: release the child device node on every probe path
+In general before doing anything else, do your review comments indicate that
+you are fine with having two separate drivers for AW99703/6? Looking at the
+diffstat for adding AW99703 support to the AW99706 deos not look like much
+similarity.
+No strong preference on my side. But I do not want to continue into a dead
+road.
 
-This commit annotates child_node in lp8864_probe() with __free(device_node)
-so the reference returned by of_get_next_available_child() is released on
-every exit path.
-
-> leds: lp8864: release the child device node on every probe path
-
-[Severity: Low]
-In the LEDs subsystem, commit subjects capitalize the description after
-the prefix (for example, "leds: lp8864: Release the child device node on
-every probe path").
-
-> diff --git a/drivers/leds/leds-lp8864.c b/drivers/leds/leds-lp8864.c
-> index db81fe3b19a3b..cf1957c4c9179 100644
-> --- a/drivers/leds/leds-lp8864.c
-> +++ b/drivers/leds/leds-lp8864.c
-
-[ ... ]
-
-> @@ -210,7 +211,7 @@ static int lp8864_probe(struct i2c_client *client)
->  	int ret;
->  	struct lp8864_led *led;
->  	struct device_node *np =3D dev_of_node(&client->dev);
-> -	struct device_node *child_node;
-> +	struct device_node *child_node __free(device_node) =3D NULL;
->  	struct led_init_data init_data =3D {};
->  	struct gpio_desc *enable_gpio;
-
-[Severity: Low]
-Can child_node be declared and initialized in a single statement at the
-of_get_next_available_child(np, NULL) call instead of being initialized
-to NULL at the top of lp8864_probe()?
-
-The cleanup.h convention prefers defining __free() variables at their
-acquisition site to avoid reverse-order cleanup issues if more scoped
-resources are added later.  Since lp8864_probe() acquires child_node
-unconditionally at top-level scope and uses no goto unwinding, moving the
-declaration there gives the same lifetime.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ol8tQzWgAoSVv9t-hs2=
-TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10c=
-XokCIVgJPy05I=3D@proton.me?part=3D1
+Regards,
+Andreas
