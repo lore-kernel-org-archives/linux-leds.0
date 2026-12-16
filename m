@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402616;
-	b=dS/vWkh4RvODJ+QL2fBeFriKDJ2JB129uJLeyqHp7WFNtFFuOjWeABX2oPbyLT6Xef+J
-	 cq1btWZ2pnjQXT/+YLpdmrAG18yIz2/3NCekFk0OFyZgQ0pBUKXHNM5XDwPdWTF0heiMY
-	 LUfVYpX2ZdI+iLMhLWSjxR2V9Cb0Gvr/qmaksb7NGOnWD1GxSb4BWuPMSKSgKXvP8QVSe
-	 X2/ELmrR5TWuO0+2Ssoe8p44zvoEwhO29h1scPCIOdQOswTOOAogVqCUKCAISGVasVKT3
-	 uJ0RREGzTVQNGpi3ZnHL0+gkNsl+HsQoRE/KGaMwZ9hgQSVNvfihYl7dygirJCS7sXw==
+	t=1797408252;
+	b=2wG93g9N6v0Rq/yTJYaVp1ZhIknOWbWDXddAulTu3AKrItKfNu7S4p+7ILDNOOQyK+oU
+	 Kp5DH8kesp9CAV2MhBNd7lS9yMdS6+5QfQJK8rxsLVctwUjnQtgN+c+xMJNpD3Yu4k+Xs
+	 W4zdUUP/SlEIxIkls0VbptiOnEev6AmmTJTwBFrHbX3jvpEJbB+XGPOmDweDFelBOFnNY
+	 lZpQ9w77geARnB+DN4chQQ86q6lPINzt5KSs139Sn9UOV0z3ahOfNhkDC3xp/QRrWrIOe
+	 MShiJvwFlCq+CD646Xk00X+w8qtGSFg1Z5IYtKySFYhe3FJVODyUglqaUWnAc5dHBNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402616;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=lFyf1ze6PnOHq3a7gX9fEyTEic4MfcR43juLHhBm7BA=;
-	b=TpwJrUJHuwr5kAddeL/7uJ00sPeTM6yOzAXDzD+cr/aX6p+yjbc+6x3/NwzIX/CIUplc
-	 DVDxvJP7uqb+VB5RNNiTS3qOnvUDh6avifjifuC9fACUxE+s+TBlN1Y0wBDrlJewXE0VB
-	 tNVqEiK5cyCc89j9hqPv0qGh6yX2wAAdeH5kEwIcCJyE4pACQeSiGEKOPybRHsC8GJEW8
-	 3zTmn/7Is2cT6CO8foF7ZLGpIbG+CG27jFEpAuwbUGq0QxgERe7uWDONmF4QSOKP4fi/E
-	 PcUBzA4fGSkJOR5M3Rsb7R3BD9K0vK8gmOLzOotxSbDlUY0H4PCrUl8q/K3sLrvV5zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408252;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GiupTwCdANvHg7jW6g8z0TQ9cVIedof4GN4YtzHx7Bs=;
+	b=mZBeHnMh62dgtFGXJCvqfOr2lM2JcHO4X8yH67ts5j0yo42EPX+ZSmpYLONJ5Ngc9vw1
+	 niZGt7JW36G99Y/l0qGU7GKtwFvEBA+gi+1daszROwemlo71NslwUJU9aYHs8qGReA21d
+	 DszNlajGoH0vngjk16/yTuR9CLCSjIBTJ8VMJun+qdjKaGXkzS1PlgZp2GdfJLVZ2IjlO
+	 X0bjw55oQ6PALEZGAF2JIYi5ndlKU4c6Fewn9JkeyEP1VNIyOKrsv70/HzlRQUlFCH9Wv
+	 AuqFYVQUEHoIWN4/6kvjVORGIGMYYkPrWkFMe7KGlO5ximccjklYU3/H1XuT9YpKU/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtkwuTUL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q8ilMm2e;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5106B606A31F
-	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 06:30:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E586260A3831;
+	Wed, 16 Dec 2026 08:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E586260A3831
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KtkwuTUL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11F781F00936;
-	Wed, 16 Dec 2026 06:30:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797402616;
-	bh=lFyf1ze6PnOHq3a7gX9fEyTEic4MfcR43juLHhBm7BA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KtkwuTULvv1dNlTnuKvMkT2fN+0C9qGmpimeJG0VSnp21mrkYjucTKgldScZkqCYC
-	 JC9QhHO9BhtSfdD9xskFMhy/Cys0AN61a2DheStJUH3Lj4ALZJ0w7kPMnwFkgGG27H
-	 kmsKBznxLwydLT48/r9RZ4rYi/p7FR1aWyG2TmeKTLLUlRJQDNZsQBJPL+G4uOs3+P
-	 iuIIfMMrI1BdHh+PSHDCIm0Q0+Zf0JFKAoeGvNXlpCE03E3Fh3YY6YOg6yMZIUduIM
-	 whxmuhnJDhWKPc3ccKgGP0l84ebAJwc7dl15VWxxXPUtDByzQcjIixiFgGt8OJwFTN
-	 KwPgsGPQznwpQ==
-Message-ID: <sashiko-outbox-272314@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/3] ASoC: rt712-sdca: register mute and mic mute
- LEDs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Chiu" <chris.chiu@canonical.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261216054712.178992-1-chris.chiu@canonical.com>
-References: <20261216054712.178992-1-chris.chiu@canonical.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Q8ilMm2e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797408241; bh=GiupTwCdANvHg7jW6g8z0TQ9cVIedof4GN4YtzHx7Bs=;
+	h=From:To:Cc:Subject:Date;
+	b=Q8ilMm2e4cGxHFxSdEODkRmFlSASipk2Gvd20ZEDduYpogq79OzLpKaMgKvHH0cs3
+	 J+ZEM0LLIbRLcOhV2NV+fPIXgbnVl5MnrnP+rMy2iH8KGS742YWZPTw+mBAO0tLvOb
+	 4j8wgjMUPrMAqnOngoF03XWEIZvvKoaPSUaRibs4=
+Received: from HF ([183.15.201.1])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id F810AB2; Wed, 16 Dec 2026 16:03:56 +0800
+X-QQ-mid: xmsmtpt1797408236tsqjsibkw
+Message-ID: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
+X-QQ-XMAILINFO: MJ0+tmJFGEX8F3sma4s67jrFVTN+FQPUDY8+ZAIVgeuVSfhzYLUnEHBIg3cm+P
+	 4QOB5MsaPNFMeId1rrT/wIy7P9SZf/TLOf61FPneIEzH6+jcgLwiF9I2QpXaiPN4zoaDhoP+v8R2
+	 QRC2tohB7D/xoShZ6R4pKQ18VLrguU6TDFdx1G/9qn/fp04Q22B1aMN+R30Hv6Lvl/Ii4GOgs3bQ
+	 3C+YuJ86rsS7QKHebamnA5B5v0Q+WjOX7vw5tH+EHWfruyb6SHlg8WmOql15E+HhLxtAY05dfs/U
+	 3oiHl5s6wTYctYMtvUmJRiAqaO0Do6aJKqhVd0uILmTx944vQ21J1qnL4TXqaDSeiG191lxvG3dv
+	 cPS79Ydyr0GhHochZDMFDXtKKqR1scNKOILhJg8I1WSGMCFO6VShEbU+Sa3dQ2v20Wo1Pd7bDQsH
+	 RegGWXjRFhsv81lecn6EdWJvB2pFcnYdLEdMpWVCEAxhkcZ+GfM4IpD3zzwDgEXWhBpFUNypy/VP
+	 SqBFnI5d/QEHJK9Hohc1VlThmTxINqFSX6YQxB61R1yRgyx7hlAEg/yCtdhgYNckoIjBMGzGLfd0
+	 ejXYbGLmeI1MNi3kFYLmbPC3TcVK4hQR58P7ECI55qeuZt+mgexixTkrYrlwymcM6cq1v/icMhK7
+	 bfWbeFe67YocvABYyy+CItizlDTY0wX3ZYinJRN8UDjWBqxg6eNBOZaTx3Bv6Nz7N8IGmTB2cPJK
+	 N1/FHG6cd0bzRQ81iIgBB7QSx2DIvbkG4yuvteC9Mgnt82jUeUz4G5Q9+zryO4Pgw0Xz9vxRYVE3
+	 tQ/eF5JyPRJ3PJCFOGODeT6Dkm5NJC+bGcK5dMI3U0F6CdeQ4ARN8lZBEpzDffwB6sktsicwcfTp
+	 c9apV1d7485kUyDB4wNAdN9zvdACze9AUgdbm7dtRMELuyV+L7/pjiduWPZY17hVvXEMTQSA1t1/
+	 D1H5/Qa0OrNKOlimpOg8XboHygWBcVSgCyvwfOtZ2J1CW7KLE29qHstNhUt5LIHpslaJNIGGn9V0
+	 rWVr/Uo4jrql/Q8D+IJSCwu7KD+0NWVygIzn/HN3o1MwJRWswp
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-fbdev@vger.kernel.org
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.torokhov@gmail.com,
+	lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	rydberg@bitmath.org,
+	deller@gmx.de,
+	3066883572@qq.com
+Subject: [PATCH v8 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
+Date: Wed, 16 Dec 2026 16:03:56 +0800
+X-OQ-MSGID: <20261216080356.772-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,18 +98,63 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 06:30:15 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 3-patch series:
+Hi,
 
-- Patch 1: no issues found.
-- Patch 2 ("ASoC: rt712-sdca: set the GPIO output level before t..."): 1
-  potential issue (1 Medium)
-- Patch 3 ("ASoC: rt712-sdca: register mute and mic mute LEDs"): 10
-  potential issues (7 Medium, 3 Low)
+This series adds support for the VIEWE 7KF82 7" 720x1280 in-cell
+MIPI-DSI panel based on Jadard JD9365TX (2-lane video mode), plus the
+I2C touchscreen and I2C backlight MCU on the same FPC.
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+The programming model is not the same as panel-jadard-jd9365da-h3.c:
+page select is 0xDE, unlock is 0xDF, and the lane setting is 0xCC.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054712.1789=
-92-1-chris.chiu@canonical.com
+Tested on Raspberry Pi 4 and Raspberry Pi 5. The dtoverlay is not part
+of this series:
+  https://github.com/raspberrypi/linux/pull/7633
+
+Changes in v8:
+- panel binding: do not require port (Krzysztof)
+- touchscreen and backlight bindings: drop '|' on description
+  (Krzysztof)
+
+v7: https://lore.kernel.org/all/20261214-big-sage-hyrax-bccb71@quoll/
+
+Thanks,
+Hefei
+
+Hefei (6):
+  dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+  dt-bindings: input: add Jadard JD9365TX touchscreen
+  dt-bindings: backlight: add VIEWE 7KF82 I2C backlight
+  drm/panel: add VIEWE JD9365TX 7 inch DSI panel
+  Input: add Jadard JD9365TX in-cell touchscreen driver
+  backlight: add VIEWE 7KF82 I2C backlight driver
+
+ .../bindings/display/panel/viewe,7kf82.yaml   |  66 ++++
+ .../input/touchscreen/jadard,jd9365tx.yaml    |  63 +++
+ .../leds/backlight/viewe,7kf82-backlight.yaml |  46 +++
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ MAINTAINERS                                   |  21 +
+ drivers/gpu/drm/panel/Kconfig                 |  11 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-viewe-jd9365tx.c  | 359 ++++++++++++++++++
+ drivers/input/touchscreen/Kconfig             |  12 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/jadard_jd9365tx.c   | 352 +++++++++++++++++
+ drivers/video/backlight/Kconfig               |  11 +
+ drivers/video/backlight/Makefile              |   1 +
+ drivers/video/backlight/viewe_bl_i2c.c        |  83 ++++
+ 14 files changed, 1029 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/jadard,jd9365tx.yaml
+ create mode 100644 Documentation/devicetree/bindings/leds/backlight/viewe,7kf82-backlight.yaml
+ create mode 100644 drivers/gpu/drm/panel/panel-viewe-jd9365tx.c
+ create mode 100644 drivers/input/touchscreen/jadard_jd9365tx.c
+ create mode 100644 drivers/video/backlight/viewe_bl_i2c.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.55.0.windows.5
+
