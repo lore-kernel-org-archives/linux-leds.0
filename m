@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411236;
-	b=wXsZrCNmGxvvMUjHMReGtajcyVOMp3vfKHobIqmaNcccfdqeHzrddvm+RY9TEhp+G4iJ
-	 29OFXU8SwtHFtkhJ7m3n5YM9S9d34ZeBbAACUMSIAWDyux3+xeot8n868JDovtWySmWur
-	 RlcdBs154O6A+u61D/mJ+brFI4fAyZeinEhCgQwV28smyUsc2YPB40cRwdV/sp8gMf29u
-	 Lom0SSMs/BsEHIOB1z9jRxK1eC3P4WanKXFJNK6/2M0aVKVpfiqFWPsKlEqqjqfBpoD9s
-	 12M2yf3vqVuAk6HWvnYXrEBcsPVcYq5ui82AE1N3dlGE+YxD1WVUK1VmFcBWNRKb95Q==
+	t=1797411237;
+	b=4nS8lFP71pNOuWMq7+gN8e/WfnJ02ylIzp8HXjrlqWswYBaJca22Z4RGXhzvXv1D+lJv
+	 cwhP+eHT2XI+oGY5dF9KKjbAVu5vUaDHEZ82hy1JFip/tPtjVXT0TErlycmi9PcuTrNoR
+	 D5jP/xOzmrJo5oL2PRcu/E0Da9U9Kpy2phMEwfew/vteG2zlu/3vFILnu5wfmc8gP+Bmd
+	 +5z2z6ZxV2hoXJeB+ucQHYIRNXFa6DbXCmvJrxP8myV6VOokTSKTDC26ytsI3LHbiyXvA
+	 itpn1OM0BT0fuwROI6ftvx/ACakbMJqelDgoGpJrQGU7ULanbEV0ZM0xOz7h0ZKhiLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411237;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
-	b=Y9ctdmwjDs0zVyJ6y63R2RZbko/Y1itNV1K549Y03XWLeT5R8eboPvdiknvv1jpCpbxh
-	 juA5Uyz7pEcT7xCbpxrcQENGK/2pKHcLxMrStOq7xgHO0znMuehxz0OgIpn8Ug6y/SI0z
-	 y2A8FTee5QaouFoTqh7iASGT7/6a6j1+dh5jvGrtZVM2ukSmveEk7Wppy5YBJ/QrilQEI
-	 urkVnqRPSrEx7kcm3K2sHrqih5/b1EGH1HzOQS00Zg0eW5qlvyPssaHy4Oq4WU5oBYbxT
-	 9znD5RUOnPhcAP3mfEcM6fVCylStrCq5ybtqsATcjd/P8cdDCkm2dmXnsJ2TxkpB/oQ==
+	bh=p1IykGjMrR4d7j0+n3ShJ4CuCQT0FlfE6y88BsI3kKk=;
+	b=Ne1TuKLS/yhv7B6V76BGEIgLiVGeS42CChXO3v2uF3xbxirNJqc2bcWSsi2d9iM5PUL1
+	 FKfEPcYSDPeb+HgYQAjoDQ9Y+fuhsUoU+7n8IUtHGjnlH5MY/vzXbpaojhSDxWgRyHhwT
+	 OWpt0EpTTCyUvQTrhPEZHKkFUJya/zQkSXm06KLh+ozonPVl5SLAlFolomIdasjTG2bcy
+	 qBUUqbspDVAikIHE/D37E5qYofz+qPmgK24V4q1uUuf8KjbRVyb1Z8sZzxgt4C/S4OLXG
+	 gfSrjNeUfLwmd0b3bAVmhk/QcB47YMwowJIu/wSW16XEOkIfeuzOlD5ZYEqj7e879KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naTfVi3o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC09606A31F;
-	Wed, 16 Dec 2026 08:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF0D606A31F
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 08:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3VcR54A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39E981F00936;
-	Wed, 16 Dec 2026 08:53:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naTfVi3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1A41F00936;
+	Wed, 16 Dec 2026 08:53:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411236;
-	bh=So/vgctFbP/0FvavtjoPS68gw4EGIp+ubR1UfZUJ2mQ=;
+	s=k20260515; t=1797411237;
+	bh=p1IykGjMrR4d7j0+n3ShJ4CuCQT0FlfE6y88BsI3kKk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k3VcR54AJ/rUNwD7U0ZNYIkW3UR3eVqZs7Nazr8YzzvNnrII1Co5We66Zq+oXsNUR
-	 28OTnKEphfwyzLwpT9KNP9q4unF7rAVbO8hEYBUUGJRy16pdY1ShYZkgPOIr9/vBXl
-	 y7Axbh2vj04rKGA5NgXixzzNGRqo1fh1GVDNKlxksjEG6K4ZJDTr6Imj5yUQ8ZzDXC
-	 SOKWyMyYfIpBnAqeCC407yqqgm59HILi26AlJU43le4Q1LXrK6fC7BDcZJ+3Dmim8p
-	 5mmsBqenCPHfD5ql3aW8ma2GgD2jmCI2KDZY541iHcs6F5LFXgYmSV8uUpVrdsRtor
-	 TugFMJSrUNjzQ==
-Message-ID: <sashiko-outbox-272574@kernel.org>
+	b=naTfVi3oiFWy8mO7XQSHQ93R1JkqRCvyARxqEoBbeSbhK38ODdW1dcTYbeUZXO0/a
+	 bYaxIo9Yscx4RnfYBgS3fCc+1uzecYw3u8CauK+z4RTo+iJLzgK93eBtSOoQk/Txy/
+	 h8f2ogcotjV7N245nM6x4zg9Ul6j1k8GL/z6hjDaQ7+DTFiY8lUViBZ2dRiPLvRPfT
+	 T8w9rmGf5N7/oNWa07RPBbwO0HR5itvCYSeFeRWpzCb6JEja7j5a8ShHOauATg7Fdf
+	 q2JpQ+EebeCTxkfZYE2mjf/m5r6prggpL4OZWIuJBM0koG0kA3j19WwLagmlUk/eDH
+	 zIu4cQAbSWBag==
+Message-ID: <sashiko-outbox-272575@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 6/6] backlight: add VIEWE 7KF82 I2C backlight driver
+Subject: Re: [PATCH v8 0/6] Add VIEWE 7" JD9365TX MIPI-DSI panel support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: Hefei <3066883572@qq.com>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-input@vger.kernel.org, linux-leds@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org
-In-Reply-To: <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
+To: Hefei <3066883572@qq.com>, linux-leds@vger.kernel.org
+Cc: lee@kernel.org
+In-Reply-To: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
 References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
- <tencent_DD1F84AD4F79BF76A81DE34D1FDE5657DF08@qq.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -60,105 +59,24 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:53:51 +0000
+Date: Wed, 16 Dec 2026 08:53:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] backlight: viewe_bl_i2c does not disable backlight on driver
-  unbind
-- [Low] backlight: viewe_bl_probe() registers device before initial I2C
-  write
-- [Low] backlight: viewe_bl_probe() omits i2c_check_functionality()
-  check
---
+Sashiko has finished reviewing this 6-patch series:
 
-commit dfd2939fd56a39bce154cdaa40037889a1e07002
-Author: Hefei <3066883572@qq.com>
+- Patch 1: no issues found.
+- Patch 2 ("dt-bindings: input: add Jadard JD9365TX touchscreen"): 2
+  potential issues (2 Low)
+- Patch 3 ("dt-bindings: backlight: add VIEWE 7KF82 I2C backlight"): 1
+  potential issue (1 Low)
+- Patch 4 ("drm/panel: add VIEWE JD9365TX 7 inch DSI panel"): 1
+  potential issue (1 Low)
+- Patch 5 ("Input: add Jadard JD9365TX in-cell touchscreen driver"): 12
+  potential issues (6 Medium, 6 Low)
+- Patch 6 ("backlight: add VIEWE 7KF82 I2C backlight driver"): 3
+  potential issues (1 Medium, 2 Low)
 
-backlight: add VIEWE 7KF82 I2C backlight driver
-
-This commit adds an I2C backlight driver for the VIEWE 7KF82 DSI module,
-writing brightness values 0..255 to register 0x86 of the panel MCU at
-address 0x45.
-
-> diff --git a/drivers/video/backlight/viewe_bl_i2c.c b/drivers/video/backl=
-ight/viewe_bl_i2c.c
-> new file mode 100644
-> index 0000000000000..bef7ab3e0415d
-> --- /dev/null
-> +++ b/drivers/video/backlight/viewe_bl_i2c.c
-> @@ -0,0 +1,83 @@
-
-[ ... ]
-
-> +static int viewe_bl_probe(struct i2c_client *client)
-> +{
-> +	struct backlight_properties props =3D {
-> +		.type =3D BACKLIGHT_RAW,
-> +		.max_brightness =3D VIEWE_BL_MAX,
-> +	};
-> +	struct backlight_device *bd;
-> +	u32 brightness =3D VIEWE_BL_DEFAULT;
-> +	int error;
-
-[Severity: Low]
-Should viewe_bl_probe() check i2c_check_functionality(client->adapter,
-I2C_FUNC_SMBUS_WRITE_BYTE_DATA) and return -EOPNOTSUPP before registering
-the backlight?
-
-__i2c_smbus_xfer() does not check adapter->algo->functionality(), so on an
-adapter without SMBus write-byte-data support this registers the backlight
-device and sends an unsupported transfer (such as a block-data write on
-i2c-amd-asf-plat) instead of failing early.
-
-[ ... ]
-
-> +	bd =3D devm_backlight_device_register(&client->dev,
-> +					    dev_name(&client->dev),
-> +					    &client->dev, client,
-> +					    &viewe_bl_ops, &props);
-> +	if (IS_ERR(bd))
-> +		return PTR_ERR(bd);
-> +
-> +	error =3D backlight_update_status(bd);
-> +	if (error)
-> +		return error;
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Can registering the backlight device before the initial I2C write leave a
-consumer holding a dead backlight_device?
-
-devm_backlight_device_register() publishes bd on backlight_class and sysfs
-before backlight_update_status() tests the MCU.  If a consumer looks up bd
-while the I2C write is in flight and that write fails, devm unregisters bd
-and clears bd->ops to NULL, so later updates fail with -ENOENT.
-
-Writing the initial brightness via i2c_smbus_write_byte_data() before
-devm_backlight_device_register() would avoid both this window and sysfs
-churn on probe failure.
-
-[ ... ]
-
-> +static struct i2c_driver viewe_bl_driver =3D {
-> +	.driver =3D {
-> +		.name =3D "viewe_bl_i2c",
-> +		.of_match_table =3D viewe_bl_of_match,
-> +	},
-> +	.probe =3D viewe_bl_probe,
-> +	.id_table =3D viewe_bl_id,
-> +};
-
-[Severity: Medium]
-Does unbinding or unloading viewe_bl_i2c leave the panel backlight stuck on?
-
-viewe_bl_probe() turns the backlight on via backlight_update_status(), but
-viewe_bl_driver has no .remove callback or devm cleanup action.  On unbind,
-backlight_device_unregister() clears bd->ops without disabling the hardware,
-leaving the panel illuminated at its last brightness level.
+Detailed reviews have been sent as separate replies to patches 2-6.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_9D9FD0E629E=
-BB713B56F5CE163C12AFFDB05@qq.com?part=3D6
+BB713B56F5CE163C12AFFDB05@qq.com
