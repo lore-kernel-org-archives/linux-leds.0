@@ -1,105 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400132;
-	b=Nzv7BCuJhHqFJvS0zI3rHf/vwnH9hgOirWQamChx+iZv49niQCcmyaxUJj7ZpOvaAnLc
-	 1QAafjSasSmU5slEUb54aM1cQBUM3UgY/mdTnCC+UsM/hBWWsBwOz9SseFg8uj16UyS0+
-	 RZ1QMK6e7s6J0c5QTl2LXChXFaOtP9GMwFxVLxSIiNd0OfQbDoKGupTDFWDt/cUhEjyrB
-	 moCqRE27ccb4OWBilvw04suWVJ20nW4ScOuqo7Nsj2Z8o7+qACqPmI0PFiNzwnGE8NI19
-	 hMqKmk/wUhp6P2EKfBiZSl2FD6wQbRU9eJHOzbDPTHibEqfaavVSqzD8KaJqahlS6BQ==
+	t=1797400138;
+	b=GJMVfqkSbIOPUqGqN2xIuwNHOUnJvUusjRZDN6hJNYX7tDiu3j8i3h9o1VlautWoighL
+	 5NLRtZnZBVRHYigPzIEiZufjHw/A51RG8r42eaeQ0Y7jY9GTazFcC6eOa/RmYSqggqKgJ
+	 szqoGfXVNgLIuBw7n5OSgMyNmvU/bF78yNMF1s+gmcvWHagXJOSF1TTrLuDVNE0oSg55G
+	 34PhM0lUV4NxTWq+5d3EAHXL5Gw7BF7j7hFrag5RWG3gagAhlji5VFZ4xjwY6FJkUztnx
+	 zIThd8uNVsTbSdIc8+t2KVsfVHRKGuW0qw/5GLomVIDb6OpendD4SVei0Vf/kyAbTtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400138;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:
 	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
-	b=no2M1MgiGP1UbxOGMy1W3ws8a+DeWtETAChjP6V4SPjoLSRqzhURF7pF5pzBGjqiqSBa
-	 9kPFVAdZS0Y90AMD2Tifw3jQXJTDXb8EiABfcNPBEA5aYcmLeA6O1ehTtjtvXKDGYLTQ/
-	 TezKFRTMa4rcRyciuDpzS6ugBk0v+97KyrnTchs6J31YdqVQh9bJx7oNi+aaCEBuITPdU
-	 YfOBYYdd6MKr68GWROtq38kYLDVP5YU+k+3EpgfK6rg822/oyGY4fR0IByJbR8puIkxc8
-	 fQBbNduANLANdqDoQTjIzZoYxUekppk7934RvHjUMDe2/Ms0w4A0TWescS/1/PmSNiA==
+	bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
+	b=xQq6I3RkKhwd024hcMPhx0eLc9jBHzTSKPj5Bagt1IWqDW56XzzSalm0Q+MkXdwjVQ+v
+	 90N+B0kVHjUSpvxUK1UaszHwG8CVvfgE+ripEYbdPBZJfzTy7O+R8jYWCXwZzpUiPkyBa
+	 m0MIcN8b2plmXUxjUdxz2KHjfQRqLTzPqQSrpauwq+sW+5gyDQ3CsTscVE62ZX8URo1M1
+	 cWTf6GxCQgFARK69nDESt+euPp2GjufvSF0Ry4lw1iaJf7CG5HfsIf5S1ROyk2pux1WbE
+	 1BvCPHIOCiP03PqiMWBtmNb+0MSnwvseMyr1Yd6luK/g+m5bAwOwdU9SM2GOxjlEwng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=canonical.com;
 	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Y0O0upQN;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=OKpiGGJa;
+	arc=none smtp.remote-ip=185.125.188.122
+Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E44E606A31D
-	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E44E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82A4606A329
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82A4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Y0O0upQN
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=OKpiGGJa
 Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 6C45E3F9B0
-	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:50 +0000 (UTC)
+	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id B4B133FC9F
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 05:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797400130;
-	bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
+	s=20251003; t=1797400136;
+	bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version;
-	b=Y0O0upQNehVTUo3EvMbLQ+iphpKfwLCTViPhDlOX/uX50skGzisFZxtW+KRELZyrT
-	 9RA2urjSq94LKiyl1J3QulgLX+MxLH83I+BDMU/Lug4xHlKY69XpPYq49aokrDa5iR
-	 4KKcziykV+V+K0LPmMIIWMzbmQN786Jm9bA8IwoWCSWrY7W9cZ0ehbhg/A1Rh4qDM8
-	 yvxqzafBPnrOeFTBbBSGie92+sEtzIA2DLNp+99KoZ952oHB106+yvI+6ZDPGrK6UW
-	 1fVX0pBY/EECgDVFHgtacGfQ8Wan0EkXPS1bCTaVCOoPZWC9S52PaiSiLOyMhty2Vc
-	 /GKu8OQVE4ykYDIKIRGmk+KnZ2Ui8zZrWXFyjbZkL8cymMuxbnVuTKSyKsH2co28bB
-	 TR8pSb15rK7U4G0lCfeBzebCQje0fuuj2NxxweN3KnmQSlQbfZX3101fciEVbZs6T/
-	 smh1vrn8aWgdAFC0mfrZsAurbLacIBsgeES5tR/CxXH233LvYLAdG5Bi4vZON6U4HT
-	 o3VtPc9U6P4/+0ynRlOdkpjqQR4BNEWalGkX+0NMjynTBgJMXlO/lOB1V1/WXHi0Dm
-	 7y1CSnHCFKE79GVjbnuhCYbedeuxiGI79nUpK084xK/X9vKG8NrQ2/cRR0rmyaP9Py
-	 AIdxOCEz7ZRH3QuXowxb5yco=
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0651873abso20304355ad.2
-        for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 21:48:50 -0800 (PST)
+	b=OKpiGGJafSg7deDduRl9u2KPX0ZgGbs/77nD5gZVJtPBK8Np4j79G6FyVcFp4PkQp
+	 SQDI0wHd9yhez3W4QG1PPr7hDfjyqNNnLNJ0fJg1cT3FY1igMWfZLyIS9I08MpSSKf
+	 So1wV6DiRPELK+QOxdTboBD4JwkQT/fxw/mDi6Lt6TAniWyhLXAle767PmQWh7mqZ8
+	 e+wzsnHsPvJuuKxqEfGB+jcLS1DPNNvj4m6Iuw76PbTRDngxSqYLRrDCJmescFIgd8
+	 qvGSi6SpI5ONssev1Zjrl2/zLyx7LuW4PQdUqGpIK5mB6YBsmJvWT3yFXZteietLa/
+	 U6grl5+sdvff0KXrWjJq7+Q2UGYFCS70/+rBhMMYLD5WGLz/YyL5B/MzfPKLKIIyYf
+	 4P7lEuzWo00bLhQSvFqPC+wknDq8DH+Wq0O1SbpnUbRfaDamHqxtrEaSOO9Sf6p1+y
+	 z9yByL/Q6wuUJD+gHVXAvrzBmV8i+6ud/y9O5C2UjBLs8h3xZoQSE1bi/TOqpji8n3
+	 zg5w/9S8GgztLxS1I3nUiokhpc9mz69AqREFcwVCln229RbJLHiXMQfQEyXmOCiLYp
+	 gonACvMcxvrMDoodBrvWkZsyhd+SVvHNQ2YfkiWiCB/JJXwN60SpUhGuHs7icTRKmD
+	 O+nEnz46AiHZvpsWq7J7N4WE=
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0a5868265so17183115ad.1
+        for <linux-leds@vger.kernel.org>; Tue, 15 Dec 2026 21:48:56 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400129; x=1798004929;
+        d=1e100.net; s=20260707; t=1797400135; x=1798004935;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ej9mX9IRAIEEBHuY2Uq70sRlqS+L+RkrbMxI3CE84Dw=;
-        b=lyWAYpMnNZM4haLHxdSOUX4XA5W0koYMFwTegBz0QNXi+zlv7OVgHfxgOjbQ2kgAQm
-         eGD1pAAFH7OQjgR6fle+kJIx6/YYiDxoIyySX13R9uJitbjViap0Y6zcgT3A5O/0QVVc
-         x+zJevRd2JK41ivtIAAQmiVarajZUbeJg1w4j2G/NrNvhVJ3e9SKvdzvKxcs1nnxe4kr
-         r0ujjNrOseDjFBi3+CCmO5TsDdpW0pvdC+MCNavMU72G17p3bpBQpMiwwlRSbyCT0yxT
-         AX/fMPp/cwrtepNBTKCPfDmUnOZVUNx9HnWjjveAr6w8pXIIrz+hrGyGaWXfBnuI77RH
-         b0Bw==
-X-Forwarded-Encrypted: i=1; AL+hErG9t/dm2NAGP/QhmmNyBoysyr2JtCogvV0WasjpeXsfVSD3ueqJx3sEomIL/cwZ7pKm+7749RS41CJd@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgYE+nGybR4JtCKyF/VR8F8RyOlGRnjA03R+/GETQzZRKevUQA
-	sZwiqjK92eETfiwKhGQ/XbQGFV6s6M1janAx1Axs38oyY5em8/cLZK7GzP+lbbbcSizVdo2znSg
-	q254aY6uQ6xLuja4AjtopL4NcfQHNLRTDBARGsharx0lEIAWqiyKVtawTaYuc+Vo6y3o4L1CFf2
-	wQsCQ=
-X-Gm-Gg: AZFdTZfJABO5bFXNPtU5+caya6mXQYIlREZwreT66UsM1n3/XHgKu6Ovr68kjWJPzj4
-	SIIjY6y9mPlVwEEDZMgUxnMGRFxxeHCjgMGqtbXyq3QZZE7QPZpSPeVJMWohQy9b5GcZzAhjbUJ
-	k2Ich5zTNH3kBXERUBT2BOIc01LZzxjXrM/mDsyZIIO+R+gRjMfaU2gpK/Vu0Vf1P5w7Jb4ht+/
-	ErpA/Q7YD3iB1/WSWTQkgnQ0ZxeUGBNzEzagECMKqDu873aBJdhDCWfu5bgxQuG5uA285+YFleQ
-	Net1wDudyBzkPpSK/4hBsAR5PnR8zcv5s9kUoF7svivVF0hWxevIpgsjDSq8FcD1hEOsAlb71qd
-	hC3WTKbKTroWgp/JBgq7AZqalSAftMW/hi+CRX2omocprKCw0qBMts/9/jdqRVz6T8VZueco34O
-	b9gMTpZf912VauLrsPMPWNR2i4wnAI
-X-Received: by 2002:a17:903:2289:b0:2e9:821a:5527 with SMTP id d9443c01a7336-2f51f26ab43mr13596895ad.12.1797400128899;
-        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
-X-Received: by 2002:a17:903:2289:b0:2e9:821a:5527 with SMTP id d9443c01a7336-2f51f26ab43mr13596755ad.12.1797400128440;
-        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
+        bh=O33g25qtSJUVw+rvAQvj8jBxrhSe0iuHUMjaPVZAVVU=;
+        b=ditkLQ7dnxLFtv5hWjp3JsAnxDG6Fo16X9NU31PzQl2zUmuDKb1JcHnAdIhopLoAbY
+         r1cu4SiGM8UZ43tM4qCXTLY8HJEUqPsUdpe7/HpbP3k1G+2yYI4qV8nAJUrQ1FQeLoS0
+         LXVZHTX0rpz+Z1wKunwp7AlxDPNpGOESFClho2J48n4ohUIufRlaY0bQ5tC0dQQhLoy2
+         O+YyMo8EVc5dE2zHPjpQAvcX3TZjgaSrW6T0poibd5lO1tTAUOIOT1Juw/wGCH6HEZk6
+         7tmK3zH9DuoPMOOlrk+LOQ2H/Apefzn++LP3oTFPupV2RKADq7VnlWGArY08YWP+L/WG
+         3/0g==
+X-Forwarded-Encrypted: i=1; AL+hErH8XEXWeDdY5ezqg31l1qp9amzH/39ozwcbQAYJAwtm5NVJuu5c5zyoKJnm3tInNvY/tAmV6ufSo74d@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv9FqYipLpQHS2f0orPgjU1SQPk6ocivzQTRxJXGBKmA/iEqRv
+	5+Cx7tu7JbJ2MITSg8gfNnNSh+7pQAdoZuVWBRkQ7t/NwhSfnmx0/8BUGmv75kFCqkXZZH5FeXv
+	aMkW4AWsx/tEGcrxHN1PWeIDnHbIvGZYYDwBYWTNADkzP+x0eSw9KdIX/Nbg/wB6z7w0Wq0yc7K
+	dhgRY=
+X-Gm-Gg: AZFdTZfYeF/8dhFSlenWgjAPD/MBh+SoS+rJY2MXIDg+PWvKhN2w/MbQrimCaGHLLI6
+	7S2NhcTCg5Ns7raD7SleLz0x28TvsP856toIZfjMOINK0i9mPZ82QDPwN1Tp4ioQCFgiqQ4hJk3
+	9EKvgUm4mi0DTY5LKYCiSfd/LI8JDa8+eYEv6/dOM7+Un12e1BIXATeoQW2YfbktRTV/py0juOd
+	l7VNViq1fSFw0jsOP0TuTaM4p/L57VxSxGkHC6yHaxyL7kTgGi/hrwlrkIxcc5cgi/gJK5qMVrX
+	e8JaprCNWbOAC9EoRxWF6G+W6gZ26h947hsSlo5g8L97uJ7yhLTjuZXbgDKZYQ/pEhtmAroAoB5
+	EDxEf3TXOa/y6hnqfmICl9Ds46imkD2Zr4I6BGxO+S3e0JnpSQ7KYMlEMU7gFVj0sI6rWLdkTLH
+	wVjSgBKqxvJUdxDTm6tJouuCLXD4yl
+X-Received: by 2002:a17:902:cf4c:b0:2f0:436d:bdc1 with SMTP id d9443c01a7336-2f51f2945e9mr13072085ad.33.1797400135179;
+        Tue, 15 Dec 2026 21:48:55 -0800 (PST)
+X-Received: by 2002:a17:902:cf4c:b0:2f0:436d:bdc1 with SMTP id d9443c01a7336-2f51f2945e9mr13071875ad.33.1797400134513;
+        Tue, 15 Dec 2026 21:48:54 -0800 (PST)
 Received: from localhost.localdomain ([2001:67c:1560:8007::aac:c1a2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.43
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f51ba87aa0sm13409145ad.76.2026.12.15.21.48.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:48:48 -0800 (PST)
+        Tue, 15 Dec 2026 21:48:54 -0800 (PST)
 From: Chris Chiu <chris.chiu@canonical.com>
 To: lee@kernel.org,
 	pavel@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	linux-leds@vger.kernel.org,
 	Chris Chiu <chris.chiu@canonical.com>
-Subject: [PATCH v4 1/3] ASoC: rt712-sdca: fix runtime PM and locking in the GPIO callbacks
-Date: Wed, 16 Dec 2026 13:47:10 +0800
-Message-ID: <20261216054712.178992-2-chris.chiu@canonical.com>
+Subject: [PATCH v4 2/3] ASoC: rt712-sdca: set the GPIO output level before the direction
+Date: Wed, 16 Dec 2026 13:47:11 +0800
+Message-ID: <20261216054712.178992-3-chris.chiu@canonical.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216054712.178992-1-chris.chiu@canonical.com>
 References: <20261216054712.178992-1-chris.chiu@canonical.com>
@@ -114,226 +114,191 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The gpiochip callbacks take gc_lock and then resume the device. A
-runtime resume can wait for the codec initialization, so gc_lock ends up
-held across a potentially long wait, and anything that needs gc_lock
-meanwhile is blocked until the resume times out. Resume the device
-before taking gc_lock so that the lock is never held across a runtime
-PM transition.
+rt712_sdca_gpio_request() enables the pin and switches it to an output
+before the caller has chosen the output level, and
+rt712_sdca_gpio_direction_out() does the same before writing the level.
+After a reset the level register is 0, so a pin driving an active-low
+load is briefly driven low (load on) while it is being set up.
 
-The callbacks also drop a runtime PM reference when
-pm_runtime_resume_and_get() failed, although it already releases the
-reference on failure, which underflows the usage count. Only put the
-reference when the get succeeded.
+The chip only supports outputs, so a pin is only useful once
+direction_output() has been called. Drop the request() callback and do
+the pin setup there instead, in an order that never drives an unset
+level: program the output level first, then enable the pin and make it
+an output last.
 
-Finally, gc_lock is destroyed in the SoundWire remove callback, but the
-devm managed gpiochip is only removed afterwards and its consumers can
-still use the lock. Initialize the lock with devm_mutex_init() so that
-it is destroyed after the gpiochip is gone, and drop the
-mutex_destroy() call.
+Since the pins are inputs after a reset, also implement get_direction()
+so that gpiolib knows the real direction of a line that is requested
+without setting it. It does not access the codec before it is
+initialized, where the pins are inputs.
 
 Fixes: e845b86c58e8 ("ASoC: rt712: add GPIOs for LED control")
 Signed-off-by: Chris Chiu <chris.chiu@canonical.com>
 ---
 v3 -> v4:
- - Reword the comment and commit message: gc_lock must not be held
-   across a runtime PM transition, there is no deadlock today
+ - Add the Fixes tag
+ - Drop request() and enable the pin in direction_output()
+ - Add get_direction(); it does not access the codec before it is
+   initialized
 
-v2 -> v3:
- - No changes
-
-v2:
+v3:
  - New patch, split out of the LED patch
- - Init gc_lock with devm_mutex_init() instead of leaving it undestroyed
 
- sound/soc/codecs/rt712-sdca-sdw.c |  1 -
- sound/soc/codecs/rt712-sdca.c     | 79 ++++++++++++++++++++-----------
- 2 files changed, 51 insertions(+), 29 deletions(-)
+ sound/soc/codecs/rt712-sdca.c | 75 ++++++++++++++++-------------------
+ 1 file changed, 34 insertions(+), 41 deletions(-)
 
-diff --git a/sound/soc/codecs/rt712-sdca-sdw.c b/sound/soc/codecs/rt712-sdca-sdw.c
-index c0385644cd22..9b445e50e9eb 100644
---- a/sound/soc/codecs/rt712-sdca-sdw.c
-+++ b/sound/soc/codecs/rt712-sdca-sdw.c
-@@ -393,7 +393,6 @@ static void rt712_sdca_sdw_remove(struct sdw_slave *slave)
- 
- 	mutex_destroy(&rt712->calibrate_mutex);
- 	mutex_destroy(&rt712->disable_irq_lock);
--	mutex_destroy(&rt712->gc_lock);
- }
- 
- static const struct sdw_device_id rt712_sdca_id[] = {
 diff --git a/sound/soc/codecs/rt712-sdca.c b/sound/soc/codecs/rt712-sdca.c
-index d15b1563b9ca..e3b5c4fd503a 100644
+index e3b5c4fd503a..cc96d554deb4 100644
 --- a/sound/soc/codecs/rt712-sdca.c
 +++ b/sound/soc/codecs/rt712-sdca.c
-@@ -118,14 +118,19 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
- 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
- 	struct device *dev = &rt712->slave->dev;
- 	unsigned int gpio_pin = offset + 3;
--	int ret;
-+	int ret, pm;
- 
- 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d\n", __func__, gpio_pin);
- 
-+	/*
-+	 * Resume before taking gc_lock so that the lock is never held across
-+	 * a runtime PM transition, which can wait for the codec initialization.
-+	 */
-+	pm = pm_runtime_resume_and_get(dev);
-+	if (pm < 0 && pm != -EACCES)
-+		return pm;
-+
- 	mutex_lock(&rt712->gc_lock);
--	ret = pm_runtime_resume_and_get(dev);
--	if (ret < 0 && ret != -EACCES)
--		goto io_error;
- 
- 	/*
- 	 * Only support GPIO3 and GPIO4 for now
-@@ -137,24 +142,28 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
- 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
- 		if (ret < 0)
--			goto io_error;
-+			goto unlock;
- 		break;
- 	default:
- 		ret = -EINVAL;
--		goto io_error;
-+		goto unlock;
- 	}
- 
- 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
- 	if (ret < 0)
--		goto io_error;
-+		goto unlock;
- 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
- 
--io_error:
-+unlock:
- 	mutex_unlock(&rt712->gc_lock);
--	pm_runtime_mark_last_busy(dev);
--	pm_runtime_put_autosuspend(dev);
-+
-+	if (!pm) {
-+		pm_runtime_mark_last_busy(dev);
-+		pm_runtime_put_autosuspend(dev);
-+	}
-+
- 	return ret;
+@@ -113,50 +113,25 @@ static void rt712_sdca_clk_patch2(struct rt712_sdca_priv *rt712)
+ 	rt712_sdca_index_write(rt712, RT712_VENDOR_REG, 0x65, 0x0000);
  }
  
-@@ -164,22 +173,26 @@ static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
- 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
- 	struct device *dev = &rt712->slave->dev;
- 	unsigned int gpio_pin = offset + 3;
--	int ret;
-+	int ret, pm;
- 
- 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
- 
-+	pm = pm_runtime_resume_and_get(dev);
-+	if (pm < 0 && pm != -EACCES)
-+		return pm;
-+
- 	mutex_lock(&rt712->gc_lock);
--	ret = pm_runtime_resume_and_get(dev);
--	if (ret < 0 && ret != -EACCES)
--		goto io_error;
- 
- 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
- 
--io_error:
- 	mutex_unlock(&rt712->gc_lock);
--	pm_runtime_mark_last_busy(dev);
--	pm_runtime_put_autosuspend(dev);
-+
-+	if (!pm) {
-+		pm_runtime_mark_last_busy(dev);
-+		pm_runtime_put_autosuspend(dev);
-+	}
-+
- 	return ret;
- }
- 
-@@ -189,14 +202,15 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
- 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
- 	struct device *dev = &rt712->slave->dev;
- 	unsigned int gpio_pin = offset + 3;
--	int ret;
-+	int ret, pm;
- 
- 	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
- 
-+	pm = pm_runtime_resume_and_get(dev);
-+	if (pm < 0 && pm != -EACCES)
-+		return pm;
-+
- 	mutex_lock(&rt712->gc_lock);
--	ret = pm_runtime_resume_and_get(dev);
--	if (ret < 0 && ret != -EACCES)
--		goto io_error;
- 
- 	switch (gpio_pin) {
- 	case 3:
-@@ -204,19 +218,23 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
- 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 			RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
- 		if (ret < 0)
--			goto io_error;
-+			goto unlock;
- 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
- 			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
- 		break;
- 	default:
- 		ret = -EINVAL;
--		goto io_error;
-+		goto unlock;
- 	}
- 
--io_error:
-+unlock:
- 	mutex_unlock(&rt712->gc_lock);
--	pm_runtime_mark_last_busy(dev);
--	pm_runtime_put_autosuspend(dev);
-+
-+	if (!pm) {
-+		pm_runtime_mark_last_busy(dev);
-+		pm_runtime_put_autosuspend(dev);
-+	}
-+
- 	return ret;
- }
- 
-@@ -231,11 +249,14 @@ static const struct gpio_chip rt712_sdca_template_chip = {
- 	.base = -1,
- };
- 
--static void rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
-+static int rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
+-static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
++static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
++			   int value)
  {
- 	int ret;
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
+ 	int ret, pm;
  
--	mutex_init(&rt712->gc_lock);
-+	ret = devm_mutex_init(&rt712->slave->dev, &rt712->gc_lock);
-+	if (ret)
+-	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d\n", __func__, gpio_pin);
++	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
+ 
+-	/*
+-	 * Resume before taking gc_lock so that the lock is never held across
+-	 * a runtime PM transition, which can wait for the codec initialization.
+-	 */
+ 	pm = pm_runtime_resume_and_get(dev);
+ 	if (pm < 0 && pm != -EACCES)
+ 		return pm;
+ 
+ 	mutex_lock(&rt712->gc_lock);
+ 
+-	/*
+-	 * Only support GPIO3 and GPIO4 for now
+-	 */
+-	switch (gpio_pin) {
+-	case 3:
+-		break;
+-	case 4:
+-		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
+-		if (ret < 0)
+-			goto unlock;
+-		break;
+-	default:
+-		ret = -EINVAL;
+-		goto unlock;
+-	}
+-
+ 	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
+-	if (ret < 0)
+-		goto unlock;
+-	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
++			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 
+-unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+ 	if (!pm) {
+@@ -167,25 +142,25 @@ static int rt712_sdca_gpio_request(struct gpio_chip *chip, unsigned int offset)
+ 	return ret;
+ }
+ 
+-static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
+-			   int value)
++static int rt712_sdca_gpio_get_direction(struct gpio_chip *chip, unsigned int offset)
+ {
+ 	struct rt712_sdca_priv *rt712 = gpiochip_get_data(chip);
+ 	struct device *dev = &rt712->slave->dev;
+ 	unsigned int gpio_pin = offset + 3;
++	unsigned int val;
+ 	int ret, pm;
+ 
+-	dev_dbg(&rt712->slave->dev, "%s: gpio_pin=%d, value=%d\n", __func__, gpio_pin, value);
++	/* The pins are inputs after a reset, and the codec is not accessible before it */
++	if (!READ_ONCE(rt712->hw_init))
++		return GPIO_LINE_DIRECTION_IN;
+ 
+ 	pm = pm_runtime_resume_and_get(dev);
+ 	if (pm < 0 && pm != -EACCES)
+ 		return pm;
+ 
+ 	mutex_lock(&rt712->gc_lock);
+-
+-	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+-
++	ret = rt712_sdca_index_read(rt712, RT712_VENDOR_HDA_CTL,
++				    RT712_HDA_GPIO_DIRECTION_CTL, &val);
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+ 	if (!pm) {
+@@ -193,7 +168,10 @@ static int rt712_sdca_gpio_set(struct gpio_chip *chip, unsigned int offset,
+ 		pm_runtime_put_autosuspend(dev);
+ 	}
+ 
+-	return ret;
++	if (ret < 0)
 +		return ret;
 +
- 	rt712->gpio_chip = rt712_sdca_template_chip;
- 	rt712->gpio_chip.parent = &rt712->slave->dev;
- 	rt712->gpio_chip.fwnode = dev_fwnode(&rt712->slave->dev);
-@@ -243,6 +264,8 @@ static void rt712_sdca_gpio_init(struct rt712_sdca_priv *rt712)
- 	ret = devm_gpiochip_add_data(&rt712->slave->dev, &rt712->gpio_chip, rt712);
- 	if (ret != 0)
- 		dev_err(&rt712->slave->dev, "Failed to add GPIOs: %d\n", ret);
-+
-+	return ret;
++	return (val & BIT(gpio_pin)) ? GPIO_LINE_DIRECTION_OUT : GPIO_LINE_DIRECTION_IN;
  }
  
- static int rt712_sdca_calibration(struct rt712_sdca_priv *rt712)
+ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+@@ -212,21 +190,36 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ 
+ 	mutex_lock(&rt712->gc_lock);
+ 
++	/*
++	 * Only support GPIO3 and GPIO4 for now. Program the output level
++	 * first and make the pin an output last, so that the level is
++	 * already valid when the pin starts driving the load.
++	 */
+ 	switch (gpio_pin) {
+ 	case 3:
++		break;
+ 	case 4:
+ 		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
++			RT712_HDA_LEGACY_CONFIG_CTL0, 0x000c, 0x0004);
+ 		if (ret < 0)
+ 			goto unlock;
+-		ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
+-			RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
+ 		break;
+ 	default:
+ 		ret = -EINVAL;
+ 		goto unlock;
+ 	}
+ 
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_SET_CTL, (1 << gpio_pin), (!!value << gpio_pin));
++	if (ret < 0)
++		goto unlock;
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_EN_CTL, (1 << gpio_pin), (1 << gpio_pin));
++	if (ret < 0)
++		goto unlock;
++	ret = rt712_sdca_index_update_bits(rt712, RT712_VENDOR_HDA_CTL,
++		RT712_HDA_GPIO_DIRECTION_CTL, (1 << gpio_pin), (1 << gpio_pin));
++
+ unlock:
+ 	mutex_unlock(&rt712->gc_lock);
+ 
+@@ -241,7 +234,7 @@ static int rt712_sdca_gpio_direction_out(struct gpio_chip *chip,
+ static const struct gpio_chip rt712_sdca_template_chip = {
+ 	.label = "rt712-sdca",
+ 	.owner = THIS_MODULE,
+-	.request = rt712_sdca_gpio_request,
++	.get_direction = rt712_sdca_gpio_get_direction,
+ 	.direction_output = rt712_sdca_gpio_direction_out,
+ 	.set = rt712_sdca_gpio_set,
+ 	.ngpio = 2,
 -- 
 2.43.0
 
