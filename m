@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428615;
-	b=ZPPl2cIFN27cyMLAZrBrUrEEV25YiD8UMRGGVup3wu9bBOyw9q8MOyVcYPLkaNDOwPOb
-	 zQB50CQ+jH9ZfCjMTFZvz/9dzm+2IQGwPePg/Fw6mVLV6MbP15HcZpvWjFaIvIxnDp8g/
-	 TQiE3cP71U+p/QZ1ym51vBXONTv230jZy8ZWiSbF6P529+bavU5SrL1ZtFGHQSmo3zhxp
-	 4oYdaB1q2xwRuUkCASSIlKgzbAqZSUAG/QrVa+ahu1Cmp3K9FYGIC265yK9PRokZrI5Yv
-	 29k6tS9WwG+JvdbO2YKHv0Qd/gG4d2pbadh1LXkb4bAQP4Hz8XFbGqsqyrrXHYSXF5Q==
+	t=1797428935;
+	b=qgSKMxSJUEY7bviGdEmpFfQ0b1ikRnuTII4T4V2HfrGyJe71Io/3rpOdnpZw7tVpjv9O
+	 ZzbsBS2t+/UxuZazSbTAA4r2kl0sN50Vow4QVQLbuTBk6jrtLeGQ2ypeQw+zpxnSFh7XN
+	 1jsARQrvNSwbghvsJNY7vUtLKRxwV+54dRqaob/OHLCznBUp3iwW2fc5zywaU8lYdVFju
+	 9kWvxwPlSRmhfDU5uKo4RLD5u4DzoW3Vnyd3J7y+hQ3TBpZRDc/FgIFVJblYtv/tWt5OG
+	 QMZKyQpRMzmq2V5YyAViti/0x782RbunPGBz0GaZNHuTmBN4NbHsK4N228LOonmlVgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428615;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=anUHLrar3fucyEhJnMR7ubABsXfThJSWv6I8JmAh6M4=;
-	b=IgzWfNvKD4TOFOMcQdqleCazuAZBRg8KJ0u5whFpSkJY4lcQSjBtJ5xtgnXjE9lydKha
-	 r/HFdCO+eeGCNm2+aDWnpVTBWawIdXO0RJmIAHq1zDIARrrkoTBNYex4pSURI4Zl3vSeT
-	 CzmSZ03owCZdWCA32mjskqKA+mneUBqqdqmSbn55SHLK7QWooRgfoKb2+wLJvIz+eeNeg
-	 mf0kJrAOI/6RyeXaMPtT5i3GzWV+nKAQ/iIx8SuXnIu0fGNF+Yy3G0J9NBAW7KopeNv6f
-	 AoNDBYY1I46IHOJZzKpYG9kCrdUACi3kJLV1gttQGu36mbF955trQTEBHXtPrAtfguA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428935;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IbLc6BGmIcs9Lq2dpRk+g1rNjo4tZhNEqjMXSZgJ8VM=;
+	b=0jgvaFBxEl0T8bN7hs3CyXPH7T9OOmQjIkPE/9HSv8+z9O0WYydkCHpHxEiT3Ycev+Ix
+	 dZDmT7uHnRxeT6bYtlqV779dyzCWYiE5V6tq3BodVVl5B2GXuDTDujanh8R4B2a1E/aGF
+	 dNXMK6yHvRJa+pnTlM4yIOKPFxvt9rlikcahGomdCttzTPpHxmhHAFtI38Js7X2p+056H
+	 AFpHgoOYq3CJlW1CK0eDEUTFup8GtDwyW9UBOyfz6lyFGCqyGM/YZac2EBYVsZ++OSypP
+	 evcNhM5k4FaQCTerfk/RDNwU2/yKQVIYdkVaj4mHftRYcP5iL8Qa8adDp514AxPAoaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=qR5H+kl3;
-	arc=none smtp.remote-ip=109.224.244.24
-Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZK1B5ku;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E418606A31D
-	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 13:43:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E418606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E940B606A338
+	for <linux-leds@vger.kernel.org>; Wed, 16 Dec 2026 13:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=qR5H+kl3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797428612; x=1797687812;
-	bh=anUHLrar3fucyEhJnMR7ubABsXfThJSWv6I8JmAh6M4=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=qR5H+kl3jOKrdeM/dGOQbmhkHS/x6vGzJjZUU9C4qTXOEBoqz2GlE3ed2BVVw2RuJ
-	 dMk9Xa/a4mzQE6CQNqG2uAV+M2vQkOl6Wwv2Xg2afGPGQimakGGGnfZ771Xt87LCWM
-	 YIfMMYj3oPAXL9Y9eTO5mql9IhO+eG6ptQgUAi/uxjFWOQYHV6piUJHFIZj0HIqU1h
-	 KZ0SjybfYIfwDlE2jpf23IT6lZII97i4cC0OMzXRtDCeOB6hDuLNzLmRGZX0MpWXrV
-	 8p2O18harZtpE0CFlqx0mI4AktpqA8UsVt19bwU00N0MUPPd+I8EnKDePEImNB0rKQ
-	 ToeeCITyn3wMg==
-Date: Wed, 16 Dec 2026 13:43:29 +0000
-To: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, "linux-leds@vger.kernel.org" <linux-leds@vger.kernel.org>
-Subject: [PATCH] leds: lp8864: release the child device node on every probe path
-Message-ID: <ol8tQzWgAoSVv9t-hs2TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10cXokCIVgJPy05I=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: bdf7c6b7cbcee6ecb5f2823b9e37310259ae8fb6
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZK1B5ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A19FC1F01566;
+	Wed, 16 Dec 2026 13:48:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797428934;
+	bh=IbLc6BGmIcs9Lq2dpRk+g1rNjo4tZhNEqjMXSZgJ8VM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DZK1B5kuuiztaYaVOcV1RPO5VWqFFd5d2MfpgiatUkUWPdxGrBWrSzWntodtvUVgl
+	 nZhsBBM2cCeVYD0KVtOGTpQE/go+4VJkYX54zylKasNfqi+/tWxPjg7J3Rz8MDD1kL
+	 td/Um4KGQ+/ZpmXy4B8L1v/kOLIeUekQX7DQZtqMXmRDJlqrlqmxKdWv51Q/6DupEt
+	 IsV20nWCu7cO73897DJyC54Hcz85RS9ywNq24d0PI8DZu7/fLn5V5Y18i1o+65ljAu
+	 BR57d71mCUenHx/XtTz2K5+7Zgey2yTedvKwzWCCU99E/bamDv+NZptceRtIMqHlNo
+	 tsu9yR5vtOVWg==
+Message-ID: <sashiko-outbox-273108@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] leds: lp8864: release the child device node on every
+ probe path
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Minwoo Choi" <binast.c@proton.me>
+Cc: =?utf-8?b?bGludXgtbGVkc0B2Z2VyLmtlcm5lbC5vcmc=?= <linux-leds@vger.kernel.org>, lee@kernel.org
+In-Reply-To: <ol8tQzWgAoSVv9t-hs2TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10cXokCIVgJPy05I=@proton.me>
+References: <ol8tQzWgAoSVv9t-hs2TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10cXokCIVgJPy05I=@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -61,54 +60,59 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 13:48:54 +0000
 
-of_get_next_available_child() returns an owned reference. The LP8864
-probe passes the child's firmware node to LED registration but never
-releases the reference, including when a later step defers probe.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] leds: lp8864: Commit subject description is not capitalized
+- [Low] leds: lp8864: Split declaration and initialization of __free()
+  child_node
+--
 
-Use a scoped device node pointer so every exit after the lookup drops
-the reference. An x86_64 KUnit reproducer calls lp8864_probe() with an
-unregistered vled supplier: the child reference count rises from 3 to
-4 before this change and stays at 3 afterward.
+commit 4ad564a8a5e54bb6777a758a36243b9ca15301ae
+Author: Minwoo Choi <binast.c@proton.me>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+leds: lp8864: release the child device node on every probe path
 
-Fixes: e14d879292b0 ("leds: lp8864: Add support for Texas Instruments LP886=
-4, LP8864S, LP8866 LED-backlights")
+This commit annotates child_node in lp8864_probe() with __free(device_node)
+so the reference returned by of_get_next_available_child() is released on
+every exit path.
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- drivers/leds/leds-lp8864.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> leds: lp8864: release the child device node on every probe path
 
-diff --git a/drivers/leds/leds-lp8864.c b/drivers/leds/leds-lp8864.c
-index db81fe3b19a3bdba1c10bc0817867a58a4e1ee17..cf1957c4c9179c52b3c0e2c301f=
-5446905fd4d83 100644
---- a/drivers/leds/leds-lp8864.c
-+++ b/drivers/leds/leds-lp8864.c
-@@ -7,6 +7,7 @@
-  * Based on LP8860 driver by Dan Murphy <dmurphy@ti.com>
-  */
-=20
-+#include <linux/cleanup.h>
- #include <linux/gpio/consumer.h>
- #include <linux/i2c.h>
- #include <linux/init.h>
-@@ -210,7 +211,7 @@ static int lp8864_probe(struct i2c_client *client)
- =09int ret;
- =09struct lp8864_led *led;
- =09struct device_node *np =3D dev_of_node(&client->dev);
--=09struct device_node *child_node;
-+=09struct device_node *child_node __free(device_node) =3D NULL;
- =09struct led_init_data init_data =3D {};
- =09struct gpio_desc *enable_gpio;
-=20
+[Severity: Low]
+In the LEDs subsystem, commit subjects capitalize the description after
+the prefix (for example, "leds: lp8864: Release the child device node on
+every probe path").
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> diff --git a/drivers/leds/leds-lp8864.c b/drivers/leds/leds-lp8864.c
+> index db81fe3b19a3b..cf1957c4c9179 100644
+> --- a/drivers/leds/leds-lp8864.c
+> +++ b/drivers/leds/leds-lp8864.c
+
+[ ... ]
+
+> @@ -210,7 +211,7 @@ static int lp8864_probe(struct i2c_client *client)
+>  	int ret;
+>  	struct lp8864_led *led;
+>  	struct device_node *np =3D dev_of_node(&client->dev);
+> -	struct device_node *child_node;
+> +	struct device_node *child_node __free(device_node) =3D NULL;
+>  	struct led_init_data init_data =3D {};
+>  	struct gpio_desc *enable_gpio;
+
+[Severity: Low]
+Can child_node be declared and initialized in a single statement at the
+of_get_next_available_child(np, NULL) call instead of being initialized
+to NULL at the top of lp8864_probe()?
+
+The cleanup.h convention prefers defining __free() variables at their
+acquisition site to avoid reverse-order cleanup issues if more scoped
+resources are added later.  Since lp8864_probe() acquires child_node
+unconditionally at top-level scope and uses no goto unwinding, moving the
+declaration there gives the same lifetime.
+
 --=20
-2.54.0 (Apple Git-157)
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ol8tQzWgAoSVv9t-hs2=
+TqwCPIbsGn2EwrNUg5RJzn8HZGgQ1zlvi9rUV-r6_ZM3kvf8ypSE2dfEpHWZ4wRUa23haCLY10c=
+XokCIVgJPy05I=3D@proton.me?part=3D1
