@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797674201;
-	b=eGjfD79lhIuNbjLibBSBv7GgceDsdJAHiVT1QKpaN0YCJz6xFsbZhTxPxof4fooSUAim
-	 cc+fdsD6mvlNtXkpSGLuOJ9f07Wq798cu1/cp+Eou576B7zCpYPn3a1JBZshrZPfPjLWh
-	 O1vC0enwlHuuxwYCPBWcuALZjrSE6Q1ayE76LpPQDR8TX/K/iwc1ohArjNWhH/29KhfOV
-	 u/bTyPrZWUjfqN+QqkO+Pr7lsYL2G/MMjLZys/B4Sd8/7M2xs6pQRmq46zcuoOHMuJyCK
-	 3lwqO/KNpVlF+8+V2gHTzvqgyDZrjad4JKonX/1HzmAYPXnzXXDXicFMxKHZRzw/s7Q==
+	t=1797674645;
+	b=30tDsURH4h9T1TFxkdWUX3wll0KlMOY8HsDvTpsYaqjxHgdqZXWUGK3VtWAZdSvz0Lw8
+	 zIu7nL0Zzelb1jR1JO1GDWjBhWcKCw1jSZeQnMAS8iLOsYGN0Nlb99TZOCicrpr8EQkwq
+	 hEb/+mJ4kTzruUQfym8JVCQX4FNSq3oPXsBmpgbArMOTbFgrW7uX8b/CC/Ia/C+KPMYks
+	 t1FgUwizn3sd3fmcP0lFxQ/sqravkKD5p5sq9yXiU9UpiznHtB7Ll6/E8Y//plwjRUfEj
+	 dEKp4LhENbcIu9xFZC7CYjyzGQq3bnFoH820R5ekTwKRqf1r6sU5T+7aAnwxyoJCFIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797674201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YPWB/dLhfQBR2mdb0mK4z+K0+2/lCTUmakc7p39cE6Y=;
-	b=fTz2e2Auh7o/19qW/EjuDSrmeogsGMy7nCAiBKrleSWpuRX+GjqHdopkIGfolH88JPXj
-	 wki8ePrm+g6rASspcvLtq5xQhoS0cE5oazqQQ8E0UHCkvY15OU0zJ40noHrrdNvd9q9u3
-	 bizV3YM7gx+APYZ4FYLe84weChVpUysMDW1B7holKG3p3+AaYrIN3kE6plChaLufXNQRv
-	 yh2ugObd+lYWpiF+295iN5RARHxSNtj/qZ/2jWV+HqIc1RqIEp34nTs1XuYUypKnBiVEQ
-	 206ylPtytoRWRFApgxxobdS+cNDL/CarFS/zSj7n5rqkjqRS+ommpEIzt6XiBhZzAAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674645;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bIxEsHas8+V3/ilSjgW52tRvaxExr41Kkpq5/XWons0=;
+	b=fRgOWOzqlfgywuryildrBY8EMQoS99gqJGTLoAT2TcqyFfMDjiPy6JDRItkTcKVLlOHt
+	 HrlmXoKvlpqesdgeP4z5av85e7mO3zblEmiDJrur9O8KHulA158fKEAeGvw88y+bU0ogR
+	 fBtI+PypaZBpa++BJNXzZeO5cZoIzOeW4PiWOlxCoxE0DgSqwK4tnZoLDzN/+S5wozgQi
+	 0hJoH9+40QXRhTLRQavZw0OlEU9FvxOPJPX5a+TNHC8uCqjhyawvti3jNCiQ35bAyI8XJ
+	 K9X/Tr3mjWMXxVW7fOPHNZgUvkD88O2lM7yvX55qET3wGCj/ny/26HF1q8U/5NSZKtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKwsgPU3;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV3eMSci;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB83D606A336
-	for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 09:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB83D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59A8606A32F;
+	Sat, 19 Dec 2026 10:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKwsgPU3
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f5298ef30cso24498905ad.1
-        for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 01:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797674200; x=1798279000; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YPWB/dLhfQBR2mdb0mK4z+K0+2/lCTUmakc7p39cE6Y=;
-        b=cKwsgPU3+icTz1LV3tdamMUEEnQufs3X2U86efPLM1nhDT/b3s74K9AHZ1unEEoBDe
-         W5NkmJ47xDlmM0wUt9Vb2NdaWLJsMA0is0HRYJhBLVieltJvfVWbdQDtLblyU9GPPQt1
-         CClkpwWfG3Io8rdll8cRA6E+IEsGaHvw8+VdyKCLfo0SOFbn0OQwnhPekbn9lqZENk9f
-         buBJLEKpkgawHsPm6ibIBHHXEVDpY57BUdp337NrG3rFflcVJ/NOnoWpuR/MHf1txL/3
-         wg9/AMYenBUfXhx3sL0ddsHAK+I6GYoudm7IPJVhCToHa0WloRE8xfeopdEC8GqH0OBa
-         eQNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797674200; x=1798279000;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YPWB/dLhfQBR2mdb0mK4z+K0+2/lCTUmakc7p39cE6Y=;
-        b=PyJJ0KYCOlAe+8jzQsh2s3306Wm7SQ1FJnzw7a4ilzoIfPaORVpIao5XNR8OFNZktB
-         q1SC1sQ7ZQa9k+AdEmTKcOyoeWr6ddfn2as/IOWzx4xKtwxpkh5n0rqf4ARXt5moZS6Q
-         j19JM7fUdMvAo5G8FsDwxoLxE/swd1Q3T9vcg/vci+xu7IjISKpM6cxRRbLdtV4UbeCj
-         DGLGXQsSSmQkcQhevDan7OB/mVCMuHuJxpSsO0RV/dCdCtwxuR7P5RaOH7wnGrDWPx4K
-         GG24sHoGKpniww1fXbzpssdHDIqqTrzeQH0vXZ5mHujBdKMTprV94cBXDh2xqQVZHPf8
-         f6Rw==
-X-Gm-Message-State: AB4q+uGWh43L6yVQNaBFKvWmxaYoyJ2v7RNdiOB4XNgRy2hHuV8mYBRQ
-	c7/SYaqUw8if1fwjbwXrQhNCCiFMK9rKaVnsGH6YH4Ipa932o+sbBPgh
-X-Gm-Gg: AZFdTZdN7ONB0yNPz0EzlVyv+Y1nlZPKr2awIMjQYFhtDhsoDuDq2T0ytshuY9ppHO2
-	0F+H+ouOkEZY1QEXMVI3xGEcTVzmRiIJV7gtKLNGRVgyfmujCalQUo+hIxcGKmKaKZ7yeMkD2fZ
-	vpygg53aHfrE+O5ykarwpvLZGXhuxKQfap3UpNYNVVQ+UR+E11l8wf6gReJkRPvpi8Y2Pbzt4hh
-	t6HkQw6yM7wNyJrumqkAkIhuFzYHTqKTA8DxHnpuuZmXJKRAV/YCMLfwEO8n9WTEhjC6L6VQCyC
-	GVFBUSeiRQH5dIm+qQU0uuXex20LNzdS9+O2BbOQk9a9x6daq52HDV3Z26plRZFYU3zRqd6o5tt
-	gKg5s8haPXsNEy2itK6KMjYYibuXKmRlB93r3hVfqWLzKoScpblfYjD4GgVGb8ZC+CoxTxISrSF
-	JbazcYY6MFFYEHovU8CjWFqoumEOXTIMuDPDwoaj2BIv7kajRf1kl3pncCwTOOZJO0FJ/D5ey64
-	0JEDC0VGl7Zdx/19MRYIHDiVCEiv6UnD9vYsfUIfXq4WJKX5ZJPfoALFKC0S9AAIOaHbm7rP17G
-	wv2RkU3D9AoLIraZNMVMUCnnb1kiM1YzlGAlnY93IUSYIK31Ge/pW15IGB4s+VkwlrIrRHqbKR0
-	SnAdE+FcQmjnAOLCaybmH1Ll/q7OHYMfekQy9Inn/z17LkwgKSuISa4rwMbcVvFBawsWhabgcMg
-	k=
-X-Received: by 2002:a17:902:d511:b0:2f5:3ada:3bab with SMTP id d9443c01a7336-2f58d001dd6mr10308795ad.40.1797674199948;
-        Sat, 19 Dec 2026 01:56:39 -0800 (PST)
-Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21245fsm8357745ad.26.2026.12.19.01.56.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 01:56:39 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Subject: [PATCH 2/2] dt-bindings: leds: issi,is31fl32xx: add support for is31fl3236a
-Date: Sat, 19 Dec 2026 17:56:22 +0800
-Message-ID: <20261219095622.112833-3-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219095622.112833-1-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bV3eMSci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE541F000D9;
+	Sat, 19 Dec 2026 10:04:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797674645;
+	bh=bIxEsHas8+V3/ilSjgW52tRvaxExr41Kkpq5/XWons0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=bV3eMSciywZF2BKpzxcr8yQFV8CqtNxOjaKxeRVeq1FTdCsU9GlExVy7xsIxgOLcM
+	 QIQ0zYDaoRKUVc0j7fYA7r6Ynbrl4FKSxorUi0UYNo430rXzCLzC9Ytm9Boqm/WNLp
+	 G/bHeDnQ8prfPGL6nutpjv2LD2zZ1f/OZCU3ZwFTWeDnD00WA+EshYjzB8oErC8xBT
+	 3A9kedukpYV9mBvSEmz8vbSbe3GNbZ9N5KIjSreips7pPqaPpI15fGQan0cpfbc+WR
+	 WpI4GABRpLDZoP0m2X4eHHKbQ0E921KEfvRnfOHRuGrfXtGGveroiKhlHqvmB8vBw6
+	 2vPt6e1Nt/OBw==
+Message-ID: <sashiko-outbox-279316@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] dt-bindings: leds: issi,is31fl32xx: add support for
+ is31fl3236a
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jun Yan" <jerrysteve1101@gmail.com>
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261219095622.112833-3-jerrysteve1101@gmail.com>
 References: <20261219095622.112833-1-jerrysteve1101@gmail.com>
+ <20261219095622.112833-3-jerrysteve1101@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -105,74 +61,57 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 10:04:05 +0000
 
-Add the compatible string and datasheet link for the IS31FL3236A, along
-with the optional issi,22khz-pwm property for setting the output PWM
-frequency to 22kHz instead of the default 3kHz. The property is supported
-only by the IS31FL3236A.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dt-bindings: leds: issi,is31fl32xx: allOf excludes
+  issi,is31fl3206 22kHz PWM
+--
 
-The driver already supports the chip and the property since commit
-758e743362cd ("leds: leds-is31fl32xx: Add support for is31fl3236a").
+commit a9bbf8547a0dd98fcaf52a260a9c5a2830291fd0
+Author: Jun Yan <jerrysteve1101@gmail.com>
 
-Co-developed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
----
- .../bindings/leds/issi,is31fl32xx.yaml        | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+dt-bindings: leds: issi,is31fl32xx: add support for is31fl3236a
 
-diff --git a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-index 79b3f73c84e1..e02c284af7dc 100644
---- a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-+++ b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-@@ -24,6 +24,7 @@ description: |
-     https://www.lumissil.com/assets/pdf/core/IS31FL3218_DS.pdf
-     https://www.lumissil.com/assets/pdf/core/IS31FL3235_DS.pdf
-     https://www.lumissil.com/assets/pdf/core/IS31FL3236_DS.pdf
-+    https://www.lumissil.com/assets/pdf/core/IS31FL3236A_DS.pdf
-     https://www.lumissil.com/assets/pdf/core/IS31FL3293_DS.pdf
- 
- properties:
-@@ -34,6 +35,7 @@ properties:
-       - issi,is31fl3218
-       - issi,is31fl3235
-       - issi,is31fl3236
-+      - issi,is31fl3236a
-       - issi,is31fl3293
-       - si-en,sn3216
-       - si-en,sn3218
-@@ -41,6 +43,12 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  issi,22khz-pwm:
-+    type: boolean
-+    description:
-+      When present, the chip's PWM will operate at ~22kHz as opposed
-+      to ~3kHz to move the operating frequency out of the audible range.
-+
-   "#address-cells":
-     const: 1
- 
-@@ -64,6 +72,17 @@ patternProperties:
-       - reg
- 
- allOf:
-+  - if:
-+      not:
-+        properties:
-+          compatible:
-+            contains:
-+              enum:
-+                - issi,is31fl3236a
-+    then:
-+      properties:
-+        issi,22khz-pwm: false
-+
-   - if:
-       properties:
-         compatible:
--- 
-2.56.1
+This commit adds the issi,is31fl3236a compatible string, its datasheet
+link, and the optional issi,22khz-pwm boolean property to the
+issi,is31fl32xx binding, restricting issi,22khz-pwm to issi,is31fl3236a.
 
+> diff --git a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml =
+b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
+> index 79b3f73c84e18..e02c284af7dc6 100644
+> --- a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
+> +++ b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
+
+[ ... ]
+
+> @@ -64,6 +72,17 @@ patternProperties:
+>        - reg
+> =20
+>  allOf:
+> +  - if:
+> +      not:
+> +        properties:
+> +          compatible:
+> +            contains:
+> +              enum:
+> +                - issi,is31fl3236a
+> +    then:
+> +      properties:
+> +        issi,22khz-pwm: false
+
+[Severity: Medium]
+Should issi,is31fl3206 also be allowed to use issi,22khz-pwm?
+
+In drivers/leds/leds-is31fl32xx.c, is31fl3206_cdef sets
+.output_frequency_setting_reg =3D 0x27, so is31fl32xx_parse_dt() supports
+issi,22khz-pwm on both issi,is31fl3206 and issi,is31fl3236a.  Excluding
+issi,is31fl3206 here will cause valid DT nodes to fail dtbs_check.
+
+The commit message also states that issi,22khz-pwm is supported only by
+the IS31FL3236A and should be updated to match.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219095622.1128=
+33-1-jerrysteve1101@gmail.com?part=3D2
