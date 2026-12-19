@@ -1,92 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797676000;
-	b=tGMcbrac8xMZGMtJQR/+CkUAF+3PesO+CgDG75gSBAw46laNuaWbmr9CzUJsYnr9eXRS
-	 zpOnVFWJLfcl9M/SvUNNL9lQ9DdDPUZ4J2nWRtgvzS5aeOGo/d/rOk8NTEovZi44DVHOG
-	 fpnm1AvXl688zNTyJboxZkXodK1bqfWaV9VIMFQvyjyJcdthUDDKmLafTiGl+ZSubYmxK
-	 aENUOq0xGeLvcY7g5cpy/q5MK7rrQ6T8ANKlbMiF88ZOvUxSrNcmUAWo2Hk9BuVpefGP4
-	 SZcou4/oJ8jScvToxGa/PgO9E4S6A8l67/zHn8KysFDv4LsYkliW9NrV48ge79y9AyQ==
+	t=1797676003;
+	b=EhPhhbBDfMduLYl8jF8bn4hgqinmsRwBV24xy1uXSWXcNKJFMVl1qKMNopZcuVVGVEjN
+	 HwHw3pAuBctRjXeIbZAqlpvpGC0/zn3WJKfphanaUjgle3zludUSp0/AWjnr4stv8IQI7
+	 swpsoz6V1JBE2e1e0inCG1r4EloMtP1utzlwPPgvCZCcC5yRzHtLR+XQMFYdQT5mK92ot
+	 bZH67CZY5Mxi3lGzUm9ZTgidUVE9EZy2owRgv7X4EgAhz2/zaIb//VsncrZ3JhWXxmsiW
+	 ekOSpyAGUdd6JHi1mCRHfwF98ibVF382i6Y6PyAF5oMc+/1KN/WKZCqasKNwFq0cnmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=g2aivbR3TuVnN/nVThCGQzBH+K0H3Obu5LNjS6DncvU=;
-	b=fee+XOgZGD7AW/pxYmN5zFRSl7YQCROmNviBhQJlhGjajKzMupZwfWF8EjsvSP+RG8w8
-	 Y5NdTG9bnkxWwPZxClrmdCynS/UjouWMiBC1TNCMjCFIazCIZ0whKXWQUjbZsQjwmlC6A
-	 hpHPdArVGTf0yXHofB9gdJAmSdQWGM6F08lkuobzS97pY82mWz69l/8PmTDPkBzXVa6Qe
-	 mUju2fsvj6nFNPPEtvj1EWd3gG8ujY/Qs/8pSiCVS4nRuJm7gfJwE//QaNkIHuKBn7yxc
-	 phteV4cgLE0iJtuTBrOMeAuhuiRJ3oyezW6RI6JvzEp2P1Gbsg53IjkWQkPUCAY8ZsQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+	b=eO0x9PSb/ckP5JzT97vfJIw1jzGEhbyrwKO9KG8QUwdHb9SupUr77HPSZVEnFJM9O+yo
+	 y2XliIUeUu3rsAF7slw9GesnWc/GQCYlEr7U3zWyQDM7dO9HWT36L+Hwpr8Z2czVJVMlv
+	 NZE9OQ1+T2kQVt3eYIEVnBcfl8fw3RGSlCpv7knsIR9e3wTGr4+Xh598HHQc8NGhXXDfE
+	 H0DhtWMlEZyLXZu/mTZD04Ft6Gesyhh8mpJWEs0mbl6sFRLQttFaGqkqegAYv5AnaLF/X
+	 fZOyBMx64es4WGNxpuoixZPAbTMeIj/TmwtpH69nh2CoH3cHhV6wtwzmXTGCVSDsCRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZRevqPX;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z;
 	arc=none smtp.remote-ip=209.85.215.172
 Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CDD606A331
-	for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 10:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CDD606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76CD606A680
+	for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 10:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D76CD606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZRevqPX
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce3ecf37de5so2112094a12.1
-        for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 02:26:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1069033a12.3
+        for <linux-leds@vger.kernel.org>; Sat, 19 Dec 2026 02:26:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675999; x=1798280799; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g2aivbR3TuVnN/nVThCGQzBH+K0H3Obu5LNjS6DncvU=;
-        b=ZZRevqPXVewZTxPMFU/fs860Kyw8dbaLgBqMUhpGZjQrcOJgKltinUrS5XBDFtX7Wb
-         8viXP93CjKTXK3Hqtv0A5fvE7YIFN2OXn/HR8G4guejhyMxa2iyprE9MZcOuekkdHO80
-         tAdOP+m++MzCJDHrpjuzYeP173HNJ7xUoQy/E0j94+jc5DJoyDrGG7nJPCHUDrW48rn3
-         /z0P0aMzkZYTe+wsLyXtJT4UWarpNdgkCtjO1wmbR0xHXe0T8VPaE4QVPmO38MYt/38o
-         ijEda30Ael8IOt7/Ih80mO01cGnRRang0yDgSsqsH471br5/jd3Ogi+GLvp7k44tdplb
-         YWqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675999; x=1798280799;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797676002; x=1798280802; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g2aivbR3TuVnN/nVThCGQzBH+K0H3Obu5LNjS6DncvU=;
-        b=EcTE2+f03iBuipKCfMY1e3MuDE8gMyR3UqC8CDrm8R+5G+uBOLftSVAy6N00uXA1Ek
-         91fc7BS0sV9h5Aua0rfymqUbphT/nyLec0sxOV29Vr4pwHwlgfz7xSKTOTVfpDYzU9td
-         GuBp7B8KIk8Ot5thRLMgXBdxtT8nfT+IUWaO9wUqhAG67AO2+gWgEhu8OxNmrmJ6RY0k
-         4LmIxGjxtydOWutzu6rEbH1ijWc7GpjfyF6j8/i5M5cHRUnpto2qy3d3cv2hmE3yt/Eu
-         HZTtbHzYMUMgj4J7n/BDI2RgKr83ltSnN2JcTKray4K7+AjJfN25OkTcJ3EWdAIGsGNp
-         ZIsA==
-X-Gm-Message-State: AB4q+uFsvi8u1vu/ouSSfKom6iGRelRA8RIGHSOF4DmsmBuuLS2Eqmi5
-	bnG5n1IA7w8vmhSM5NPG8oDd+WR8q1ks+U2ssThZRC+mSPaKjW1dU7bg
-X-Gm-Gg: AZFdTZcJHllN5FS/GqVSig8jNB2io3yHPLXJSSWlIjc/oF4/ARZA2cIhKR/iai7yXnR
-	LtjZ9NvmTGHejSl7d/kD4jlTU9HM8VRJi4dy0Oi6zL4K3A2bz/So2vwepnuTlbr0JBJsp53Jz5a
-	xTovq1YN2u+ipyIiQPIEXDNLyUA2yhyymYz3NdeeInTypwUkTn7/0rDX/mzjRS3fD6jb02gwpBy
-	hmYFHLYTbQ0l5s6NRIz/XjTQUgu5A/I7wIq2+qydiEC/dCEBnMhhd0YLk2f3s/0g5Q3e7Ojhzar
-	TBEd0NUbGU9r0xswVmiLFLPbOaquedhvkMH3GdfgmFTLGbe0yXd5m/vAul5PYL94j/6K3zIm42o
-	upVgQAJCKlykErVWGsrVLuEIgo8lBX1qxQlAkHbbsxa7eUmJkNG1LHYb14GgQWe9kTqCJURq9Mj
-	2ugh13YWl+NIYG6Lq8luzc21bxmBlYczhaJgvV/RC6o2kPcZ/ZsHLaO7x8MxCZ55KCZrsaE80ib
-	AYX4GGkPEDxH3j8GLV5x/IiizR0ts58QGuhlxVHC9xQL+6V7B79FOabburtnjfK/LS9PDYs2nkB
-	qOMm0MTIidj6PzrB7En/+ArwplKLMpM+TwTPhJyYWii8igMyEk/ys6W82c7pFB2+3eh2Kd44bOv
-	XxpI8MKl1VxVUDJtoB1tX+uvDQSDxkv7w4DdjUARbsNVk5YQY25O3XcAP4tCA4c5ngLLhMKZX9/
-	k=
-X-Received: by 2002:a17:90a:e184:b0:3b3:c4dd:5437 with SMTP id 98e67ed59e1d1-3b9b65411fdmr906818a91.5.1797675999293;
-        Sat, 19 Dec 2026 02:26:39 -0800 (PST)
+        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+        b=pSENJx1ZmpZCNwQgsY+a34Gp+cuGOMiMvOBT8UfxnJ/4ffOv7K1mbBwvsCvWjAMXsH
+         akJJTQT4P24kCg9kJF5WmTFRQnZxCJqQ5UWaU3QVibqKjN1mtjYkZ7MT6VvBEwhjQLtN
+         0LmsgU7JYHL0xHMLXNV9QrjS6VACcXel4GXEG2Io0toDMVWFXTJq6ZXfYhk8Qzvf9vPT
+         N4RMIbUhqqdp7sgv3hvIEWba2VzrB8Jxg02diFgMcMIXOpwGKsI2c/cNoDiQThcbbTCn
+         GZk3dFXYzMr9IVyj+rPXmlRxgw1WKKNLGE/HHkAW5iWhy2M9K+oBAoFbyNStPYqyX+vK
+         dAVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797676002; x=1798280802;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+        b=BH+g/Upnmbqn7HBkOgRITLNeco2XFTJoBQF3kvwTvjCtwjpmIpLIeH7O9C6RjyuhTQ
+         FQRfWa73jdhf1AzkEsGdfO4QaSkZrwDYCxln1OmR6mLdvJVuK2i1O8hrfuvOoxkKXKw7
+         o4A+2XhIbIoXrWSzh3K9LwFQTL6OmsngPckbg63ca9E+raXiV7YAjJpA9ma7SdKNg+1v
+         ithwj/cVVdEdhCFj+ctY9nNw4pH62wnyWzEPEuHbfr0SKGYVXyYEE4reSll3yjq8W2lo
+         oJWtly8/ppIxtF2gwLBuWI0Ca7Zbq+TqAOyCLLPT3BO0NX67ephM6SSVmgJprKX47c+o
+         MSMw==
+X-Gm-Message-State: AB4q+uGS117VLknXrFiLIO9+PhiwnT3L+B63diPuEuWmghe5qL+xe7jr
+	147fQJ95zNLCubRJHAq7waPtoEZy/YHJeoQc9YKhKKrh6GhpNOoxRbgc
+X-Gm-Gg: AZFdTZeW0RhNbnsnfKVdsYcMbgltnZJCd7nFT7xMrgB1FlroDp0371QX1I4Z+FHVM0k
+	J7Yf/w3A9Yev4AzxK5nS0UFw4ReU9BbiuyX1oG+frc/IuAaJmEm37Z4XVP7G8fvLaLiurtIPL9o
+	+l4KAe3bk5+SNl+1JMmOR0tO40ecvtORs5ZIQ+5ECQvcSP8IHe+xc/LjmNSEs5hUn65ght0yEY0
+	x2Itv9GXQhOBD0nS2Lt2Tms11LrkeemuehZhOO0S59t2iNyuBRcmi7BkNzWV5So9VuKzZRemRGQ
+	hl5iMP1zoUttVuGZsnpbdrC7lVeyTEBZJNMjcvhf0xwwgRNnL0GP+XMtTrrpJ4z+l/nY3eoM4+w
+	L6HQBCwD2HkpmBSAMP/rzdAl4o8Ud2sIT8fcCl9kih8brTddC9MSKyCwHa41X9xBU025oyULy2z
+	hQUUs9YX804+MRSEp77Smv7TghhGYu0Fdl2TpA2Es+WlvBZDur20HFz1hIDMekby7PQkfpjQQvx
+	QDVP+lmrucwYQcPGBCD14E2JzYsMgLEs95y8pFUWYu753qmbCcVZGWQxkOAfGswbhmTsIK0GvR0
+	etWLcix1+FAK/TE3vRXkG6gm3ONGUUmCxCsP9tnjpU/1QDirAKVkkqWZ0Sa6BMp+60ctHrE5qaG
+	AeOSNQrlgvZB85AL5tRatop8BM/HSjwfIpDUJ2vMzkptNUKsX7xPxtqmktNlaXQd5rsXElPv3s4
+	lM2uPdhhpCJN5AYllzdKx6
+X-Received: by 2002:a17:90b:1b0d:b0:3b3:b71e:b2f3 with SMTP id 98e67ed59e1d1-3b9b69620a5mr1127830a91.45.1797676002234;
+        Sat, 19 Dec 2026 02:26:42 -0800 (PST)
 Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.36
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 02:26:38 -0800 (PST)
+        Sat, 19 Dec 2026 02:26:41 -0800 (PST)
 From: Jun Yan <jerrysteve1101@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
 Cc: linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>
-Subject: [PATCH v2 0/4] leds: is31fl32xx: Fix chip definitions and initialization ordering
-Date: Sat, 19 Dec 2026 18:26:28 +0800
-Message-ID: <20261219102632.120327-1-jerrysteve1101@gmail.com>
+	Jun Yan <jerrysteve1101@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/4] leds: is31fl32xx: Fix missing brightness_steps for is31fl3236
+Date: Sat, 19 Dec 2026 18:26:29 +0800
+Message-ID: <20261219102632.120327-2-jerrysteve1101@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219102632.120327-1-jerrysteve1101@gmail.com>
+References: <20261219102632.120327-1-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -98,34 +103,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes two chip definition issues and two initialization
-ordering issues in the IS31FL32xx driver:
+is31fl3236_cdef missed brightness_steps, so it stayed 0 instead of 256.
+This set max_brightness to -1 and made is31fl32xx_brightness_set() skip
+the PWM register write, leaving brightness uncontrollable.
 
-- Fix missing brightness_steps in is31fl3236_cdef.
-- Fix output_frequency_setting_reg initialization in is31fl3293_cdef.
-- Move PWM frequency setting into init_regs() to avoid it being
-  overwritten by the hardware reset.
-- Register LED devices after hardware initialization.
+Set brightness_steps to 256.
 
-Changes in v2:
-- Add patches fixing PWM frequency and LED registration ordering.
-- Link to v1: https://lore.kernel.org/linux-leds/CADOC9A8CYzusAAOkWO0PihNjsDRChDq_8G7D8QuBs6jk2_QU7g@mail.gmail.com/
+Fixes: a18983b95a61 ("leds: is31f132xx: Add support for is31fl3293")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/leds/leds-is31fl32xx.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This series is a reorganization of the earlier series [1], split out to
-include only the driver changes for easier review and merging.
-
-[1] https://lore.kernel.org/linux-leds/20260607152002.446617-1-jerrysteve1101@gmail.com/
-
-Jun Yan (4):
-  leds: is31fl32xx: Fix missing brightness_steps for is31fl3236
-  leds: is31fl32xx: Fix undefined register write on is31fl3293 with
-    22khz-pwm
-  leds: is31fl32xx: Move pwm frequency setting to init_regs()
-  leds: is31fl32xx: Register LED devices after hardware initialization
-
- drivers/leds/leds-is31fl32xx.c | 54 +++++++++++++++++++++++-----------
- 1 file changed, 37 insertions(+), 17 deletions(-)
-
+diff --git a/drivers/leds/leds-is31fl32xx.c b/drivers/leds/leds-is31fl32xx.c
+index 513ada8445b4..a07f853c3b0f 100644
+--- a/drivers/leds/leds-is31fl32xx.c
++++ b/drivers/leds/leds-is31fl32xx.c
+@@ -490,6 +490,7 @@ static const struct is31fl32xx_chipdef is31fl3236_cdef = {
+ 	.pwm_register_base			= 0x01,
+ 	.led_control_register_base		= 0x26,
+ 	.enable_bits_per_led_control_register	= 1,
++	.brightness_steps			= 256,
+ };
+ 
+ static const struct is31fl32xx_chipdef is31fl3236a_cdef = {
 -- 
 2.56.1
 
