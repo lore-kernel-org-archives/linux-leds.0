@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797778472;
-	b=2nBRxkrKyIQxd2Im2hjHqFMvm/tIV047jeuZB6u7m3q+0Ic8MUnqVxLUSA/TivAPknr+
-	 Di8UyBjR/TXVZ/8hETPv0+CTT9zCqzE1PlrXTWfca5D7Y842gi/MidO7aF9xRcK8lYXU2
-	 bi1NN5EDa3mKHu5t7bnpU3oyAhIfUUYFh0B19xZl+mWVbZDNkWfjUju2m9J9r1lFZsyV7
-	 2X17JsB6dGFFi5YQECTjfYmnXnzIUVHe9UH9mFojCddy8cT9996TOKOjHBRwodvKaaqez
-	 6eVmRda5WCQgZ38S+3I60OeqxTI+hcAjfNpcOHK33q99BLiGGlFbJ5OR+RVlda1uoEA==
+	b=SQmyGz64ZmaiVts2SVoUGbQ49Z2g9RBBojGfWTA6OQzEZFsgzAppw0lV8wStNbOVQqvD
+	 GtZYOJFAn0mLO9nBsauHYTe9SnUEi2uwVR9hNiCf4mp/PBgxew/z1bt8kiA0RXmnWAm5R
+	 30+li8D+daQilti0zfUm+uwpKK4xg48pqPhitJJgueOqGO1AUXNCWHbDfl8Fsq/15m0EY
+	 9C/AW7j98VsSoqrdB19ShwyJut/qqqED66NvyyUILrdERZ1sm+rVC6rmPvzQWmW51hZCO
+	 dypUh+zLsTxI098qE365zSKTu2CKoMs1R9KSxp0Dc3TrxNPou9A7Q0SHybepKG2KMug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797778472;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=PXqdSpkybCpqwwLOtQsPnIuxDI+Jg+5IdDDODhtmZm4=;
-	b=nfcknHD2BM8i+4ndoHse8xCBrnyFXu2+cGQTyT29RdmE7rSqUfhOrZW2T8rWH+/xt8V2
-	 8UYBA0NYJRqKcUtLh604qs4Qc7f84a7hPLyICZgnXJqXqsVdLsFLUPv0usnUz2qLoF9m1
-	 VO0upfh0kfj9kOy/6i005JBKLbZ8u2BEjIaBrLwJthEP6xqYxadpg1nAxB1tkNlZF56kk
-	 GgOhPtncGCqJkOD1ekxeyhaJ6aUJ2MkRTB6ltU9Nm6oV7dscPP8NJYTZFyz9tuDzC+dsV
-	 GMZn56na31sT7KBm45QhntnCIJQsacs8rVeYSriIiGEbDL/Spi25+MOay+/wALlcb+A==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	b=T3sLdmuBBL1jYGtMQR81Vc2PmrnA7NLUzpV6R+gLf+96h+7nG7NtPyGSj1HL9oKrCpEo
+	 el00yEmDk2YpAVGLJg/9VIZf7TJs51Oa2x8khR7iwlQtde+2cXvVNYfSIlmcplwBi9Q4G
+	 ACovaMvP80L7uM2BkNnLKD8gudc0v2XRmWitE8gkoZu73Wbxt04ysBotEavkL0kad8+9o
+	 HQ3uaCcKD9xTjmdMzgu7hHvTAeAHNme1b/Vs8+NRy+O0Lop99GPcevYzQoYqQSXhzcY83
+	 rbZCmwof3ZgH7SVvZaByMxR2n5R2Gyh85J8VgUu8TAvzcrg/wxGDlmYvy3fY1Mqo+Rg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ77RP1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gc50zjab;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBBE60A262B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A074A60A2631;
 	Sun, 20 Dec 2026 14:54:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQ77RP1L
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gc50zjab
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797778472;
-	b=d4WzU3Q/lgtSGoHqe5R0a1U6xRamyUp/C1ASCp0HFXgE+7ovnzy9ttRc8YiOLe9Sb5M0
-	 owBUT6SEVSkoGrrOeyaPziKJZJZwfBj+U674+IKAXIggRApV9El21Z8LLFOPvtNMEPI2N
-	 eDQpsnUZO4WuROL+8O/nzJbJZucT1PefWp9cH9JHmohez8w8g2RRR4xGrROXLzXFgKTv+
-	 gmnJNVnCr/tZcITL2uaO4Os28lIsJo+by/nqxO7Nk0Y5NlPFtzDzo+LnmO1IzjDw7Axdv
-	 XMYnsuqHRvqSnFc26SDnCEI1GVag62Nf6ilX5IvFEMxCUO3vzgPWSVu4DYAsTkO2AfQ==
+	b=Me2lC4SvoTJUmhwgszju/R8P+XPjt5h3iyfyDxvhAkU9dsi+dCRjFN3w0uXV7R11SuWs
+	 h6qX37Kd9w4hUe/6XLlmJDYgy5fE6vEVXmUCMTLQoxdp0n0023NHB1FDiNPKjEE1WSyFA
+	 SKWmHmGUOv1w0Dgk73t34vMXbqxfWHQgH2J56jd5P0VpuvKoaNYQOfcHbCo29+Rf25F+x
+	 rzutbJ/Gp/7HFhXEbSE61bdXBgkQrgEKaO6c2HLJLdwWzAp2EbqH4lTh092fGIGVKYwU4
+	 Ql5BBgepBETZ+vZaX00NTh3oObPNT5pU/2Y8lR5h74HPFq0IRwesLOq++W5VaNELfjg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797778472;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=PXqdSpkybCpqwwLOtQsPnIuxDI+Jg+5IdDDODhtmZm4=;
-	b=gZqoCHOnp9pcBnJ7HzqqZpRvLXlsoxidtpSQjkPumDRvNlCu5Y8C5VytYkBRxQ8hol6H
-	 Lqq/Xxrs44XWkFiyF6gtkwuTZOJJYh8P3zAZnPTy3eHmjoaWc0T68YKTFqAPk39VGEQuF
-	 hlv4P4WiDBcZ1v3vE4n3Xap3DTR0zJjWIXrDI85NyBBCJmi8wfI0L22q5Hpi3tSu7rr/D
-	 Dx6Ol+nD16VSKKWa4AcLW3nmI57P2JAtIYEoFKQDChh2Bjvq++bl/PWHe7QCuJail1wIZ
-	 whpmz5HXz8QFdsm3+PjCTz8+dk2saS0yHg4bTpoTpTrYiNYMpOmcA+X1kfjH1YT04yQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	b=LePrKEUr5A3ZJvJ8fj5VNzskIvbaoeswn0OV8QdW4jfzkrh0d4b63/X0rPKQ6Kf61wNq
+	 c2oqk7cC6msD5QsTy5x8AmbHTTCM9gwgJTWdk+50UwlN8/JozvLKBhafWcqSxGWNCnWy+
+	 C2q+CQ+wR5eFT7mJw2xrEhb12QD/MLDj2kaMK4s86OMRUu2VX1hACjJOdnNrHrkD0qZam
+	 GImZ77LtUqz7t8KRPBJv9UFqMBtQ7EqtVFPz5MNWtKtbrxs5tF0ZLgUlJKNlZhXJR2bzS
+	 xfCW0YqxaNnimWY1o8rdPvoL61obkw/QldlHrESNx9bz7otEeaMOf6WnMuyOgFanjSQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 91D781F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id CE4CB1F000DA;
 	Sun, 20 Dec 2026 14:54:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797778472;
-	bh=PXqdSpkybCpqwwLOtQsPnIuxDI+Jg+5IdDDODhtmZm4=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=hQ77RP1LQHxs152I0ArXVa0bYxLF3nK4DaruyaAQj3HFb1ngLxMlRPx7opZEPBQfW
-	 OEPAxFQJGbU+OQPrC9MyPPH/pcRrh5cC1rWuwDqUKM/2qmbgUB/rciLgDGUxBXpCyg
-	 o6rENP724c4RkCaAXJzoNwYxPrcHGWNeCuGT8XCKy2F+i8VQogpN58BZkhC58H4xCQ
-	 S4bLlEswSSGvqVst2BT1XZWt3X031WwVxBiwZODU2QJKOV0PGq8Oq2oKLgJgUPxjMg
-	 /rTJUwHorrjiN4cje4SFsohNgjQYFuzOtz1HD+J0XQ7hAp9dJ+sCC6alhz4ijKbF3K
-	 fS3vwxgwYuD2A==
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=gc50zjabDM2Omb9WarBH/N8dmii/6vaVOho5gg7mB4B+hjNYhzrem46ZXbDvTOxrv
+	 Tl44Y6NX2PAbLQHdTZkLOaj8UKCaIJVZI/7Mok0yx5horB8QG/2NOYfaw4a7ZmDlW3
+	 ntovnOBDugDmG6Xp6pTq+ONXGZzRlqkTm5jIEdP0GKoErqxOpha52wcgnfnPV4ohUz
+	 kMEwRmOwigq0670F+0+z8hRcmjFDgyBO30yMKnRWvSnbjMbpigUlxvGNQ/pISEHqrL
+	 3ikbEKUTCvWuRSJQCWGn+ZVESFqARV/tmBgbODAg+HcoM2CT8yYnk6X0TfpIdkQ6Gr
+	 yH8xEvtlKoIFA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2349855CF4;
+	by lkml.kernel.org (Postfix) with ESMTP id 5F90155D16;
 	Sun, 20 Dec 2026 14:54:31 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] regulator: Add Samsung S2MPB02 PMIC regulator
- support
-Date: Sun, 20 Dec 2026 14:54:29 +0000
-Message-Id: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
+Date: Sun, 20 Dec 2026 14:54:30 +0000
+Subject: [PATCH v2 1/2] dt-bindings: mfd: Describe Samsung S2MPB02
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -85,13 +83,9 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32PS47CMBBErxL1ejxqN04MrOYeIxb+tINHhICdR
- KAodx8nsGb5pOpX1TNkTpEzHKsZEk8xx/5agL4qcGdzbVlEXxgIqZFEKBK348UMfRKZuptFEhI
- VO3SyQRug3N0Sh/jYnL+nF+fR/rEbVtE7kfg+lrLhFQNrMgvXd10cjhU6sk6z1mFvVGmtfePNT
- htU+0KBtffKMilY7eeYy5jn9sAkN9mHrZMUKGpZH3aIfGiC+Wk7Ey/fpRpOy7L8A8Z/wyUQAQA
- A
-X-Change-ID: 20261220-regulator-s2mpb02-104ec0c160bf
+Message-Id: <20261220-regulator-s2mpb02-v2-1-cc370e902cb4@gmail.com>
+References: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
+In-Reply-To: <20261220-regulator-s2mpb02-v2-0-cc370e902cb4@gmail.com>
 To: lgirdwood@gmail.com, krzk+dt@kernel.org, lee@kernel.org, 
  robh@kernel.org, conor+dt@kernel.org, broonie@kernel.org, 
  andre.draszik@linaro.org
@@ -99,48 +93,151 @@ Cc: linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
  linux-samsung-soc@vger.kernel.org, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778469; l=1296;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797778469; l=3515;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=g/t9GAZU3D0vKDewnrbGyVpDtmOV8dImK9eqaI2OF18=;
- b=QwdQLnPopT+N3mXVzA2BE0SlwfoUv+Hicu+fZWCWfcGjV4bAQFSbqdl7F8gVWDSB7iXhYmmHr
- hFFwITKmACSBFE/P763qAdMVqBhRkDkEg9suqb4bilz/AC+rMR5nWOX
+ bh=GxZDMNw7jx/R+JbxwiJTv4j+4ef4d/WBCJguNIEh2hs=;
+ b=Cjql5fs05og8hhqfUFVRMODjszRoWqx8mtWju71rX5HpWCfmi3JpBW0T7i7pTaCXUm2G8ZVaK
+ l5XjsQ6Wc0wAvg1mrNXAP/T/r941QMWv00c8fzw5ZaEA3XRPXxK0KdA
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Describe the companion PMIC and add support for two buck converters
-and eighteen LDOs. The regulator driver preserves externally controlled
-buck modes. BB1 and flash outputs are described for board integration
-but are not controlled by this driver.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Changes in v2
-- Put the shared PMIC binding in mfd/ and describe BB1, IRQ and LEDs.
-- Use a named initializer for the I2C ID.
-- Link to v1: https://lore.kernel.org/r/20261220-regulator-s2mpb02-v1-0-5159300e96fa@gmail.com
-
-OpenAI Codex (GPT-6) assisted with review, code, commit messages and
-local validation. These revisions have not been tested on hardware.
+Describe the PMIC at its shared I2C address, including its interrupt,
+two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
+flash LED outputs. Boards can describe the functions they use.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Jiang Tianyou (2):
-      dt-bindings: mfd: Describe Samsung S2MPB02
-      regulator: Add support for Samsung S2MPB02
+ .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 113 +++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
 
- .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 113 ++++++++++
- drivers/regulator/Kconfig                          |  11 +
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/s2mpb02-regulator.c              | 230 +++++++++++++++++++++
- 4 files changed, 355 insertions(+)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261220-regulator-s2mpb02-104ec0c160bf
+diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+new file mode 100644
+index 0000000..34472e0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+@@ -0,0 +1,113 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/samsung,s2mpb02.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S2MPB02 Power Management IC
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  The S2MPB02 is an I2C-controlled companion PMIC with two buck
++  converters, a buck-boost converter (BB1), eighteen LDOs and a flash
++  LED controller. All functions share one I2C address.
++
++properties:
++  compatible:
++    const: samsung,s2mpb02
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  leds:
++    type: object
++    additionalProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[01]$":
++        type: object
++        $ref: /schemas/leds/common.yaml#
++        unevaluatedProperties: false
++        properties:
++          reg:
++            description: Flash LED output index, starting at zero.
++            enum: [0, 1]
++        required:
++          - reg
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      bb1:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description: Buck-boost regulator.
++
++    patternProperties:
++      "^buck[12]$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single buck regulator.
++
++      "^ldo([1-9]|1[0-8])$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single LDO regulator.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@59 {
++            compatible = "samsung,s2mpb02";
++            reg = <0x59>;
++
++            regulators {
++                bb1 {
++                    regulator-name = "s2mpb02-bb1";
++                };
++
++                buck2 {
++                    regulator-name = "s2mpb02-buck2";
++                    regulator-min-microvolt = <1000000>;
++                    regulator-max-microvolt = <1200000>;
++                };
++
++                ldo1 {
++                    regulator-name = "s2mpb02-ldo1";
++                    regulator-min-microvolt = <1800000>;
++                    regulator-max-microvolt = <1800000>;
++                };
++            };
++        };
++    };
 
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.56.1
 
 
