@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797853184;
-	b=O0XKuMRZwjLPlg8ynVdJ7ZOq43tbKwDphrkfN1Qjh1N5Rjf/AtNtGEcReyLhYK0W3Y9h
-	 5F/DySTNI012ATEIhcYJIkqlIYFGLx1zNw7F0SgOs1ltKWSn777de6oKBFdoTwITV+cEX
-	 AIIylD95BVQwcPf3nGDWaRCP+Z62HXo1TeiOzWPri3I0albR0g9+pVYr5pP+dTzp7/DAw
-	 lAndnpWglgLLacPD/Ih+rWk7/la4AowxH6eySqXGF1XDdXJALqdl5LCBJi3FzbCWIxr6T
-	 pnaUa3T89zOeNjEQASsUCW9BObQu0k/C7ylCGdpPTDP7brqKCt2HkxpquBVFMzX4aqg==
+	t=1797853185;
+	b=Kxobq4kKXUeIXBQs1AfN3JZrRflWcse7NqzXjGxQHAft3kvfPcY+1y3+WbHNSZoRXB+b
+	 lnbMTa2rBkPNuyr8pxVTzV7egLcR09qOMt0iSWkFysldpUM7G9JQy36ABYuEvPJwmwYZn
+	 bVGf57hRV9Z5/W2gzNNynbruaB8q7+PyDcPgkURiSTxdCFNerj1bfBmya7pmdnkDImOs2
+	 ZJdM/qYTtvrbZJ7bdDJUXMyQrdswBKEXT/hF7vqWLMt0TbekVPwCZFOo/i469cXGgVdPK
+	 GsXFEcadJ+aGmdU7PwKE6L6SLuUT+Toj/yo0gXbm5tNKOWIvCSaDo+0lFq3lGTzavvA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853185;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=hgT16qAjgKhBc5pm1kJIGcJezosWQuUbuPUGSgoFRtd3YakxCeIdEx45od1XSfUFX0x6
-	 opZkNyLC4m5E+Zf+RNSvIiCbfbuPrdtAHasbQ8Q3CLosjHWvCQ6OBKEMhRZT0aKnCvC5q
-	 oclJVCDenMmDqVc8f4kH3PlSnmBSJvMK6n2q6o9/sapMzWViOUlnTs0smHTugriPj6b3l
-	 9napgX+Qr2ymrhy4dDs+m4C8Nu9Zd0wGNN7XjSbw1nmF4pYPemNNzo9n8/oh1RjemP7Qm
-	 mnhK8KcHrfclS2dqeXM0LVGfmd6pfY6wz2Ejt6s6bo4V0eQ8NRzfug1dPecJuFx+GOQ==
+	bh=FXuV1IfqqmTwfnU4e6P+e4B3mDNgKKJAiqETXTvidjQ=;
+	b=lscD1vs/sb1AoMlt085ZryHFPgIwnSB8O7R5uptxhsAEBAjWR808tEpAH+yLEwiVt6TG
+	 Xaw2u4rFGbHYRjI5I3P5D0nKGXxqwOL43uDQHPzZJkNBSjjgjfsD5PKaAdtRnEvnWQ8YJ
+	 5L8XE+cYaFMj4E4VbgIjjJdNiVs1rmWE2sqsPWGv1NBG8TBSavaHTLv5QGplKyxXZx4F5
+	 VRk2/0Awf1r8NUUbYgig31zfcIu/Ny7Ay+CPCZzOXVXn6/ZTwuDwl9O2g8Jryz4EwM5Vp
+	 MopfoOIu0kj9cNl0dtJ9Qgrr4C6qQMXteK+3C/FmE3De/M+l0OZPVJDlN9wjcZr1VVw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C46NGO9z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aK4Jw2HW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85281606A339;
-	Mon, 21 Dec 2026 11:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F6A1606A333;
+	Mon, 21 Dec 2026 11:39:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C46NGO9z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aK4Jw2HW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797853184;
-	b=QFZmxdkGL/PZgg8PSmWeGx4W1EODfM68D5OPpqGhhDLTcyZB1kz48768zcXrmiwJN3qZ
-	 MMVtXsLQBjUw0cTSPepowPtXCnKVSgl4Xfh2+sK8RNmXrdb0GXfkV85XegSZr9U08tzos
-	 4rmTlMexPvQLZePvejr+H/s7+RF9k63FLAHflpQOjYbXvaVJ4yZWLPyMTfGJkh0PIDbJ6
-	 kOYC7F8dGEe4RRFVYf26fZ6+5v43/7kh97WdQM0W0a56AKX4hxeOUUQDlkx5qZh+1xjLC
-	 bHxXr7eeQXoNQgQMsWO0L91Ip3kQ2rwKL2h3B90+ZIVvkLcGvkmf60o5eY3S6zU15ug==
+	t=1797853185;
+	b=TsvbiPMfFpmeOWppxb/l5KgOIW24BYw4LCJekmI3BA3rk+3NmM8XkcH71EhKDb4b3lcb
+	 m/nqRx5TThQ7j3E0jjaWYVB5RBYSV+EkR7I0jIK4/vrIk+qwQSCbSuffrsefwL8ZuwldB
+	 zDItKkbQ3pVl+kIMIjqIEy2dCLdr3tJFHDmDBUZW1KkFry5sJQNzHJlnrKfxNKsxoV5Ag
+	 1J330axnJQr1Fx+oqHEFIDmueomKqVVYZLGTqA0+rTu2XB+svHCb51Hl5AQCsN4iBp1pi
+	 F7bm3YjFSDhApUnnKqp5UpovwmYM5TaatQrdu5woNgIDOdzNvU70CL1+MzKp1hzre6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797853184;
+	c=relaxed/relaxed; t=1797853185;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
-	b=kS4bYzsgRP7QFpAeCdfx6du2fvHF+i1q8rJwlUZN/zkrXQs4FW/H7wVbcoSAgREY/O+A
-	 mkfcwhl8UNuX9YWe/aKUlxuc4n1OQUfqAK6vuyR3V1gT3CK/YwNb2Up8PQJ4V/N9Y3paz
-	 t1KXs/C0Fmr4dnnUzXqkgIOZhowp43G2fOVr6vL6SXIwYY4k0gZYqHmSUBN6n9NQCs5ja
-	 mE/ZqRlTt4TtJXHxNug3hUG4OiSbUb+Wqw8wCdsoGkAW9zt44iL87xYxHIcmS0RjZ7Skh
-	 qnZWhRPTr8I3mSgJfnUACMA6zl4z/qnfiygmFgJoK7GgZWWfXnEx4pArct5CaQhX62Q==
+	bh=FXuV1IfqqmTwfnU4e6P+e4B3mDNgKKJAiqETXTvidjQ=;
+	b=IYgwXIv1ZcfUsAfRy+oiMJDcvH7PvkSM9d+Vy270s4YcLiXkEVqGS1M4dY88RH9uNEPx
+	 s2KSibXNqhE/D/zmceWT17ke1HFblPlN7BuG9fDJYyzQUe3dSCtgdj35q4q+RA9uO1Myw
+	 Zz80FfVeMvYiw0rSahlXBCPsB3TrLnLbNxT9unZPy/KWsSwWchrloGiCgix0WcaXuybpe
+	 y4FgP5pVBfzKLRW6LyhKFNd5qiK1Jb6Ts25Tmw9fIZOzcGjm2LnYMwVy7Lnmzj3kze4WY
+	 jrsn/YxeGpw7Le4r33ijk+5lMTBVEPiDmP4BWd0nBOrFssvR2ZNhbymFlwsKfD9UGjg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 637A81F00ACA;
-	Mon, 21 Dec 2026 11:39:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E49151F000DB;
+	Mon, 21 Dec 2026 11:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853184;
-	bh=sqsn3HKx9cjdY2lkmU+x7KApmWak1r7htLfEEEaOqZs=;
+	s=k20260515; t=1797853185;
+	bh=FXuV1IfqqmTwfnU4e6P+e4B3mDNgKKJAiqETXTvidjQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C46NGO9zbHswp5juqHYxWYtlIIUvsJxJz9l8MKXIQqobB3fyLM0cW6VOcMxR/K7nM
-	 YdRURsHrYcYeMddyGhL5pNB1YX/2bgkWc0tqk8Xumd2UZHsxTh+203hmaN9CLx9iQl
-	 SkUSm+5zhzzWAptrk3iyslBhmpXNWzzaeaoOjTJ9KoBeDLgWaCO+aT2HGsTK+Nb7Zx
-	 YP+kDFwdmfPSa6lD/R8eSy/qr0l2Vkh7eTs33tn0z97+2hF5dZT6DOd5i54FeJ6MeM
-	 11yX2gGKrOXQzmIBEp0CVrcpydoP9oteXsBzHlb+s+FXn81y+8UxhxnQeTxkfM4vzk
-	 DavBU1NMujOwQ==
+	b=aK4Jw2HWmrCOa0D7VKyIuAWjj97iK0NZGmL4UdSjJSomXt5yWzbJ5F+SLwoxS2bcK
+	 DncszKevLB1vjDbqAZcTbKTRs6ZAGE03xqCz4GWvlQ/+EzXPxRSW2N0PKcjK0onQs0
+	 uJ2f7HRwLtv3E2wF3WMvF5cJtzf6eA8l1iC808zOHB2NEuGOPQDU1yWKSZaavJTTEc
+	 PvHimK84tXDy6F1ItyJUG70cLXTRh+EisDNisQobt9E5yLk8ada8zTDdwW1fHK9iB7
+	 SWRG73kzjCzE/6P01Z32667mQs1ONup2fNMcctyM5LYysKB9vn3eM8jxlxzv7CdEo4
+	 T97+Afb0BTp6Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E4B2B56208;
+	by lkml.kernel.org (Postfix) with ESMTP id 71B6656200;
 	Mon, 21 Dec 2026 11:39:42 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 12:39:42 +0100
-Subject: [PATCH v2 4/4] arm64: dts: qcom: pmi8950: Add flash LED node
+Date: Mon, 21 Dec 2026 12:39:40 +0100
+Subject: [PATCH v2 2/4] leds: flash: leds-qcom-flash: Introduce hardware
+ operations structure
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-pmi8950-flash-led-v2-4-03eea740e2b6@proton.me>
+Message-Id: <20261221-pmi8950-flash-led-v2-2-03eea740e2b6@proton.me>
 References: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
 In-Reply-To: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -95,11 +96,11 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=908;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=25324;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=0Yr1fE2+1lkKMKC2ZVTXkMSlGFKB+e5EdVZoAcJAKzE=;
- b=H4mxk7HBh4gIc0bf6esycWiuhSbjhNAZ4kP17JfuKsLt52c0nSPUGxQkUxjGLQPJl0zYRVu2L
- vnacA64TQSIBl2uEH9VHF/csdxBD1BK/HEeYIzIIjP3UMM5yrcW4V+W
+ bh=AIUqopvsPpBKuECLUqJeSvoLgYP2SlR5ta8z9aUd9V4=;
+ b=bTkQW9zXE2YpDGVg4ZdsrcLJE+JQOCk/pi7vCttVluBxEScx26aORiuupA2AiiuXXfhyDBHvd
+ 7QXUzcwxk1CD0PYxaavNOTjOwj7g4/ZrnxnJbNBWv53YCqSDmrCEgEC
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
@@ -110,33 +111,749 @@ Content-Transfer-Encoding: 7bit
 
 From: Devon Openheim <devopenm@proton.me>
 
-Add the PMI8950 2-channel SPMI flash LED controller node at 0xd300 on
-USID 3 (pmic@3), disabled by default for board devicetrees to enable
-and describe their physical LED channels.
+Factor out the hardware-specific register programming for 3-channel and
+4-channel MVFLASH controllers behind a qcom_flash_hw_ops structure and
+per-controller current/resolution limits, and add a shutdown callback so
+active flash channels are disabled on remove and system shutdown.
+
+This prepares the driver to support older 2-channel Qualcomm SPMI flash
+controllers (such as PMI8950) that have a different register layout and
+current resolution without complicating the existing MVFLASH paths.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
- arch/arm64/boot/dts/qcom/pmi8950.dtsi | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/leds/flash/leds-qcom-flash.c | 421 +++++++++++++++++++++++++----------
+ 1 file changed, 306 insertions(+), 115 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/pmi8950.dtsi b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-index 5bd91a5cd..d5d974ce2 100644
---- a/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pmi8950.dtsi
-@@ -116,6 +116,13 @@ pmi8950_pwm: pwm {
- 			status = "disabled";
- 		};
+diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/leds-qcom-flash.c
+index 4e62a210c..3e6580c1a 100644
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -7,6 +7,7 @@
+ #include <linux/bits.h>
+ #include <linux/leds.h>
+ #include <linux/led-class-flash.h>
++#include <linux/math.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -86,6 +87,12 @@
+ #define OTST2_MAX_CURRENT_MA		500
+ #define OTST3_MAX_CURRENT_MA		200
  
-+		pmi8950_flash: led-controller@d300 {
-+			compatible = "qcom,pmi8950-flash-led", "qcom,spmi-flash-led";
-+			reg = <0xd300>;
++#define MVFLASH_FAULTS			(LED_FAULT_INPUT_VOLTAGE | \
++					 LED_FAULT_OVER_CURRENT | \
++					 LED_FAULT_SHORT_CIRCUIT | \
++					 LED_FAULT_OVER_TEMPERATURE | \
++					 LED_FAULT_TIMEOUT)
 +
-+			status = "disabled";
-+		};
+ enum hw_type {
+ 	QCOM_MVFLASH_3CH,
+ 	QCOM_MVFLASH_4CH,
+@@ -165,31 +172,58 @@ static const struct reg_field mvflash_4ch_regs[REG_MAX_COUNT] = {
+ 	[REG_TORCH_CLAMP]	= REG_FIELD(0xed, 0, 6),
+ };
+ 
++struct qcom_flash_data;
++struct qcom_flash_led;
 +
- 		pmi8950_wled: leds@d800 {
- 			compatible = "qcom,pmi8950-wled";
- 			reg = <0xd800>, <0xd900>;
++struct qcom_flash_hw_ops {
++	int (*init)(struct device *dev, struct qcom_flash_data *flash_data);
++	int (*flash_strobe_set)(struct qcom_flash_led *led, bool state);
++	int (*flash_strobe_get)(struct qcom_flash_led *led, bool *state);
++	int (*flash_fault_get)(struct qcom_flash_led *led, u32 *fault);
++	int (*torch_brightness_set)(struct qcom_flash_led *led,
++				    enum led_brightness brightness);
++#if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
++	int (*external_strobe_set)(struct qcom_flash_led *led, bool enable);
++#endif
++	void (*shutdown)(struct qcom_flash_data *flash_data);
++};
++
+ struct qcom_flash_data {
+-	struct v4l2_flash	**v4l2_flash;
+-	struct regmap_field     *r_fields[REG_MAX_COUNT];
+-	struct mutex		lock;
+-	enum hw_type		hw_type;
+-	u32			total_ma;
+-	u8			leds_count;
+-	u8			max_channels;
+-	u8			chan_en_bits;
+-	u8			revision;
+-	u8			torch_clamp;
++	struct v4l2_flash		**v4l2_flash;
++	struct qcom_flash_led		*leds;
++	struct regmap			*regmap;
++	struct regmap_field		*r_fields[REG_MAX_COUNT];
++	const struct qcom_flash_hw_ops	*hw_ops;
++	struct mutex			lock; /* protects HW state and current accounting */
++	enum hw_type			hw_type;
++	u32				reg_base;
++	u32				total_ma;
++	u32				torch_ires_ua;
++	u32				max_flash_current_ua;
++	u32				max_torch_current_ua;
++	u32				max_total_current_ua;
++	u32				flash_faults;
++	u8				leds_count;
++	u8				max_channels;
++	u8				chan_en_bits;
++	u8				revision;
++	u8				torch_clamp;
++	bool				shutting_down;
+ };
+ 
+ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+-	u32				max_flash_current_ma;
+-	u32				max_torch_current_ma;
++	u32				max_flash_current_ua;
++	u32				max_torch_current_ua;
+ 	u32				max_timeout_ms;
+-	u32				flash_current_ma;
++	u32				flash_current_ua;
+ 	u32				flash_timeout_ms;
+ 	u32				current_in_use_ma;
+ 	u8				*chan_id;
+ 	u8				chan_count;
+ 	bool				enabled;
++	bool				registered;
+ };
+ 
+ static int set_flash_module_en(struct qcom_flash_led *led, bool en)
+@@ -202,6 +236,11 @@ static int set_flash_module_en(struct qcom_flash_led *led, bool en)
+ 		led_mask |= BIT(led->chan_id[i]);
+ 
+ 	mutex_lock(&flash_data->lock);
++	if (en && flash_data->shutting_down) {
++		mutex_unlock(&flash_data->lock);
++		return -ESHUTDOWN;
++	}
++
+ 	if (en)
+ 		flash_data->chan_en_bits |= led_mask;
+ 	else
+@@ -223,6 +262,11 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 	int rc = 0;
+ 
+ 	mutex_lock(&flash_data->lock);
++	if (strobe && flash_data->shutting_down) {
++		rc = -ESHUTDOWN;
++		goto unlock;
++	}
++
+ 	/*
+ 	 * Put previously allocated current into allowed budget in either of these two cases:
+ 	 * 1) LED is disabled;
+@@ -317,7 +361,7 @@ static int update_allowed_flash_current(struct qcom_flash_led *led, u32 *current
+ 	flash_data->total_ma += led->current_in_use_ma;
+ 
+ 	dev_dbg(led->flash.led_cdev.dev, "allowed flash current: %dmA, total current: %dmA\n",
+-					led->current_in_use_ma, flash_data->total_ma);
++		led->current_in_use_ma, flash_data->total_ma);
+ 
+ restore:
+ 	/* Restore to default thermal threshold settings */
+@@ -377,7 +421,7 @@ static int set_flash_current(struct qcom_flash_led *led, u32 current_ma, enum le
+ 				(FLASH_IRES_5MA_VAL_4CH << shift));
+ 		} else {
+ 			dev_err(led->flash.led_cdev.dev,
+-					"HW type %d is not supported\n", flash_data->hw_type);
++				"HW type %d is not supported\n", flash_data->hw_type);
+ 			return -EOPNOTSUPP;
+ 		}
+ 	}
+@@ -417,6 +461,12 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	u8 strobe_sel, chan_en, chan_id, chan_mask = 0;
+ 	int rc, i;
+ 
++	mutex_lock(&flash_data->lock);
++	if (state && flash_data->shutting_down) {
++		rc = -ESHUTDOWN;
++		goto unlock;
++	}
++
+ 	/* Set SW strobe config for all channels connected to the LED */
+ 	for (i = 0; i < led->chan_count; i++) {
+ 		chan_id = led->chan_id[i];
+@@ -430,10 +480,10 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 			FIELD_PREP(FLASH_HW_STROBE_TRIGGER_SEL_BIT, STROBE_LEVEL_TRIGGER_VAL) |
+ 			FIELD_PREP(FLASH_STROBE_POLARITY_BIT, STROBE_ACTIVE_HIGH_VAL);
+ 
+-		rc = regmap_fields_write(
+-				flash_data->r_fields[REG_CHAN_STROBE], chan_id, strobe_sel);
++		rc = regmap_fields_write(flash_data->r_fields[REG_CHAN_STROBE],
++					 chan_id, strobe_sel);
+ 		if (rc)
+-			return rc;
++			goto unlock;
+ 
+ 		chan_mask |= BIT(chan_id);
+ 	}
+@@ -442,47 +492,35 @@ static int set_flash_strobe(struct qcom_flash_led *led, enum led_strobe strobe,
+ 	chan_en = state ? chan_mask : 0;
+ 	rc = regmap_field_update_bits(flash_data->r_fields[REG_CHAN_EN], chan_mask, chan_en);
+ 	if (rc)
+-		return rc;
++		goto unlock;
+ 
+ 	led->enabled = state;
+-	return 0;
+-}
+ 
+-static inline struct qcom_flash_led *flcdev_to_qcom_fled(struct led_classdev_flash *flcdev)
+-{
+-	return container_of(flcdev, struct qcom_flash_led, flash);
+-}
+-
+-static int qcom_flash_brightness_set(struct led_classdev_flash *fled_cdev, u32 brightness)
+-{
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-
+-	led->flash_current_ma = min_t(u32, led->max_flash_current_ma, brightness / UA_PER_MA);
+-	return 0;
++unlock:
++	mutex_unlock(&flash_data->lock);
++	return rc;
+ }
+ 
+-static int qcom_flash_timeout_set(struct led_classdev_flash *fled_cdev, u32 timeout)
++static int qcom_mvflash_init(struct device *dev, struct qcom_flash_data *flash_data)
+ {
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-
+-	led->flash_timeout_ms = timeout / USEC_PER_MSEC;
+-	return 0;
++	return regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP],
++				  flash_data->torch_clamp);
+ }
+ 
+-static int qcom_flash_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
++static int qcom_mvflash_strobe_set(struct qcom_flash_led *led, bool state)
+ {
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++	u32 current_ma = led->flash_current_ua / UA_PER_MA;
+ 	int rc;
+ 
+ 	rc = set_flash_strobe(led, SW_STROBE, false);
+ 	if (rc)
+ 		return rc;
+ 
+-	rc = update_allowed_flash_current(led, &led->flash_current_ma, state);
++	rc = update_allowed_flash_current(led, &current_ma, state);
+ 	if (rc < 0)
+ 		return rc;
+ 
+-	rc = set_flash_current(led, led->flash_current_ma, FLASH_MODE);
++	rc = set_flash_current(led, current_ma, FLASH_MODE);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -497,17 +535,14 @@ static int qcom_flash_strobe_set(struct led_classdev_flash *fled_cdev, bool stat
+ 	return set_flash_strobe(led, SW_STROBE, state);
+ }
+ 
+-static int qcom_flash_strobe_get(struct led_classdev_flash *fled_cdev, bool *state)
++static int qcom_mvflash_strobe_get(struct qcom_flash_led *led, bool *state)
+ {
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-
+ 	*state = led->enabled;
+ 	return 0;
+ }
+ 
+-static int qcom_flash_fault_get(struct led_classdev_flash *fled_cdev, u32 *fault)
++static int qcom_mvflash_fault_get(struct qcom_flash_led *led, u32 *fault)
+ {
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	u8 shift, chan_id, chan_mask = 0;
+ 	u8 ot_mask = 0, oc_mask = 0, uv_mask = 0;
+@@ -581,12 +616,11 @@ static int qcom_flash_fault_get(struct led_classdev_flash *fled_cdev, u32 *fault
+ 	return 0;
+ }
+ 
+-static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
+-					enum led_brightness brightness)
++static int qcom_mvflash_torch_set(struct qcom_flash_led *led,
++				  enum led_brightness brightness)
+ {
+-	struct led_classdev_flash *fled_cdev = lcdev_to_flcdev(led_cdev);
+-	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = brightness * led->max_torch_current_ma / LED_FULL;
++	u32 current_ma = DIV_ROUND_CLOSEST(brightness * led->max_torch_current_ua,
++					   LED_FULL * UA_PER_MA);
+ 	bool enable = !!brightness;
+ 	int rc;
+ 
+@@ -618,6 +652,96 @@ static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
+ 	return set_flash_strobe(led, SW_STROBE, enable);
+ }
+ 
++#if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
++static int qcom_mvflash_external_strobe_set(struct qcom_flash_led *led, bool enable)
++{
++	int rc;
++
++	rc = set_flash_module_en(led, enable);
++	if (rc)
++		return rc;
++
++	if (enable)
++		return set_flash_strobe(led, HW_STROBE, true);
++
++	return set_flash_strobe(led, SW_STROBE, false);
++}
++#endif
++
++static void qcom_mvflash_shutdown(struct qcom_flash_data *flash_data)
++{
++	mutex_lock(&flash_data->lock);
++	flash_data->shutting_down = true;
++	regmap_field_write(flash_data->r_fields[REG_CHAN_EN], 0);
++	regmap_field_write(flash_data->r_fields[REG_MODULE_EN], 0);
++	flash_data->chan_en_bits = 0;
++	flash_data->total_ma = 0;
++	mutex_unlock(&flash_data->lock);
++}
++
++static const struct qcom_flash_hw_ops qcom_mvflash_ops = {
++	.init = qcom_mvflash_init,
++	.flash_strobe_set = qcom_mvflash_strobe_set,
++	.flash_strobe_get = qcom_mvflash_strobe_get,
++	.flash_fault_get = qcom_mvflash_fault_get,
++	.torch_brightness_set = qcom_mvflash_torch_set,
++#if IS_ENABLED(CONFIG_V4L2_FLASH_LED_CLASS)
++	.external_strobe_set = qcom_mvflash_external_strobe_set,
++#endif
++	.shutdown = qcom_mvflash_shutdown,
++};
++
++static inline struct qcom_flash_led *flcdev_to_qcom_fled(struct led_classdev_flash *flcdev)
++{
++	return container_of(flcdev, struct qcom_flash_led, flash);
++}
++
++static int qcom_flash_brightness_set(struct led_classdev_flash *fled_cdev, u32 brightness)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	led->flash_current_ua = min_t(u32, led->max_flash_current_ua, brightness);
++	return 0;
++}
++
++static int qcom_flash_timeout_set(struct led_classdev_flash *fled_cdev, u32 timeout)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	led->flash_timeout_ms = timeout / USEC_PER_MSEC;
++	return 0;
++}
++
++static int qcom_flash_strobe_set(struct led_classdev_flash *fled_cdev, bool state)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	return led->flash_data->hw_ops->flash_strobe_set(led, state);
++}
++
++static int qcom_flash_strobe_get(struct led_classdev_flash *fled_cdev, bool *state)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	return led->flash_data->hw_ops->flash_strobe_get(led, state);
++}
++
++static int qcom_flash_fault_get(struct led_classdev_flash *fled_cdev, u32 *fault)
++{
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	return led->flash_data->hw_ops->flash_fault_get(led, fault);
++}
++
++static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
++					 enum led_brightness brightness)
++{
++	struct led_classdev_flash *fled_cdev = lcdev_to_flcdev(led_cdev);
++	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
++
++	return led->flash_data->hw_ops->torch_brightness_set(led, brightness);
++}
++
+ static const struct led_flash_ops qcom_flash_ops = {
+ 	.flash_brightness_set = qcom_flash_brightness_set,
+ 	.strobe_set = qcom_flash_strobe_set,
+@@ -631,16 +755,8 @@ static int qcom_flash_external_strobe_set(struct v4l2_flash *v4l2_flash, bool en
+ {
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	int rc;
+-
+-	rc = set_flash_module_en(led, enable);
+-	if (rc)
+-		return rc;
+ 
+-	if (enable)
+-		return set_flash_strobe(led, HW_STROBE, true);
+-	else
+-		return set_flash_strobe(led, SW_STROBE, false);
++	return led->flash_data->hw_ops->external_strobe_set(led, enable);
+ }
+ 
+ static enum led_brightness
+@@ -648,22 +764,22 @@ qcom_flash_intensity_to_led_brightness(struct v4l2_flash *v4l2_flash, s32 intens
+ {
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+-	u32 current_ma = intensity / UA_PER_MA;
++	u32 current_ua;
+ 
+-	current_ma = min_t(u32, current_ma, led->max_torch_current_ma);
+-	if (!current_ma)
++	if (intensity <= 0)
+ 		return LED_OFF;
+ 
+-	return (current_ma * LED_FULL) / led->max_torch_current_ma;
++	current_ua = min_t(u32, intensity, led->max_torch_current_ua);
++	return DIV_ROUND_CLOSEST(current_ua * LED_FULL, led->max_torch_current_ua);
+ }
+ 
+ static s32 qcom_flash_brightness_to_led_intensity(struct v4l2_flash *v4l2_flash,
+-					enum led_brightness brightness)
++						  enum led_brightness brightness)
+ {
+ 	struct led_classdev_flash *fled_cdev = v4l2_flash->fled_cdev;
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 
+-	return (brightness * led->max_torch_current_ma * UA_PER_MA) / LED_FULL;
++	return DIV_ROUND_CLOSEST(brightness * led->max_torch_current_ua, LED_FULL);
+ }
+ 
+ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+@@ -673,7 +789,8 @@ static const struct v4l2_flash_ops qcom_v4l2_flash_ops = {
+ };
+ 
+ static int
+-qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwnode_handle *fwnode)
++qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led,
++		     struct fwnode_handle *fwnode, int index)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	struct v4l2_flash_config v4l2_cfg = { 0 };
+@@ -683,40 +800,38 @@ qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwno
+ 	if (!(led->flash.led_cdev.flags & LED_DEV_CAP_FLASH))
+ 		return 0;
+ 
+-	intensity->min = intensity->step = TORCH_IRES_UA * led->chan_count;
+-	intensity->max = led->max_torch_current_ma * UA_PER_MA;
++	intensity->min = flash_data->torch_ires_ua * led->chan_count;
++	intensity->step = intensity->min;
++	intensity->max = led->max_torch_current_ua;
+ 	intensity->val = min_t(u32, intensity->max, TORCH_CURRENT_DEFAULT_UA);
+ 
+ 	strscpy(v4l2_cfg.dev_name, led->flash.led_cdev.dev->kobj.name,
+-					sizeof(v4l2_cfg.dev_name));
++		sizeof(v4l2_cfg.dev_name));
+ 
+ 	v4l2_cfg.has_external_strobe = true;
+-	v4l2_cfg.flash_faults = LED_FAULT_INPUT_VOLTAGE |
+-				LED_FAULT_OVER_CURRENT |
+-				LED_FAULT_SHORT_CIRCUIT |
+-				LED_FAULT_OVER_TEMPERATURE |
+-				LED_FAULT_TIMEOUT;
++	v4l2_cfg.flash_faults = flash_data->flash_faults;
+ 
+ 	v4l2_flash = v4l2_flash_init(dev, fwnode, &led->flash, &qcom_v4l2_flash_ops, &v4l2_cfg);
+ 	if (IS_ERR(v4l2_flash))
+ 		return PTR_ERR(v4l2_flash);
+ 
+-	flash_data->v4l2_flash[flash_data->leds_count] = v4l2_flash;
++	flash_data->v4l2_flash[index] = v4l2_flash;
+ 	return 0;
+ }
+-# else
++#else
+ static int
+-qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led, struct fwnode_handle *fwnode)
++qcom_flash_v4l2_init(struct device *dev, struct qcom_flash_led *led,
++		     struct fwnode_handle *fwnode, int index)
+ {
+ 	return 0;
+ }
+ #endif
+ 
+-static int qcom_flash_register_led_device(struct device *dev,
+-		struct fwnode_handle *node, struct qcom_flash_led *led)
++static int qcom_flash_parse_led_dt(struct device *dev,
++				   struct fwnode_handle *node,
++				   struct qcom_flash_led *led)
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+-	struct led_init_data init_data;
+ 	struct led_classdev_flash *flash = &led->flash;
+ 	struct led_flash_setting *brightness, *timeout;
+ 	u32 current_ua, timeout_us;
+@@ -732,7 +847,7 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 
+ 	if (count > flash_data->max_channels) {
+ 		dev_err(dev, "led-sources count %u exceeds maximum channel count %u\n",
+-				count, flash_data->max_channels);
++			count, flash_data->max_channels);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -748,9 +863,9 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		return -ENOMEM;
+ 
+ 	for (i = 0; i < count; i++) {
+-		if ((channels[i] == 0) || (channels[i] > flash_data->max_channels)) {
++		if (channels[i] == 0 || channels[i] > flash_data->max_channels) {
+ 			dev_err(dev, "led-source out of HW support range [1-%u]\n",
+-					flash_data->max_channels);
++				flash_data->max_channels);
+ 			return -EINVAL;
+ 		}
+ 
+@@ -769,10 +884,10 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		return -EINVAL;
+ 	}
+ 
+-	current_ua = min_t(u32, current_ua, TORCH_CURRENT_MAX_UA * led->chan_count);
+-	led->max_torch_current_ma = current_ua / UA_PER_MA;
++	current_ua = min_t(u32, current_ua, flash_data->max_torch_current_ua * led->chan_count);
++	led->max_torch_current_ua = current_ua;
+ 
+-	torch_clamp = (current_ua / led->chan_count) / TORCH_IRES_UA;
++	torch_clamp = (current_ua / led->chan_count) / flash_data->torch_ires_ua;
+ 	if (torch_clamp != 0)
+ 		torch_clamp--;
+ 
+@@ -784,12 +899,13 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		rc = fwnode_property_read_u32(node, "flash-max-microamp", &current_ua);
+ 		if (rc < 0) {
+ 			dev_err(dev, "Failed to read flash-max-microamp property, rc=%d\n",
+-					rc);
++				rc);
+ 			return rc;
+ 		}
+ 
+-		current_ua = min_t(u32, current_ua, FLASH_CURRENT_MAX_UA * led->chan_count);
+-		current_ua = min_t(u32, current_ua, FLASH_TOTAL_CURRENT_MAX_UA);
++		current_ua = min_t(u32, current_ua,
++				   flash_data->max_flash_current_ua * led->chan_count);
++		current_ua = min_t(u32, current_ua, flash_data->max_total_current_ua);
+ 
+ 		/* Initialize flash class LED device brightness settings */
+ 		brightness = &flash->brightness;
+@@ -797,13 +913,13 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 		brightness->max = current_ua;
+ 		brightness->val = min_t(u32, current_ua, FLASH_CURRENT_DEFAULT_UA);
+ 
+-		led->max_flash_current_ma = current_ua / UA_PER_MA;
+-		led->flash_current_ma = brightness->val / UA_PER_MA;
++		led->max_flash_current_ua = current_ua;
++		led->flash_current_ua = brightness->val;
+ 
+ 		rc = fwnode_property_read_u32(node, "flash-max-timeout-us", &timeout_us);
+ 		if (rc < 0) {
+ 			dev_err(dev, "Failed to read flash-max-timeout-us property, rc=%d\n",
+-					rc);
++				rc);
+ 			return rc;
+ 		}
+ 
+@@ -820,25 +936,62 @@ static int qcom_flash_register_led_device(struct device *dev,
+ 	}
+ 
+ 	flash->led_cdev.brightness_set_blocking = qcom_flash_led_brightness_set;
++	return 0;
++}
+ 
+-	init_data.fwnode = node;
+-	init_data.devicename = NULL;
+-	init_data.default_label = NULL;
+-	init_data.devname_mandatory = false;
++static int qcom_flash_register_led_device(struct device *dev,
++					  struct fwnode_handle *node,
++					  struct qcom_flash_led *led,
++					  int index)
++{
++	struct led_init_data init_data = {
++		.fwnode = node,
++		.devicename = NULL,
++		.default_label = NULL,
++		.devname_mandatory = false,
++	};
++	int rc;
+ 
+-	rc = devm_led_classdev_flash_register_ext(dev, flash, &init_data);
++	rc = led_classdev_flash_register_ext(dev, &led->flash, &init_data);
+ 	if (rc < 0) {
+ 		dev_err(dev, "Register flash LED classdev failed, rc=%d\n", rc);
+ 		return rc;
+ 	}
+ 
+-	return qcom_flash_v4l2_init(dev, led, node);
++	led->registered = true;
++	return qcom_flash_v4l2_init(dev, led, node, index);
++}
++
++static void qcom_flash_led_unregister(struct qcom_flash_data *flash_data)
++{
++	int i;
++
++	for (i = flash_data->leds_count - 1; i >= 0; i--) {
++		if (flash_data->v4l2_flash[i]) {
++			v4l2_flash_release(flash_data->v4l2_flash[i]);
++			flash_data->v4l2_flash[i] = NULL;
++		}
++
++		if (flash_data->leds[i].registered) {
++			led_classdev_flash_unregister(&flash_data->leds[i].flash);
++			flash_data->leds[i].registered = false;
++		}
++	}
++}
++
++static void qcom_mvflash_setup(struct qcom_flash_data *flash_data)
++{
++	flash_data->hw_ops = &qcom_mvflash_ops;
++	flash_data->torch_ires_ua = TORCH_IRES_UA;
++	flash_data->max_flash_current_ua = FLASH_CURRENT_MAX_UA;
++	flash_data->max_torch_current_ua = TORCH_CURRENT_MAX_UA;
++	flash_data->max_total_current_ua = FLASH_TOTAL_CURRENT_MAX_UA;
++	flash_data->flash_faults = MVFLASH_FAULTS;
+ }
+ 
+ static int qcom_flash_led_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_flash_data *flash_data;
+-	struct qcom_flash_led *led;
+ 	struct device *dev = &pdev->dev;
+ 	struct regmap *regmap;
+ 	struct reg_field *regs;
+@@ -861,6 +1014,9 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return rc;
+ 	}
+ 
++	flash_data->regmap = regmap;
++	flash_data->reg_base = reg_base;
++
+ 	rc = regmap_read(regmap, reg_base + FLASH_TYPE_REG, &val);
+ 	if (rc < 0) {
+ 		dev_err(dev, "Read flash LED module type failed, rc=%d\n", rc);
+@@ -912,6 +1068,8 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 		return -ENODEV;
+ 	}
+ 
++	qcom_mvflash_setup(flash_data);
++
+ 	for (i = 0; i < REG_MAX_COUNT; i++)
+ 		regs[i].reg += reg_base;
+ 
+@@ -928,33 +1086,55 @@ static int qcom_flash_led_probe(struct platform_device *pdev)
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+ 		dev_err(dev, "No child or child count exceeds %d\n", flash_data->max_channels);
+-		return -EINVAL;
++		rc = -EINVAL;
++		goto err_mutex;
+ 	}
+ 
+ 	flash_data->v4l2_flash = devm_kzalloc_objs(dev, *flash_data->v4l2_flash,
+ 						   count);
+-	if (!flash_data->v4l2_flash)
+-		return -ENOMEM;
++	if (!flash_data->v4l2_flash) {
++		rc = -ENOMEM;
++		goto err_mutex;
++	}
++
++	flash_data->leds = devm_kzalloc_objs(dev, *flash_data->leds, count);
++	if (!flash_data->leds) {
++		rc = -ENOMEM;
++		goto err_mutex;
++	}
+ 
+ 	device_for_each_child_node_scoped(dev, child) {
+-		led = devm_kzalloc_obj(dev, *led);
+-		if (!led) {
+-			rc = -ENOMEM;
+-			goto release;
+-		}
++		struct qcom_flash_led *led = &flash_data->leds[flash_data->leds_count];
+ 
+ 		led->flash_data = flash_data;
+-		rc = qcom_flash_register_led_device(dev, child, led);
++		rc = qcom_flash_parse_led_dt(dev, child, led);
+ 		if (rc < 0)
+-			goto release;
++			goto err_mutex;
+ 
+ 		flash_data->leds_count++;
+ 	}
+ 
+-	return regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP], flash_data->torch_clamp);
++	rc = flash_data->hw_ops->init(dev, flash_data);
++	if (rc < 0)
++		goto err_mutex;
++
++	i = 0;
++	device_for_each_child_node_scoped(dev, child) {
++		rc = qcom_flash_register_led_device(dev, child,
++						    &flash_data->leds[i], i);
++		if (rc < 0)
++			goto release;
++		i++;
++	}
++
++	return 0;
++
+ release:
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
++	qcom_flash_led_unregister(flash_data);
++	if (flash_data->hw_ops->shutdown)
++		flash_data->hw_ops->shutdown(flash_data);
++err_mutex:
++	mutex_destroy(&flash_data->lock);
+ 	return rc;
+ }
+ 
+@@ -962,12 +1142,22 @@ static void qcom_flash_led_remove(struct platform_device *pdev)
+ {
+ 	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
+ 
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
++	qcom_flash_led_unregister(flash_data);
++
++	if (flash_data->hw_ops->shutdown)
++		flash_data->hw_ops->shutdown(flash_data);
+ 
+ 	mutex_destroy(&flash_data->lock);
+ }
+ 
++static void qcom_flash_led_shutdown(struct platform_device *pdev)
++{
++	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
++
++	if (flash_data->hw_ops->shutdown)
++		flash_data->hw_ops->shutdown(flash_data);
++}
++
+ static const struct of_device_id qcom_flash_led_match_table[] = {
+ 	{ .compatible = "qcom,spmi-flash-led" },
+ 	{ }
+@@ -981,6 +1171,7 @@ static struct platform_driver qcom_flash_led_driver = {
+ 	},
+ 	.probe = qcom_flash_led_probe,
+ 	.remove = qcom_flash_led_remove,
++	.shutdown = qcom_flash_led_shutdown,
+ };
+ 
+ module_platform_driver(qcom_flash_led_driver);
 
 -- 
 2.56.1
