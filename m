@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797850291;
-	b=RdYbtsL0keDQBOnmM8ZZbNF3A/GB2LIm2VjKLrjEfHTnVIPAR4C8mMZvYVreW9zQ4W5t
-	 Oi2MsDfHq/CrKcT0yagBfzu/8hXzckgOtwx0T0N3NRFzcWSDaI6KPELUCwpGDzrAujGFg
-	 iy5HhWy2ZEvM2t8N0Gmr1qvm/WF+zn2QwOkj8S8Nbsn9hR7upqw4gild+buPJqPWdAzet
-	 jlQFYMzP3PG4c7DuYeCmudQL3lDbh2q+YSkFqXJW+2o9Pl0UMUazCV/Lbpxzo2WT2ImuC
-	 VUdXmbsiiqmP2TOMgVTP2RAaTnHTKJpJVbRITKGb4HXxXARbVG5qLH3quYQO07Jlx3Q==
+	t=1797851919;
+	b=szrPACfXJ9+1PMCVZE9/ERPBN7azkRv8hPaAE92hVF1TN+Fjc4Fx2pD618FcRaRju0cP
+	 c7VHsZufQCV7M58PPtqCKqcYRfCPddbc8oTfhgN3yNHwF4KCp3yfv9YP/liHMjn7o9ZUp
+	 xp3ujeTBAulsZ8zz0YuruErZp5CW7TKW4VVbh4cJlFhB3RCALq3HUTrdpKz84q2RGbZqI
+	 l7znlkKK770Jiu7yrBkOEH7rkqkN9fzgWv+eciQ0opB0I7o0zAiJ/3Q6IxdsULcqYtM74
+	 Q/8bLLnt6y4SxFDz2RDMIqmU0CvRbdPEuH6dOWIqyOjY+3gyUdIjqah4n+YS33p/HCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797850291;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hVutMsWulHzPML/9qHJWKI44RPlUKJoj83y5iqQ9uR8=;
-	b=TYROepxR8A1zI3fr5TRjR7AlUeiGYEeangx/ofbcSs96HZ5cJpJZyjqiLSua41E9tEmq
-	 bPGHoz68E9iuB41e0bT4UAAtGhL12THN4p/rWcqHTNCQu7VJjNXiq8JbAy9Cj3pJoGr9C
-	 G1BllSLAIdLLeXJv+0k27NDROo4wfA8Lso0ECTaK1GWTRK7mAn5FxP9EDlaYsJ4kjnulU
-	 MVnvXyU9sCvpioeW6crSIydSNM7nAJLLpDOP1lnvakhTIJH/maeW799ytM67X1mhbvIQc
-	 HyB2/0PjBsazDvGu7LcHOjqY3FD2X928buu+R9SHqgkxQ9gyyhNtdTq/kXiwyBFj+5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797851919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5yQGKIu4iOouIqCNrxWt0yolP5N8pl8kdOyjLbX6X5s=;
+	b=BLcT75EOGG2++uHCfVnKIy42xsX+Ua87OC96bL5/GahC+bdZ5a+rcMJ2nnMA4TQpXUfV
+	 lGRc3imCZNH932+kjKahLIkSixQvoW1irWljD+4RcHrHTQKrfX5P34D72rUe8ov/tFEdP
+	 WYf1oKwLmixfBO2Hm5hosvLQgkjIBPaAFEZxsWhTv6dQbw/su/YLvz6XwnpVOwY+nYV24
+	 3GcuXGJuAKkIUj8UOTvDkxVWLaxQ3cCG0YB5fJUBXfSD/7I33Cz2YDCMLQrWFl0l+t0Jq
+	 lkp/NR5rJKTP0/P5oGgMHgazcfxqSQVMRhrbqA7/JeUdlv2WTF5QL/FIm7YwgvDfBKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAZt1ELQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5oede95;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E0D606A337
-	for <linux-leds@vger.kernel.org>; Mon, 21 Dec 2026 10:51:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D12606A683;
+	Mon, 21 Dec 2026 11:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAZt1ELQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E10611F000DE;
-	Mon, 21 Dec 2026 10:51:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5oede95
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1165D1F00AE9;
+	Mon, 21 Dec 2026 11:18:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797850291;
-	bh=hVutMsWulHzPML/9qHJWKI44RPlUKJoj83y5iqQ9uR8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iAZt1ELQ1dfDBFk3G7/uHVuLH8joqhGykbSQxlX/ICtto//u55c5cZnRvTthV6WOl
-	 cc4O3q5jupDRqLn7EMsNs5HD45RBbi0hsAkxOSSzJI2dgVmOJY/I75qIHZZQ4osH3Z
-	 VNTSstjfpDmtlzfcE0kwJE84mw3JbHKncTsTQVcAyb1vQN31iggaCoU9MbBUlFtPKH
-	 PuiernKUAVq7JH/+JddxqhR1zfHhgrr0NFunxZwjqyRGiYHTaESvIrBMBkZK5vMqHR
-	 EnE7gjf82R4XWEb4iytBIgUeRa81ySuAyDJX3FFnOXjbcYwpogAGQHHuCIBnsWpy6z
-	 VWah9/OrLKK7Q==
-Message-ID: <sashiko-outbox-281505@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/4] Add support for PMI8950 2-channel SPMI flash LED
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Devon Openheim" <devopenm@proton.me>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me>
-References: <20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797851919;
+	bh=5yQGKIu4iOouIqCNrxWt0yolP5N8pl8kdOyjLbX6X5s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U5oede95DXCOpUL0Fop7KXyMmIAwytFxkEpTr8kQXGx0si+neHkyxsptLiwOAD3s+
+	 8WDEP9/h1qkwQVbxJiPvaxXlFSDZdDOsB0L/80xWlVTMKiuv1n7OhwNM/Y94s59dZ4
+	 z5DHzoTHNwVKVmUD6MrDQEM8YrHSsO0Pbow3oy5ob/+nT2cUfk6TMYg7kakOc4MOyZ
+	 vAb9i7JcZQwvktgM3Kw1u5TLTSHOrD9R/XiMuBpt9b4FbKqM8n/iOIrEGlXUfpkpvJ
+	 H5TRkXtRbjX8xo2AP0cK6Kvz+ZYKOjvFjlwKMINR64PGDg2AdceyPaqQpcFrOWi/wO
+	 WKoSBA0NVaZTg==
+Date: Mon, 21 Dec 2026 12:18:36 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
+Subject: Re: [PATCH 1/6] dt-bindings: leds: Add Awinic AW36515
+Message-ID: <20261221-cryptic-loutish-basilisk-6c3f5b@quoll>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com>
+ <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,20 +63,23 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 10:51:30 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-aries-camera-v1-1-88d84cb310dc@yahoo.com>
 
-Sashiko has finished reviewing this 4-patch series:
+On Sun, Dec 13, 2026 at 02:04:59PM +0530, Venkat Yadlapati wrote:
+> The AW36515 is a dual flash and torch LED controller, controlled over
+> I2C, with an enable GPIO.
+> 
+> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> ---
+>  .../devicetree/bindings/leds/awinic,aw36515.yaml   | 72 ++++++++++++++++++++++
+>  1 file changed, 72 insertions(+)
 
-- Patch 4: no issues found.
-- Patch 1 ("dt-bindings: leds: qcom,spmi-flash-led: Document PMI..."): 2
-  potential issues (2 Low)
-- Patch 2 ("leds: flash: leds-qcom-flash: Introduce hardware ope..."): 2
-  potential issues (1 Medium, 1 Low)
-- Patch 3 ("leds: flash: leds-qcom-flash: Add support for PMI895..."):
-  12 potential issues (3 High, 8 Medium, 1 Low)
+Please follow writing schema doc or any other recent commit.
 
-Detailed reviews have been sent as separate replies to patches 1-3.
+Missing example, dropping everything from DT patchwork.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-pmi8950-fl=
-ash-led-v1-0-47b6344ae892@proton.me
+Best regards,
+Krzysztof
+
