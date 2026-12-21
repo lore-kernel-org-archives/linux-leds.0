@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797813303;
-	b=DPriuUCLQo1IjhAngXbPKibV5H24C1zZ3j79c6qYUMsEq2aePvLxqvlgKViTV2FcLLvi
-	 jG0z11koJbvyVM2tLnsoolUk/xl1Wj2szsIFGsQ54XRzXGk7H8k8OXeZGksTHLueXWK4m
-	 E3KrUbEc56NHqHo+Z9B5qzhSsIv4PMyceIb4PsusBF36Kf/FmYcO2q0qkHgrsYtUAYdIk
-	 8yudfh9bfbzK3ApmTw+rBnLngJmslmepfMokN6v5qf9WIebEi4bvua3ugHonkRPAsiSBV
-	 xEDU+a5Kpj4ilBd34DLsn+eoQQoUlm8ED9EDhD3XZE8G3a4vD4GZmDUb1AkiZTmHueg==
+	t=1797813304;
+	b=Gay+mERbZe0nX1UY1VnDr0hMREZhryvnn2FbwnKJ+vlzbqOQE9RdSjF4x1oAkEhtwYbp
+	 m7q/ENDuUOZT5JaweeNrLmR69v3cqTIod5b7Syv93uH3q7Wtypu7sl0DllDZY9I3FvPSt
+	 9xet0WNwfhqMb9hf9xYfVpNS/sOPUVs4C9gZFPkJe/jMA8y/NsQwADJ7kMHQbbZiRDDJ5
+	 7HCccyJqNuBp6RS6zuL2mhxZoxtL4xynW8s+vyyRvOJPGLhuv0rAfJcOyB4W5XKR/+DZx
+	 EnEsNUoDNVyDGG0StjWfTaWGfuO/z4UwFl7On8BVDEkbSF0xbC6eo5/y/wfaMuYo15w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813304;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KVXir/7JgHWMav26M4AOp+G6+H9rPoEWpcx6qlK/+Nk=;
-	b=qQoydM7c6nGTVQtWf2AHC2Fzz7REici8FDHxmYr7j07+EZublkhZ0zBe2omU6SOnaQKH
-	 YRM4Tfr+I0FAb779cgsaDiP9fWrBKKu1oWz/KnhcljOmA+kstr99LcKDersVFH6qdgO7K
-	 9z3+SHM/KLqaf5YV4M0n9voMc+wPvxoyFKmuJKnrcZOnQJb0DhSZQlL6tySnRnp5KPY3O
-	 KPnZjOWSJNnDEs1zE/YWqKZO4xUk56+wPfMu22zY4uFgd1gsxAcrwKCzzOmmgkzKUw0OK
-	 2/2D5xdzpyooBFhtpoSVk5Bqu47+UBmSGbYPcB4hGdGvATjAPvn7fqJi3lVL95mMYig==
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	b=2RlTG7hwTePPtyNK96+tYBp1XaurtrZlZx3C+J8iPec2IrpLAJ8CvC0Azb59Z5tsDdLY
+	 cGfblqj3BW078UIgopIlIl+grBLmtk97H1IZTG0wHLi5Lu5EUvsl0jY00HSmnHebqjVIL
+	 qArsZRsWJn9drLufZn1p6kqVjuazlPnBUTfFPKkpEmpMMMZgN8PN6eTDZtqXL5Hn1BY/B
+	 QiIcpW7k/WVV97jNGk/T+TsNLQQ8mZt1G/ttEEAZGCUORRraaR1yAMpr/EdUE7EzlDsXQ
+	 j/poQmrIkvavwGe5i2mUoKY9cSdJzLJ8IVWYb9HkeOALHJ3+mPfUSkAKUdfZYTNXJIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6ZwI8rZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b8qj3nS/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B60606A6B5;
-	Mon, 21 Dec 2026 00:35:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DEC606A6A8;
+	Mon, 21 Dec 2026 00:35:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6ZwI8rZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8qj3nS/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797813303;
-	b=ZiX8s1V6PJlXrybjiOUO9QDOEUprNfDPTX9v+ya8f68XrudXldN630z7BDmAPR11p1uV
-	 U79FV+kOdfzpEl+FYBHSpNXh0hW6GLOyIpZ5z94oLAy5Z6qW1gVXpY5d0DUbUbgTHFVTe
-	 4D80QmrJyeQhh4HDQex1OFeggA1444/qLRIonZM6Y7jF4qbSNqmY30qkyUuTeJqcgAj1N
-	 +BHfS1mRR7OXBhyVwrGoVnrpMOLr9xDDU8pOyaon3HuWW7mLVaaVBa0pg7HlLwy1ySTpU
-	 2lPzesHgwxcezTyr3Zu+DSjjiK2mqKUxEa/aC3AqZbxjUf7DsdpIsh+m1uptMdO0hpQ==
+	t=1797813304;
+	b=RCgxURqk25DQmQ1dcUlzJhHwc2yQ8Rj9hiMJDOzkLIy+2r+aZqme4qgWiCBxTrAUeuax
+	 JtoJV8WKRi/nP2snS+idpvOXxgua5XUe+gIpQQ0t7UZXLnQQK99zaQaWOS0y9VSDYuqlo
+	 C+RSsL/4YQvaIkDSrorqlGUhm3htwifpVHE64oTTJTCbCvdQNf8F5NfSI2YlH+CkvQMbd
+	 f9eiQ5i9BFWfA/7kOjNspXuPNx9b3IlJbVa7S25WO8nUC87Tr5SNF9nOI/lhRCZXZe/Y8
+	 ojHaZaVIFfRJ4aBf0h+tIVXj1aiFhkDEmghwNNVds1uv35ByMjQoU/zrSC+l2JdR/Bg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797813303;
+	c=relaxed/relaxed; t=1797813304;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KVXir/7JgHWMav26M4AOp+G6+H9rPoEWpcx6qlK/+Nk=;
-	b=EAULv08/tqviu9m0nLJO/Tl0vBoJ5ZrtZqBkjMEX7yPQNGI/Qfmma6BL5xhjVmuvggSq
-	 +K9bZbw7FNYoY7WJTuN6RSU9PlID1sS8BnJ6TITEqHM+wK0b0B7yFbmCgobJpD59Q7nGf
-	 kDAVq2xwetRyC2bQrtcjFYdDYQECfAoD2Isi5v9nIoOhm+xgrMJc1o38QmQdJEMEFpdx/
-	 YODiFynP22pLpH93uqOCr7FSmJYcyXeldfFTZyXmqt4N41k6o3YNccHfljnSYqrgkRilk
-	 ax2PmAxzgkjM4r6sUAxqU7rHmcrDaI9QpsjiltJi8VG0YISJv4CuIRlNL6wwbgxqdBA==
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
+	b=SpqZStSg/vKp2dFgkI0yJHjRNtu2EGCO6vocHOs58x951ccUEEm/RJuDUcMtjLOl/odV
+	 L3jbJNotYWfjmPE6gCVQjFQraooLdErvZ+FOkAXhtNWTu0oyW2dfeqvZA88eJcfIMGZHJ
+	 ve9InGXhY6U5BEZeDZASy0oEeipXoiNSi5VNm1A8/cYOjzvT0A7t3eW3xwcvq05mLcVa/
+	 NskMzWbX49N8imnDHl+LL9qG21vM4hkdW15ZEpoVUGzTURT6dizv4mwLSvezmbkroF2n1
+	 cR7JxoU47aRAWPhpeDTusUPnDH0f07fL5QEzW0p3oedsanLgbmZ0CCqvSnvfhj+3x4A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04FE91F000DE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 41EA91F00AE8;
 	Mon, 21 Dec 2026 00:35:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797813303;
-	bh=KVXir/7JgHWMav26M4AOp+G6+H9rPoEWpcx6qlK/+Nk=;
+	s=k20260515; t=1797813304;
+	bh=aQuxQCrO2ZxhSLJ1XRd+xrCFhPovjL4RcFP9ubvey2Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d6ZwI8rZKRJnoNzBFY3lf0Pi7cTiAgFy3+ogFavaIhAP8kjXvw0O+lu8HJoCi93el
-	 /KfwL4Wbp/G/Ue8k/bfef0f5Q2H16K1Xc8CqMf7IqnugF670q/LhBOhmXme2SYtx8r
-	 GyMPsNgIYo+S7xW/Ft14iSJnYRapJ1Ox0z5V/a3AxZfy9KY1guMtqPFCnhNTAF/RIA
-	 LnOzgTDySRkfa4Q+AFuTqIGakWMpkHl9F0EL4uN1aHWlSI76fN256CmIQxKQFb50Oy
-	 J5Vh8EInOz5gL7LtyhoUM1ux3enZTQ8FH0DC6fH0P9BPHjuK1trlMR1f+liK+sxXzP
-	 Xpv2YG1vDI8MQ==
+	b=b8qj3nS/SWuzc4GlIpEpBV26HhXKnoeA35lpKa8LmgZ7s9nK5fJPBCr5p7bqgJszI
+	 ltWvLA/tegLvqCzAogqmagdYTt16wM+OAOw3vukXnL5drJ/Adx3ZhIxR0c1CD5+V2f
+	 4Yn9JeeinF6X3iSr8Rj0uATTv+UfPET0BOmOQ/68SHF2klhSeYaGbpreeC5RHm4mhj
+	 rWRoe3qY3tpF62jLOuoVye/PVbc5YKp0MdMYX9TdjPDDx16onhFJQ+NhgDUteDh+Jq
+	 pZ1xl6/YY6oLUmNjqSVGOndhOMCNz5YkzS016Pui6TrWUV4FRxARWVqQdnFc1iuwQg
+	 RllxxUhtggYwA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A48055E61;
+	by lkml.kernel.org (Postfix) with ESMTP id C215A55E65;
 	Mon, 21 Dec 2026 00:35:02 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 00:35:02 +0000
-Subject: [PATCH v3 1/4] mfd: sec: Skip IRQ handling during sleep without an
- IRQ chip
+Date: Mon, 21 Dec 2026 00:35:03 +0000
+Subject: [PATCH v3 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-regulator-s2mpb02-v3-1-98160fd7eabf@gmail.com>
+Message-Id: <20261221-regulator-s2mpb02-v3-2-98160fd7eabf@gmail.com>
 References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
 In-Reply-To: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
 To: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
@@ -93,11 +92,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
  linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813301; l=1699;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813301; l=3515;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=5Pf9deFdjbkaIFhN7KW7Vw3u8zq23ZbLJpnSKMSP4Ug=;
- b=QSLe2mWSvHcTmfo2gC2XvjjvJoJf3eh/s8NhUY3TK1rzSJneDA1CrkHLv2gXyRm15j1j8lauE
- oTvjInmjoOvD3Da2rJ+G8RtC+YQGW7pxus2XkfM5XoxrKn5g4ipSOOJ
+ bh=GxZDMNw7jx/R+JbxwiJTv4j+4ef4d/WBCJguNIEh2hs=;
+ b=zuwP1VyJU5mCdIKd2kTB3sWGbllh1/bLOOPzY5dCatk54eVMzaOsfFmmxqT9OEGRTka46opT0
+ Zy1LpW1cMxXC3a4wO160kfUq0pFHwJUbJrDX/jgOPidS6rLBXWbhO3n
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -108,54 +107,134 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The PM callbacks unconditionally disable and enable the PMIC IRQ.
-Without an interrupt in DT this operates on IRQ 0. For S2DOS05 the
-IRQ setup also returns NULL even if firmware supplies an interrupt,
-so the driver could mask an IRQ it never requested.
+Describe the PMIC at its shared I2C address, including its interrupt,
+two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
+flash LED outputs. Boards can describe the functions they use.
 
-Clear the saved IRQ number when no IRQ chip was registered and skip
-both the wake and interrupt operations in that case.
-
-Fixes: 360d15d6ef6f ("mfd: sec-core: Fix IRQ handling after resume if this is not a wakeup source")
-Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/sec-common.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 113 +++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
 
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index f852564..81d8ea8 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -220,6 +220,8 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 	irq_data = sec_irq_init(sec_pmic);
- 	if (IS_ERR(irq_data))
- 		return PTR_ERR(irq_data);
-+	if (!irq_data)
-+		sec_pmic->irq = 0;
- 
- 	dev->coherent_dma_mask = 0;
- 	dev->dma_mask = &dev->coherent_dma_mask;
-@@ -324,6 +326,9 @@ static int sec_pmic_suspend(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
-+	if (!sec_pmic->irq)
-+		return 0;
+diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+new file mode 100644
+index 0000000..34472e0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+@@ -0,0 +1,113 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/samsung,s2mpb02.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- 	if (device_may_wakeup(dev))
- 		enable_irq_wake(sec_pmic->irq);
- 	/*
-@@ -344,6 +349,9 @@ static int sec_pmic_resume(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
-+	if (!sec_pmic->irq)
-+		return 0;
++title: Samsung S2MPB02 Power Management IC
 +
- 	if (device_may_wakeup(dev))
- 		disable_irq_wake(sec_pmic->irq);
- 	enable_irq(sec_pmic->irq);
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  The S2MPB02 is an I2C-controlled companion PMIC with two buck
++  converters, a buck-boost converter (BB1), eighteen LDOs and a flash
++  LED controller. All functions share one I2C address.
++
++properties:
++  compatible:
++    const: samsung,s2mpb02
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  leds:
++    type: object
++    additionalProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[01]$":
++        type: object
++        $ref: /schemas/leds/common.yaml#
++        unevaluatedProperties: false
++        properties:
++          reg:
++            description: Flash LED output index, starting at zero.
++            enum: [0, 1]
++        required:
++          - reg
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      bb1:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description: Buck-boost regulator.
++
++    patternProperties:
++      "^buck[12]$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single buck regulator.
++
++      "^ldo([1-9]|1[0-8])$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single LDO regulator.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@59 {
++            compatible = "samsung,s2mpb02";
++            reg = <0x59>;
++
++            regulators {
++                bb1 {
++                    regulator-name = "s2mpb02-bb1";
++                };
++
++                buck2 {
++                    regulator-name = "s2mpb02-buck2";
++                    regulator-min-microvolt = <1000000>;
++                    regulator-max-microvolt = <1200000>;
++                };
++
++                ldo1 {
++                    regulator-name = "s2mpb02-ldo1";
++                    regulator-min-microvolt = <1800000>;
++                    regulator-max-microvolt = <1800000>;
++                };
++            };
++        };
++    };
 
 -- 
 2.56.1
