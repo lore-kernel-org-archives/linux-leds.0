@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797853183;
-	b=W7XsC8oBCDTxS6X9MG20PZ3oS7WagBy3ObB1UFsPw0Q3w4dCjJauVVWaaPU8l0ITOvie
-	 quAmBU0sBHiJsdhyr5Lnn2n17ujHbGQ3Uu7RqU/qZF+MyMJGHVxIhuWt/aG5T3LxROadl
-	 p5/FECDsIJGwEXYU0ZZnK8Y+xZ5lS3OZA7qzZgAlNZIKImH6WY7Ug8waWvaRjGMAclZve
-	 cewfNuzSezKdI27qu1YZv3ZPtoyXS9Xe+CdmGyhvzZOPOZjvmcXMvr0/gsdpGzwq5lDr/
-	 98zrkbJQvUc5EVK+viaaQrJwhRA5wvbhCQaQEaGYZ93LPlJdm2jPI+ixl+t+2N1DT+A==
+	t=1797853184;
+	b=afO04H7R7FBAkHLpoldp3TOKVltRKec4QHVY3/pAKbTDJa6qLgMXMS7cLB7t8JdxxZzn
+	 6Q/atERyWmZvzrhPZ5Zp5176qPDcl5vPnm0ibhu6uZ5FsIxFLrfiHeWXfNchzKeP2iPfx
+	 1w8N+PHxaUD+WwIa8HPxzWGRXQ44f7CoR/RoDqzMd16rA2Zy5a8PaAFylxMms0XSKHQQM
+	 cBxCd3gzAJhl57vifmAp7U6ujz1aMhQJfBeVCZ3Xw47k8rGYaJGafcEjuX8oAqakjwVj7
+	 FaBCet7cwvqQ+jXd/W7cCiZcNl9y0QHV/Y7LBwy7okxnjlbU2VsK590aMwzm4qzLBTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853183;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=OQASFghQNTTtGGP/X0w8e92DFfQ5GJ/LQ9M3ZmnvC9I=;
-	b=PT5+qvVjE+YYJvrJ6IA6UGDPbS6L7sCb0HaSTfan/8Kl9JiZ1Kcr082U9myYnuxJLxF6
-	 KYTWZo56FOOtWzL/hEUA5A4SjDzEFxfImwk/CwOmE7eVtRQ7tbjI/Fd4OFySO3Qv2DG5U
-	 eBO7XUvVMyANNxne8f3XacZkDSJYRwVbcrCoCZINN0J+RSmj0fJ/18q2GFRqNm/3JL6+H
-	 ZRdViHvQ7wmft80mMWYplaWAhESaOut4EIuYDtHykr7206kO5+SEYN1GufqwW67TU0r/X
-	 qU0mIlNROEPCM45exqtq14SZpYUsYZv6J51SEYVYpcs+8Eqk3GLWg3mAMpsn2FFWRQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797853184;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PF718YIKbOBa2sbRuTvc4nhIBKOuHvGeSGNfPJbJtPg=;
+	b=nh5HgZ/+IljZKYHTIqly9kqovDBFKJkHXTuRGmHQmU+RI0D8n/K7vbS0uV9wV94eXR06
+	 Mph8MIhUFXrfaeoEZzmyUCqhq114GcuVHRTx4S8PVlnM1XAA3Gvfx/ae2n/NSgmT+y7jW
+	 pYx54gL6bjmAFo2zTyBurEvwBjZ3+WuDQ58veWldeNCQanYL+vtaCLiyHyKgvJaN9yxno
+	 HB+856b1FS+bO1Ve70YvSBNOjF3XaencjyG2OE6GfzsQQDdk4EhtI+SbVvfX6dsAW/Qy4
+	 6WLXlo7SJpCy5JdN6Epo+SegZ1cydnyixitz1M39vSaqNcjlHnE6Kq5RNBG0auzsyTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGn9ww9f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmpWecgu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701AC606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AD2606A339;
 	Mon, 21 Dec 2026 11:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JGn9ww9f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fmpWecgu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797853183;
-	b=N5EBFUUiWZ87jez98NI6Tzl2ICeMneuLiQWxkkYR83as5+fqaJxwEuJkJsy1kTST6ijC
-	 g85eh5eZlFKq1lNZsKfS7EAwp/q/s/J7CWAmlnN0fmv6i52qQlPCyq/OrSXZ3zYtmzX34
-	 m1iVeYYppQmhGkojso2ndsvJst71ly+EZ78Qn/6GW1hFSYu3GD2Z7pfoZlRYeFSt5bDpt
-	 yAQE223Gm1M9XQElg/ev+vv5K6y/GeJzPbQ/c6oNSr4JlrB1yZJ9muSwRDumqwZGRRyV3
-	 okrKo6tsISUfGkn4nmOEhItMoozm7cwZdKjBWAEjuCTzMI8gybBYscSRO1U7OUYnt8w==
+	b=X4urZi9hUW6bNOokqO5cg02qxmwFZdfcY5/BNcQ6ja0Lic2gJbMP2oRg3n3QNs8cgs+Y
+	 /S7ZUyqjI/elPZyCv7NOVECBJzdacWDZeEq8sqtco5Z/dR0WApNplPc+rIHb8d4nQmpsK
+	 /yHAkmGTWYQnrGy9hA0kmfdaX0GbJ03YEa+5RCflRXfoXjh9gWR1DEYeNOq2di+wGsQSa
+	 i1XmeTf5a1Xsm0OXJ7PzzJXkV3Thz6/Va8yOtQQDEoYnH2OPNYQB8QIkPwfM2t7Czig/9
+	 udOn9eexzdnBcm6LDigMlVU4QK5nKzHc7+id3WtsDfmixTigSVs/+DBaPBLyDL5GWbQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797853183;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=OQASFghQNTTtGGP/X0w8e92DFfQ5GJ/LQ9M3ZmnvC9I=;
-	b=0+fc3rCWycohvA4ulzCzjU4bYMf7a26IUOYrvbx1GB3J9kOwAsriA4LBiaqGRC3mr8K3
-	 pFJhqPklRe0b1t0ZiuWVFAmI1jf1LYrecBvukK9hvw09ICsfYQ6O9UJKd61XS27O/wArT
-	 pc5Bmcwj6AFFPpZIymhRIx4JZYI5jKfT9siJX8tP/Fa2wFWc1dbMtPy1MnUxf/8JblC7h
-	 X2Llm3ekjLTgyZGBmiiOhDFyPQuYbnH2AFDzKG5Vh6rHT00MnzH3us4RtvsRTOzaJlVfG
-	 gaK0m4iz8mkUsOhykbZ++A8biP/JdXqY2Lz0LsJ9mLV1Y9MrQAX/dKagq2K4fHsUWLQ==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PF718YIKbOBa2sbRuTvc4nhIBKOuHvGeSGNfPJbJtPg=;
+	b=Q/9B6xNe8UEy+tBo4c0P6O8RBNtnqUQCs8a9Xb8ZjttbCuYGkquBtlzpMb1eZzWFwF4Y
+	 Sm5qs1Jtdgh2mZTNZUm4twKfGsHGutqPjsdv2S5oT2I/DyXWfRwe/2UsyD+1CMVhj6lqe
+	 e/+eu08xRL/VTGD3yHa97mnizzgyju+E+9A/ABpbB5LI6Xd78+gRqY9v7WRoa0RHFph1l
+	 kiJDIIXszsM4+of61IrIsXn0hhfGqE4PLgLGOkVDybl11lOYNf8ZAPLca+Fo6D7gZrd5k
+	 Se+trM0ODpg3TVteXAu0wEOUCNr5Cu2a5Cporuc6pHe1p8Dib6y7qz9KLj6vuF3peOQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 958891F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id A8B661F000DA;
 	Mon, 21 Dec 2026 11:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797853183;
-	bh=OQASFghQNTTtGGP/X0w8e92DFfQ5GJ/LQ9M3ZmnvC9I=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=JGn9ww9f5xgCiIbjvsu86gJOJASFUOuByybyNBVZpGqtWYVXBqsPBZ9A8dcuy973d
-	 xyRnMaLObjprBw6VDChi2HsNUMyVd6mMHJauLuegWpZEQNfRhaOOcsvcBxrzoCJ4TR
-	 /6XbPWTFloIWhzN+jdx1XY3nUoxjW6GJ6dYl8GbXM9z7Tu7zUcGudriIo55Tnzu/WX
-	 4OU44EfqFRdBp/pCCiYDHRe1/oPBb6Zgfh3vCgCmpQgT8kO6Y/BE3EYLRB5QDA9KH+
-	 BZsoyh5Gsy8UNEJxuFZGztxdBXmwzU9vNWh4r0RtzJ0/Rzjrqv2AdOA7fAWKq8whtH
-	 bbVp1gWrbthCw==
+	bh=PF718YIKbOBa2sbRuTvc4nhIBKOuHvGeSGNfPJbJtPg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fmpWecgu0OikuIgDgVpXHSRyKblq4ye2xHbwqVAZZv/MCD2J4vEUicS7x0zM2YY8o
+	 vDlozlxn6XAO4HQY3Q/H0i1NI8NmCw8vVb88ZmDWN8EBmpiZEl5GQQDMRIH1h/Ra8k
+	 MRDRwmovY3ZE1W13j3j3A6QytVrMG1gZPPJf7VKkR6A63qKvgsFxAVihEHCbEaudHj
+	 rKVqMUZLnAGI3gWUb8f+LUOzTxVRH2JTJk89yVehXwMWYx7TyidZkZHHSzdgHzD4Jw
+	 lGDDXteDsBvnrWbZDZ9P/r7E9DjqtA09JsvcSRln2QnNu5ISmGJ88KhNfqCbavgd7J
+	 +irLx5a8IrkmQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EA09C561FC;
-	Mon, 21 Dec 2026 11:39:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3600D561F1;
+	Mon, 21 Dec 2026 11:39:42 +0000 (UTC)
 From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Subject: [PATCH v2 0/4] Add support for PMI8950 2-channel SPMI flash LED
-Date: Mon, 21 Dec 2026 12:39:38 +0100
-Message-Id: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
+Date: Mon, 21 Dec 2026 12:39:39 +0100
+Subject: [PATCH v2 1/4] dt-bindings: leds: qcom,spmi-flash-led: Document
+ PMI8950 flash LED
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -84,12 +84,9 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Oyw7CIBREf6Vh7TWA2Icr/8N0AfRWMC0QqI2m6
- b9b6tLE5ZnMnMxCEkaLiVyKhUScbbLebcAPBdFGujuC7TYmnPKScc4gjLZuzhT6QSYDA3YgNFb
- YYympYmTbhYi9fe3OW/vl9FQP1FMW5YaSCUFF6bTJ0Y8yd4xNk4/v/djMsuvfh5kBBVGp8iSEx
- Lrh1xD95N1xRNKu6/oBdEJyb+gAAAA=
-X-Change-ID: 20261221-pmi8950-flash-led-4ce7efe6a0b1
+Message-Id: <20261221-pmi8950-flash-led-v2-1-03eea740e2b6@proton.me>
+References: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
+In-Reply-To: <20261221-pmi8950-flash-led-v2-0-03eea740e2b6@proton.me>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
  Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,86 +96,149 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
  devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=3466;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797853179; l=4474;
  i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=IawYs0eFjoEMYu++LmR7qDL4wcuk955cy5S8fVtX2ME=;
- b=0KkBk9a30PeN2I7Ay9059HJZzWvA1/uPxzrIRCU58yQ3ez/UPcIVjrJp4c/6gtu8rjS9EZ8rv
- O13GJC3iwaGD0XLqF9yOOO1PNjR8UiP+7x3Muo07cGep9iN5GVTJjsm
+ bh=cIas/cHvAS4k9lZPFwGhiNfyvXlwMcr/uSDg064u35w=;
+ b=A4swZyhRkUgiIOJbPArcqwc+s3h+gk8zfsXurJrwPM5e4tZJRvRMSf1nyeTWpKREcijPKnQTE
+ jDn31LxkGejAUCExwVlhM0IUuJu7serENjfyRJzUPuERA5fPAfBgcpE
 X-Developer-Key: i=devopenm@proton.me; a=ed25519;
  pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
 X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
  auth_id=1792
 X-Original-From: Devon Openheim <devopenm@proton.me>
 Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-This series adds support for the older 2-channel SPMI flash LED
-controller found on Qualcomm PMI8950 PMICs (register block at 0xd300),
-reusing the existing qcom-flash driver via a small hardware operations
-table so MVFLASH support remains unchanged.
+From: Devon Openheim <devopenm@proton.me>
 
-Patch overview:
-1. Document the qcom,pmi8950-flash-led compatible in the existing
-   qcom,spmi-flash-led DT binding.
-2. Introduce a qcom_flash_hw_ops vtable in leds-qcom-flash for the
-   existing MVFLASH implementation.
-3. Add the PMI8950 2-channel flash/torch/external-strobe backend,
-   including reaping timed-out flash strobes before enabling torch mode
-   so subsequent torch requests do not get stuck returning -EBUSY.
-4. Add the disabled-by-default pmi8950_flash node at 0xd300 to
-   pmi8950.dtsi.
-
-Board-level enablement for Motorola Moto G5S (montana) is kept separate
-because its devicetree series is still under review.
-
-Tested on Motorola Moto G5S (MSM8937 + PMI8950) running 7.4.0:
-- Both torch channels (white:flash and white:flash-1) verified at low
-  current (~25 mA) with regmap verification on 0-03 (0xd310/0xd342/
-  0xd343/0xd346/0xd347/0xd3e4).
-- Short flash strobe (250 mA, 100 ms safety timer) verified; hardware
-  safety timer expires cleanly (flash-timeout-exceeded).
-- Phosh Flashlight toggle via feedbackd verified on hardware.
+Document the Qualcomm PMI8950 2-channel SPMI flash LED controller
+compatible string and scope its channel count, led-2/led-3 restriction,
+and 12.5 mA step current limits (torch up to 200 mA/ch, flash up to
+1 A/ch) in an allOf if/then/else block so existing 3- and 4-channel
+controllers retain their original constraints.
 
 Signed-off-by: Devon Openheim <devopenm@proton.me>
 ---
-Changes in v2:
-- dt-bindings: scope PMI8950 led-sources, led-2/led-3 rejection, and
-  12.5 mA current limits in an allOf if/then/else block so 3/4-channel
-  bindings keep their original constraints.
-- core: deduplicate shared MVFLASH setup in qcom_mvflash_setup(), add
-  shutting_down guards across all enable paths under flash_data->lock,
-  parse all DT children and run hw_ops->init() before registering LED
-  and V4L2 devices, unregister LEDs/V4L2 explicitly before shutdown and
-  mutex_destroy(), store per-LED limits in microamps, and use
-  DIV_ROUND_CLOSEST() for V4L2 intensity conversion.
-- pmi8950: read-compare LED_TORCH and write via SEC_ACCESS followed
-  immediately by regmap_write(); make LED_OFF/strobe-off/external-off
-  no-ops when not active; use DIV_ROUND_CLOSEST() for torch stepping;
-  track hw_strobe_mask and clear FLASH_2CH_STROBE_HW only when unused;
-  share flash programming helper between strobe_set and
-  external_strobe_set; compute controller-wide max_flash_curr_reg;
-  reset timeouts only when both channels are off and mask fault bits
-  per channel; commit state and roll back ENABLE_CTRL_REG only on
-  regmap success/failure.
-- Link to v1: https://patch.msgid.link/20261221-pmi8950-flash-led-v1-0-47b6344ae892@proton.me
+ .../bindings/leds/qcom,spmi-flash-led.yaml         | 83 ++++++++++++++++------
+ 1 file changed, 61 insertions(+), 22 deletions(-)
 
----
-Devon Openheim (4):
-      dt-bindings: leds: qcom,spmi-flash-led: Document PMI8950 flash LED
-      leds: flash: leds-qcom-flash: Introduce hardware operations structure
-      leds: flash: leds-qcom-flash: Add support for PMI8950 flash LED
-      arm64: dts: qcom: pmi8950: Add flash LED node
+diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+index 3bfa24ff5..89ea5b0d5 100644
+--- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
++++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
+@@ -12,11 +12,12 @@ maintainers:
+ description: |
+   Flash LED controller is present inside some Qualcomm Technologies, Inc. PMICs.
+   The flash LED module can have different number of LED channels supported
+-  e.g. 3 or 4. There are some different registers between them but they can
+-  both support maximum current up to 1.5 A per channel and they can also support
+-  ganging 2 channels together to supply maximum current up to 2 A. The current
+-  will be split symmetrically on each channel and they will be enabled and
+-  disabled at the same time.
++  e.g. 2, 3 or 4. There are some different registers between them. The 3- and
++  4-channel modules support maximum current up to 1.5 A per channel and can
++  gang 2 channels together to supply up to 2 A. The 2-channel PMI8950 module
++  supports up to 1 A flash current and 200 mA torch current per channel in
++  12.5 mA steps. When 2 channels are ganged, the current is split symmetrically
++  on each channel and they are enabled and disabled at the same time.
+ 
+ properties:
+   compatible:
+@@ -30,6 +31,7 @@ properties:
+           - qcom,pm8350c-flash-led
+           - qcom,pm8550-flash-led
+           - qcom,pmh0101-flash-led
++          - qcom,pmi8950-flash-led
+           - qcom,pmi8998-flash-led
+       - const: qcom,spmi-flash-led
+ 
+@@ -56,23 +58,9 @@ patternProperties:
+             items:
+               enum: [1, 2, 3, 4]
+ 
+-      led-max-microamp:
+-        anyOf:
+-          - minimum: 5000
+-            maximum: 500000
+-            multipleOf: 5000
+-          - minimum: 10000
+-            maximum: 1000000
+-            multipleOf: 10000
+-
+-      flash-max-microamp:
+-        anyOf:
+-          - minimum: 12500
+-            maximum: 1500000
+-            multipleOf: 12500
+-          - minimum: 25000
+-            maximum: 2000000
+-            multipleOf: 25000
++      led-max-microamp: true
++
++      flash-max-microamp: true
+ 
+       flash-max-timeout-us:
+         minimum: 10000
+@@ -87,6 +75,57 @@ required:
+   - compatible
+   - reg
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: qcom,pmi8950-flash-led
++    then:
++      patternProperties:
++        "^led-[0-1]$":
++          properties:
++            led-sources:
++              items:
++                enum: [1, 2]
++            led-max-microamp:
++              anyOf:
++                - minimum: 12500
++                  maximum: 200000
++                  multipleOf: 12500
++                - minimum: 25000
++                  maximum: 400000
++                  multipleOf: 25000
++            flash-max-microamp:
++              anyOf:
++                - minimum: 12500
++                  maximum: 1000000
++                  multipleOf: 12500
++                - minimum: 25000
++                  maximum: 2000000
++                  multipleOf: 25000
++        "^led-[2-3]$": false
++    else:
++      patternProperties:
++        "^led-[0-3]$":
++          properties:
++            led-max-microamp:
++              anyOf:
++                - minimum: 5000
++                  maximum: 500000
++                  multipleOf: 5000
++                - minimum: 10000
++                  maximum: 1000000
++                  multipleOf: 10000
++            flash-max-microamp:
++              anyOf:
++                - minimum: 12500
++                  maximum: 1500000
++                  multipleOf: 12500
++                - minimum: 25000
++                  maximum: 2000000
++                  multipleOf: 25000
++
+ additionalProperties: false
+ 
+ examples:
 
- .../bindings/leds/qcom,spmi-flash-led.yaml         |   83 +-
- arch/arm64/boot/dts/qcom/pmi8950.dtsi              |    7 +
- drivers/leds/flash/Kconfig                         |    2 +-
- drivers/leds/flash/leds-qcom-flash.c               | 1154 +++++++++++++++++---
- 4 files changed, 1099 insertions(+), 147 deletions(-)
----
-base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-change-id: 20261221-pmi8950-flash-led-4ce7efe6a0b1
-
-Best regards,
---  
-Devon Openheim <devopenm@proton.me>
+-- 
+2.56.1
 
 
