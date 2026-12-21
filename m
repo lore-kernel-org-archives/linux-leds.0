@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844668;
-	b=NE274j+mC90cUh2n8npKeSdPBVpDxTkRFXlgiy7l5raVd5Tk4Ur0rtaR5+2I6p12QmAm
-	 OMJZqP9py+2Y2mF4QkAFwoQ/pBt+r6bjRQ4bIRxdi3IZZDQb2JqO4N6Siwndrk9lPlQcI
-	 uSiLig9jPSUZWiI7aM5kiI0yh/VA76XVNKiEUSdxQlpzk+BEM1dHyXe4E3n0zgNnK8u/4
-	 2l9zFPSsp8zt7OwdyUJCf+yq/APDkYHkKuepTkT7z/Ka5Fz94+7bo+BKsBu+LnFlpDoFn
-	 u/n0ObXCrRUY12uQdRkInF9H2lgNyiLwb2W589Zconx+pFkEGyDzQlgRYV9NMhznz2w==
+	t=1797844794;
+	b=5rPRYXW2A/Gy+73UTza8Q2R8abcDQE1+rOnz+LlxtHtAcZoTHNG36u9NAduBc3muMBMq
+	 beLC0QtorTbBHMDfj/wTMhKDCjZFPpsS/5DkmJS0MsnMbZwEO6grt/7umEBW4irEgjzC+
+	 x2yEfBBAP5S7M4hjhPkdNEgZgb7bjXV9TJe+iFyo/Xez9p4MWg69MGmMIngHlPLXiuYIy
+	 BaskwL7+HPvpvyPKUMdIQv/wjxJtCY15oIyiVLdg8zNw6i67RKIr2VMoIzTz2FnlvE/Bd
+	 h1FvBeXpViZxHjFqQEsXbbR4Jl/TOVuTC2OL/fjZIh7ewEyLKSbPBg3Fvc+WqV+wdpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844794;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BBuT5Nc5jD/FZW9CsZprkXb295uYFvPFt6UlSjPj3gU=;
-	b=a7v6ROczsJmKe5LN6jxeX5U2dB/rNXEUxNUiP8UsGaYVkL+yM7V7JdDfL9EFtaFdWbOF
-	 apdBGUX0ujBWFq/guKfLcJNGYRuKpr39F/TgHFpeczQch6rmhCj5d0+Id/My3EDjM01+F
-	 9VlaQouHiLOg5W5Ch1fbz0NEoDxqIso8fk/h2qlWZzchrVmgwBzU5Ioq4ZRj/PhWHkEqM
-	 xbE3tnUbDzL+GVJ7XyQhfef/bkVXdBw8/VTP0+9x96WtwtYbhKlZwKq3aG7+aOKfMjTIu
-	 cNDFaRpZUgFlLDrXpr0/YWI6WtR+7neNTRQboe4Gj9n81Nhq3srLRXq6huZtbwa7QjQ==
+	bh=dBOKjmBtBNMrFQmoJOH+bAumrHiQZ9UkZMcL/hk5/o8=;
+	b=u9h4bbEcdC7pX3GFUuNPSG8EYoN+jL0Tzmk8nElsxhy3sDCE5APqCCoTqFWeHq2wMEib
+	 5wSY0Lk7Cp2FRd4T4eOxOJSfR+RzMCDb9xs7RtcHfKuzXXiA8Y8PXLblay9KVZj4VwEyi
+	 IbEHeSIS8NLUdjAYmLrizRyHyIdIQOCE55w7cVnJDJCxxTxDSLW9h+LM2QRzg5Yh5xjU5
+	 nn2UPYgklj43p00Mj9CtTuj+S1BK5V9VkykYZo9CZbzStp0XNdKbLkIqYM9Z3RIl4Y9aD
+	 1250hXqce4juLsqOGaxuE9gzAizmtlvufEfaPhGrINydKx3Lk8oyXSfdYGupPE38i/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bB2wKGYF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oIjyZLX/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7322606A31A;
-	Mon, 21 Dec 2026 09:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F17E606A31A;
+	Mon, 21 Dec 2026 09:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bB2wKGYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA151F000D9;
-	Mon, 21 Dec 2026 09:17:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIjyZLX/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D2D1F000DB;
+	Mon, 21 Dec 2026 09:19:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797844668;
-	bh=BBuT5Nc5jD/FZW9CsZprkXb295uYFvPFt6UlSjPj3gU=;
+	s=k20260515; t=1797844794;
+	bh=dBOKjmBtBNMrFQmoJOH+bAumrHiQZ9UkZMcL/hk5/o8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bB2wKGYFSU8RjhPr8vhGlLvPUP7/lcrWFKFYYDRxAYjPc8Il31tl6KKFX5SZ1Foe0
-	 721iBgGxYKYGwsJZImwGA2Dw2SnL936j/VvFfeqWOCCcL3UZIf4QIHR9irN6Cjb1Sc
-	 m7zrYbJRVT2VyVIb/vREG5xA3vmVqe3NKxejqYjRAUZjR4D4nUEI+rzKZFUpvpufUj
-	 I+rAiMIzBnsIkvjtgnT9s8G23zxVMASMLxjRp3hsW1e28zsEs+9Sx0rakfYcza6ypw
-	 SnaqelSf5BMhp4aoRWUKUPWtaDS47++u8Jt9MLl27sLd4aXnY0+W8J0YYhfhWfV/4O
-	 c5h0301KeREzA==
-Date: Mon, 21 Dec 2026 10:17:44 +0100
+	b=oIjyZLX/SBgCjiwoVocj/E/kxHI+slIoUQny+p+we+tHtFryLi76Hpv4M0bcvZGDE
+	 7M6c23Mp0nasQ1e/jFu7ijQwi6xLnJtmQ0aX2CEcJAWn7j9bRkebR//viYHC9sCzev
+	 XwqCagNjomeSITTK9qAI1JpOH9uodPUV26S5dW/AkHXtVCmfnO54fdDLUJO05TsslN
+	 8MzJaf0YfgG8ozdFyvAKseorTlb4DIJR0Imx+f82SPQkjohrfYFTCe3hlfqGzB64Ct
+	 At6nylXl2zu/T0zr06ueEI0ebjfKRSGEBDynSV5+zGNMdm63Jlb/c6Rxb97qGbUoR5
+	 2aYX4xysvRzHQ==
+Date: Mon, 21 Dec 2026 10:19:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jiang Tianyou <jiangtianyou189@gmail.com>
 Cc: krzk+dt@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
 	lee@kernel.org, broonie@kernel.org, lgirdwood@gmail.com, robh@kernel.org, 
 	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org, 
 	mfd@lists.linux.dev, linux-samsung-soc@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] mfd: sec: Skip IRQ handling during sleep without
- an IRQ chip
-Message-ID: <20261221-debonair-voracious-guppy-3f323f@quoll>
+Subject: Re: [PATCH v3 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
+Message-ID: <20261221-caped-fossa-of-attack-c5cdc3@quoll>
 References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
- <20261221-regulator-s2mpb02-v3-1-98160fd7eabf@gmail.com>
+ <20261221-regulator-s2mpb02-v3-2-98160fd7eabf@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -62,41 +61,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221-regulator-s2mpb02-v3-1-98160fd7eabf@gmail.com>
+In-Reply-To: <20261221-regulator-s2mpb02-v3-2-98160fd7eabf@gmail.com>
 
-On Mon, Dec 21, 2026 at 12:35:02AM +0000, Jiang Tianyou wrote:
-> The PM callbacks unconditionally disable and enable the PMIC IRQ.
-> Without an interrupt in DT this operates on IRQ 0. For S2DOS05 the
-> IRQ setup also returns NULL even if firmware supplies an interrupt,
-> so the driver could mask an IRQ it never requested.
-> 
-> Clear the saved IRQ number when no IRQ chip was registered and skip
-> both the wake and interrupt operations in that case.
-> 
-> Fixes: 360d15d6ef6f ("mfd: sec-core: Fix IRQ handling after resume if this is not a wakeup source")
-> Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
+On Mon, Dec 21, 2026 at 12:35:03AM +0000, Jiang Tianyou wrote:
+> Describe the PMIC at its shared I2C address, including its interrupt,
+> two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
+> flash LED outputs. Boards can describe the functions they use.
 
-This does not look like right commit. It did not touch the seq-irq file,
-no?
+Drop last sentence, pointless.
 
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
->  drivers/mfd/sec-common.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-> index f852564..81d8ea8 100644
-> --- a/drivers/mfd/sec-common.c
-> +++ b/drivers/mfd/sec-common.c
-> @@ -220,6 +220,8 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
->  	irq_data = sec_irq_init(sec_pmic);
->  	if (IS_ERR(irq_data))
->  		return PTR_ERR(irq_data);
-> +	if (!irq_data)
-> +		sec_pmic->irq = 0;
+...
 
-Honestly, also 360d15d6ef6f is not buggy I think because each device had
-an IRQ that time.
+> +  leds:
+> +    type: object
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      "#address-cells":
+> +        const: 1
+> +      "#size-cells":
+> +        const: 0
+> +
+> +    patternProperties:
+> +      "^led@[01]$":
+> +        type: object
+> +        $ref: /schemas/leds/common.yaml#
+> +        unevaluatedProperties: false
+> +        properties:
+> +          reg:
+> +            description: Flash LED output index, starting at zero.
+> +            enum: [0, 1]
+> +        required:
+> +          - reg
+> +
+> +    required:
+> +      - "#address-cells"
+> +      - "#size-cells"
+> +
+> +  regulators:
+> +    type: object
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      bb1:
+> +        type: object
+> +        $ref: /schemas/regulator/regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Buck-boost regulator.
+> +
+> +    patternProperties:
+> +      "^buck[12]$":
+> +        type: object
+> +        $ref: /schemas/regulator/regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description:
+> +          Properties for a single buck regulator.
+> +
+> +      "^ldo([1-9]|1[0-8])$":
+> +        type: object
+> +        $ref: /schemas/regulator/regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description:
+> +          Properties for a single LDO regulator.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+
+Make the example complete - interrupts, leds.
 
 Best regards,
 Krzysztof
