@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946508;
-	b=i6c30aZjpDSJ70tHVZWj8kWmo6mu/Y+ZOvL1NiNAAyBHEo9EfKbnLRMwav1QBhiTXOs+
-	 GN8FLc2bi7eZpbvvHbkKq/nd7nd5BPMkxeQ41PIFRQ1hX57p8hT1qntzRMrL5RU3F5TG6
-	 WnzMeaibzeQwYYJr5iEwy3kgUTGTwH5T15n7DhneoqMS/E3Zd04ed9mMM9l7jTQqPbvqc
-	 I0a3dLUMw8QA3ZVy/60zXWjvgtvgP99/wUb/zKStOms0g6BFQuSQw2O/E/ixwO0v+dXiP
-	 hHMHogORVyKBixoy0sKmgyQyQoc37k/DUtKq1Hf8DdeIAX+zH5G/MjSiNOWouSDyukw==
+	t=1797946509;
+	b=iz8yBb6Ry7q/1OjnC1PJ/KdQDaAWCD5t/EcDmT4INOWOMaavpFng0wSdxiN85pJ307+a
+	 e7GKRkJBJ3KxcTNIve5BMrepQiSQWjM3r3cJ4Ybl+KdUctu9T2lWJ247SnFXCCi+brNf9
+	 QUz1NJqqeVudf58P7DSwFAo/GlsYLtgsfjQ+beKYVyVEL4GA1tp6wCuxAAbUrIRzBcBPp
+	 v9sr9np4WmqwLX1c3FWxqb8oE11zEnHqvgZAffO8+hOAWK+Nimon1qfbgKz3BhzHa73NN
+	 /ckI06E0PGjpucZf1dteFeYttXGCRhwF0qRFonmwy5SNYn7utGotXbtVTR25gC5MhxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946509;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=B23NrfxYJ30VP+FdlnG5WMRc1y3gLLUDCoL68ESpofM=;
-	b=WUBPq+ZOPJh1gmfgw6Cbmkwqwtnim7WGBLkVHM+GBcPjbSNlLRAogSsyb6CHtaPWu8LZ
-	 36XuPVPlD/2Fu3Vfp9FAqiIjg/9VzvbtHlfXIjwCHfS8A+0Gtk5UYKAdRYBNVfhB6uLyv
-	 o8kIsTL+stA37VKL3FcM+/rdRvpSwqwuhEaKiWK5NzxzutaaQ+8S+540zOw/3xqa/ujCM
-	 bQY4vBCroLNbI4umJ/GQSWtGCmKH+gQtAuiAOvQqGUcZf6d2cKOZHefZnG2A2Ivjuj95z
-	 49UmdZs9fyZHXz//N+il5UDCl+g6t9Px1bxly9P5Scd9SfDarL41FffkdIU4jRPZWYQ==
+	bh=7yLHMT9fFeb9vt1k96efPF3x7CPIYQCNpyuQOw99kms=;
+	b=V6L6BKy+Me11jOXps172XuEzmFprsDpKM0vk+HJqdexMJOpBBwfisadaxNvy83FqlCaq
+	 iQt4aMObVVgn4jRNoWL+59DVVvnlC632pqPCPKiNHu6Twa+fcPwhOpnEuxWurWUsnASn9
+	 RtiFRwMi1qLyveXKgy8uh3nn4ufpsNIewYY9soxLbBr+5Gqd4gDtlV1XfRMkJ82hf7X1O
+	 QsWR/twvn3Dg5fFXdUBpukyKn8ZQUf4jLw0IynyQfoZqiK765G0mzKIyvecmkwcNs8lYd
+	 TtsKaZQgCKMHIyOwoEbYU90yMS8JMXgq4zKOd+yfmmubkwglxgR10i4llj/U6I/Rgmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UN6Yyugq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvOf6G3p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32C8606A688;
-	Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0B3606A339
+	for <linux-leds@vger.kernel.org>; Tue, 22 Dec 2026 13:35:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UN6Yyugq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BE81F000D9;
-	Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvOf6G3p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F2F1F008B3;
+	Tue, 22 Dec 2026 13:35:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797946508;
-	bh=B23NrfxYJ30VP+FdlnG5WMRc1y3gLLUDCoL68ESpofM=;
+	s=k20260515; t=1797946509;
+	bh=7yLHMT9fFeb9vt1k96efPF3x7CPIYQCNpyuQOw99kms=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UN6YyugqyKwzZqRaaQ5+bnaHPf0Pbz93mWnl8JAIB9I3b9r8rvRIhRLEl7J+wMyCc
-	 7buFm2fLuVAGN1Ubyt0SjS3Ztq6ISjf6gIuz/+kNF7+ajaMhVd9WkU9OmgQRDO4MpL
-	 pnMxaOcPIa3y++mHa0tZ4xA6SRbW4DIgiIBUsEi0KLscExNmiTGbDswNwSyf5LPnWW
-	 GT4IbRzJPah3NJ0VEYISWgzciNv5YTzpPw/iXwDMyn6MjMHYXvCLl6mtV4sVU6uTQf
-	 W7/3/+TlYezk+sM86Fv49RrwHI6CSiaCXxECTCudVw84xEhKA+6RTbKDfeiX0Vo/Vb
-	 8/esWC8F7yuxw==
-Message-ID: <sashiko-outbox-284400@kernel.org>
+	b=fvOf6G3pcSaR49hZhjBD1tMcMnNrAEUIsAcv0np6myxj8lkePkYBLnI3xO8235O9z
+	 vPOdsjJe8ktIE37TFbix1pzuWIks5bFfzc9nRkoN6y5P9XjQwIAkM3cMGartQfMUlN
+	 oWg/Oah4MvsIPs4QYMDsXOKXi8V3O3s9xYLpU+TZaQqp8sga1jpvgVWfrU0k6qPdPN
+	 4aWXYcrzWpdHUWTlNaVoRtbXvDti9Crzwdvi6F6ytpt0KZLvuWDZFCV/HNp6vhrXih
+	 fhcejY7L5zG6Prxtn4JdvI4gTo4/R88YMyaKG6wsBKedCreLAcfYJINt6MzNX7mDlx
+	 5zUVavd/MPyRA==
+Message-ID: <sashiko-outbox-284401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: leds: issi,is31fl32xx: convert to
- DT schema
+Subject: Re: [PATCH v2 0/2] dt-bindings: leds: issi,is31fl32xx: Convert to
+ DT schema and document missing features
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jun Yan" <jerrysteve1101@gmail.com>
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261222132506.337248-2-jerrysteve1101@gmail.com>
+Cc: linux-leds@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261222132506.337248-1-jerrysteve1101@gmail.com>
 References: <20261222132506.337248-1-jerrysteve1101@gmail.com>
- <20261222132506.337248-2-jerrysteve1101@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -61,69 +60,16 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 13:35:07 +0000
+Date: Tue, 22 Dec 2026 13:35:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: leds: issi,is31fl32xx schema omits issi,22khz-pwm
-  for is31fl3206
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit 860a036487c55378582c3d594b496fdcf71b8e95
-Author: Jun Yan <jerrysteve1101@gmail.com>
+- Patch 2: no issues found.
+- Patch 1 ("dt-bindings: leds: issi,is31fl32xx: convert to DT sc..."): 1
+  potential issue (1 Low)
 
-dt-bindings: leds: issi,is31fl32xx: convert to DT schema
-
-This commit converts the IS31FL32xx/SN32xx LED controller binding from
-the legacy text format to DT schema YAML, referencing common.yaml for LED
-child nodes and adding per-chip maximum channel constraints.
-
-> diff --git a/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml =
-b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-> new file mode 100644
-> index 0000000000000..79b3f73c84e18
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - issi,is31fl3206
-> +      - issi,is31fl3216
-> +      - issi,is31fl3218
-> +      - issi,is31fl3235
-> +      - issi,is31fl3236
-> +      - issi,is31fl3293
-> +      - si-en,sn3216
-> +      - si-en,sn3218
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  "#address-cells":
-> +    const: 1
-> +
-> +  "#size-cells":
-> +    const: 0
-
-[ ... ]
-
-> +additionalProperties: false
-
-[Severity: Low]
-Should this schema declare the issi,22khz-pwm property for issi,is31fl3206?
-
-In drivers/leds/leds-is31fl32xx.c, is31fl3206_cdef sets
-output_frequency_setting_reg to 0x27 and is31fl32xx_parse_dt() reads
-issi,22khz-pwm when that register is defined.  With additionalProperties:
-false, dtbs_check rejects valid issi,is31fl3206 nodes using this property.
-
-Note that commit "dt-bindings: leds: issi,is31fl32xx: add support for
-is31fl3236a" later in this series adds issi,22khz-pwm but still forbids it
-for all compatibles other than issi,is31fl3236a.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222132506.3372=
-48-1-jerrysteve1101@gmail.com?part=3D1
+48-1-jerrysteve1101@gmail.com
