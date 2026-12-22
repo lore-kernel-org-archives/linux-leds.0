@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797947717;
-	b=NB9ELbCrCgkfeQAU/ixZ4Ubsv8apqhvjCYswsoMHa0r0KTn7Yuloe7rOovcDnrnnHNMZ
-	 aYXn4Y4M8qduil68aqbEn+ATUI8EWH/jHUtAE6t8hnIcXKnwT8nW9r1JKF6nSurYACqGR
-	 3COz3JAjl0fa01XIPwslnVBHedmudRQcCFEdVY4vdQfAixTV22ckEdZ5UwZm9UoZnYmEI
-	 dBhsL/BeylKn4VvijKydohBKD/O+5jZVEmQhS3ZB9P8kCGYgIbqU1S0HMw1xSTeEy154f
-	 /3DZz11iQYZN2m7MH/SoO4TXnRx56dss0WhW2fPzijIrL1c7ivEzbQUzASJY7KDflCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947717;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2V7+RwErg9LUvn5paW3D+E+fqfdhdi41gtmcfUNixWc=;
-	b=bw3gmHl9HFzsK4wxqO3gB++kMIZMO2TUk6rc8I2XhFTFGi4dF6TReK3AiJhquWfVxpxw
-	 zIQNUrpEJ0kMeRB8Ha3Mzj4SQJtdeMiMXqG1RzsnYjzAri4QiuCHbwCNaOMOxjxGzv+Gp
-	 cmCVwbPN5W/Fef4GbiNXsGPpVTFNOnUj0keD4J8WwinBFifJ5JEiE1i+1WneefFrAsKlh
-	 43/oa0eWgRJxBezXFUpAKhoL7K68XjRCinvufTMFA9sS8i7wD7elVnGBtmd6Wmc1IIGcx
-	 +19Ifr2LRBdHCjXSvoh7amzK7oVGm3CWaFQKckrrk/i6DLHB5o89pgNIz++BJcmD84g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq4wGhd8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797948547;
+	b=ynBCEhccj5Ez5wBOaGEIoQ4NTZg9n3P8fcng8KiKHL8DZV0WB9nVA1ufD1cSZZQsd3jq
+	 4V/jm3Vo7mAMlXxkCMM8dvDgYxYtoO7u4zVVv818Dm6HUpsMZ/AAT8n3LI9BdMcqfhiJn
+	 qoK8wr/XMaB2u60It/byQDVlsXpk1Lu4zTECwDzGkaoCRaRb8oZYVYjXgZC3hZIS7umrs
+	 +hjyNVmkHUw5IxPQ4A6VxC1bq2MsAxUr53Ciaytmwhh5XC8zPQlRsdgLAR8SFyhzhVIVC
+	 STUPbtL7VnwaTsLObalZiHQlIpmIoYJCEQNasjTHAWf2bQIy3Z7i6W0FHLh1MAmyJ+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797948547;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=y7lDC8/J0iSKCWtAvbrWNsJk70CdXvlMoRLvOClU1C8=;
+	b=wVPGpcNSnxxQiGtzEJb33wJLv6BRepS1lxT6D/s3RNxz0lZh90Kq9sT9KWZdtTsqIcE7
+	 JLNuejl70B9b983uudO8wq+wKSRlQvgA+wScn/vDRfghFsNXSjTJwgV3Rg4fzpqOOv4ce
+	 /UVMOLOYpVJ9ivtD4VUBGksj8+EZ35dJAW9CZ7XRCxv//Os7b5zu9q+Np1pSwFxwiEtJT
+	 o3lnNwgzBVMG5v2K8uVTlE2/AaLvFj0a+8mDbZxScXG7H/7SIN6BzGsialsJzptc8VTVm
+	 wnWMW5v4nUNrezkkcgFRxA5EzaFJjqLQ22aHamqeXXeWFCtTeDS1RbqRZSHf6iWKdQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZMMHy2H;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92200606A336;
-	Tue, 22 Dec 2026 13:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C443C606A333;
+	Tue, 22 Dec 2026 14:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oq4wGhd8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797947717;
-	b=kbCkbQnlAxAhzFl/qfMHz6uWQOyF+QlCHf38g3RtWnaNRcuuue7bXLu6omfYCNXRNYCl
-	 5Dh2Gp7wxkRbvBf3o6M2mkvyijdyznCbZDqNi0fL+BsYrw7cQ2beJIEr9hf3X935wNUzn
-	 +6sdbToIpf/dfob+h3NVZJdrh5gOEF7164ziRxWdfa4vMeFqQkmWCK9nXdyRvtmGvp/MB
-	 NkWQCG8/hZxz4NUbqOIWhaS356zn2II/oHo5Vgm2XBd50ef3dLtuXVxYGF7hSIKLFxuY3
-	 HNm6qz+IuKG5paHs20a/d/DsM7jRJjTi53qT+bnjMd0mQg82wb70T/vuVwTfwzT5sMQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797947717;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2V7+RwErg9LUvn5paW3D+E+fqfdhdi41gtmcfUNixWc=;
-	b=EKvsJH12taqhOORaQ2GO+T7shyb/+aIQ/K6zC0yYry3MGG6eS/8YRT2TOTSrzeRf6xsF
-	 5UKMNF7nnyZum8xCmXvcG9in27J1m2sDALRj6h0bKBLh7Ewl/NL1KQc5TfML0wd3saQjg
-	 pQ3wwSaWQP8Itulx7KGYyOU3RcDTPSljJhK1n7vyxPw0h5k5lCvLcxDPZiBglijoRhpv/
-	 YYm8RWKFh2L+43hvNmpjnCmWTkRgrbUFzQUlZaZVNEaqkpu1vzszVp7Vkq3G35/kvjaBF
-	 78gaO/ZIcwTu/yVKFGkBvo9F0n9JZdkPY15cdwsl0XletzsNBY1WX6SHTg7P97J91tw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 192ED1F000DB;
-	Tue, 22 Dec 2026 13:55:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZMMHy2H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0C11F000D9;
+	Tue, 22 Dec 2026 14:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797947717;
-	bh=2V7+RwErg9LUvn5paW3D+E+fqfdhdi41gtmcfUNixWc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oq4wGhd8UEy2OjpuOvqulGeiEu1nLQ+NsRMB+ZfRT85Un8P+xf5jZ1accmQxSam+7
-	 5HaXcZE9/X4qVGoVrdElfzrB0qP/IXDfWdhiDJgTYlpKnnZnznh/92odH0YzC0KLQt
-	 bLqjT9MAkzENPjQWKqrLqE4Opf5s7XIOyKZcN1Ma04zd6tSKfuZVz61z2zJSDrQ9ZW
-	 bqYSoO6Io3GrY90xuNn5zc1ffCteKAvSRFBjBRp/PnpJ/lezGJnoYYZtLola4Hy6fr
-	 pQO3YJCxtpWlWM8/EOOQUpy/AVQiv1rkruWhGU8S8RfjSHP7AA9Q7Gev4a81agSQGn
-	 taY3Hm7P06DVg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C5A25680F;
-	Tue, 22 Dec 2026 13:55:15 +0000 (UTC)
-From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 14:54:54 +0100
-Subject: [PATCH v3 1/4] dt-bindings: leds: qcom,spmi-flash-led: Document
+	s=k20260515; t=1797948547;
+	bh=y7lDC8/J0iSKCWtAvbrWNsJk70CdXvlMoRLvOClU1C8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DZMMHy2HhjeBREuqPDEiwtADo1jvHnPCWB/RWeo/FOXFRxexIvCkG48a2zMFAX9TC
+	 fXA7MJf1kNLnOb94WelK+0yJXPbo5tx0JUuctyeuJZov2L5uv7ztB8XGGaRCrankEf
+	 MCf068Plz9OSWqQQ+5/AvxEN0iaM4RXFkDZXgTkB51oUIsn9FkaCGKfE0QfoUaZ+bX
+	 CWddm45R0EUY0M9dSEFs1rvUAAhdCyY6mdIaAjCeOHPwjINZKNpXC9DAf/SPbvP7NK
+	 tS2HAbMRWVORZ5BJrnz5qcBI32NGaOgBt7c1o24e1z9cvRXEc6kmz+wAaouIoo3st4
+	 o+AZVFj5CUD9g==
+Message-ID: <sashiko-outbox-284445@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 3/4] leds: flash: leds-qcom-flash: Add support for
  PMI8950 flash LED
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Devon Openheim" <devopenm@proton.me>
+Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261222-pmi8950-flash-led-v3-3-c7502f8772c5@proton.me>
+References: <20261222-pmi8950-flash-led-v3-0-c7502f8772c5@proton.me>
+ <20261222-pmi8950-flash-led-v3-3-c7502f8772c5@proton.me>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -83,164 +61,244 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-pmi8950-flash-led-v3-1-c7502f8772c5@proton.me>
-References: <20261222-pmi8950-flash-led-v3-0-c7502f8772c5@proton.me>
-In-Reply-To: <20261222-pmi8950-flash-led-v3-0-c7502f8772c5@proton.me>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Fenglin Wu <quic_fenglinw@quicinc.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-leds@vger.kernel.org, 
- devicetree@vger.kernel.org, Devon Openheim <devopenm@proton.me>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797947713; l=4547;
- i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
- bh=KBtxrKrpJxErypxGS369R6VQwDNqY+YaeBqIMrWL1UY=;
- b=j7wKSJFfOvLPW+SzfsIuz+PHKEuo+9zyJuEmYwMZRea94PspPUfYOFBjCavRlGFF55zZEjJk5
- PLWSAzvuOhJBLJlvOOgjFT8MjbnXsQLxubBYJ6K5uZ6Tnh6+q83kkhs
-X-Developer-Key: i=devopenm@proton.me; a=ed25519;
- pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
-X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
- auth_id=1792
-X-Original-From: Devon Openheim <devopenm@proton.me>
-Reply-To: devopenm@proton.me
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 14:09:06 +0000
 
-From: Devon Openheim <devopenm@proton.me>
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] leds: qcom-flash: 2ch strobe_set(false) fails to disarm
+  external HW strobe
+- [Medium] leds: qcom-flash: 2ch external_strobe_set() rejects timed-out
+  SW strobe
+- [Medium] leds: qcom-flash: 2ch LED_TORCH_REG can stay latched after
+  teardown error
+- [Medium] leds: qcom-flash: 2ch clear_status() desyncs torch_chan_mask
+  on restore error
+- [Medium] leds: qcom-flash: 2ch failed re-strobe leaves sw_strobe_mask
+  stale
+- [Medium] leds: qcom-flash: 2ch reset_timeout() clears state despite
+  STROBE_CTRL error
+--
 
-Document the Qualcomm PMI8950 2-channel SPMI flash LED controller
-compatible string and scope its channel count, led-2/led-3 restriction,
-and 12.5 mA step current limits (torch up to 200 mA/ch, flash up to
-1 A/ch) in an allOf if/then/else block so existing 3- and 4-channel
-controllers retain their original constraints.
+commit 6324ab8e47b95f7b59447f115a9f619ffc8c2418
+Author: Devon Openheim <devopenm@proton.me>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Devon Openheim <devopenm@proton.me>
----
- .../bindings/leds/qcom,spmi-flash-led.yaml         | 83 ++++++++++++++++------
- 1 file changed, 61 insertions(+), 22 deletions(-)
+leds: flash: leds-qcom-flash: Add support for PMI8950 flash LED
 
-diff --git a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-index 3bfa24ff5..89ea5b0d5 100644
---- a/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-+++ b/Documentation/devicetree/bindings/leds/qcom,spmi-flash-led.yaml
-@@ -12,11 +12,12 @@ maintainers:
- description: |
-   Flash LED controller is present inside some Qualcomm Technologies, Inc. PMICs.
-   The flash LED module can have different number of LED channels supported
--  e.g. 3 or 4. There are some different registers between them but they can
--  both support maximum current up to 1.5 A per channel and they can also support
--  ganging 2 channels together to supply maximum current up to 2 A. The current
--  will be split symmetrically on each channel and they will be enabled and
--  disabled at the same time.
-+  e.g. 2, 3 or 4. There are some different registers between them. The 3- and
-+  4-channel modules support maximum current up to 1.5 A per channel and can
-+  gang 2 channels together to supply up to 2 A. The 2-channel PMI8950 module
-+  supports up to 1 A flash current and 200 mA torch current per channel in
-+  12.5 mA steps. When 2 channels are ganged, the current is split symmetrically
-+  on each channel and they are enabled and disabled at the same time.
- 
- properties:
-   compatible:
-@@ -30,6 +31,7 @@ properties:
-           - qcom,pm8350c-flash-led
-           - qcom,pm8550-flash-led
-           - qcom,pmh0101-flash-led
-+          - qcom,pmi8950-flash-led
-           - qcom,pmi8998-flash-led
-       - const: qcom,spmi-flash-led
- 
-@@ -56,23 +58,9 @@ patternProperties:
-             items:
-               enum: [1, 2, 3, 4]
- 
--      led-max-microamp:
--        anyOf:
--          - minimum: 5000
--            maximum: 500000
--            multipleOf: 5000
--          - minimum: 10000
--            maximum: 1000000
--            multipleOf: 10000
--
--      flash-max-microamp:
--        anyOf:
--          - minimum: 12500
--            maximum: 1500000
--            multipleOf: 12500
--          - minimum: 25000
--            maximum: 2000000
--            multipleOf: 25000
-+      led-max-microamp: true
-+
-+      flash-max-microamp: true
- 
-       flash-max-timeout-us:
-         minimum: 10000
-@@ -87,6 +75,57 @@ required:
-   - compatible
-   - reg
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: qcom,pmi8950-flash-led
-+    then:
-+      patternProperties:
-+        "^led-[0-1]$":
-+          properties:
-+            led-sources:
-+              items:
-+                enum: [1, 2]
-+            led-max-microamp:
-+              anyOf:
-+                - minimum: 12500
-+                  maximum: 200000
-+                  multipleOf: 12500
-+                - minimum: 25000
-+                  maximum: 400000
-+                  multipleOf: 25000
-+            flash-max-microamp:
-+              anyOf:
-+                - minimum: 12500
-+                  maximum: 1000000
-+                  multipleOf: 12500
-+                - minimum: 25000
-+                  maximum: 2000000
-+                  multipleOf: 25000
-+        "^led-[2-3]$": false
-+    else:
-+      patternProperties:
-+        "^led-[0-3]$":
-+          properties:
-+            led-max-microamp:
-+              anyOf:
-+                - minimum: 5000
-+                  maximum: 500000
-+                  multipleOf: 5000
-+                - minimum: 10000
-+                  maximum: 1000000
-+                  multipleOf: 10000
-+            flash-max-microamp:
-+              anyOf:
-+                - minimum: 12500
-+                  maximum: 1500000
-+                  multipleOf: 12500
-+                - minimum: 25000
-+                  maximum: 2000000
-+                  multipleOf: 25000
-+
- additionalProperties: false
- 
- examples:
+This commit adds support for the 2-channel SPMI flash LED peripheral
+(subtype 0x01) found in Qualcomm PMI8950 PMICs to leds-qcom-flash,
+including torch, software strobe, and optional V4L2 external hardware
+strobe control.
 
--- 
-2.56.1
+> diff --git a/drivers/leds/flash/leds-qcom-flash.c b/drivers/leds/flash/le=
+ds-qcom-flash.c
+> index f1a7d64e1300a..7666032f0278c 100644
+> --- a/drivers/leds/flash/leds-qcom-flash.c
+> +++ b/drivers/leds/flash/leds-qcom-flash.c
 
+[ ... ]
 
+> @@ -718,6 +776,694 @@ static const struct qcom_flash_hw_ops qcom_mvflash_=
+ops =3D {
+
+[ ... ]
+
+> +static int qcom_flash_2ch_clear_status(struct qcom_flash_data *flash_dat=
+a)
+> +{
+> +	u32 enable_val;
+> +	int rc;
+> +
+> +	rc =3D regmap_read(flash_data->regmap,
+> +			 flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +			 &enable_val);
+> +	if (rc)
+> +		return rc;
+> +
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				FLASH_2CH_ENABLE_MASK, 0);
+> +	if (rc)
+> +		return rc;
+> +
+> +	return regmap_update_bits(flash_data->regmap,
+> +				  flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				  FLASH_2CH_ENABLE_MASK, enable_val);
+> +}
+
+[Severity: Medium]
+Can a failed restore write here leave flash_data->torch_chan_mask out of sy=
+nc
+with hardware?
+
+When qcom_flash_2ch_torch_set() calls qcom_flash_2ch_clear_status() while a
+torch channel is already active, clearing FLASH_2CH_ENABLE_CTRL_REG turns t=
+he
+module off in hardware.  If restoring enable_val then fails, the caller jum=
+ps
+to unlock with torch_chan_mask and led->enabled still set, so later flash or
+external strobe requests fail with -EBUSY even though no LED is lit.
+
+> +static int qcom_flash_2ch_reset_timeout(struct qcom_flash_data *flash_da=
+ta)
+> +{
+> +	int rc_strobe, rc_en;
+> +
+> +	if (flash_data->hw_strobe_mask)
+> +		return -EBUSY;
+> +
+> +	rc_strobe =3D regmap_update_bits(flash_data->regmap,
+> +				       flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
+> +				       FLASH_2CH_STROBE_MASK, 0);
+> +	rc_en =3D regmap_update_bits(flash_data->regmap,
+> +				   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				   FLASH_2CH_ENABLE_MASK, 0);
+> +	if (!rc_en)
+> +		qcom_flash_2ch_clear_state(flash_data);
+> +
+> +	return rc_strobe ? rc_strobe : rc_en;
+> +}
+
+[Severity: Medium]
+Should qcom_flash_2ch_clear_state() only run when both rc_strobe and rc_en
+succeed?
+
+If clearing FLASH_2CH_STROBE_CTRL_REG fails while clearing
+FLASH_2CH_ENABLE_CTRL_REG succeeds, sw_strobe_mask is cleared even though a
+FLASH_2CH_STROBE_LEDx bit remains set in hardware.  Enabling torch mode on a
+sibling LED later re-enables FLASH_2CH_ENABLE_MODULE without masking that
+stale bit, turning on the untracked channel while LED_OFF on it becomes a
+no-op.
+
+[ ... ]
+
+> +static int qcom_flash_2ch_strobe_set(struct qcom_flash_led *led, bool st=
+ate)
+> +{
+
+[ ... ]
+
+> +	if (!state) {
+> +		u8 new_en, new_sw, clear_mask;
+> +
+> +		if (!(flash_data->sw_strobe_mask & chan_mask)) {
+> +			rc =3D 0;
+> +			goto unlock;
+> +		}
+
+[Severity: High]
+Does this early return leave external hardware strobe armed when V4L2
+transitions to V4L2_FLASH_LED_MODE_NONE?
+
+When userspace sets V4L2_CID_FLASH_LED_MODE to V4L2_FLASH_LED_MODE_NONE,
+v4l2_flash_s_ctrl() calls led_set_flash_strobe(fled_cdev, false) rather than
+external_strobe_set(false).  Because only hw_strobe_mask is set, this retur=
+ns
+0 without clearing FLASH_2CH_STROBE_HW, FLASH_2CH_ENABLE_CTRL_REG, or
+hw_strobe_mask.
+
+On subdevice close, v4l2_flash_close() resets V4L2_CID_FLASH_STROBE_SOURCE =
+to
+V4L2_FLASH_STROBE_SOURCE_SOFTWARE, which v4l2_flash_s_ctrl() ignores because
+LED_MODE is already NONE.  External trigger pulses can still fire the flash,
+and all subsequent sysfs torch and software strobe requests fail with -EBUS=
+Y.
+
+[ ... ]
+
+> +	/* Force a rising edge if this channel's strobe bit is already asserted=
+ */
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
+> +				strobe_bits | FLASH_2CH_STROBE_HW, 0);
+> +	if (rc) {
+> +		regmap_update_bits(flash_data->regmap,
+> +				   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				   FLASH_2CH_ENABLE_MASK, prev_en_val);
+> +		goto unlock;
+> +	}
+> +
+> +	rc =3D regmap_update_bits(flash_data->regmap,
+> +				flash_data->reg_base + FLASH_2CH_STROBE_CTRL_REG,
+> +				strobe_bits, strobe_bits);
+> +	if (rc) {
+> +		regmap_update_bits(flash_data->regmap,
+> +				   flash_data->reg_base + FLASH_2CH_ENABLE_CTRL_REG,
+> +				   FLASH_2CH_ENABLE_MASK, prev_en_val);
+> +		goto unlock;
+> +	}
+
+[Severity: Medium]
+If re-asserting strobe_bits fails during a re-strobe of an already-active
+channel, does restoring prev_en_val leave software state stale?
+
+The preceding write already cleared strobe_bits in hardware without setting
+FLASH_2CH_STS_TIMEDOUT, so the LED is off while sw_strobe_mask, chan_en_bit=
+s,
+and led->enabled stay set.  Subsequent torch requests then fail with -EBUSY
+until strobe_set(led, false) is explicitly called, and active_timer_reg can
+disagree with the timer value just written by qcom_flash_2ch_program_flash(=
+).
+
+[ ... ]
+
+> +	if (brightness =3D=3D LED_OFF) {
+> +		u8 new_torch;
+> +
+> +		if (!(flash_data->torch_chan_mask & chan_mask)) {
+> +			rc =3D 0;
+> +			goto unlock;
+> +		}
+
+[ ... ]
+
+> +		flash_data->torch_chan_mask =3D new_torch;
+> +		led->enabled =3D false;
+> +
+> +		if (!new_torch)
+> +			rc =3D qcom_flash_2ch_torch_reg_set(flash_data, false);
+> +		goto unlock;
+> +	}
+
+[Severity: Medium]
+Can a failed qcom_flash_2ch_torch_reg_set(flash_data, false) leave
+FLASH_2CH_LED_TORCH_REG latched in torch mode?
+
+Because torch_chan_mask is cleared before disabling FLASH_2CH_LED_TORCH_REG,
+retrying LED_OFF exits early as a no-op; qcom_flash_2ch_force_off() also
+ignores errors from qcom_flash_2ch_torch_reg_set(flash_data, false) on torch
+startup rollback.  Since qcom_flash_2ch_program_flash() never disables
+FLASH_2CH_LED_TORCH_REG, subsequent flash strobes can run with the controll=
+er
+still in torch mode.
+
+[ ... ]
+
+> +static int qcom_flash_2ch_external_strobe_set(struct qcom_flash_led *led=
+, bool enable)
+> +{
+
+[ ... ]
+
+> +	if (flash_data->torch_chan_mask || flash_data->sw_strobe_mask) {
+> +		rc =3D -EBUSY;
+> +		goto unlock;
+> +	}
+> +
+> +	rc =3D qcom_flash_2ch_program_flash(led, &timer_reg);
+
+[Severity: Medium]
+Will this reject switching to external strobe after a one-shot software fla=
+sh
+pulse finishes via the hardware safety timer?
+
+When the safety timer expires, sw_strobe_mask stays non-zero until
+FLASH_2CH_STATUS_REG is checked and qcom_flash_2ch_reset_timeout() is calle=
+d,
+as qcom_flash_2ch_torch_set() and qcom_flash_2ch_program_flash() do.
+Switching V4L2_CID_FLASH_STROBE_SOURCE to V4L2_FLASH_STROBE_SOURCE_EXTERNAL
+while in flash mode invokes external_strobe_set(true) directly without
+strobe_set(false), so this fails with -EBUSY even when the hardware is idle.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-pmi8950-fl=
+ash-led-v3-0-c7502f8772c5@proton.me?part=3D3
