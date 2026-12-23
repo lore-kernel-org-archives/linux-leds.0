@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034905;
-	b=yzw/2ZS6geLJrABLMbrlnrJJiE/W3Qp0GgbzO9uzVEfFkJB7VASqNjVMGeKb0g6ZSRWv
-	 7F2Z+h6ySWWAYZ9n29i03zCsaSKZzGbBm5I15riOM0moVnK74AkJFibjkhMJ/08oQdBFV
-	 Z0ykzDEeYi6UizlN+smhtXq7juqWS6XmN+6kBP/zk+qTDHXwTlrOx9EDpb6LkzSLZBGRN
-	 6osgxkZhg0gbMRA2571zjTvaSJK3WVvzz8kjWB+S7EQ3lmyGWtzkvj78B1BViE/+k0bAK
-	 oaVTuJSTvQFXQBxZovdPXlCBJvfneschB7cMGASFe518qqwqCHzBrkaMt3NB+e2TNZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034905;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798043161;
+	b=Kz3MoU2aU8ZedZzt3h7akWn8fFD3Qa01dUDBouYC6vMUCFRxWexGStkwLPDgi0GZmHbK
+	 MTOtqGLRyERvEPBFwi4j05rehsSy+kDsmkLHxKVp0/xQbbXK6hVzKdLjtJQ7GhayiMfA9
+	 QG2f1OkGfRFAWaODlv9VL+chCaJHhAk8il6go91YqeBwXeF+ozKS9Rq95i6NuIH3Jd1Ko
+	 ZPChjvqZSVq+c3cyJQCEtRsMJaqAIqi59BCyvi+S/Hep/Ai/y8tUWzMtCiDZaFnGXTSlH
+	 Us0llroMEQ8FVLeaNuUrb2mx67Sk6yI2easva7EVc/o3Xz7uviYyxlwDqg44d94ISRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-	b=izZlEL0Txs0O5zRRypgC17DaDHpWBvx3VOfPtW8VQHTK6gyOYT9WZTIKVeyy68m3QM5H
-	 zzPWKnS9ubM+MwRHr78XY28Vx/kZX1FI3SVNRsuQq7UiNmBq9AkjWRKblsZl3KLF9Ol3m
-	 eyATmOIkbnj6Z3iQCEqYRQ+OLjtdeogSaP9fwY6/fT4mKDkEbgNuJR2+z/JQ659cwHMSz
-	 5dzdqLZi6G/j7vOoiagkaeErNmY1AlVnHbDwTS3P50jNgB5MkLDEIqlHH5Z/NPHNkwSiI
-	 FcT2rL6JGnxjVoeOLD4b+w/Ch29vKyb2XmSH4AlfbtU/qyJVlzxJqmgzO2M41ERggIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7kAFc/lVAghkfMjtss8y2PgrEfUNke1IJ1vavi4Yr+k=;
+	b=sjW2PValC3Co0x9VdH+ILwlpIGQqrShplLBwNpGQSdCjYJRy6RTcYhDLkzgjEIw5sG3O
+	 8gMAuRHuiyyyn5vFKHa9aGbBdxQjDSrwB7eT9/LZ1iUNNqmzV85BaFKECgLeXOSgXtJon
+	 6a54rvWZJ000qQZuWXlDBQoWfSv7MxDanfZfWcpHKOfSmRsIvAprsV61bfdINDMx8RWe5
+	 SDe8asLUbnYRh2oMgX9VjvzR5dd08fT+hM5KOLicYPTFIg4JTej+4h9xHbZJCBY55W0PZ
+	 Ra4u85Wt3vgBVUQl3Xe7d60m6qRIlP7DAkcHcUrpjrkCBZMznURlj6Ivm93+2gUbHIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aXYxGQH/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D34606A333
-	for <linux-leds@vger.kernel.org>; Wed, 23 Dec 2026 14:08:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D34606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB8A606A31A
+	for <linux-leds@vger.kernel.org>; Wed, 23 Dec 2026 16:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB8A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MSuRMBTO
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso13881025e9.0
-        for <linux-leds@vger.kernel.org>; Wed, 23 Dec 2026 06:08:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aXYxGQH/
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-924bb787515so16264526d6.1
+        for <linux-leds@vger.kernel.org>; Wed, 23 Dec 2026 08:26:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798043160; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L65S57Opy14TTbBlIf+FiVTTy4ylS+oj+JME2AFgxVwGQew4Au3s6X1mCrMD0Ys1pn
+         C/kfZuzpcrlkN89EGjqw/Vo2hqI4/LGdrAg/HVMHj69dTiuk6NhomFrIxX6MzlFwqThg
+         r7zUxzKNZ8iIkJYnMgRHcKBwASw8axDyaUYghJWoDThTMkEVK/Pl6FAtEuL5ByoIZhzJ
+         yBbfkUQhZClcOukCFL9SwSGgMICfuBn5H0fByxsE9J81qce5dCJ2ooyGheMy0eZSqyLU
+         TKMX+q7phNW8+qba2nR/zI4TlIVO1UjSfKUQBDSCrBkgULdsScmm9GLAuprQ3saNwTt3
+         gDeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=7kAFc/lVAghkfMjtss8y2PgrEfUNke1IJ1vavi4Yr+k=;
+        fh=4TfMTsWpEU/Q5c9mt19pY+LUNqg/hSEOcBHf9C2kMbE=;
+        b=XHea1TeNI8hkAvOHQkqaH9hF0UblT2zsJm85K3OmnY0xWdrlzZaPAf655cNBkmI30k
+         T8u91rXwYlVOoq8lgkwZsn72oeq/Wd37rj0Nq4DZlOVFD8phm0LWxEzDJCm4l9RFnoH6
+         J/+cq7Ndc4ukklod73DhlE+vGNgBtyhAZPdDZVQrUnt3qgGSr7bXuxMMdw2grSvZU+iH
+         7rsNH+PNvuQBizTY70QYgEnbEwFTh60/bZA2agAKmPTupa/jeCt/AewOC7AqbVkMm7dG
+         R/j7dpjLLdxywjuYsSAkRtszyzslk5Bk3gqZ23ADt0/pxqW8HXU7Xu8O6EPxTW1MVs98
+         0PWQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798034903; x=1798639703; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-        b=MSuRMBTO4BL7k74OeRTc/yLHkHnYaOvbY8hFPSh/wHcnJLZBtA7FihWG3DolGw5Fdq
-         xHvu0+nt2r2pDYL9cbj/0RYn2REmJItiDoEmqDWkijyV0B6BkyGwwFt1WR/2Lv/smvAw
-         58o86PGz8ve2Bur+JDRUIrUr55oz4BBTCjLPqPNGsnQI6pXuoLetlBAudL9ffDY4kxpd
-         YNp+qO6AodrmFOPDZfD2JY4QJW1C1va6lomLg0i2AFG42YkaDye+E4muaCOv4FENoWxw
-         zY0+MBmLZxzvTnN20Bgx2VvFE675uddHZI0ROMzN7Z08tqEauw+FkWEVwCiDT0eoaRwi
-         8YgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798034903; x=1798639703;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798043160; x=1798647960; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kNg5GedWbUP5k5dNizTIwaym8778ragtOkGpfhaHzVA=;
-        b=jCOusIXFlQb1IUhA12JyQQOyGLBdLiQDDOeXZoDspH8VhhuQQV7HtEgbdpWWRY1YjF
-         URPmznckeqcsIQ8USEIR3AewBvaOdDCOXR5XD8eO5WcA1+6a6QmPoB/SOpEiTFLswFjm
-         WSBoTsMGUWnrWEMvKIMdxdntfJa5a23tAxr3B3sWz03jyuuISHmWlbopgv0zazdfvAD1
-         1+mIaB8s8clBkhVkffYjoOlyQ4AVC69wXofzvR5GtykVVtZL+ihmx1IDU6xlS8S7E+2I
-         VYkq3aiWm7q+lKyzAf7fl3aJyK0zEZEI6sK2E8ax8MDMh6copri0Yd8px/84H1g+qako
-         9krg==
-X-Forwarded-Encrypted: i=1; AL+hErGy5Wd8fPMaC5W1i/eyWUPh/kpSxv2lpA+CdwEqPFH0MwLNNtsGScb+YBx7aY2F5J+XpsEyml4jp0E3@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF1NH/7T6eHDjmxf+7QfJC4OeepoJoaABt3V+9Z1MLbO0gIqjW
-	tU49B6VwyDGIEKY0OoumP+ss7QYmXGlCwf5uvZMcs6fkPun8w7tPtxwUVbcIF8NtI7g=
-X-Gm-Gg: AZFdTZdr4uIsHPh4bJT83eaxOgKq65A3Y4nqoj2OQqKsdosen9FqKlAUmRaneJ1KSth
-	Z6lTnowGQrJyvuAU6pOkMRkmej+fBxVWecgua+oKKNjjFKay4ah/f3G9QyDBNCErqSVr3pME5cA
-	KTcq/d4zxNzqz/FIcvKVPNFNhbNhh1GfnxbrUPvD74OYqZL1t/gQo8YCyzqenPrRSEn0Kyj3mPc
-	MQcR5T84ZW7rt8ddxUM4pWvpr1OdYLZCBPv+WyjZIJ8zXwqubuZfHhoY1wbkjvEjwdoGqmAuhCP
-	kjR3GySL22y+06gcQkDjsU3HX4Pl35R4j5SdMdlTDOy5YqFcPajF9yepEOigvKe0mYsbY7X6otr
-	25Rl03KbS3FWsWELx5VJx+7t742qClFZSUeZ1PBOoWYWxwRrnrYMuF0E21cMWqk8ZIMrk7dEU+U
-	NUUIXKhQyMpnQydYbNwgDOramfvAdH8slJdcznCIMxIZe9gMY1WkocpEqJA/IUto6qOBAzp4BQh
-	pagxcUdJBwvG8PIv0Zq40xKQnTJE1E9EdZv/ux8a0u8jh4dP2w3kreFbFw9HP8wJ9e4HtDdgWWH
-	T/OMfaUX7iVlwsXIIWnb3Fcs61C7WMJNa2oHGMJklFEQ5WUSRq2FCH+b
-X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdcf8b9317mr74964775e9.28.1798034903492;
-        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm21902571f8f.6.2026.12.23.06.08.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 06:08:23 -0800 (PST)
-Message-ID: <4f47f7c134e9184df8bc10056172a8804e83bed7.camel@linaro.org>
-Subject: Re: [PATCH v3 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: krzk+dt@kernel.org, conor+dt@kernel.org, lee@kernel.org,
- broonie@kernel.org, 	lgirdwood@gmail.com, robh@kernel.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org
-Date: Wed, 23 Dec 2026 14:09:10 +0000
-In-Reply-To: <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-References: <20261221-regulator-s2mpb02-v3-0-98160fd7eabf@gmail.com>
-			 <20261221-regulator-s2mpb02-v3-3-98160fd7eabf@gmail.com>
-		 <87d888170d540764f8e64c5fa127b9190072a775.camel@linaro.org>
-		 <CANiBRxfM4Edo0YRWFeyGUQqrB1J-WgJkdSrbnUoj9-Jg0-Wouw@mail.gmail.com>
-	 <6b9249c94c4e036fc1d9bfcf506e382f13900314.camel@linaro.org>
-	 <CANiBRxdxe7OSKOeyyK2NCR-jWpgRL5xWtQnoJvWhQX7QhdJW9w@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+        bh=7kAFc/lVAghkfMjtss8y2PgrEfUNke1IJ1vavi4Yr+k=;
+        b=aXYxGQH/6ZyT9sFlM1POfjyRn+KwoHVQV814lmF8GSeobCkNZucuPkh3sThDZrMZy9
+         Rv47ziXhGH6Xu6KBN6hiWd2VpNO286wfFjN/SKa0V/DI7J5keJtO+dx8ZtrdkQYzcLba
+         zPIz1MYHKeQgVcxz1FkrO5bsDdV6fqsgfnffBbLjOaePJXCJEwTSA5fmvNrdx//g5OSa
+         3bx4qbvwAxp24klVlChcee/GNMPolEEXEPN6WZLUyqB2s4QSw0AqAhOsMDBIsgF7ba8i
+         qITtGtW0LMKOtXY+llCuzjKBPkhz4k1Ht6a5PHXFwEgZGzVqzkMRe1nMBLRp/J8UTInY
+         AS0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798043160; x=1798647960;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7kAFc/lVAghkfMjtss8y2PgrEfUNke1IJ1vavi4Yr+k=;
+        b=gkg2nGGtpVxNpeOkERNPUkgoPfhOEzxXrVofw7nH0FhyhWJ0N2+Bc/F8UkQTWppp7g
+         +LnrLsaey99ttSJR9EVN2Yxxlk/q53P2rW5IRoQhxbRODwcDmf82PCNYeZ+9Jns8JN8p
+         e29wN6Fw+XcnKsU67ll5O6kJoFRWhVA+2t5W0KSVqTGVuETcKQpKCoyLQUun2K1ZwC7a
+         ZxrBzSbP8RWSpB60XJCG/G/jT6fl4e8aIAcloED/g4PI6QXr+t78V6T5hc5KPZVjrhkI
+         Z+BHPM8jbgL4I4C0KAxPa6W8EqqZ0W77aiozP7YoJcanosP1UA0ZW4i9yZBhDgftVBSZ
+         qfmw==
+X-Forwarded-Encrypted: i=1; AL+hErEuIY4yTgdGSGstbqBseM/XNZDw3bGi2hWwlGg8xnjjFPPNuKZjLgDE41h+qv5sGJOf/cnk088G98kP@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMj+pr7AHR6cKRKrqSsxZfwKZpp2vN1CPKd80D7hkzpJQNKqyJ
+	CP22FIsLdw5j6SFyAJt3TmSbTJDb928KYegC8NHRtx/ODLMdcsI9iQaOlDM1c838gpl3MN1tTs9
+	A0DR1u4tqjNkw1dvNGUdm8Q0j3zDEZQ8=
+X-Gm-Gg: AZFdTZeTt9wdDxqFASGUxKBG8D+kOzo7VoveHayIxKEY3lSph+OJezpuJkcZX877iJ2
+	nmqMKV+veYhRWbeIb80m7lhjHNUPPOfYtAHV7L4tW5NDZAHpNSngA47k9L33MxWk92OVKjfepA0
+	ie5Xs/CgzeWqs0WOuPxXiJ9Bq0+/S7fQQwVSqCgeOQGS2TDv3p2suuo3mmIZUUNjxy/45SYghCm
+	YdgNh1ZsbxSm/TLo0hmwqGGKqSqBOY87d6Ol01oqJJN/oe/ojdr97bXByO+M7dU581lhMmHXrdK
+	ZXRU817VVCO1kr0PZDcHy/F+6euMVYejyIjLx5pI9/F6QgPgk1X0WeoQTk6/zY5K5qMB9ZwRmpu
+	s9/6FIulwMiRUXu8w5SrnzAehDOu1+bvJbN5CJChE/cIyk57EA9dyJiV1x+D8iSj3BCWNHKSv7o
+	7Gfsp4Ow8U3qAC8AfwsAIXnIR75y+RFDu0l5vAQQ4sh61BJR0=
+X-Received: by 2002:a05:6214:2023:b0:924:9cfe:a0c0 with SMTP id
+ 6a1803df08f44-9249f9a8c6amr110377786d6.0.1798043159871; Wed, 23 Dec 2026
+ 08:25:59 -0800 (PST)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -108,16 +104,58 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Joao Emanuel <joaoemanuelslima@gmail.com>
+Date: Wed, 23 Dec 2026 13:25:50 -0300
+X-Gm-Features: Aa3M54o4ZBLLgeHyELXhRekn971WQvXVk_4UB1TTmgkV9x_tdnI_HnaGYp5GOk0
+Message-ID: <CANAhv_BQwkfcFScwsrqoqvif3joLWRWATq9-ocnq1=STGocXJA@mail.gmail.com>
+Subject: [PATCH] leds: uleds: Wake poll waiters on registration
+To: lee@kernel.org, pavel@kernel.org
+Cc: griffin@kroah.com, david@lechnology.com, j.anaszewski@samsung.com, 
+	linux-leds@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 2026-12-23 at 05:12 -0800, Jiang Tianyou wrote:
-> One small detail: since INT1 is clear-on-read in Samsung's vendor
-> driver (so ack_base is omitted), would you prefer setting
-> .init_ack_masked =3D true on s2mpb02_irq_chip so regmap_add_irq_chip()
-> performs one initial read of INT1 to clear any bootloader-latched
-> status, or keeping it omitted to match s2mpg10/s2mpg11?
+From: Jo=C3=A3o Lima <joaoemanuel.slima@gmail.com>
 
-Yes, setting .init_ack_masked =3D true makes sense - it avoids
-a potential spurious IRQ_NONE during probe.
+An application can add /dev/uleds to epoll before it writes the LED
+description. At that point uleds_poll() installs a wait queue entry
+and returns no events.
 
-Cheers,
-A.
+Registration makes the initial brightness readable, but does not wake
+the queue. A fresh poll() sees POLLIN and read() returns the brightness,
+while the existing epoll instance can wait until the next change.
+
+Wake the waiters once registration has succeeded, as for subsequent
+brightness updates.
+
+Fixes: e381322b0190 ("leds: Introduce userspace LED class driver")
+Signed-off-by: Jo=C3=A3o Lima <joaoemanuel.slima@gmail.com>
+---
+I identified the missed wakeup in uleds,
+also drafted the fix and the regression test.
+
+Tested on x86_64 in QEMU with Linux 204d9a62039b. With the watch
+installed before registration, epoll_wait() returned no events even
+though poll() reported POLLIN and read() returned 0 as the brightness.
+With this patch, epoll reported the initial value in both registration
+orders. After the first read, a nonblocking read returned EAGAIN.
+
+Reproducer: https://github.com/jeslxdev/linux-uleds/blob/5485ea4/leds/uleds=
+.c
+Test log: https://github.com/jeslxdev/linux-uleds/actions/runs/51375991919
+
+ drivers/leds/uleds.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/leds/uleds.c b/drivers/leds/uleds.c
+--- a/drivers/leds/uleds.c
++++ b/drivers/leds/uleds.c
+@@ -121,6 +121,7 @@ static ssize_t uleds_write(struct file *file,
+const char __user *buffer,
+
+        udev->new_data =3D true;
+        udev->state =3D ULEDS_STATE_REGISTERED;
++       wake_up_interruptible(&udev->waitq);
+        ret =3D count;
+
+ out:
