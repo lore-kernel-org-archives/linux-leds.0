@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966441;
-	b=K6BAov8Uapr8B8Bk4e9+B81BeU1DNwJk0eNZGBKME4WuyBdFEIn4s4sTvHVWKOXz3+Qc
-	 pzYGiDGRmuAnhCxXihn94Og/b6JwzgNh5K7yfb4NkXjYxBgrvHbMvua2i1ll1N/q4ZSzQ
-	 2FzeLIDJLTLT6ANNH8aaQ7yx0OiLLehKni8rku6bt5CvTmjNkfCAagkO+xCjW0i1U4iLN
-	 dsQXhewTwmZY8UckygDChqgS+jk7UXOgK2Dm02mHb52dRRWv1xzmPYcO5SaWjXmv3zP70
-	 PNvF0zdQqzuQHvYHYvot2TROegXozaF7pudfmYHHV4Z82ukOSITfVRQSe5z7RM05edw==
+	t=1798020658;
+	b=tlhEkJSE0n1CvM4uA1kSjVdNdDNUA13LfKR4yQooDO9P1U0KZiIIetCUj/czzp1DGM/z
+	 wYYC/Ywg4QFSQhI0wb7cxWa+0nK8uiPdmUY17q+v+XZUFB738b5+lQJxMIp3sttrnr22H
+	 lQ9eVmZOosmIFK9FIuVxzRxMW5vEai/Bwq80QRXl/BXbbR+pbi/W47/QwjxAEKr9w0/xC
+	 1WrNT37QcV56PVo8jEcz5i2C7Zw3LLSxX+kBSqEf4WWQchgR/DAfKQjRqqINFnWXF6WJ5
+	 OF2IThUhRdWts6sO4/7bA0mbcrO5oaZ5rsNIbytEiZtFab7yQem6jk2xzRcvni+VKHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966441;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=xUP18ZvRU+MQ/qKX1J1QK+FEE9rpW92lJOCXhBV0jfI=;
-	b=iPcsSIQ3v2FPmuBiFp+HhS4HpFz+CuCwz8MmT9+rsECp9YFmBOUY54GCNflfFUeeMy3z
-	 30D1Ui3Lx4kUDmncpWt6XbA+0CSsUQIgsYA+D47d2R+BCiDXi/EK2MVxxiup5FAPbmj1G
-	 SHDSDwHLog8vUyIrx2yGWUfTsWiFrBkwgWRbtjTf2suVkG0PTHJVpqR9/bwFz5TEvoNM9
-	 FZtmqVffnym1xEr/2jEOnl/QnIDGuFLIDSYQhoeyQNBmGuUYxkD4aneNTwXYu+KWzQ4tf
-	 tPL8wmKUYPg1t4/UUQkORoHmOaBbaavATLyP2KTpH9paPTKsLlWlJJnOP6uY9XZePog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020658;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=e9Nek/CCOaTylKGz/RBXuZAII6LTcm90A+CWBQDoiOc=;
+	b=3NP1ir/NkOQrYGZPLlwIszAJ5xtnNPqEq8NYJocIhzYqYd4bBMfTWy8I4tf5fSZU8w4t
+	 EBxPcKHXr4qV2dgfGh9Iugd+BOfWU2z+A8kZG6SFnyb65/9tFrCQkZilBuBSRvLLsyLgA
+	 +BVnyDmzlIxlDR883y5ajECHmVeKHIhuyASYq0/khzzMHSdtyzoXl15JGYGIBVxWoHLoy
+	 jUEfDTfl9VKL7NHLfWo+GGN2iT4f1eLtlsvZbwK/d2fB07BmsXmuoAY8f8vb8x90AuaQ5
+	 YCWjpK0xpJQH/pU6iKP0k7A4l9a2OcaKO6TbAPnEAg6Kg64dfvz6Ls6+f6UtKpS/bvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsaM1p1L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIFOnKWv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCD8606A684
-	for <linux-leds@vger.kernel.org>; Tue, 22 Dec 2026 19:07:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6C8606A31A;
+	Wed, 23 Dec 2026 10:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RsaM1p1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708711F000D9;
-	Tue, 22 Dec 2026 19:07:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIFOnKWv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B6E91F000D9;
+	Wed, 23 Dec 2026 10:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797966440;
-	bh=xUP18ZvRU+MQ/qKX1J1QK+FEE9rpW92lJOCXhBV0jfI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RsaM1p1LAi30aDWuoIu1vrDS9DQ4QnitwRhd0kBrI1Eb7c8T6UFDnIHQEL5GeZg/c
-	 lahjR8td8c4eN86DKW4zYfgqg3rXStx1cm0pcNK9mWWMVTeYlDLQx34baYXgtj02tZ
-	 0evR54u0qrwwJbqu2AjzL3B5R2BfF0IcsqFdFI9ObkpzcOkh0P/1tc+yTxayM9wJSq
-	 OP/PYuMYsoHyCrEHUF42nYeZASvSr37jcN76lw1M42fNGDHH8p0VqBXYiBJ49qQjNR
-	 QK3Y6LrV7a2qQDn6oX6fIjZfFOyc86Cj7UPIqgllbRd0cuFxKQb3Hq3tW7xvbUZyZO
-	 wJmR5aXuqfDRQ==
-Message-ID: <sashiko-outbox-284862@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dt-bindings: leds: Allow the mac80211 assoc, radio and
- tpt triggers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Julius Bairaktaris" <julius@bairaktaris.de>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261222190352.3196531-1-julius@bairaktaris.de>
-References: <20261222190352.3196531-1-julius@bairaktaris.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798020658;
+	bh=e9Nek/CCOaTylKGz/RBXuZAII6LTcm90A+CWBQDoiOc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HIFOnKWvyH4b4Lth5XN/s9tckqp7E+S+q5HaV3DzIfXt5fCtdPy9wt8K2FShxpcf6
+	 GkmX8s75yn/OhEEe+dW9FNUZE6h/YPk0khDuiDMQAm75WJKvDetNpqeOl+7OmGOG3G
+	 vTEDFod9QEKxSmzq7BPQ+AX59C8eKd1k8FjzIinw28BrDgMGuRLbeXqZzbJGxphJw4
+	 6TMwnJPQq0rQJOPXJZnTkM+Y84AKCO7SLxl24PWj4RtmcqNy4IpXpqbK2WHKAy4xrS
+	 l+6KXWGzdzsuxizC0cZnZHOCNWdihr4q/zgonQf6quSBUxrp3d9kE8/VQYBibG2/SI
+	 KbOVTU3QxIXhA==
+Date: Wed, 23 Dec 2026 11:10:55 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Lucca Fachinetti <luccafachinetti@gmail.com>, 
+	Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, linux-leds@vger.kernel.org, Pavel Machek <pavel@kernel.org>, 
+	Lee Jones <lee@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: leds: issi,is31fl32xx: convert to DT
+ schema
+Message-ID: <20261223-hysterical-free-leopard-dfdd10@quoll>
+References: <20261222132506.337248-1-jerrysteve1101@gmail.com>
+ <20261222132506.337248-2-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,17 +61,38 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 19:07:20 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222132506.337248-2-jerrysteve1101@gmail.com>
 
-> mac80211 registers an assoc, a radio and a tpt trigger for each PHY next
-> to rx and tx, but the binding accepts only the last two. dtbs_check
-> rejects phy0tpt and phy1tpt on the ALFA Network AP120C-AC, phy0tpt on
-> the Check Point L-50 and phy0assoc on the BeagleBone Blue.
->=20
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 
-Sashiko has reviewed this patch and found no issues.
+On Tue, 22 Dec 2026 21:25:05 +0800, Jun Yan wrote:
+> Convert the IS31FL32xx/SN32xx LED controller binding from text to DT
+> schema format.
+> 
+> The LED child nodes now reference common.yaml, the product links are
+> updated to the individual chip datasheets, and per-chip constraints are
+> added for the maximum LED channel number. The example is updated to use
+> color and function instead of the deprecated label property.
+> 
+> Co-developed-by: Lucca Fachinetti <luccafachinetti@gmail.com>
+> Signed-off-by: Lucca Fachinetti <luccafachinetti@gmail.com>
+> Co-developed-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+> Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+> ---
+>  .../bindings/leds/issi,is31fl32xx.yaml        | 167 ++++++++++++++++++
+>  .../bindings/leds/leds-is31fl32xx.txt         |  54 ------
+>  2 files changed, 167 insertions(+), 54 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/leds/issi,is31fl32xx.yaml
+>  delete mode 100644 Documentation/devicetree/bindings/leds/leds-is31fl32xx.txt
+> 
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222190352.3196=
-531-1-julius@bairaktaris.de?part=3D1
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
+
