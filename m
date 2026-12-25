@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798199788;
-	b=I45cmTe8Bo4OLoaiqmejECT/hgDL+a3AcxrLaEqMKnnqyBSE6GxXwqxpnFUHkElGVp6r
-	 /UNP1Z/+qp9bzEYQklZ85xuA1ToV3u1+AVHP+f8w9shd6mlZVt+6E2Zv0LqIPlDUCYvPx
-	 XFBbPAU+81viMXdK6+O5FGniAqH2S8C0S95e9gkVympNvtkcvV5pgDZstPKnPk/fBACYc
-	 S9t+7XO6K6JzYkzQXrlv8dqYtBcOC0wYowol2JSd7u2TcsaChteQ1HBrhaxhpiNy2/on9
-	 NSz6kXmyjWBmVZpUCKk48/WyOSQC1Ex6xH1CGl6+Oem3JF05q8MlSw5QER3O3i8ob3Q==
+	t=1798221204;
+	b=HSK+JZDzj0llJlV+O350/ZFMDdni6Zb4YMJ+oUyb177s2O5LFT9tDEPixaez2yDNHktv
+	 FtVPcOD0IgrKwlt4Vbq3HtaWlglg57fA09C1H8a5J1kHgkHh88nyk5QC/hQK8FW3Sm8HN
+	 lNRzvSe0bYvwK2IjfCv0UQMhffpXsBGEAYINyS6wTzuXTMlGZeK8zfSA2ZO0iOD/GuO2E
+	 7ECT09gM1wyuwbXPgg3w60JUfVEBGedZYjZODS/oBrQqnoV7XMyOO3b5UydcUHQinaUtK
+	 wh53x/J8eFfvK1Oz1a0IrOaQhrl+zRdgdhqe1Lfe57+BfITyPyu2r0in4sFTwxksFJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798199788;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=60wuXH3xG0u87viOiah4/wOX4LY74cFZ0KBqewO5S9c=;
-	b=RpbWS4gu6bLB9vGOwhz1wiRrKXH47EgD0+WfxM4A4dlM1PaI2Tvleyet9sK7Qk6jppDS
-	 CnvHTPxVPWMXEAPLhKgxiHKkHRmHOJyscCXsqkzePNP7NqHhINpQ2hX/XuMKuoQpUnUkD
-	 g/myCc8yWJn6YHdZK2kBVp+0iXufSq9R6FrEczg3KGImh/Hp10oawTxk48MWswhtlIlPn
-	 wOqFtoQGlZKIrXDLgfZ5r8UzCis3znVxJ200aFkymAoBo6Bvv8GwXHb45v8fStFx1HauX
-	 eQM+uDFIFk512mHLjJOM5yxF3B4V/opO7O4cq4bHXzgMejE/NNsSSt51X5TUEMKSoXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798221204;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
+	b=k7IOttKF78y9SeV8j2JshlV2YWz5qiv+UHMJpw2FJx4AnX4tC11EpwxFN26NwXRwPrph
+	 DPjXbasv0gzNRsJ2P8y8FuV73tXiippKpKYn6e0OBYMuvZesZwW9HO1Y1KEPNk84YEHsg
+	 E5KsqfU/LnQWgf4hLo67HwKFmu0RdoTB+Dpy3Mag+9Ah2igXsAgyr8oOnuY2ao4mIwOcy
+	 DPw9bhSaRCd5p8yqBKjkJKo1Crl9A5Tl3Nk74yu861ul+6WQnQlEgGpqJxpxMI62q+3Vi
+	 3qiyzFl8XKRyUpAjRBGOsaYulkBFOxknE7jc1q5b7G7mO5PTfP8izye2vE566ogjNbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErIpDYMH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E82C606A31A
-	for <linux-leds@vger.kernel.org>; Fri, 25 Dec 2026 11:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA46E606A31A;
+	Fri, 25 Dec 2026 17:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErIpDYMH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5A51F000DC;
-	Fri, 25 Dec 2026 11:56:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIbSfKwU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D67D1F000D9;
+	Fri, 25 Dec 2026 17:53:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798199788;
-	bh=60wuXH3xG0u87viOiah4/wOX4LY74cFZ0KBqewO5S9c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ErIpDYMH9n23T5DYAHvLp0IOWxIMiOp/pasWTFvZei8PUYwYTT2HQxrTpsESMC+e+
-	 2TlYw9uBViDwQSVKl3oNmz+18YmJD4tnsgFwF/bbwn5woWC4MxSljPjxW1Qfulx/dO
-	 +9K7efECCJLI+sgKxWbq1vP3yzLUMudIZNppqaFLMaARqcOKZuR49Icndn5XT+nqCW
-	 M5wLl4XN7rnLYI7hQrDbwyOa8XYXND6WmDFeW2mUKRvKT43ORIFpMmP0+uISVdRMEt
-	 cAGuONrv7WslPK4J10yKa5caLnJa7uaiPdjHlmXhNzIyRcRuEHpgIjRjXZ7/US5DUB
-	 t5Kab2wfssmCQ==
-Message-ID: <sashiko-outbox-288200@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] leds: trigger: pattern: Reject zero-duration step
- tuples
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Luo" <luob87709@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261225114651.400-1-luob87709@gmail.com>
-References: <20261225114651.400-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798221204;
+	bh=XV9sZVeYVJ5unxPTYC6KSaYyfUbdf6HT0tuyAwE5Bbc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DIbSfKwUXQFQpTLCzfslFvaB//BNhWpEXqhYL5WhziS3AArYuzQ0ysGbseschjg3d
+	 kDpJVTxmf+rqSKs3Uj4NqFG1B6xTT5chdcPheY1h3FTuFB3M70aZXEYD0/q2g0Lvwr
+	 VL/qdkfzv28tuxRHO/NjbmYc4Z5KmkkmYCWXFIUwy8OiOT36wozbnzjMEkpAA6o2X5
+	 sgnclSoRO3sxoJXTS77wc5HvCTgTifunv6NQHybC7CAAit5UjvtYvgIU5YYzyXj5lI
+	 5a8enHda9EcfH5MY8oI82tV1a/2G6FE575lYQ8wbu4n1b//xYxw3YdTUQG101TZau/
+	 qiV72qPklexQw==
+Date: Fri, 25 Dec 2026 18:53:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: lee@kernel.org, broonie@kernel.org, krzk+dt@kernel.org, 
+	robh@kernel.org, andre.draszik@linaro.org, conor+dt@kernel.org, 
+	lgirdwood@gmail.com, linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+	dsankouski@gmail.com
+Subject: Re: [PATCH v4 1/4] mfd: sec: Skip IRQ handling during sleep without
+ an IRQ chip
+Message-ID: <20261225-lemon-flamingo-of-perfection-c879bd@quoll>
+References: <20261221-regulator-s2mpb02-v4-0-23b95da1b2c9@gmail.com>
+ <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,36 +61,29 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 11:56:27 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221-regulator-s2mpb02-v4-1-23b95da1b2c9@gmail.com>
 
-> From: Bin Luo <luob87709@gmail.com>
->=20
-> When pattern_trig_timer_common_function() processes a step change
-> (curr->brightness =3D=3D next->brightness), it restarts the timer with
-> curr->delta_t. Commit aa172ba73948 ("leds: trigger: pattern: Add support
-> for hrtimer") added PATTERN_TYPE_HR using a hardirq hrtimer that calls
-> hrtimer_forward_now(&data->hrtimer, ms_to_ktime(interval)) and returns
-> HRTIMER_RESTART.
->=20
-> Because pattern_trig_store_patterns_string() accepts delta_t =3D=3D 0 for
-> every tuple, writing a zero-duration step pattern such as "0 0 0 0" to
-> hr_pattern causes hrtimer_forward_now() to clamp the 0 interval to
-> hrtimer_resolution (1 ns) and re-arm continuously in hardirq context,
-> locking up the CPU (e.g., triggering "clocksource: Watchdog remote CPU
-> read timed out").
->=20
-> Validate software patterns before starting the timer by walking the
-> reachable tuple sequence from index 0 and returning -EINVAL if any
-> reachable step-change tuple has delta_t =3D=3D 0. Valid step-change pairs
-> like "0 100 0 0 255 100 255 0" (where the zero-duration second tuple is
-> skipped) and gradual dimming patterns like "0 100 255 0" remain accepted.
->=20
-> Fixes: aa172ba73948 ("leds: trigger: pattern: Add support for hrtimer")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+On Mon, Dec 21, 2026 at 01:27:32PM +0000, Jiang Tianyou wrote:
+> S2DOS05 was added without an IRQ chip. Its probe could succeed
+> without an interrupt because the driver ignored the result of
+> sec_irq_init(). The suspend and resume callbacks still operated on
+> IRQ 0. Returning NULL explicitly for S2DOS05 later allowed the same
+> callbacks to mask a supplied interrupt that the driver never owned.
+> 
+> Clear the saved IRQ number when no IRQ chip was registered and skip
+> both the wake and interrupt operations in that case.
+> 
+> Fixes: bf231e5febcf ("mfd: sec-core: Add support for the Samsung s2dos05")
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  drivers/mfd/sec-common.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
 
-Sashiko has reviewed this patch and found no issues.
+Sashiko and my previous comment seem to be valid...
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225114651.400-=
-1-luob87709@gmail.com?part=3D1
+Best regards,
+Krzysztof
+
