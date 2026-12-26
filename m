@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286447;
-	b=IuZkCwUjxK4txE0GaK9FIrZ3LO0tE2+1gFYv7gmtPJZ5AHEdEnZB3znoQAU3lhVZOmBP
-	 8uB52fGeW/yySZDCYEdvawzbekoE1oKZzJmRz44q4FDQelUZ69+pEXyg7b8V/j6tknYKZ
-	 J1flYE0j3tyRR1WousFEjbqp7UdNy2juEl7qOSP5yohrB4czA9ISaZnphw5q5TXtkrqgK
-	 y70eyTbtUrXAYKpOzuhw1axJzHXXl88bYcV9q9wmuQ1/NWt19h+iE7ELklXzGdjxSeq6U
-	 vXRLeJCbcnzyA7GcVB4Hs+VOG7hiXLSl2+OxStfXnGw3PS/A1gXQ1QIDnZYcO2N+tRA==
+	t=1798287487;
+	b=RTqMylvj5xg1Mv052dnQebZR98oucJlaPmxEiBZHeTv75woLjUtWhe3+H53ucSuVp6gh
+	 qGFezunlhLUT8N6JkzAr2+Sd50xcHNWPa43CSxBAqa5RYw02hHy+FywF51EaflDAnY5F6
+	 gjwEFv00xx+DvqLVJIxaU+zo9oF1PE9TifT+R/mz36HfFP9K9T8IhUJhKp8ahTw78q15O
+	 2dy3E9xFP/t0PgIig4FJfOq8qRo9TAvXSOy6dZm91NeLqY84tKl4LQk/3zbfRx7JShkCx
+	 02RuBdgMBbdHxIQVZtWxk1rMcdvHTVJoiMw4bArzOd7z3hPCBd/feCEZE5WEQJK2p7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287487;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=1JR+03A4vpgSRkkYCDMs5cnXcIAfqfG/gRLbaReJ3l0=;
-	b=brUCj23S5X6LGAGIPno45Ymxr2dZnLH+J85vHkeuZoqV63OSolaRkA3seepqM9AKbuEJ
-	 ZvTw2IDl+MEgIDBhhOJXFto8g+MYyi9Nyxua7W7rU7dGlGb2FYfmmwmAGUgi40LZnxKWS
-	 FhrllwzB/Q3we1gU/nikzmUaBToJLLp78CtFFWh8GwsnNN/mvglTmN7bvxAoAjZJSMTXn
-	 CtVemPdxuDc7eyPAiH2Mfa81Mxd6b9uNXi+Mj5kWB1jpSNVc/zclHQyjxGV/RzgXUq0gN
-	 FpkpHo7Z9cpvyPfJW0V1w0G6725SWHtG73BkO/ETgeAesrXS+fHvr9kk+tYzhGCogpQ==
+	bh=s5Haqc1QXB96k1dSW2emkvDLfRUfZbtMf8JBZigmq58=;
+	b=c0EghRAIXQmanQohgIuILzYhS7U/65xcf0wri1LEB5suV2zYpRhZ6jsAQFRfwtcceXTD
+	 LHsKm8NZS12s23q/vlY9VSoVoNJ1jCBDu3ZZ7opWj9wa/kzxY4SINu9jhz0VsEQ3vCe5K
+	 ik3mYWE6RiPpYvuu3tDxts8YZ8F/D/b7KCpUd9rF0Kk51mSvYQNbAddEb1rsyl0LPNG3V
+	 lWC1TwOqiseJj5L7ECjdQkvbuqla9wPm7g/NUKfmXrji5TmUcjzAGKC2t2Trv7rWKRpUz
+	 4YRWcLi84IoL/hT9L+jGQF/BU49U/BswCpG/WaL8cMnMRlKzzDqxM26FUdQs/lgY09g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Owr2MxoF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa0eUb3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9671606A329;
-	Sat, 26 Dec 2026 12:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03797606A31A;
+	Sat, 26 Dec 2026 12:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Owr2MxoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384821F000DB;
-	Sat, 26 Dec 2026 12:00:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa0eUb3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7351F000D9;
+	Sat, 26 Dec 2026 12:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798286447;
-	bh=1JR+03A4vpgSRkkYCDMs5cnXcIAfqfG/gRLbaReJ3l0=;
+	s=k20260515; t=1798287486;
+	bh=s5Haqc1QXB96k1dSW2emkvDLfRUfZbtMf8JBZigmq58=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Owr2MxoFihIN/FizVoOWHByCEVrP8KkTiRLVf8v/dJ+j0jIwoOb9+RvjvrSEaFWYc
-	 F0LfkXyAYIbf7DN6qKundcg9Rb2htsHqm88LXxwLQkHQl1YTMpTH7rM9a0dzChRYTp
-	 qzUhPQWRRZh0wElaZXRvnqqqVpe9ILIvLhxf//e1noIDf3SgugTQBZSYWWYVLYAFec
-	 qW9p5Ym91Y7YRw7k+WuIXjazNFLh+3g5mhVYIqMdTqFrFT1RLZwi0rOls4m4qNwbOs
-	 4NAGi4nhLRrjw9OH2xbLvmSK6OfQXhT7VrbOSHDQdvbnZ+CvFcULOVb9FeWkXxJvOh
-	 kzTm/QHf3ktLg==
-Message-ID: <sashiko-outbox-288893@kernel.org>
+	b=fUa0eUb3eH1X2UNyWAivhlBpG6zV5QDD1yiJa0XGyBEd6p10ZtrZ/a9MCfO/L9M0x
+	 s51EvKt0ISk6KXh59jD4TFbnG82yDUiq+e4A0XqvdKU7wT/2Ao6TY9e0u4fdJ8O9an
+	 t8gbW4sQpjOx2Ti543qUjc/xESq1Yv9dI/T93Av9t6E0Md7dhJa/Pl8vF+hbcsOA5/
+	 PE9vJvLdMZht4DEQtkw6B1mNr7SOQSm7x50OzzeSSufXBoxlEKtCayM16vPDMy4OPv
+	 jwKeGbEfT4iWlokezQL3rGgogF5qnJBDcQ0J4ANWZYwPwNivLYC1yULJDZqQ9Ta2lN
+	 qZSVBiNe9WKcg==
+Message-ID: <sashiko-outbox-288925@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/4] mfd: sec: Skip IRQ handling during sleep without
- an IRQ chip
+Subject: Re: [PATCH v5 0/4] mfd: regulator: Add Samsung S2MPB02 companion
+ PMIC support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-leds@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20261226-regulator-s2mpb02-v5-1-85b0775f4213@gmail.com>
+Cc: linux-leds@vger.kernel.org, mfd@lists.linux.dev, lee@kernel.org
+In-Reply-To: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
 References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
- <20261226-regulator-s2mpb02-v5-1-85b0775f4213@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -61,129 +60,16 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:00:46 +0000
+Date: Sat, 26 Dec 2026 12:18:05 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] mfd: sec: sec_mfd_add_devices() clones and mutates static
-  mfd_cell arrays
-- [Low] mfd: sec: missing Fixes tag for 153ae5c52b70 child IRQ resource
-  regression
-- [Low] mfd: sec: inaccurate commit message claim about wakeup-source at
-  360d15d6ef6f
---
+Sashiko has finished reviewing this 4-patch series:
 
-commit fb00914b17bb3037c4329ed82e22e155554ed8ed
-Author: Jiang Tianyou <jiangtianyou189@gmail.com>
+- Patches 2-4: no issues found.
+- Patch 1 ("mfd: sec: Skip IRQ handling during sleep without an..."): 3
+  potential issues (3 Low)
 
-> mfd: sec: Skip IRQ handling during sleep without an IRQ chip
->
-> Moving disable_irq() and enable_irq() outside device_may_wakeup()
-> made the PM callbacks call disable_irq(0) and enable_irq(0)
-> unconditionally regardless of device_may_wakeup() for PMICs with
-> no interrupt specified. For example, at that commit the
-> Origen S5M8767 and SMDK5420 S2MPS11 nodes already had wakeup-source;
-> without interrupts. The I2C client got IRQ 0 and sec_irq_init()
-> returned success without registering an IRQ chip.
-
-[Severity: Low]
-Is this example accurate about the state at 360d15d6ef6f ("mfd: sec-core: F=
-ix
-IRQ handling after resume if this is not a wakeup source")?  Neither the
-Origen S5M8767 nor the SMDK5420 S2MPS11 node had wakeup-source at that
-commit; it was added later by commits 765210e19859 ("ARM: dts: exynos: enab=
-le
-PMIC wakeup from suspend on Origen4412") and a145cc05cb2c ("ARM: dts: exyno=
-s:
-enable PMIC wakeup from suspend on SMDK5420").
-
-Saying they already had wakeup-source also contradicts the previous sentenc=
-e,
-since that commit exposed those boards specifically because they were not
-wakeup sources yet.
-
-> An IRQ number alone is not sufficient either. S2DOS05 can have
-> an interrupt specified but sec_irq_init() returns NULL for it.
-> The driver must not disable a line it never requested.
->
-> Clear the saved IRQ number when no IRQ chip was registered and skip
-> both wake and interrupt operations in that case. Also omit child
-> regmap IRQ resources when no IRQ domain exists (cloning the cell
-> array only if any cell carries an IORESOURCE_IRQ resource, and
-> clearing resources only on those cells) so mfd_add_device() does
-> not expose raw chip-local hwirq offsets as Linux virq numbers, and
-> track enable_irq_wake() success so resume only disables wake when
-> suspend actually enabled it. Drop the stale @irq_base, @irq_data
-> and @wakeup kernel-doc entries for previously removed members in
-> struct sec_pmic_dev.
->
-> Fixes: 360d15d6ef6f ("mfd: sec-core: Fix IRQ handling after resume if thi=
-s is not a wakeup source")
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-
-[Severity: Low]
-This also fixes exposing raw hwirq offsets as Linux virq numbers when no IRQ
-domain exists, which was introduced by 153ae5c52b70 ("mfd: sec: Add rtc ala=
-rm
-IRQ as platform device resource").  Bundling that with the 2014 PM sleep fix
-complicates backporting to stable kernels that predate it.
-
-Should the child-resource fix be split into a separate patch with that Fixes
-tag, or at least include:
-
-  Fixes: 153ae5c52b70 ("mfd: sec: Add rtc alarm IRQ as platform device reso=
-urce")
-
-> diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-> index f8525645c7301..362d5825f43ab 100644
-> --- a/drivers/mfd/sec-common.c
-> +++ b/drivers/mfd/sec-common.c
-
-[ ... ]
-
-> +static int sec_mfd_add_devices(struct device *dev,
-> +			       const struct mfd_cell *sec_devs,
-> +			       int num_sec_devs, struct irq_domain *domain)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * Without an IRQ domain, mfd_add_device() would treat regmap hwirq
-> +	 * offsets as raw Linux virq numbers.
-> +	 */
-> +	cells =3D kmemdup_array(sec_devs, num_sec_devs, sizeof(*cells), GFP_KER=
-NEL);
-> +	if (!cells)
-> +		return -ENOMEM;
-> +
-> +	for (i =3D 0; i < num_sec_devs; i++) {
-> +		if (sec_mfd_cell_has_irq(&cells[i])) {
-> +			cells[i].resources =3D NULL;
-> +			cells[i].num_resources =3D 0;
-> +		}
-> +	}
-> +
-> +	ret =3D devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, cells,
-> +				   num_sec_devs, NULL, 0, NULL);
-> +	kfree(cells);
-> +	return ret;
-> +}
-
-[Severity: Low]
-Can this use static const mfd_cell references instead of cloning and mutati=
-ng
-sec_devs at probe time?  MFD drivers are expected to keep cell definitions
-static const rather than making temporary copies for dynamic amendments.
-
-Clearing resources and num_resources wholesale on any cell matching
-sec_mfd_cell_has_irq() would also drop non-IRQ resources if a cell ever mix=
-es
-resource types.  Since each PMIC table here has at most one IRQ-bearing chi=
-ld
-cell, using static const cell arrays for the no-IRQ case avoids both the
-temporary allocation and blanket resource clearing.
+A detailed review has been sent as a separate reply to patch 1.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-regulator-=
-s2mpb02-v5-0-85b0775f4213@gmail.com?part=3D1
+s2mpb02-v5-0-85b0775f4213@gmail.com
