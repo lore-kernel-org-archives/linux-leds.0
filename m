@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798285535;
-	b=Do8uabiWsEEPoyZVtBVkBKbC2VVa7O01upd/4Fjvo1JwSAqXOtri0X/jYS/N7+LHNYZ4
-	 ml3Ob1rOOWa9dS6O6AI3jzwINTUhw2hCPUsxQhU1Q7otlBmDGviYT/XWHh7mE+RgneFZV
-	 Nn1pv3LiiWMYRMGA0MfgCWWNtt50eBEqL2jtCg942ScwLchxdxEV35FvKtrJcYJ64X4+x
-	 b02dOLg0vwKldJ0Bv5qZSS6IKj0TOj/8ykfpxHVeGXgGEpq4D8ShHEHp8RuQPHDSMvPoz
-	 tkLqV5HKZFgy+Set6KniB7UDC2vidGBJ/fy9/hK+GQllaPdgKVt2AuMlMu/K2xnkC1A==
+	b=rkf/OatxAwaEznzvnp86DKrpxU+EHZHahtImeKdFPZY07Ndl3iQrOtMNiZlq4mP2vM+x
+	 07YjBAC6yZawUHihFEoVd8MtJCvTla8AOPK2PLW5MyMBluU8iV3s0tADSbaE1nRSYIPnL
+	 uNXmMEJFhv24eIdAbA8nmLW20n6OFsO+ySFwa+57cGQq+BHnh31bFHtgKqk5RWpuwiNND
+	 KZsbfVB/Pwx3zdBIHszoLfkGJ5hN2T7tGT8XPjsatdTd9mxtCUvYhvG8oBj2SLnkcpuZm
+	 Nxdi/Nm+HOgCOOyJd7Rx+lUCnNnvd/qQ2uc4Xa971WJzQIsV3T8xKvtEq5vo7RGzDBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798285535;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=3MKRlMeIiI4PyLT8eORkPO8V6nBBFZMj1T7A7HuG7dE=;
-	b=0tDfodsu07m4+TRChDO5Eud9R0luh4FyKIqrgwvNn6HrKA4ou07En5Pj0nLVPsxxEKnc
-	 h/gmr3GmIxAh7P1HhyNYZb4nSf6eCyYQy329SH6M85VDJbEcMLFDqZVxSPiLxY0//thYO
-	 Z9mlI8aLqaEN5UaCiGneehxqkTU+FtqegIjQXXEoMp2DC1U4olgpgDib6W2hp8Anqj8Il
-	 R0xEWgL+AOycrMIFRGXR2oBSs+SFOTh+T3C/Z3X+JoLZW0pXhddsfQb6maCu8ANXaxR1b
-	 LY656dIO2Kb8Er8K1ktyoxm99+rCTvg9fyzkEXG4kLx/1j5mBjmi/JMBOHLT/s1rbAw==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7yp6k7rDaslSC8Nc+yMCYugyKMXnSp2luQHoF+poOtM=;
+	b=SPfXeosRXzAP/nr2tQdgsyg8xTDduNZcXEcPd3lBljR0k5e9XZ3nWiSjcdFZLnsYO7vW
+	 8lEH3y8G3dsGzxHUZDd/QWiQUrbDhKKgOo2uzfHbXZD63OQEmCcjZy5XrgJXR0+lbHuYI
+	 5pqLaohtRB01KJc3Ajiw+/rf+YEpqduUF6YXnS3b2nRPH3G2+EnmEYPXzehyY4ZgOlHCV
+	 wi2Cie8QN1z9HrSf3RJYFlzjQK3qzpWGzNwWTzc+DFlxt7kEQ6/4Fj5v883YYFpNylB00
+	 tTyuYOK8P9dYpWbX/+l58TPXkt3iM8xLzVSBK0DbC3PsevCJ3nwUtNj1iZViv4cHNrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CTTTQYSz;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=kTsonmVr;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AF2606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46222606A31A;
 	Sat, 26 Dec 2026 11:45:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AF2606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46222606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CTTTQYSz
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=kTsonmVr
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 98384E83A78;
-	Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id 20A10E8367D;
+	Sat, 26 Dec 2026 12:45:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798285527;
+	s=mail; t=1798285526;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3MKRlMeIiI4PyLT8eORkPO8V6nBBFZMj1T7A7HuG7dE=;
-	b=CTTTQYSzrjVsJkfmR1LqQ1L7+H7f+8GsjiY8wrOifEN9BMdkeZCM0yynG0o86kgeFw4EXy
-	5z0HLL2qu5nAGc33vXBfFHqzghRzOR4YHV7cI2KJvqHZ2/GlKusFf8KRKNDmrLbr4f3pOJ
-	4Zf297w3zOTQspgX2V0Q8zZXvRBDIA5JHuHWkCPL5+EeRuLygColE27Ter02vHBFO6C0YO
-	NXE2NpWLZJgROZ8gXSQ4Um+n+r8uCxrf7u/ksMFdPD26Asnijmv5lDEMy5Y/nvv2S+9Z13
-	r5jCriiJeK8UNMHq32ANkLAIGI5yOC3WYvu2muPw6sBw+Cn8GLDsLlBVx44iAw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7yp6k7rDaslSC8Nc+yMCYugyKMXnSp2luQHoF+poOtM=;
+	b=kTsonmVr8v0EKt2Pl5d6qBqpPpdEgyxtSuv/yNzyuA3gpm18CmXniBJXPWqkZlAQoBhkQV
+	M9WQpJR7eRBPNB7iiNDGRrCuOAbrPIyBKmzVXWWOK/LUdWYCivfCFfRutDHXpe72fyeCuf
+	zw391WqDb6qj5Cmd8OB6PCWAaCx5DOHJzLWlkvE0TPZKwqxFUv5YKzX8KBl6+oUmSj73v5
+	87iadKZ83X4YWUzav4F9Mf98Fe2bGrN27NbM2ONFa2N5uGIVO8sScYM1RxfsmFojFpIJAu
+	A6KBeSVUc3O+Jq6sR2CZje6PZDLpF+6tiNHzt3ptojvyvhbt4GnUatMtL+3bWw==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id Y43g-BqYbqlk; Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+ id 1D4TDaQXhwsM; Sat, 26 Dec 2026 12:45:26 +0100 (CET)
 Received: from p14sgen5.. (tmo-102-70.customers.d1-online.com [80.187.102.70])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+	Sat, 26 Dec 2026 12:45:25 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
@@ -63,12 +62,10 @@ Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
 	=?UTF-8?q?=C3=81lvaro=20Fern=C3=A1ndez=20Rojas?= <noltari@gmail.com>,
 	linux-leds@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] leds: syscon: Remove the probe message
-Date: Sat, 26 Dec 2026 12:45:07 +0100
-Message-ID: <20261226114508.3971356-3-github@szelinsky.de>
+Subject: [PATCH v2 0/3] leds: Fix "(null)" LED names after registering
+Date: Sat, 26 Dec 2026 12:45:05 +0100
+Message-ID: <20261226114508.3971356-1-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226114508.3971356-1-github@szelinsky.de>
-References: <20261226114508.3971356-1-github@szelinsky.de>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -80,35 +77,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The probe message prints cdev.name. Since the driver registers with
-devm_led_classdev_register_ext(), it no longer sets cdev.name, so the
-message says "registered LED (null)" for every LED.
+Drivers that register with init_data usually leave cdev.name unset,
+because the LED core builds the name itself. Four places still print
+cdev.name after registering, so they say "(null)":
 
-The LED core prints a debug message with the LED name for the same
-device after it registers the LED. The commit
-"leds: class: Fix the LED name in the debug message after registering"
-makes it show the right name. Remove the driver message instead of
-fixing it. As the core message is a debug message, the boot log no
-longer shows a line for each LED.
+- the debug message in led_classdev_add()
+- the probe message in leds-syscon (dev_info, so it is in every boot log)
+- the debug messages in leds-bcm6328 and leds-bcm6358
 
-Fixes: 006631969880 ("leds: syscon: use struct led_init_data when registering")
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
----
- drivers/leds/leds-syscon.c | 1 -
- 1 file changed, 1 deletion(-)
+Patch 1 fixes the core message to print the name of the LED device.
+Patches 2 and 3 remove the driver messages, as the core message now
+covers them. The syscon message was dev_info(), so after patch 2 the
+name is only printed when debug messages are on.
 
-diff --git a/drivers/leds/leds-syscon.c b/drivers/leds/leds-syscon.c
-index 741850f35f19..07b44f9a95ac 100644
---- a/drivers/leds/leds-syscon.c
-+++ b/drivers/leds/leds-syscon.c
-@@ -115,7 +115,6 @@ static int syscon_led_probe(struct platform_device *pdev)
- 		return ret;
- 
- 	platform_set_drvdata(pdev, sled);
--	dev_info(dev, "registered LED %s\n", sled->cdev.name);
- 
- 	return 0;
- }
+I saw it with leds-syscon on an OpenWrt switch (6.18). The series is
+build-tested on for-leds-next. Patches 1 and 2 also ran in QEMU (arm64
+virt) with three leds-syscon LEDs. The core message now shows
+"test:green:0", "test:green:0_1" (after a name clash) and
+"green:status". These are the same names as in /sys/class/leds. The
+syscon "(null)" lines are gone. bcm6328 and bcm6358 are build-tested
+only.
+
+Lee, you asked for a RESEND. Patch 1 had to change for the rebase, and
+I also updated the commit messages, so this is v2.
+
+Changes in v2:
+- Rebased onto for-leds-next. Patch 1 now fixes the message in
+  led_classdev_add(), which was split out of led_classdev_register_ext().
+- Patch 2: say that the boot log no longer shows a line for each LED.
+- Patches 2 and 3: name patch 1 by its subject.
+
+v1: https://lore.kernel.org/r/20261128215230.66205-1-github@szelinsky.de
+
+Carlo Szelinsky (3):
+  leds: class: Fix the LED name in the debug message after registering
+  leds: syscon: Remove the probe message
+  leds: bcm6328, bcm6358: Remove the registration debug message
+
+ drivers/leds/led-class.c    | 3 ++-
+ drivers/leds/leds-bcm6328.c | 2 --
+ drivers/leds/leds-bcm6358.c | 2 --
+ drivers/leds/leds-syscon.c  | 1 -
+ 4 files changed, 2 insertions(+), 6 deletions(-)
+
+
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
 -- 
 2.43.0
 
