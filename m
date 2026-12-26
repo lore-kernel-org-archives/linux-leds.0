@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798287487;
-	b=RTqMylvj5xg1Mv052dnQebZR98oucJlaPmxEiBZHeTv75woLjUtWhe3+H53ucSuVp6gh
-	 qGFezunlhLUT8N6JkzAr2+Sd50xcHNWPa43CSxBAqa5RYw02hHy+FywF51EaflDAnY5F6
-	 gjwEFv00xx+DvqLVJIxaU+zo9oF1PE9TifT+R/mz36HfFP9K9T8IhUJhKp8ahTw78q15O
-	 2dy3E9xFP/t0PgIig4FJfOq8qRo9TAvXSOy6dZm91NeLqY84tKl4LQk/3zbfRx7JShkCx
-	 02RuBdgMBbdHxIQVZtWxk1rMcdvHTVJoiMw4bArzOd7z3hPCBd/feCEZE5WEQJK2p7g==
+	t=1798311296;
+	b=aOKlWLp1dshoSc1keHrNKx0NjhrCNh/r+Lm7OwNkhWmGb9EstdfpuqBTACLuQtASbcNM
+	 vZUyVxd7zqCGaLUCkjGREqzCFFW5mZwnLlg2Xmlt/L4rLWif/OIO2uDL3yMU8onPlXRgZ
+	 7f5vJ1Pnzp8iqj9+F8AtlH8KAZLnvfEELdCNB00igvrAKlJC0Tf3OZOu+dIC0NyriOjlN
+	 qn6xA8iR8+cuidkWp710aya4KasUI0W19vj6HGyOEQgSaao7QBWDPQGG0dGpNeN/qPPT8
+	 hpnbi33Jj6ybUVWrIY0NL9gfVUupFaU1voacQH5Dmi/Il6djgZXGrmELF0hgoDbJetw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798287487;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=s5Haqc1QXB96k1dSW2emkvDLfRUfZbtMf8JBZigmq58=;
-	b=c0EghRAIXQmanQohgIuILzYhS7U/65xcf0wri1LEB5suV2zYpRhZ6jsAQFRfwtcceXTD
-	 LHsKm8NZS12s23q/vlY9VSoVoNJ1jCBDu3ZZ7opWj9wa/kzxY4SINu9jhz0VsEQ3vCe5K
-	 ik3mYWE6RiPpYvuu3tDxts8YZ8F/D/b7KCpUd9rF0Kk51mSvYQNbAddEb1rsyl0LPNG3V
-	 lWC1TwOqiseJj5L7ECjdQkvbuqla9wPm7g/NUKfmXrji5TmUcjzAGKC2t2Trv7rWKRpUz
-	 4YRWcLi84IoL/hT9L+jGQF/BU49U/BswCpG/WaL8cMnMRlKzzDqxM26FUdQs/lgY09g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798311296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=KwXYuuXETPdsQXQ7qvkhf8Xd+pVn2K2aFBgVD+WgkEk=;
+	b=OeHk0mubJx93aBlGYWUsLVqwuirLFcJDFCPIDZPnM8oqZWVUt6oLc5HBU621UUZ+uPls
+	 deNvvQUVBNPcTPy2PLuahszHE15mnXQvignVIpS598tGgs5MnuEHThcBx9vMc+qmqnXja
+	 d8rFwzpVqD+Td1QXd0S1YLEbMRMTI1g0mTk1Ilh6sVJ450n3yi+zUybAchDFn29BVBe1C
+	 tKU/n5hZ8GRGFo4rXJX6A15QE1yjo02litcqSTbO9TQTY1jmVeKSd60l9lo0I2h+rrf5R
+	 o2QziOg7rEFmNCNpNJoUO+gXLbly5zbAPOwSPoB+AKMftPT5tt/iCo63A4/dg1GM/KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa0eUb3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CLnWXQjJ;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03797606A31A;
-	Sat, 26 Dec 2026 12:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF59606A31A;
+	Sat, 26 Dec 2026 18:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF59606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUa0eUb3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7351F000D9;
-	Sat, 26 Dec 2026 12:18:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798287486;
-	bh=s5Haqc1QXB96k1dSW2emkvDLfRUfZbtMf8JBZigmq58=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fUa0eUb3eH1X2UNyWAivhlBpG6zV5QDD1yiJa0XGyBEd6p10ZtrZ/a9MCfO/L9M0x
-	 s51EvKt0ISk6KXh59jD4TFbnG82yDUiq+e4A0XqvdKU7wT/2Ao6TY9e0u4fdJ8O9an
-	 t8gbW4sQpjOx2Ti543qUjc/xESq1Yv9dI/T93Av9t6E0Md7dhJa/Pl8vF+hbcsOA5/
-	 PE9vJvLdMZht4DEQtkw6B1mNr7SOQSm7x50OzzeSSufXBoxlEKtCayM16vPDMy4OPv
-	 jwKeGbEfT4iWlokezQL3rGgogF5qnJBDcQ0J4ANWZYwPwNivLYC1yULJDZqQ9Ta2lN
-	 qZSVBiNe9WKcg==
-Message-ID: <sashiko-outbox-288925@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 0/4] mfd: regulator: Add Samsung S2MPB02 companion
- PMIC support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
-Cc: linux-leds@vger.kernel.org, mfd@lists.linux.dev, lee@kernel.org
-In-Reply-To: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CLnWXQjJ
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 1EC69E8337A;
+	Sat, 26 Dec 2026 19:54:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798311293;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KwXYuuXETPdsQXQ7qvkhf8Xd+pVn2K2aFBgVD+WgkEk=;
+	b=CLnWXQjJzYuSCX4vuUxNfXJPmSGtd9olf5tUc8flElu8eHgDzdEkyWMxzel+6GKyoxSNLj
+	xIQsoazjnBKK5ZzzeU1K7fK34qydOv4f+4pDtlaD/r9XBZkil/B34/F6zRR37us9qMQso9
+	AT4b5B8hTjAtWnxEuxpH/bt3o+jYr7/wwrF3fmQHsNSRExrf/Ih94B4Vh6NuMlIS4fJIDC
+	nbm2b3kLrPWzoKqguWVwTTJtb/Imm5jYNkmSfjRYxnJqjN848Nm8Fra70ZpOcmGFJbfpmq
+	OqUxGjhGpCYqeHXu+qVFFm8rNUJs3H5auRmeucGaUY3CO6X5yDK/7YG5wXJoXQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id ZrC0RtPgaMuE; Sat, 26 Dec 2026 19:54:53 +0100 (CET)
+Received: from p14sgen5.. (tmo-102-70.customers.d1-online.com [80.187.102.70])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Sat, 26 Dec 2026 19:54:52 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
+Date: Sat, 26 Dec 2026 19:54:41 +0100
+Message-ID: <20261226185441.4061746-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209221805.2048235-1-github@szelinsky.de>
+References: <20261209221805.2048235-1-github@szelinsky.de>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,16 +85,17 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 12:18:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 4-patch series:
+On Wed,  9 Dec 2026 23:18:05 +0100, Carlo Szelinsky wrote:
+> Which one do you prefer? If option 2, I will rework the patch for v8.
 
-- Patches 2-4: no issues found.
-- Patch 1 ("mfd: sec: Skip IRQ handling during sleep without an..."): 3
-  potential issues (3 Low)
+I did not get an answer yet, so v8 uses option 2. There is one "pse"
+trigger, and each LED sets its PI and mode in sysfs, like the netdev
+trigger. In DT, an LED points to its PI with trigger-sources, like
+usbport. Pavel suggested this design for the blkdev trigger:
+https://lore.kernel.org/all/20210729085413.GA16945@amd/
 
-A detailed review has been sent as a separate reply to patch 1.
+If you prefer option 1, please tell me before I post v8 in January.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-regulator-=
-s2mpb02-v5-0-85b0775f4213@gmail.com
+Carlo
