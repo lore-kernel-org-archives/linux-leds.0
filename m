@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273288;
-	b=UUS5XhevcyQAc9Oj54Mi7t8787+ByXNwl2foa5HAcF2aMB9M7ihqlZoLbucOs8Ti6qHE
-	 uD4ivEIbVA+B83RXrKMz6Rua8OQgqWHTZs/OEIjFkO1q8300g0w34NtWlxkCmrZQjUuiK
-	 Vjmg5WZVp/W+6AXiKAJ3t9vVKckTKIvdBGNWxOXOPd73ko0DsGr2HRzwm7Tj24GhtDJ/w
-	 SYB3E4g8W8bf1r3zoAZWwWpvqf7EbLCuxRb0R/Z8s6rLOjVyp7Mts8jeQes75nkBpG5aq
-	 NT3XmXwdw8VvYmvaD6HB053HkI+cfRMeM3n55UeGUp5GAEBoDi6W1ehAt+MFSTRIG3A==
+	t=1798285535;
+	b=Do8uabiWsEEPoyZVtBVkBKbC2VVa7O01upd/4Fjvo1JwSAqXOtri0X/jYS/N7+LHNYZ4
+	 ml3Ob1rOOWa9dS6O6AI3jzwINTUhw2hCPUsxQhU1Q7otlBmDGviYT/XWHh7mE+RgneFZV
+	 Nn1pv3LiiWMYRMGA0MfgCWWNtt50eBEqL2jtCg942ScwLchxdxEV35FvKtrJcYJ64X4+x
+	 b02dOLg0vwKldJ0Bv5qZSS6IKj0TOj/8ykfpxHVeGXgGEpq4D8ShHEHp8RuQPHDSMvPoz
+	 tkLqV5HKZFgy+Set6KniB7UDC2vidGBJ/fy9/hK+GQllaPdgKVt2AuMlMu/K2xnkC1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273288;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0NpXLamCRslPn7v3NTFpX3kfHCChQngm46KIrFLXeMA=;
-	b=r9r10Boy0AuHjipG0bOMQJ0BT6gZO163PYBj07EC/jrbHG4DsUIVIoPfhsboYhiuMoXb
-	 9rTsnfuGQj1wFfGpK+2pqtSLk9bC2aYrHlYMpUwlmVw7sI/HgX9V4wBoVOLhvENDxUV5Z
-	 C89vOrPOkUspgkTYk0kJTI7pg2z5AgAwCIewdye4wnCVurH+50REdqvJEzoRK85wwe6s5
-	 fj8bUgEzCCt6uSzCeqDuPEngyiCZy+Y9Xp2JqFeywGeDF0xkDnSlRuc77xcnjuUiyzJsK
-	 3DcgwWv6ktwFmBzFU09g7+GbtsvyW1f7EF+xELTcYricL90nAZPRTp7yChJB0tt6x8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285535;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=3MKRlMeIiI4PyLT8eORkPO8V6nBBFZMj1T7A7HuG7dE=;
+	b=0tDfodsu07m4+TRChDO5Eud9R0luh4FyKIqrgwvNn6HrKA4ou07En5Pj0nLVPsxxEKnc
+	 h/gmr3GmIxAh7P1HhyNYZb4nSf6eCyYQy329SH6M85VDJbEcMLFDqZVxSPiLxY0//thYO
+	 Z9mlI8aLqaEN5UaCiGneehxqkTU+FtqegIjQXXEoMp2DC1U4olgpgDib6W2hp8Anqj8Il
+	 R0xEWgL+AOycrMIFRGXR2oBSs+SFOTh+T3C/Z3X+JoLZW0pXhddsfQb6maCu8ANXaxR1b
+	 LY656dIO2Kb8Er8K1ktyoxm99+rCTvg9fyzkEXG4kLx/1j5mBjmi/JMBOHLT/s1rbAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK+TsWik;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CTTTQYSz;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C50606A31A
-	for <linux-leds@vger.kernel.org>; Sat, 26 Dec 2026 08:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AF2606A320;
+	Sat, 26 Dec 2026 11:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59AF2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK+TsWik
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069E81F000D9;
-	Sat, 26 Dec 2026 08:21:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798273288;
-	bh=0NpXLamCRslPn7v3NTFpX3kfHCChQngm46KIrFLXeMA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GK+TsWikzgL2tYBR4b66TANqSI03GsohJoCbFICDOl5g/8slq0BhRHPSPaatsSfxs
-	 w/PG+48CaLgFF76Uj5t+jXkL2qFnBL0dhm+kRMRhBZ53THlkwiqiMFxBnWzshyajv8
-	 MZGgNStlSzOGsRebU7dy3phumGMuTWoeoslKTys/DZ06Jbgx8F5wPvZ37RIIUmBgpv
-	 8NQfcsuHQV7ze1h5Wy0ppknoWqQ+90lgm9COAFADvOFU8xSER9B4WOcR3Ltx88Prc8
-	 4UXBSojf3KE4PQKw9x6X1BLMokz6Ff8FmZo8HKNB7Z1sEe90SBdAiEiPmNygj2jUED
-	 /o3SqFA7PoTzA==
-Message-ID: <sashiko-outbox-288730@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] leds: TODO: Remove completed RGB identifier proposal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pramod Maurya" <pramod.nexgen@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261226081851.1896067-1-pramod.nexgen@gmail.com>
-References: <20261226081851.1896067-1-pramod.nexgen@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=CTTTQYSz
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 98384E83A78;
+	Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798285527;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3MKRlMeIiI4PyLT8eORkPO8V6nBBFZMj1T7A7HuG7dE=;
+	b=CTTTQYSzrjVsJkfmR1LqQ1L7+H7f+8GsjiY8wrOifEN9BMdkeZCM0yynG0o86kgeFw4EXy
+	5z0HLL2qu5nAGc33vXBfFHqzghRzOR4YHV7cI2KJvqHZ2/GlKusFf8KRKNDmrLbr4f3pOJ
+	4Zf297w3zOTQspgX2V0Q8zZXvRBDIA5JHuHWkCPL5+EeRuLygColE27Ter02vHBFO6C0YO
+	NXE2NpWLZJgROZ8gXSQ4Um+n+r8uCxrf7u/ksMFdPD26Asnijmv5lDEMy5Y/nvv2S+9Z13
+	r5jCriiJeK8UNMHq32ANkLAIGI5yOC3WYvu2muPw6sBw+Cn8GLDsLlBVx44iAw==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id Y43g-BqYbqlk; Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+Received: from p14sgen5.. (tmo-102-70.customers.d1-online.com [80.187.102.70])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Sat, 26 Dec 2026 12:45:27 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	=?UTF-8?q?=C3=81lvaro=20Fern=C3=A1ndez=20Rojas?= <noltari@gmail.com>,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/3] leds: syscon: Remove the probe message
+Date: Sat, 26 Dec 2026 12:45:07 +0100
+Message-ID: <20261226114508.3971356-3-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261226114508.3971356-1-github@szelinsky.de>
+References: <20261226114508.3971356-1-github@szelinsky.de>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,18 +78,37 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 08:21:27 +0000
+Content-Transfer-Encoding: 8bit
 
-> Commit 54212f5a1ba3 ("leds: add RGB color option, as that is different
-> from multicolor.") added the RGB color identifier and its name mapping.
->=20
-> Remove the completed proposal and its urgency note, while retaining the
-> broader RGB color-control and full-color trigger goals.
->=20
-> Signed-off-by: Pramod Maurya <pramod.nexgen@gmail.com>
+The probe message prints cdev.name. Since the driver registers with
+devm_led_classdev_register_ext(), it no longer sets cdev.name, so the
+message says "registered LED (null)" for every LED.
 
-Sashiko has reviewed this patch and found no issues.
+The LED core prints a debug message with the LED name for the same
+device after it registers the LED. The commit
+"leds: class: Fix the LED name in the debug message after registering"
+makes it show the right name. Remove the driver message instead of
+fixing it. As the core message is a debug message, the boot log no
+longer shows a line for each LED.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226081851.1896=
-067-1-pramod.nexgen@gmail.com?part=3D1
+Fixes: 006631969880 ("leds: syscon: use struct led_init_data when registering")
+Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
+---
+ drivers/leds/leds-syscon.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/leds/leds-syscon.c b/drivers/leds/leds-syscon.c
+index 741850f35f19..07b44f9a95ac 100644
+--- a/drivers/leds/leds-syscon.c
++++ b/drivers/leds/leds-syscon.c
+@@ -115,7 +115,6 @@ static int syscon_led_probe(struct platform_device *pdev)
+ 		return ret;
+ 
+ 	platform_set_drvdata(pdev, sled);
+-	dev_info(dev, "registered LED %s\n", sled->cdev.name);
+ 
+ 	return 0;
+ }
+-- 
+2.43.0
+
