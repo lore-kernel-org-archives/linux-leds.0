@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285761;
-	b=IFQk8gmPjGmr81fQhS7SaGmJfKnT8pWw9nEe87cP8R1lXvIdRNwvP1h3gORM0p1SSUjl
-	 KrtKaznlDp++gNmyCLwjRdJyKyIwJ8grvxSHEbbz8ja1R1EK6OX2vSuzCAhDN/7zJIySb
-	 XO0Jwim4bGZpjGJcF/nibw/OnPBTTKyM27h+2XjCs0FcXpUrLA6wUznfF0vatjEj407Ko
-	 WX5yt4w+/cPNfrqper3ARwmojtq5M0dqLKoTnIPgzlFR5zf+TyWUoIHP42rlq4GofZPT+
-	 CuRUiIlvY2hugtDQrzpT2keWNT/yWfzrDvHmE80AADfmO/VnvsyB6hjgCrBlp3Z3xzw==
+	t=1798285762;
+	b=DK6S6n5XbO8Xg0mRoPSVirji8/TURUItQdNZtVNQs8KS+Abelj64oj7GmaX6Iz7fyKCJ
+	 3iWSz4MmFmHMHnMpCzW1NVTc5wzVCkYMJfPK5iAPof87xpailX1mz9Jowfa27hx8cZfAd
+	 4eqOfF7xPeZ5o0gSxuiwyVcF62DdsIyN6BSqLZIyu1kmKVOguRWVdzw47t+ovz7NDhtOa
+	 NoR02B9uyD+wQD6qI5xYU55gGnErnCHMpn+FD9Fx0OKDH5RR1/GH4JERh85X8GerAjACY
+	 9ZlYFDwx/glYY4uS3RuckNyLW4vVJ5qrAOt6W5mhd02OXlKtwbJDEgX9uWh36pPc5lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285761;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285762;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PYMHmO8NnekhidmpIP4mraS/OavDdk9fSOz8ziFdxQE=;
-	b=44DRAlpzr+zWTnbLJS65laWkbGge/8avqNtcI2gV1MGXO4Yyk8pQpZHm9QlCGti9bNPD
-	 ngFKYhrDkosW62XKW9bTuQGmvKdh5v81E2aF2AnNr+O7nTfYBy4wnRDQMBMpzoTWO8HyI
-	 NExUDzyueIo/IhDECg8UmMTdknPzo5EjSZgKvl/Yqs7cgREo5+I6fyNl12Jj/xYcmtT9u
-	 gljCJ3FIaD536+hCjGP5of5chQYH/zDhvst/tiFZhHO+fT5Ro2klsB3dElindbbCbxm7C
-	 Q/VBOTlaUPZ6yNQ+PxTwL7PoBwVfMJljZlAkX9tDrUQDqbJddj7p7bguheW3qMb7Yng==
+	bh=1kBin0vDJNS0qr7g7Qvs6DyKy47NkLQ2D1N/AvJ3kw0=;
+	b=fmIGCI+7+Cy68hKCYkuDcUfPQ6QiZbuaODniptlW05pDx8FEzNDjK5gonuJdHJ2ZwZaP
+	 Fx55x+bamh5BWxaekOxyTxGc0SsNHWQSmhZg5Ibjk5sI7R1czEuW4JSYlGAoPO8IfXogw
+	 21vxDlSm0iNAxwrFUszgWHz1PUIILSVjVS29RaS5khywsB9XCzktnnXRS1yqts2AOSd45
+	 jIiEAIWeM/v5DDv6dbj1rcQWr0xNr+a4oHs5FrBA+OMGmtH8R1EIEs76rAjTlz0ZOEp4f
+	 0VA/uK2kfvkkITzS6G03MJvrZcCnKNpR7HZ9kw4hbeGLy2DkoXGTMHUrR2AAIEFv/3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQQUzwDm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrnjsDzZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D182B606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9AA606A339;
 	Sat, 26 Dec 2026 11:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQQUzwDm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrnjsDzZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798285761;
-	b=dDJIuHoWKFfkI8xTowvfaTj+Agc+szOoLiZpa3Jv8EGI203aYTzvBqdebCl0JuFr5kel
-	 u1P1CxLSJk7Mqkk7g5eklXmlayW1e5cJRZMNr36E2tnvqQ6GUgofE8VLH4pjYoMRnuKk1
-	 UcUOPXzSNOEnWJxXwC3aYrV8zQIPVrk+gZxPjzC2Z3JjDgeRCFd/tMNf94UkJm8214vWB
-	 rwdEub07ZMi8k5qwMgSCOSK9SfxZOCfuqDyHDh+wgEqybpnK1U2W6Qg2lgQaHEJbceHoK
-	 WZOfnCuEZh8mWPG7uaMYw0+mwVUROYeZ6UFcUgmkpDeJ+ltP3PZtQ/49uqt2AIVbw0w==
+	b=qkdjQE7l+foRDO7gmLd1lIBvM6LfsYM5ELMCho2cVHTZY4B9Kfm3WI1mhgZKJxZO0yyQ
+	 0aajW5igrS4bv8BmzrjwA/iqL/fJMnKOHL0I13t4HpnQCVzqdGrospHyb8gEvGOJF/uJj
+	 8x6wRSNnSUYh1HU8j8ce/02ysggvr48jM5UbQ6GUiCmVpVCl13rgG0PHveQbG3gMVre4h
+	 xHFD+OWY5O0C08oYHDHedUsS0/hXzThA+eH34QgK9Avk3qYZvfCpLPkCXYRTxVsli3Cae
+	 +6h8y3gmY2cd/ixeRZHUNg6wAAvZOlKccL2w2oaKgvHHawIFcgKDzJPs5BGCaQ7HThA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798285761;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PYMHmO8NnekhidmpIP4mraS/OavDdk9fSOz8ziFdxQE=;
-	b=qBz85Ov/Q8eNaWJg53Y9H0yYHWipu1dh9zFJVb9xXjgYTGOjjut2K3FGT/Tif1/DPcNk
-	 7f+aI1/m/eSgo6XrND6DwKjenVKkfcYot+pgg2AeasPTsTC4o8qLAi3PnOnC/gINwe36m
-	 DNEp9bx+NnFQHVrgojkFbtoVAWDHFe46MUVIB1ewL3nszv9JPIC3kaiIoYP+xtRi1YPY5
-	 jFliliD+07Rkf+JVigBY41ZRdLfda/9POlN3lZdk8PbKgjEwWiGmkZ5jdncLkK6NNKoBE
-	 gC+Swo+Pp7cyKf1v0F46Bkz5W3ih6q74y+5FJAp1kzaT8Tyz3E+y/NzD2gxFnCzwvEw==
+	bh=1kBin0vDJNS0qr7g7Qvs6DyKy47NkLQ2D1N/AvJ3kw0=;
+	b=OnlBgnuB0W150dnGKgsQwZcM+L2WvYWBQmnRtsdu7n6URb/kGQ1P8z2f+G6vCpJAy+3t
+	 AdUyAg/UISTMvkifmP47VJOrkfLWFTP8xNz6HrY0/1WzdCYnpxt9b9Y5UAmK0o1dEN2c+
+	 CyTOvrxyosQpApgvTjEu9sAcdGbxyzqSbiasezRdRSPNZYBa58yMuUZeDzfAfDhK7+2pu
+	 WqD7Quwa5hwoSgdPdGBMpGrImAxvUBOtImpmDNG1s2FFtjtgR3YnqX5a6OEthHr5uc55U
+	 UVNAfaNkvxJpjvBZ3/79ac9fgbHuSgenezK9nJHmI2PjP5jmkeHy6VU6tmQgyQSs8gg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BB121F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id C6A121F000DB;
 	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798285761;
-	bh=PYMHmO8NnekhidmpIP4mraS/OavDdk9fSOz8ziFdxQE=;
+	bh=1kBin0vDJNS0qr7g7Qvs6DyKy47NkLQ2D1N/AvJ3kw0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lQQUzwDmfdeVJSKe+vqm3s5G/48R3ZJ0hIMFjW4p+QsrgB0b6Jc0PsJ4E7+HbUNGn
-	 ByR0tzDqeDQ3TuxLbWAHOZU0TjEmwN8dXSFzL5AD117BwK6Q186tekEgLHxD/3Xw49
-	 0QBUiCrtXkkplEoqtkQ0il2aE/6w6/EWsukCd2mxbY81WwxaXZVG7Cp+yKsS0vZplQ
-	 YodykLVabshVxdXUj1agNjBVxOckA4svihxmu+W7J/XnLcfh0tg70fLKm1qKJvgsAg
-	 XXMYvJ7BxGTW7b8KVUuuzmRD/8Y3mXhqbch4z4YkZpSVcrzzHLuiDa3Ahqgj+Tf8BR
-	 48YyfpnCi4phg==
+	b=mrnjsDzZaaGYb97Dvt8PikbRQxzNA8n9n4fRhr9Gt0pCDSaAoKRA5dvRA+18x89ND
+	 J0YmE83q/hT+BHT7bGgdqvHgdWjhAoZz6YbRLPi7j99hb6nmVBmjgg5T1LDm0Utbqy
+	 8gGxw+4T5h+pwitAaTSwaonei7KHJC9xx/FkrmecmQoiPLgzRlN7bwsTJtH6GWF8+e
+	 TPnxAyDpfTznuox8U1j8YSbNxugzSn3jKfASZNDWamv0JDw0rEovMA1BH530wdeh68
+	 b9JE7njgaxzY1fZ1L6WiO/KOA5mNAJh2h6bsSqbXtThYc8qXFZeAepqe2y4vgzmbbp
+	 yzACYl5oHfufA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9D32657C60;
-	Sat, 26 Dec 2026 11:49:19 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5303557C69;
+	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:18 +0000
-Subject: [PATCH v5 1/4] mfd: sec: Skip IRQ handling during sleep without an
- IRQ chip
+Date: Sat, 26 Dec 2026 11:49:21 +0000
+Subject: [PATCH v5 4/4] regulator: Add support for Samsung S2MPB02
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-regulator-s2mpb02-v5-1-85b0775f4213@gmail.com>
+Message-Id: <20261226-regulator-s2mpb02-v5-4-85b0775f4213@gmail.com>
 References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
 In-Reply-To: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
 To: broonie@kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, 
@@ -94,11 +93,11 @@ Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org,
  linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
  linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285757; l=6408;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285757; l=8420;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=QsjeuOZmqe3VMSrsEmNa3hvpwR8W1MJ5uXY+QmNxgtc=;
- b=9O10Q+9iWF31m2pNC3p0kk+qI6JuUY7UUlferh5FY/eI1X5vz96R/ZA7Kmdkbd0NPYb6ZpGQX
- GBGHzI+zPJbB6TzHZT+ynuzLMUA6xS/FLzUCRlmzhtG3byTRkpslL2p
+ bh=LWVfF5aAGcvSCtRDmhLMeSnpvtS+5HgECeI1FSrc2/w=;
+ b=3auUugTKztQbWWQFI59TBgGlY+Ui/a+aFblMk72qKSWh6bxlelXAq+P/2JsHMNdf/qS17gn8Z
+ u7Ka1MNbdMwBRbvDaGnZPbgyHipD3sMWJDAKejTepBjhzHPlpp4zewe
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -109,198 +108,257 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Moving disable_irq() and enable_irq() outside device_may_wakeup()
-made the PM callbacks call disable_irq(0) and enable_irq(0)
-unconditionally regardless of device_may_wakeup() for PMICs with
-no interrupt specified. For example, at that commit the
-Origen S5M8767 and SMDK5420 S2MPS11 nodes already had wakeup-source;
-without interrupts. The I2C client got IRQ 0 and sec_irq_init()
-returned success without registering an IRQ chip.
+Register both buck converters, the BB1 buck-boost converter and all
+eighteen LDOs using the Samsung MFD regmap. Look up constraints on the
+parent PMIC and tie the regulator lifetime to its platform child.
 
-An IRQ number alone is not sufficient either. S2DOS05 can have
-an interrupt specified but sec_irq_init() returns NULL for it.
-The driver must not disable a line it never requested.
+The two-bit enable field also selects external control. Disabling a
+buck clears the whole field. The generic enable helper would then set
+both bits, bypassing PWREN on a rail such as the DDR supply on
+Zeroflte. Remember the boot mode for the next enable so the SoC can
+still control the rail during sleep. Use the always-on mode only if
+the rail was initially off and there is no mode to restore.
 
-Clear the saved IRQ number when no IRQ chip was registered and skip
-both wake and interrupt operations in that case. Also omit child
-regmap IRQ resources when no IRQ domain exists (cloning the cell
-array only if any cell carries an IORESOURCE_IRQ resource, and
-clearing resources only on those cells) so mfd_add_device() does
-not expose raw chip-local hwirq offsets as Linux virq numbers, and
-track enable_irq_wake() success so resume only disables wake when
-suspend actually enabled it. Drop the stale @irq_base, @irq_data
-and @wakeup kernel-doc entries for previously removed members in
-struct sec_pmic_dev.
+Allow COMPILE_TEST builds like the sibling Samsung PMIC regulator
+drivers, since MFD_SEC_I2C depends on I2C=y.
 
-Fixes: 360d15d6ef6f ("mfd: sec-core: Fix IRQ handling after resume if this is not a wakeup source")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/mfd/sec-common.c         | 84 +++++++++++++++++++++++++++++++++++++---
- include/linux/mfd/samsung/core.h |  5 +--
- 2 files changed, 81 insertions(+), 8 deletions(-)
+ drivers/regulator/Kconfig             |  11 ++
+ drivers/regulator/Makefile            |   1 +
+ drivers/regulator/s2mpb02-regulator.c | 190 ++++++++++++++++++++++++++++++++++
+ 3 files changed, 202 insertions(+)
 
-diff --git a/drivers/mfd/sec-common.c b/drivers/mfd/sec-common.c
-index f852564..362d582 100644
---- a/drivers/mfd/sec-common.c
-+++ b/drivers/mfd/sec-common.c
-@@ -11,6 +11,7 @@
- #include <linux/err.h>
- #include <linux/export.h>
- #include <linux/interrupt.h>
-+#include <linux/ioport.h>
- #include <linux/mfd/core.h>
- #include <linux/mfd/samsung/core.h>
- #include <linux/mfd/samsung/irq.h>
-@@ -22,6 +23,8 @@
- #include <linux/pm.h>
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
- #include "sec-core.h"
+diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
+index 83a76b7..21406af 100644
+--- a/drivers/regulator/Kconfig
++++ b/drivers/regulator/Kconfig
+@@ -1480,6 +1480,17 @@ config REGULATOR_S2MPA01
+ 	 This driver controls Samsung S2MPA01 voltage output regulator
+ 	 via I2C bus. S2MPA01 has 10 Bucks and 26 LDO outputs.
  
- static const struct resource s5m8767_rtc_resources[] = {
-@@ -189,6 +192,61 @@ sec_pmic_parse_dt_pdata(struct device *dev)
- 	return pd;
- }
- 
-+static bool sec_mfd_cell_has_irq(const struct mfd_cell *cell)
++config REGULATOR_S2MPB02
++	tristate "Samsung S2MPB02 voltage regulator"
++	depends on MFD_SEC_I2C || COMPILE_TEST
++	help
++	  Support the two buck converters, one buck-boost converter and
++	  eighteen low-dropout regulators of the Samsung S2MPB02 PMIC.
++	  The Samsung I2C PMIC driver creates this regulator device and
++	  provides access to the shared register map.
++
++	  If built as a module, it will be called s2mpb02-regulator.
++
+ config REGULATOR_S2MPS11
+ 	tristate "Samsung S2MPS11/13/14/15/S2MPU02/05 voltage regulator"
+ 	depends on MFD_SEC_CORE || COMPILE_TEST
+diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
+index 6aabcc5..25063cf 100644
+--- a/drivers/regulator/Makefile
++++ b/drivers/regulator/Makefile
+@@ -170,6 +170,7 @@ obj-$(CONFIG_REGULATOR_RTQ6752)	+= rtq6752-regulator.o
+ obj-$(CONFIG_REGULATOR_RTQ2208) += rtq2208-regulator.o
+ obj-$(CONFIG_REGULATOR_S2DOS05) += s2dos05-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPA01) += s2mpa01.o
++obj-$(CONFIG_REGULATOR_S2MPB02) += s2mpb02-regulator.o
+ obj-$(CONFIG_REGULATOR_S2MPS11) += s2mps11.o
+ obj-$(CONFIG_REGULATOR_S5M8767) += s5m8767.o
+ obj-$(CONFIG_REGULATOR_SC2730) += sc2730-regulator.o
+diff --git a/drivers/regulator/s2mpb02-regulator.c b/drivers/regulator/s2mpb02-regulator.c
+new file mode 100644
+index 0000000..750aae0
+--- /dev/null
++++ b/drivers/regulator/s2mpb02-regulator.c
+@@ -0,0 +1,190 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Regulator driver for the Samsung S2MPB02 companion PMIC.
++ */
++
++#include <linux/array_size.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/err.h>
++#include <linux/mfd/samsung/s2mpb02.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/regulator/driver.h>
++
++static const struct regulator_ops s2mpb02_ldo_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = regulator_enable_regmap,
++	.disable = regulator_disable_regmap,
++};
++
++static int s2mpb02_buck_enable(struct regulator_dev *rdev)
 +{
-+	int i;
++	const unsigned int *mode = rdev_get_drvdata(rdev);
 +
-+	for (i = 0; i < cell->num_resources; i++) {
-+		if (cell->resources[i].flags & IORESOURCE_IRQ)
-+			return true;
-+	}
-+
-+	return false;
++	return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
++				  rdev->desc->enable_mask, *mode);
 +}
 +
-+static int sec_mfd_add_devices(struct device *dev,
-+			       const struct mfd_cell *sec_devs,
-+			       int num_sec_devs, struct irq_domain *domain)
-+{
-+	struct mfd_cell *cells;
-+	bool has_irq = false;
-+	int i, ret;
++static const struct regulator_ops s2mpb02_buck_ops = {
++	.list_voltage = regulator_list_voltage_linear,
++	.map_voltage = regulator_map_voltage_linear,
++	.get_voltage_sel = regulator_get_voltage_sel_regmap,
++	.set_voltage_sel = regulator_set_voltage_sel_regmap,
++	.is_enabled = regulator_is_enabled_regmap,
++	.enable = s2mpb02_buck_enable,
++	.disable = regulator_disable_regmap,
++};
 +
-+	if (domain)
-+		return devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, sec_devs,
-+					    num_sec_devs, NULL, 0, domain);
-+
-+	for (i = 0; i < num_sec_devs; i++) {
-+		if (sec_mfd_cell_has_irq(&sec_devs[i])) {
-+			has_irq = true;
-+			break;
-+		}
-+	}
-+	if (!has_irq)
-+		return devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, sec_devs,
-+					    num_sec_devs, NULL, 0, NULL);
-+
-+	/*
-+	 * Without an IRQ domain, mfd_add_device() would treat regmap hwirq
-+	 * offsets as raw Linux virq numbers.
-+	 */
-+	cells = kmemdup_array(sec_devs, num_sec_devs, sizeof(*cells), GFP_KERNEL);
-+	if (!cells)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < num_sec_devs; i++) {
-+		if (sec_mfd_cell_has_irq(&cells[i])) {
-+			cells[i].resources = NULL;
-+			cells[i].num_resources = 0;
-+		}
-+	}
-+
-+	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE, cells,
-+				   num_sec_devs, NULL, 0, NULL);
-+	kfree(cells);
-+	return ret;
++#define S2MPB02_LDO(n, step) {						\
++	.name = "LDO" #n,						\
++	.of_match = "ldo" #n,						\
++	.regulators_node = "regulators",				\
++	.id = S2MPB02_LDO##n,						\
++	.ops = &s2mpb02_ldo_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 600000,						\
++	.uV_step = (step),						\
++	.n_voltages = 128,						\
++	.vsel_reg = S2MPB02_REG_LDO##n,					\
++	.vsel_mask = S2MPB02_LDO_VSEL_MASK,				\
++	.enable_reg = S2MPB02_REG_LDO##n,				\
++	.enable_mask = S2MPB02_LDO_ENABLE_MASK,				\
++	.ramp_delay = 12000,						\
++	.enable_time = 180,						\
 +}
 +
- int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 		   struct regmap *regmap, struct i2c_client *client)
- {
-@@ -220,6 +278,8 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 	irq_data = sec_irq_init(sec_pmic);
- 	if (IS_ERR(irq_data))
- 		return PTR_ERR(irq_data);
-+	if (!irq_data)
-+		sec_pmic->irq = 0;
- 
- 	dev->coherent_dma_mask = 0;
- 	dev->dma_mask = &dev->coherent_dma_mask;
-@@ -280,8 +340,8 @@ int sec_pmic_probe(struct device *dev, int device_type, unsigned int irq,
- 				     "Unsupported device type %d\n",
- 				     sec_pmic->device_type);
- 	}
--	ret = devm_mfd_add_devices(sec_pmic->dev, -1, sec_devs, num_sec_devs,
--				   NULL, 0, regmap_irq_get_domain(irq_data));
-+	ret = sec_mfd_add_devices(sec_pmic->dev, sec_devs, num_sec_devs,
-+				  regmap_irq_get_domain(irq_data));
- 	if (ret)
- 		return ret;
- 
-@@ -324,8 +384,17 @@ static int sec_pmic_suspend(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
--	if (device_may_wakeup(dev))
--		enable_irq_wake(sec_pmic->irq);
-+	if (!sec_pmic->irq)
-+		return 0;
++#define S2MPB02_BUCK(n) {						\
++	.name = "BUCK" #n,						\
++	.of_match = "buck" #n,						\
++	.regulators_node = "regulators",				\
++	.id = S2MPB02_BUCK##n,						\
++	.ops = &s2mpb02_buck_ops,					\
++	.type = REGULATOR_VOLTAGE,					\
++	.owner = THIS_MODULE,						\
++	.min_uV = 400000,						\
++	.uV_step = 6250,						\
++	.n_voltages = 256,						\
++	.vsel_reg = S2MPB02_REG_B##n##CTRL2,				\
++	.vsel_mask = S2MPB02_BUCK_VSEL_MASK,				\
++	.enable_reg = S2MPB02_REG_B##n##CTRL1,				\
++	.enable_mask = S2MPB02_BUCK_ENABLE_MASK,			\
++	.ramp_delay = 12000,						\
++	.enable_time = 100,						\
++}
 +
-+	if (device_may_wakeup(dev)) {
-+		int ret = enable_irq_wake(sec_pmic->irq);
++static const struct regulator_desc s2mpb02_regulators[] = {
++	S2MPB02_BUCK(1),
++	S2MPB02_BUCK(2),
++	{
++		.name = "BB1",
++		.of_match = "bb1",
++		.regulators_node = "regulators",
++		.id = S2MPB02_BB1,
++		.ops = &s2mpb02_buck_ops,
++		.type = REGULATOR_VOLTAGE,
++		.owner = THIS_MODULE,
++		.min_uV = 2600000,
++		.uV_step = 12500,
++		.n_voltages = 256,
++		.vsel_reg = S2MPB02_REG_BB1CTRL2,
++		.vsel_mask = S2MPB02_BUCK_VSEL_MASK,
++		.enable_reg = S2MPB02_REG_BB1CTRL1,
++		.enable_mask = S2MPB02_BUCK_ENABLE_MASK,
++		.ramp_delay = 12000,
++		.enable_time = 210,
++	},
++	S2MPB02_LDO(1, 12500),
++	S2MPB02_LDO(2, 12500),
++	S2MPB02_LDO(3, 12500),
++	S2MPB02_LDO(4, 12500),
++	S2MPB02_LDO(5, 12500),
++	S2MPB02_LDO(6, 25000),
++	S2MPB02_LDO(7, 25000),
++	S2MPB02_LDO(8, 25000),
++	S2MPB02_LDO(9, 25000),
++	S2MPB02_LDO(10, 25000),
++	S2MPB02_LDO(11, 25000),
++	S2MPB02_LDO(12, 25000),
++	S2MPB02_LDO(13, 25000),
++	S2MPB02_LDO(14, 25000),
++	S2MPB02_LDO(15, 25000),
++	S2MPB02_LDO(16, 25000),
++	S2MPB02_LDO(17, 25000),
++	S2MPB02_LDO(18, 25000),
++};
 +
-+		if (ret)
-+			dev_warn(dev, "Failed to enable IRQ wake: %d\n", ret);
-+		else
-+			sec_pmic->irq_wake_enabled = true;
++static int s2mpb02_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct regulator_config config = { .dev = dev->parent };
++	struct regulator_dev *rdev;
++	unsigned int i;
++	int ret;
++
++	config.regmap = dev_get_regmap(dev->parent, NULL);
++	if (!config.regmap)
++		return dev_err_probe(dev, -ENODEV, "Missing PMIC regmap\n");
++
++	for (i = 0; i < ARRAY_SIZE(s2mpb02_regulators); i++) {
++		const struct regulator_desc *desc = &s2mpb02_regulators[i];
++
++		config.driver_data = NULL;
++		if (desc->ops == &s2mpb02_buck_ops) {
++			unsigned int *mode;
++
++			mode = devm_kmalloc_obj(dev, *mode);
++			if (!mode)
++				return -ENOMEM;
++
++			ret = regmap_read(config.regmap, desc->enable_reg, mode);
++			if (ret)
++				return dev_err_probe(dev, ret, "Failed to read %s mode\n",
++						     desc->name);
++
++			/*
++			 * Disabling clears both mode bits. Setting both bits on
++			 * enable would force a PWREN-controlled rail on even
++			 * when the SoC deasserts PWREN during sleep.
++			 */
++			*mode &= desc->enable_mask;
++			if (!*mode)
++				*mode = desc->enable_mask;
++			config.driver_data = mode;
++		}
++
++		rdev = devm_regulator_register(dev, desc, &config);
++		if (IS_ERR(rdev))
++			return dev_err_probe(dev, PTR_ERR(rdev),
++					     "failed to register %s\n",
++					     desc->name);
 +	}
- 	/*
- 	 * PMIC IRQ must be disabled during suspend for RTC alarm
- 	 * to work properly.
-@@ -344,8 +413,13 @@ static int sec_pmic_resume(struct device *dev)
- {
- 	struct sec_pmic_dev *sec_pmic = dev_get_drvdata(dev);
- 
--	if (device_may_wakeup(dev))
-+	if (!sec_pmic->irq)
-+		return 0;
 +
-+	if (sec_pmic->irq_wake_enabled) {
- 		disable_irq_wake(sec_pmic->irq);
-+		sec_pmic->irq_wake_enabled = false;
-+	}
- 	enable_irq(sec_pmic->irq);
- 
- 	return 0;
-diff --git a/include/linux/mfd/samsung/core.h b/include/linux/mfd/samsung/core.h
-index e489ca0..0308032 100644
---- a/include/linux/mfd/samsung/core.h
-+++ b/include/linux/mfd/samsung/core.h
-@@ -58,10 +58,8 @@ enum sec_device_type {
-  * @regmap_pmic:	Regmap associated with PMIC's I2C address
-  * @i2c:		I2C client of the main driver
-  * @device_type:	Type of device, matches enum sec_device_type
-- * @irq_base:		Base IRQ number for device, required for IRQs
-  * @irq:		Generic IRQ number for device
-- * @irq_data:		Runtime data structure for IRQ controller
-- * @wakeup:		Whether or not this is a wakeup device
-+ * @irq_wake_enabled:	Whether enable_irq_wake() succeeded during suspend
-  */
- struct sec_pmic_dev {
- 	struct device *dev;
-@@ -71,6 +69,7 @@ struct sec_pmic_dev {
- 
- 	int device_type;
- 	int irq;
-+	bool irq_wake_enabled;
- };
- 
- struct sec_platform_data {
++	return 0;
++}
++
++static const struct platform_device_id s2mpb02_id[] = {
++	{ .name = "s2mpb02-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, s2mpb02_id);
++
++static struct platform_driver s2mpb02_driver = {
++	.driver = {
++		.name = "s2mpb02-regulator",
++	},
++	.probe = s2mpb02_probe,
++	.id_table = s2mpb02_id,
++};
++module_platform_driver(s2mpb02_driver);
++
++MODULE_AUTHOR("Jiang Tianyou <jiangtianyou189@gmail.com>");
++MODULE_DESCRIPTION("Samsung S2MPB02 regulator driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.98.0
