@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412216;
-	b=NIW54vj7befEPtMqMojfyDYRGt3asTspDCfa+5THEcOs25SJJSIWMOEOGmpzY+Pba00x
-	 YWHCQgT1eSuD+ZAEnasY+4/Q2zuVr/kE96I5AAo1dLnAdVeW3shbioGCHVHa5C29x7DLC
-	 nX8lP1/ysoU7WvcsPOl2nDN6zLZoa6RCFnv4I5NulJRFo9UCVceSNuOv7EmiXP1czknm0
-	 E2S+yAiUrNG2Vo+tKYyXebYx/iLGUCX3AbsrccMc69Bg+lYRIaM2VGg3EAycnXwrzrcLV
-	 YmPk7e+xjPrrkSuawq9/sPXQDGwIYc8sAKmxXXWk+3ueSerG0pNRMowE+3K+YbmYjfQ==
+	t=1798412217;
+	b=Q28vBEQ7PTTkEItMgIdHXskkXm25gW94QOEGM9NKfKmNnkMJNeUMne4iVmH3Dgnk+MNS
+	 YnG/1/glvF80LmQZhExLaFq8d2G/twAtBXdsNvnRu3x6cr5MYPW7/fJPIEzSgZ74ySPhJ
+	 dN8uh2l6Uocx3/JmiWWcEMS6y9XNKFWI+YA3RMR7eeloFGLAcWz2QoFoJjOIG/6Q8GRqa
+	 eC9DSvp0OFXJfcoViFRYAMLGKfvKOZuKyRElgULColgBq0nPPDIyRMnfZnE4MVq8R1Cwf
+	 LVD+z9QIFrSZuwHN9yEP2E74zdIliRImgSvpVIrboUD+c5TVzrotugNs1TbTiOJTQNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412217;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
 	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=BKjD1ZfcLtHYuisHZBwPDaUrKbICXxEFURDcFfizvoQ=;
-	b=5Cj6VTTio1qQbpw/+/ZuxTLU1xYphx9SeM5N0KwideYi3RNniakyayajtk+szvi3T/xS
-	 OmwiGnZPJbWQFDV9dj2iBtupXTq3Gxj7MpDSzu/4wi7JCGkyCoi96cCawHRHW3xjG06bl
-	 l7RG6mFQ9V+AR+eFp7mKN5aiGJwzXv+nyUzCoxtQsxQi5WuHoxEdnov4B0If+DSRIaBc8
-	 O7df/s76LBeRzA0tAhNXe5gkRvC6TqKsmM8JoxOZG74xNoeF9bCPjMDmzppF2mqWIk9xJ
-	 iKFYCH5qfk+rUnueWYhzTXsp4rcJbYlAqZKiYopGvpKOtq5z0ozLb9+2atEjnWbNSzw==
+	bh=N+XDeJvJo+LjjKSir7WuZ1P2FtIN/yROoulT7t55GQg=;
+	b=3SzR8/R8di5nb10adkWHKN27PoXofKjFuv8saPn3lXamPIEGyax5IYy4I7SKKFqZa2w/
+	 +cgpwmhq7Ge9SSnp6LYdb5rzJNyye/xrY6H6i+jp7SMknXyn1Db712d7TvkC0xe8/sATn
+	 twJ3mUTLpjznpVaBAQXEUne57vLEIEVwFd6YHgpon5Xztufc1JGtVgQmYCllG6xCDKG36
+	 H1e02l2DgmtmIjE+iFhVdhqX019q5MJa55X7wVwZG3aX/lLDqjjPwdY6JwXxkfCQpFKQw
+	 xYkTZIfYM251ACxjTsU8X/Ro6w7k825SSZV6Jz7HF3OP0bcJ+JGZzYHw0XUQ1FsrgcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=szelinsky.de;
 	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=QU2oC4JQ;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=NQLsCi65;
 	arc=none smtp.remote-ip=85.214.127.56
 Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78C5606A682;
-	Sun, 27 Dec 2026 22:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78C5606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4BC606A6A8;
+	Sun, 27 Dec 2026 22:56:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C4BC606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=QU2oC4JQ
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=NQLsCi65
 Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 7F449E836C8;
-	Sun, 27 Dec 2026 23:56:48 +0100 (CET)
+	by szelinsky.de (Postfix) with ESMTP id DAD4FE836C9;
+	Sun, 27 Dec 2026 23:56:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798412208;
+	s=mail; t=1798412209;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=BKjD1ZfcLtHYuisHZBwPDaUrKbICXxEFURDcFfizvoQ=;
-	b=QU2oC4JQEIgWKpbZ9UnFlMqla1EuirxTTEnqBHl3jwVzXtHEma9MTDth4VCcSXuk5sd/el
-	nErFD8ikIBW7TdfyEN2tiH8pfVmkDlpHGu5UfkQDjQqF9KdWGu6UarBmpEmmocEsqTYjwz
-	+aneKxK1tEtGduo5dvPEO3lsBmAEZ4gbR0gkROts3ABZo+wKPfqn9EjGA1rcDljE2Be6wG
-	qV8ugeNjjxjFRFx23GeZnObaCX7SJ6cOLwaLISqy8i0LvbtOtKEK1/Tec68qzGo2UvrRki
-	LUvN5H8D+5Ug1axyN0uxZfRDP6tESJjwFdIY4DnGq8L1FKxrZozZ+TfNZytwmA==
+	bh=N+XDeJvJo+LjjKSir7WuZ1P2FtIN/yROoulT7t55GQg=;
+	b=NQLsCi65PrAQiF9ZQexTaQpVw+ACEaabuxvn/pAqLPi8N4TH3bsWvYsB6AxDY4jlY3M/pj
+	7UO0Nl5pw5AZiXPYM3wqSjLOGwIW+JYEQ+Ev5HVqC1KKM8rmzptEti8yFeQPzfqgvtDLA5
+	4rAXI7nr0zgM2JoSC3pb/3Xv/OtXK5rcLutxAcNimNp6Z8erCKnuIS66NISdg0LsuRRAG6
+	21+zVrZ8ZsMH9cUhD7pRX+BjWs1oDrIGwHmItJbgRX71ehAvGzv98dk081NPp3qQqyHybv
+	Oso+PrxosxbPqJ92frVK75qKT4AfrTAYSCQ3AZ1JKSMzFMXZGbHygT67z6rslQ==
 X-Virus-Scanned: Debian amavis at szelinsky.de
 Received: from szelinsky.de ([127.0.0.1])
  by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id nWIKtvQFYCq7; Sun, 27 Dec 2026 23:56:48 +0100 (CET)
+ id ovMf-4tJF1Sn; Sun, 27 Dec 2026 23:56:49 +0100 (CET)
 Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
 	by szelinsky.de (Postfix) with ESMTPSA;
-	Sun, 27 Dec 2026 23:56:47 +0100 (CET)
+	Sun, 27 Dec 2026 23:56:48 +0100 (CET)
 From: Carlo Szelinsky <github@szelinsky.de>
 To: Oleksij Rempel <o.rempel@pengutronix.de>,
 	Kory Maincent <kory.maincent@bootlin.com>
@@ -75,9 +75,9 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
 	linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next v8 2/4] dt-bindings: leds: Document the "pse" trigger
-Date: Sun, 27 Dec 2026 23:56:22 +0100
-Message-ID: <20261227225624.445682-3-github@szelinsky.de>
+Subject: [RFC PATCH net-next v8 3/4] dt-bindings: net: pse-pd: Allow a PI as LED trigger source
+Date: Sun, 27 Dec 2026 23:56:23 +0100
+Message-ID: <20261227225624.445682-4-github@szelinsky.de>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261227225624.445682-1-github@szelinsky.de>
 References: <20261227225624.445682-1-github@szelinsky.de>
@@ -92,29 +92,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The "pse" trigger shows the state of a PoE port (a PSE PI) on an LED.
-A board names the PI with trigger-sources, like for the "gpio" and
-"usbport" triggers. Document it so these device trees pass validation.
+PoE switches often have one LED per port. Allow #trigger-source-cells
+in a PSE PI node, so the LED of a port can point to its PI with
+trigger-sources. The "pse" LED trigger then shows the state of that PI.
 
 Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
 ---
- Documentation/devicetree/bindings/leds/common.yaml | 3 +++
+ .../devicetree/bindings/net/pse-pd/pse-controller.yaml         | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/leds/common.yaml b/Documentation/devicetree/bindings/leds/common.yaml
-index 2502e6f221f8..f39a0526b173 100644
---- a/Documentation/devicetree/bindings/leds/common.yaml
-+++ b/Documentation/devicetree/bindings/leds/common.yaml
-@@ -130,6 +130,9 @@ properties:
-             # No trigger assigned to the LED. This is the default mode
-             # if trigger is absent
-           - none
-+            # LED indicates the state of a PSE PI referenced by
-+            # trigger-sources
-+          - pse
-             # LED indicates remote control feedback
-           - rc-feedback
-             # LED indicates camera torch state
+diff --git a/Documentation/devicetree/bindings/net/pse-pd/pse-controller.yaml b/Documentation/devicetree/bindings/net/pse-pd/pse-controller.yaml
+index cd09560e0aea..147212b61fdd 100644
+--- a/Documentation/devicetree/bindings/net/pse-pd/pse-controller.yaml
++++ b/Documentation/devicetree/bindings/net/pse-pd/pse-controller.yaml
+@@ -62,6 +62,9 @@ properties:
+           "#pse-cells":
+             const: 0
+ 
++          "#trigger-source-cells":
++            const: 0
++
+           pairset-names:
+             $ref: /schemas/types.yaml#/definitions/string-array
+             description:
 -- 
 2.43.0
 
