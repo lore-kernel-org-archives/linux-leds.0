@@ -1,70 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486677;
-	b=2+TQXiD7DT5FIEs/TsPuV2bZRD2x+w5zuEEzhR2LUqvSWMA7DcU/22zBxHjn83nD+QKo
-	 QICFyV83c11ZtJy8D2RtT9S0/P7uLiYMyZDyH7UwRjqM+pkWNdCgHSkUD9uNnDbqCz7Jv
-	 nQFu2RoCBXVrt3WsqRdLED+yrb0ip/Ph2Q9ArFc2K3SLBbMqjmcPA6R0kpQW7AVdvjJr+
-	 AufSTOXn/QceyhzHqzzJppw54yO25bAzu3RgBUvBiShqv/MSdXQ5KapMEgAEUvnwqEKoJ
-	 HfyDGhMcO9uzl2u8fgTQG62TRZNiikyecL5ZqxJ49rP+w0Ir/Dj02leLfd7drJ8ZuCw==
+	t=1798497572;
+	b=mJ6cQI7bDoYg+SMb+kGUDEGXT07KzSkYPw53PfR73hzSyCPk3zrtIdUZwuzKv4RVVD+o
+	 NorPUDbKCzs4ckhCmHYgDqSmFaF+KmUoh38YCBQE82nHlPFvRWP5ymucKUw/0ACO+mYIK
+	 xq5zg5Fz3KGG2jg4AjjzwMRjYnhNeEewqQoibmPpMSPc5tPiMBk3tyBG3I4KKOFpW2doO
+	 eC4DoxdKYjLUYqup2C2rMagPA3W3xVD7ZDmN+b/OntpERpYl3TVCviB7uvMGCMFYoqphJ
+	 50qkIu+9lQ+kmO050DxykmxPAkoHmhS7Q5Ih/ZkYdjmS5MUHzOQ5UT2M1igrh4SNFCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486677;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=;
-	b=KJWZj5ZEVQNWQzImJ2heIcizfnTlGu1hIOLklSAA+SgmoGASPO1C2UPIWlvPYM4mN9T6
-	 VulKA0FF1iqiFVNYQs2MMcVftLDX33d5dl3LhFl6wIZfRnEuaIKOxRt/+StFHjB2EJF0k
-	 BHXKJBjKfkjJKYNLV6ji60gJK/N/LVRpfUHk4p2V1BaoT3bNa0WlWCkIhVBNUEoaVuP8P
-	 2kK+qPY0THgriegRCWMTBOwxo0S8dECRH4lYatnL1Wu7ajerAwFFwC6S/kWByl/2iXBL6
-	 j3OqKvLlVJ5d6/4neUsVXJOltMMAYDoIeL2pjys85CfeDmi5B3I0gPNZgxCjBY/j6Vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497572;
+	h=DMARC-Filter:DKIM-Signature:Date:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=dk9NeWYp9FmmBsb5sCpzlwLfL6v9rpdFgXoY539VRTg=;
+	b=Fm3k96acy/yE57T1Fxq8aai6j9h/J8p1Ts+lCtsXmXEcPp/MvRp3xRAo2/2msSrSzASb
+	 pkDkaZgsQ//q8++rotr4H/+EYCvQjD7UQeivrUzu3qkjR8b24m9U+WWyRUwqQ4Xy2901Z
+	 SIc6s5CMOA1fznPybVdCNmRKV8ObAdO93J+zXTwhLM/QWAQ2M29ArNBhK9J+541ecsjLF
+	 IAUrKjoij9J/zbfzZlwLNt9MhCrlY5V999618+u1jngZB9cpiVu5fd/+3ETraV6J7jUJ8
+	 d7H5G3bHk3dB64zBP0bwWg5bvxswHBfbj+d3vppiWOVtl7aa5BBrXGqT8mxVQcuZVtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Sj9YfkRx;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=sfritz.at;
+	spf=pass smtp.mailfrom=sfritz.at;
+	dkim=pass header.d=sfritz.at header.i=@sfritz.at header.a=rsa-sha256 header.s=protonmail2 header.b=yrZqqS3N;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B51F606A683;
-	Mon, 28 Dec 2026 19:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B51F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2240A606A31F
+	for <linux-leds@vger.kernel.org>; Mon, 28 Dec 2026 22:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2240A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sfritz.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sfritz.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Sj9YfkRx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=; t=1798486676; x=1799696276; 
-	b=Sj9YfkRxpXVb0dJJlQJ3QaZ3PPJU/0R5Cc7OTeQvm7DJ0p5TDFYGDmgBg0eOnXHg0PX6uAv+sFL
-	M5e4ntuPaDUhE/i+nkYPdaU4LZdCbacuJSR9ry8D3Udgd6jJWP3Cc4Y0XAV/PGGpyRy69xZstCgjw
-	6u2HafjZFFUXlpROBgg9wXrZbODpVn0LI2XjYABRzS2Mic6K1WgXYRreucr03B1n/WHN64QifI5uY
-	LtcrYkBOWAI0sVfPDANWo6n8AKRSiuOhNvCO3HsFz6iIbanO+/QG64pRqUgqIynYSUiYzQYlfGESc
-	Yx7jbh6BUzb9lWapw5RIX4aO9Tlu8bbfNP+g==;
-Date: Mon, 28 Dec 2026 20:36:29 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, Jingoo
- Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge
- Deller <deller@gmx.de>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
- <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
- junjie.cao@linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261228203629.32880cc8@kemnade.info>
-In-Reply-To: <20261228173355.56119-1-lukapanio@gmail.com>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-	<179681574315.43862.5332645907446183833@kernel.org>
-	<20261216153239.4107a2ef@kemnade.info>
-	<20261228173355.56119-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=sfritz.at header.i=@sfritz.at header.a=rsa-sha256 header.s=protonmail2 header.b=yrZqqS3N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sfritz.at;
+	s=protonmail2; t=1798497568; x=1798756768;
+	bh=dk9NeWYp9FmmBsb5sCpzlwLfL6v9rpdFgXoY539VRTg=;
+	h=Date:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=yrZqqS3NwTUKhdUtaoPivN6f3QC6wm9FJJRpOHZVE52ZMXtWldbUb0LlufgOfqgmh
+	 u5KzETEoolgz8x5hPCPHRm/+xTbapQz9TGNHC9uZ1mAvz53EoX5+AqLG3Fjn+tijAO
+	 16N8VlHha1EyA+lzcfLpInXTWVNjYmfs6Agt95HMki2J1dt3yMXM2DI8qfXEduoR+S
+	 ysSN7+V9G37vj5AD+VYgClfMaR96VGaXeM+WWKkHzgesntuUK9Ws6gp0LyMe3I7qPa
+	 7SqKEuv5lp7ojgkm2XsGWcty67Vp7q3zA/nEUGSecFJ5llNsszeO+kgQkku982JnEn
+	 +BhiVn1HSuPDg==
+Date: Mon, 28 Dec 2026 22:39:26 +0000
+From: Samuel Fritz <samuel@sfritz.at>
+Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, Samuel Fritz <samuel@sfritz.at>
+Subject: [PATCH] leds: mlxreg: Return LED_ON from brightness get callback
+Message-ID: <20261228-mlxreg-max-brightness-v1-1-57da77cc886d@sfritz.at>
+Feedback-ID: 20455666:user:proton
+X-Pm-Message-ID: 828a4328b4c30c423c14e41cbaea234aba02a60c
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -74,47 +59,107 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d"; charset=utf-8
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d
+Content-Type: multipart/mixed;
+ boundary=a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+From: Samuel Fritz <samuel@sfritz.at>
+Date: Mon, 28 Dec 2026 23:38:59 +0100
+Subject: [PATCH] leds: mlxreg: Return LED_ON from brightness get callback
+MIME-Version: 1.0
+Message-Id: <20261228-mlxreg-max-brightness-v1-1-57da77cc886d@sfritz.at>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQrCMAwG4KuE/3mBperAXkV8qC52AVclESmM3
+ V3wO8C3IdRNA5k2uH4t7NWQSQbCfSmtKtuMTEhjmiSlE6/P7lp5LZ1vbnX5NI1gmQ7lqPMo5yI
+ YCG/Xh/X/e7nu+w+WtS3gZwAAAA==
+X-Change-ID: 20261225-mlxreg-max-brightness-163a4ed019a1
+To: Vadim Pasternak <vadimp@nvidia.com>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Samuel Fritz <samuel@sfritz.at>
+X-Mailer: b4 0.14.3
+
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 18:33:55 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+The driver sets max_brightness to LED_ON, but mlxreg_led_get_hw()
+returns LED_FULL when the LED is lit. Reading the brightness therefore
+reports 255, which exceeds max_brightness.
 
-> On Wed, 16 Dec 2026 15:32:39 +0100, Andreas Kemnade wrote:
-> > hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
-> > end mess up with the parallel submission of two drivers for the same chip?
-> >
-> > In general before doing anything else, do your review comments indicate that
-> > you are fine with having two separate drivers for AW99703/6? Looking at the
-> > diffstat for adding AW99703 support to the AW99706 deos not look like much
-> > similarity.  
-> 
-> Some context for Lee, since the two series were never linked on this
-> thread: I posted a separate AW99703 driver in October [1], and Daniel
+Return LED_ON instead.
 
-And you are replying on a separate AW99703 driver, I wrote in parallel.
+Fixes: 386570d76f2f ("leds: add driver for support Mellanox regmap LEDs for BMC and x86 platform")
+Signed-off-by: Samuel Fritz <samuel@sfritz.at>
+---
+Tested in a VM with a test module providing a fake platform device
+(register kept in RAM): without the patch brightness reads back 255
+while max_brightness is 1, with the patch it reads 1.
+---
+ drivers/leds/leds-mlxreg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I have put /* backlight aw99703 at 0x36 */
-in the dts hoping that that will help me get notified if someone submits
-a driver. But no tool picks up that.
+diff --git a/drivers/leds/leds-mlxreg.c b/drivers/leds/leds-mlxreg.c
+index e428531f4ac5..665f11e3deb8 100644
+--- a/drivers/leds/leds-mlxreg.c
++++ b/drivers/leds/leds-mlxreg.c
+@@ -125,7 +125,7 @@ mlxreg_led_get_hw(struct mlxreg_led_data *led_data)
+ 		 data->bit) : ror32(regval, data->bit + 4);
+ 	if (regval >= led_data->base_color &&
+ 	    regval
+ <= (led_data->base_color + MLXREG_LED_OFFSET_BLINK_6HZ))
+-		return LED_FULL;
++		return LED_ON;
+ 
+ 	return LED_OFF;
+ }
 
-> asked for it to be folded into aw99706 instead [2]. The result is v2 of
-> "backlight: aw99706: Add Awinic AW99703 support" [3], which Andreas
-> tested on the Kobo Clara 2e and gave his Tested-by for. Both series add
-> the same compatible and the same awinic,aw99703.yaml.
-> 
-> Andreas is right that the register maps indeed have little in common, which is
-> why most of the AW99703 part is per-chip data. What the two chips share
-> is the rest: probe, HWEN and supply handling, DT parsing, the brightness
-> write and the enable logic, and the fixes that go with them (the chip ID
-> read before HWEN, the initial state fix Andreas sent).
-> 
-One bit to enable, two brightness registers (with a different bit count on both
-chips), one gpio to enable, probably a lot of chips share that.
+---
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+change-id: 20261225-mlxreg-max-brightness-163a4ed019a1
 
-> Lee, Daniel: please tell which way  you want it, and Andreas and I will settle on one series.
-> 
-Yes, in the end it is you doing big part of the maintenance work there... 
+Best regards,
+-- 
+Samuel Fritz <samuel@sfritz.at>
 
-Regards,
-Andreas
+
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey - samuel@sfritz.at -
+ 0xE91C12B8.asc"; name="publickey - samuel@sfritz.at - 0xE91C12B8.asc"
+Content-Type: application/pgp-keys; filename="publickey - samuel@sfritz.at -
+ 0xE91C12B8.asc"; name="publickey - samuel@sfritz.at - 0xE91C12B8.asc"
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
+ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVhvMjBEQllKS3dZQkJBSGFS
+dzhCQVFkQWd5MzYrS21qWGh0SVFmYXA2YUxOM1RGWHBxeVdNQVJNWnBtYwpYV3ZHazQ3TkkzTmhi
+WFZsYkVCelpuSnBkSG91WVhRZ1BITmhiWFZsYkVCelpuSnBkSG91WVhRK3duZ0VFQllLCkFDQUZB
+bDZOdEF3R0N3a0hDQU1DQkJVSUNnSUVGZ0lCQUFJWkFRSWJBd0llQVFBS0NSQjlPbE0xWXVnb2xQ
+aXkKQVA0N1hxYVhzQzNBNFFUT1gyRTNmWUFQSXE4Z2dTYzdjYjhEdUwwSVNJTkQrZ0VBdEhTWmJZ
+clVWQk9Ia3VVeQo3eW5BZ28vcWcyN2FuMmdYZzdiWDdPMHFEQW5PT0FSZWpiUU1FZ29yQmdFRUFa
+ZFZBUVVCQVFkQVkvWllNZEExCjRuMmJmdkRNWlphSys4MDdqTWZFVTZvazQwWE9UWHFhMkdrREFR
+Z0h3bUVFR0JZSUFBa0ZBbDZOdEF3Q0d3d0EKQ2drUWZUcFROV0xvS0pSTDRnRDlFbUs3RjNRalJH
+aGErMDRKbUd6c2NCcnFKVlQrNHQvcHF6c0s4WStTdHhvQgpBTXpYNjA0TVJjSXFFTTVjdjNOaE01
+Mm5FQkdQQ2xseWhuc3ZwOHdtTTRRUAo9OGdwbwotLS0tLUVORCBQR1AgUFVCTElDIEtFWSBCTE9D
+Sy0tLS0t
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30--
+
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0Fgmsy5R4JEH06UzVi6CiUNRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmc8c2B7wr1n4uarLmx1XHtJFiEE6RwSuPO4i9IJ
+ZCNsfTpTNWLoKJQAAJXCAQC/2YGyCvFdkhpVhm6BVQ0iciV+0sPY9iy7C7Fk
+UlfaCAD+Oo2N6N0aC/1FcWjHQvyvr1c6ApO1UAj1l9b2KIl51gQ=
+=XFZs
+-----END PGP SIGNATURE-----
+
+
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d--
+
