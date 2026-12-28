@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461350;
-	b=DR4uB8Okv6JYhANlh3ifVeQubU+A5tFrZRGzErBAiq9uoDdsM3l30s7o+JIKWWC5PjVK
-	 O62998lSzSlsAJvG6wP5mS+cfmsHnU99+q8c2mX6cW6jZFyX5a7Uk7daPkk+8eby9U+er
-	 TZaQbx94IdbWT3dJXvrmhua7oIyU6JO4+16tUC4NTPQk2W3soz/pFX67qs3huEyHga9Oe
-	 xTUzJNjnh7gA92cwhF+cHUZjcRKc+9Oyxz8E/XqPFDNJtDxfNHj//PPVbCe9rSZBc3xZl
-	 hHNqpvZn4TevXAjvwmnCAwR1kQ7sg8osipZD/ubue6OHMhF/JGotDzE+sIVwRw5+LvA==
+	t=1798468520;
+	b=176E2zi/zSD7FiDvx6dbcTKv8it3BeVwtLjt70WynT5y1C3uXTlmi4Ww71vfLFY707ba
+	 sZOfNK67/osb631QOZ9UtwrnBUoh+j3P/TLbjp+Q9oxga1Dza3hVViPuVBCDGYU3BSUWC
+	 jKSXDVrbubW2zg9fb8VdSxFi4tb0HDSOXI9wTV+i/NGaSLFihARvHnbtWYCZLoNTsAuUt
+	 w6o/f249bnfRGon0+vM5SnL+OjWEWGG06Lkms5Xb3aNoPp806hUMwXlM00NIt3mSTnfnD
+	 NrlP5d43MWRRIHHrtBMKDQC1vBu60/5SWI5dPvXk71z0BmDndUh7RA2h8rg8glYO23A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461350;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468520;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	b=gTOTKEAr+JFFCOdNY9jwEHI9rjzWcjycait5D73fejZqsHDxVzdAoTtRR+EbdWhD4K8l
-	 Spgmo+lDitZ+MGCTBCY6tHV16JeMcnQ21Pc4oZIZ4kY3IVKDGVCRoWdMXti/8fEFqGCHS
-	 2AB7OiTZvENT334mcP2111mANozWvauroxF8OAyj8ghgu0/IyafHjNAw5M+rZfGFbJTJv
-	 ZDdXy2yobC/gmZGV7k2Mr5osdsVuj8wMSszFLVNWDfENshotFriD/WxgOrFsfmQpN7HeK
-	 n6RLts7faUCtdNIDsbkDN3IOJ6yCGeLd2QY9e98M11x2p0fNlOKxTCaeCQSwaw+Wuww==
+	bh=i74iYvy3n7tigCKoZQTiH5NhZ1XPfDZhKxg/FungeL0=;
+	b=ftrW/yPjNyhc8ct7LG3wLY03JnzTHgxFFaWD9U5BnXSJb46UuAQSqbvAtTUzikuLzVyA
+	 SuFcXKBKH8C7nQsSv9GtjF5L8RJGQxMQt6dgZnJHSN5ZG+/q3qCJ5S0z3uC5xe784IUN3
+	 1WWmbvMmkvE4KplyKND1avqgGUnXEvp2nPTRdggMTeMbwi0X4y0So7fYln0KcsK7DWT6W
+	 ChMKBYUldN6BPiIQmisoqBQMfZ3+zLiL1IE+Fy42GuKt2Ypf5r/CMaxEhwxPeEdKy8d37
+	 fE1rLIPJpb00I01/tEGUTSPf8w1J5SMen/NFDDvEDBZbjGEbf2EwnFXjajqNAEaG4Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qnuSbmg3;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183E2606A31F;
-	Mon, 28 Dec 2026 12:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484CE606A691
+	for <linux-leds@vger.kernel.org>; Mon, 28 Dec 2026 14:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484CE606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VMpIObUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C1E71F000D9;
-	Mon, 28 Dec 2026 12:35:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461349;
-	bh=usWppesPUHSZxu6z1OTVfIjIhwaej7ic8+tU09LaJ9I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=VMpIObUB+OhoupofUd3i9PcxSzjiSwBKBg3eZT5+kb86pWBFJUEcG9DxF1jdhzVa1
-	 bRcjTzsBAvKtt1siOmw6TkdYb2yc0jFjA4CBxb1WeB6EJQQLVIS+TYYh8DfQ1Kc2AI
-	 tSMmVvMmJ/CsWL4M6DdScIYUVjvLR2kX15DVQDosAtQ912+Ev5Ss15lfaeni0Lfhnc
-	 y0lpjn2RE+J32qMR51HL3cXjy4qxH86DCmXuCanFd/n8QoZY9vovH3HK+lZ7stgyGi
-	 HIcgBhTwuxR7tBjKBMxAC1xlEyM0fMlBmtBHp6K6lo6ZXA/nG7M1LeDJqqQOMljLC8
-	 Dvpx+1L0zwybw==
-Date: Mon, 28 Dec 2026 12:35:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 32/48] mfd: qcom-spmi-pmic: Describe PM8150B
- functions
-Message-ID: <20261228123525.546826e9@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-32-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qnuSbmg3
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c56c646b924so730099966b.3
+        for <linux-leds@vger.kernel.org>; Mon, 28 Dec 2026 06:35:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798468518; x=1799073318; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=i74iYvy3n7tigCKoZQTiH5NhZ1XPfDZhKxg/FungeL0=;
+        b=qnuSbmg3shUvXLNGWCrc58BEMOX17n8MXLXfxcABwfaH3dgEQ2qJgkisQZ8EvI4Ir3
+         dHZPgFN4nW/mkqcqFtS8qmcP/hraMJL4er08LK+E0ZPLZr26jsvl65AAJZBvpWkNd25a
+         GlEHBv1AdiFc5Fosr6Kr07XyY3Gd9oxjJyzrrc95I/zv+MPeooBWQJt89f8OMfFAWJF+
+         P0vW3HaqfjywTncQJEnNt1UfewvB3bFBkqbM3POAV+qe0Cys8oYdXdf3S+ipZ2UIYSxF
+         K37mVbwFhm6+xwFGJ/2Y80MO6F4PXCs1lNBpZrL9QKEDxKZc2Y1wPKe3d5q71MxpCQXD
+         m0sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798468518; x=1799073318;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=i74iYvy3n7tigCKoZQTiH5NhZ1XPfDZhKxg/FungeL0=;
+        b=cbV6FSpHeem24FWdb1DmrW17pK1tzh0tFS2YZbj436Rd7GBEx0xMkxBFtefUOEyED8
+         yCFbpP5MCvdgR9tixFtouQTdBoGQpSSboe3ohGI2+2FRQ4T+nLrddyNtrraeEsecsbKX
+         Ns1UAcigm95KbsByLVC1PNPW5XCWLqEWkF3eeM55fJNltui3dHQfgXbgdYTfKpY5jGCM
+         oVp1nl3RWbd8WbuUHXrlznslMLSl7zL3c0CvzUcZSlRfg7UwrOgmR8ol7obwUpk71c5Y
+         RdC+DKM1UL7nvb9+0tWP9a9NtvgqZBvTunHo5FEi71TcODdEmQV/dAyJlkv4MJY3Ufnh
+         zc6g==
+X-Forwarded-Encrypted: i=1; AL+hErGmtH1It6bfM+6JzEoJiT9gKnUtkihoM/WSBDwqCD1RzNZiAJZpDdC17npqK5BnFdW1rFYF7IrTyfSx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRFe0nsx4pbaisiu+5QCGBaqO7ekwDRc6cjUBymR49DpFyJK4u
+	HhA8B/pZ2R/sRLLfi7RijROMF+M1Hxnm0pzilLAxWy3xgD49p26ipZh5Zk1PcHL3zQ==
+X-Gm-Gg: AZFdTZf7uBV+ehG/od1PXFeELdA36O2XZz8NT0RGzaM2Si1nf468ALT8jbQfPjwKR+A
+	tR6z2FfX0xSqMrJm2x1F4G/rG8iKvSQ5AM7Z4kEELmy3EM4Iuaa2Qg8m2lPg47sBK5mh2/q7MmC
+	7zCsp5dJTL6guaL2EWwI7TnUN0KhvPLGhW7e4GrSVRvpMabH/D94LcIDjd8ddnVQDVM/FYjhMMk
+	0kPOwDXa6X/oTzNniQCrjhEaOrnWLXThar75kdA37a55HcjW+dQxL+GlBXcaIkp7sJA6FD1cZNI
+	Ik56o5b0RyZ8opjJzJPF5c2sO+rxE90AZhzgU6zxl2AamTwoJaN3iDNwqZr9prbB5hhPIKYQUsm
+	nK7emIpOAxdXrixVz6X6dBcxCmq69BEJRx8fiR2+iOE9CGkVu07JVln114dEGUPBG1KFzFsKZx+
+	rA7q+PJJk2KYnEhEMgwhDkMjDjETV6j+r+CH8je6uthkwgOynmduTgVDGqKcCzciEb0PJkpk//6
+	OrTIDUktm0taVRXwdPIUSVKso66w+CmUcrkoplMrZi7h8MJcDygx2PgWXFkdEbJzaAUDzV/rhY8
+	4i7z3MPMLJQFZfH3mXlRlVRyEStwY0cr3Wp5TCfDrSBki4q3S04IjgzOtgNSeamLhM5GXy58rdN
+	ZjiLrzrS/ftwe6XB5XuC8w85mwiZCd3mLF3NWejkWkDzJJbC74RT1Zb0cZASr6CgTK1D5txPsQ/
+	ZWV1gJBqeXXrccycfIqydNbRbJ4FS/MShBxRk4KAqSl4G2kh+Nk3+eupBCBXeuzJGzKCHaZgqtj
+	sjBNqMLII/PjiO9LMxxl1Iq6xJHSpfmymShkd/B4vGxDeOH2pvphH5A/7CKQpCJRVPpbkGIYR7U
+	llLg5Pr1fuVk04XCkqd7zJ6iGO756iEf6rqHimSgR4ZrFkyFa/Kj/DfRUEvHog5A
+X-Received: by 2002:a17:907:2d08:b0:c55:8c17:378c with SMTP id a640c23a62f3a-c59ea811475mr1126891166b.20.1798468517679;
+        Mon, 28 Dec 2026 06:35:17 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff347.dip0.t-ipconnect.de. [84.175.243.71])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbe8asm774592266b.13.2026.12.28.06.35.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:35:17 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dt-bindings: leds: lp55xx: allow chan-name in a multi-led
+Date: Mon, 28 Dec 2026 15:35:16 +0100
+Message-ID: <183ee9a2e82c6dd35a7cab3fdfa045e6d636b143.1798035621.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -90,118 +105,45 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, 27 Dec 2026 05:55:36 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+The driver reads chan-name from the channels of a multi-led too and names
+the multicolor LED after it. Without the property the LED is called
+<label>:channel<n>, with the name of the I2C device in place of a missing
+label. The binding knows chan-name only for a single LED, so dtbs_check
+rejects a board that names its multicolor LEDs.
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver can only handle PM8150B if all its functions are described in
-> the device tree. List them in the driver to support the bindings which
-> use a single device node for the PMIC.
+Allow it in the channels of a multi-led.
 
-Hard to find a way to order these to keep the shared stuff together, but
-maybe it is worth adding a breadcrumb or two to say that you did things like
-PMIC_IRQS_TYPEC_PORT because they are needed in a later patch?  Perhaps
-even name that device.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
 
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  drivers/mfd/qcom-spmi-pmic.c | 58 +++++++++++++++++++++++++++++++++++++++++++-
->  1 file changed, 57 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/mfd/qcom-spmi-pmic.c b/drivers/mfd/qcom-spmi-pmic.c
-> index 05c2d11645a2..1e3438bc30d2 100644
-> --- a/drivers/mfd/qcom-spmi-pmic.c
-> +++ b/drivers/mfd/qcom-spmi-pmic.c
-> @@ -97,6 +97,9 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  #define PMIC_IRQ(_periph, _irq, _type)					\
->  	{ .periph = (_periph), .irq = (_irq), .type = (_type) }
->  
-> +#define PMIC_IRQ_NAMED(_name, _periph, _irq, _type)			\
-> +	{ .name = (_name), .periph = (_periph), .irq = (_irq), .type = (_type) }
-> +
->  #define PMIC_CELL_GPIO(_name)						\
->  	{								\
->  		.name = (_name),					\
-> @@ -160,6 +163,48 @@ static DEFINE_MUTEX(pmic_spmi_revid_lock);
->  		PMIC_IRQS(PMIC_IRQ(0x61, 1, (_type))),			\
->  	}
->  
-> +#define PMIC_CELL_LPG(_name)						\
-> +	{								\
-> +		.name = (_name),					\
-> +		.node = "pwm",						\
-> +		.usid = 1,						\
-> +	}
-> +
-> +#define PMIC_CELL_VBUS_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-vbus-reg",				\
-> +		.node = "regulator-usb-vbus",				\
-> +		.reg = { 0x1100 },					\
-> +	}
-> +
-> +#define PMIC_IRQS_TYPEC_PORT						\
-> +	PMIC_IRQ_NAMED("or-rid-detect-change", 0x15, 0, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vpd-detect", 0x15, 1, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("cc-state-change", 0x15, 2, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("vconn-oc", 0x15, 3, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("vbus-change", 0x15, 4, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("attach-detach", 0x15, 5, IRQ_TYPE_EDGE_RISING), \
-> +	PMIC_IRQ_NAMED("legacy-cable-detect", 0x15, 6, IRQ_TYPE_EDGE_BOTH), \
-> +	PMIC_IRQ_NAMED("try-snk-src-detect", 0x15, 7, IRQ_TYPE_EDGE_RISING)
-> +
-> +#define PMIC_CELL_TYPEC_PM8150B						\
-> +	{								\
-> +		.name = "pm8150b-typec",				\
-> +		.node = "typec",					\
-> +		.reg = { 0x1500, 0x1700 },				\
-> +		PMIC_IRQS(						\
-> +			PMIC_IRQS_TYPEC_PORT,				\
-> +			PMIC_IRQ_NAMED("sig-tx", 0x17, 0, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("sig-rx", 0x17, 1, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx", 0x17, 2, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx", 0x17, 3, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-failed", 0x17, 4, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-tx-discarded", 0x17, 5, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("msg-rx-discarded", 0x17, 6, IRQ_TYPE_EDGE_RISING), \
-> +			PMIC_IRQ_NAMED("fr-swap", 0x17, 7, IRQ_TYPE_EDGE_RISING), \
-> +		),							\
-> +	}
-> +
->  #define PMIC_CELL_SDAM(_name, _base)					\
->  	{								\
->  		.name = (_name),					\
-> @@ -179,6 +224,17 @@ static const struct pmic_spmi_cell pm8150_cells[] = {
->  	PMIC_CELL_RTC(IRQ_TYPE_NONE),
->  };
->  
-> +static const struct pmic_spmi_cell pm8150b_cells[] = {
-> +	PMIC_CELL_GPIO("pm8150b-gpio"),
-> +	PMIC_CELL_ADC5,
-> +	PMIC_CELL_TEMP_ALARM,
-> +	PMIC_CELL_ADC_TM5,
-> +	PMIC_CELL_SDAM("pm8150b-sdam", 0xb000),
-> +	PMIC_CELL_VBUS_PM8150B,
-> +	PMIC_CELL_TYPEC_PM8150B,
-> +	PMIC_CELL_LPG("pm8150b-lpg"),
-> +};
-> +
->  #define N_USIDS(n)							\
->  	(&(const struct pmic_spmi_data) { .num_usids = (n) })
->  
-> @@ -198,7 +254,7 @@ static const struct of_device_id pmic_spmi_id_table[] = {
->  	{ .compatible = "qcom,pm8028", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8110", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150", .data = PMIC_CELLS(2, pm8150_cells) },
-> -	{ .compatible = "qcom,pm8150b", .data = N_USIDS(2) },
-> +	{ .compatible = "qcom,pm8150b", .data = PMIC_CELLS(2, pm8150b_cells) },
->  	{ .compatible = "qcom,pm8150c", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8150l", .data = N_USIDS(2) },
->  	{ .compatible = "qcom,pm8226", .data = N_USIDS(2) },
-> 
+Notes:
+    OpenWrt's device tree of the Zyxel NBG7815 names its nine multicolor LEDs
+    this way.
+    
+    I used Claude (Anthropic) to help write these patches.
+
+ Documentation/devicetree/bindings/leds/leds-lp55xx.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml b/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml
+index 67637efac3783..0a447badba635 100644
+--- a/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml
++++ b/Documentation/devicetree/bindings/leds/leds-lp55xx.yaml
+@@ -112,6 +112,10 @@ patternProperties:
+           reg:
+             maximum: 8
+ 
++          chan-name:
++            $ref: /schemas/types.yaml#/definitions/string
++            description: name of channel
++
+         required:
+           - reg
+ 
+
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+-- 
+2.53.0
 
