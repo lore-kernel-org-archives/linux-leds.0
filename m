@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563961;
-	b=ql/Up5XjFG2Ulpq36ZF+fWfAMueVNpVCi4eCgzE2v+UQ6H/Xh3DsZ2JJY8PhWWZXz28B
-	 HPTJgjEnR4qdq+QsdP4jZjBMCCweeSglnUIeQWvWN5e5Jb0zXiQhdea4x8arGJsDHafh+
-	 CTHsGPQJLOdRG4P7EVPK77mzw2gkvpnuPhfj283Uaht5Jo1oZLpUYoH2QXBAoQm1bl24R
-	 g25JROHHd37m+7IJFWHOpMqlz3YDIgcU+XUBgxJblMpxabpFGJLVXAgL53xt2WtF5KHul
-	 NqOujGmlFFGI13YP3AXG4iUSDZVEg0oaL2ODmIwEcHl5Bf4XfnIuz75J+yMOQilHSBg==
+	t=1798566008;
+	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
+	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
+	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
+	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
+	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563961;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-	b=KjILD0ihRZCJ8Tj2KR2yEnT3cX0jrnaRa/RnBNcYIwpAIEsKQ+bIvmygFLvIE4vz7OG7
-	 8vLEANXJg1kXxK5l/FNuNbp5N5WFEgau8l1LGjBWku0fh7QTPqyfaCh1rgAS/8j7dpTPK
-	 qF2FIV/f2XwVlU4Vtm6d0/srLkYI0x4gRLyNl5iGuU30zx2Kb5Id/33rPFwDnq6mfrzzU
-	 d7Eu504yWjO55m769kMMXdn7gNn/47CYYV5X7X0LcSS3DcYansEE/d7gsT0HT2205MgbT
-	 Bbkqd1ixQjqxQW6Ppz8Xo93aBzs5MjYUGTH+LJSSPp1zbdLnmnhCNIxOBqN4v3WvPKQ==
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
+	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
+	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
+	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
+	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5CA606A682
-	for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 17:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5CA606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
+	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so52860825e9.2
-        for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 09:06:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563960; x=1799168760; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-        b=OrMYjm+7LYLSR5o5TAO2i8BsDmL4SNk3dBjutHKXTTrGQRqEGQiBWZQlWgBkm8nA0f
-         TlFNfOh6XzlyelRrUjeImuuB9qJtPa6oXBDNpfrW/rkvmBd7CCrZraqn1MPem/08D1gO
-         C0Z9xS6iN3a/IkCOdGB3w4fNdpSecOmIN0srqQwPXfda837xe/ChLnm2c8/zD0w5l6tu
-         iwfJETm1Jso5JIlNHWPVSfBD5GHnfg3a362TrbSYaPLOw8T5Yrf4HmtyeXroac0YsrVQ
-         2HbQyveJlicgRDCoa5uHmnOFoNGx2eAPkeLS7lnxakoP+lpvj2FnGkQYveQompROBg+v
-         n/zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563960; x=1799168760;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-        b=jreS2yODLfLj9c2sNbfRQVROph6Qu++8TjS2oD+ijUb1wycCCDN7jZpxLol9zpKPaV
-         PbCN1GGBYeXciGOv/HCUAEG8LfGYaViXpBQb6P5jORgxNK9TaYv1GQ9Zl7QyVAt34xNa
-         Liw2tbH58e5xddPkiSmtvIdp65fJ+SH48z8DDvwM+tg3v1ne7gglLlVkcKPIM7iMUm1K
-         GAIRFfUD20SZHpscKXX/xxcxKCmIyMXIy++/pmv9Pic7+sqYcMUw2GZ8GCXun8gp49jI
-         7Ew5QO96iXW9tOSTc85bMIRkHfLUlN0h6wd2HifJ+7cl3lxvChP58ilEIGWhJPYSMKoQ
-         TAZw==
-X-Forwarded-Encrypted: i=1; AL+hErGBuktKWCG/KaFq81QnEhubkA+oyxmos+yno4fesz7P0fiDaX/A2+3wSF0jJKLBWG4Ako5MT2WykphY@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbURqT4ZaR+tKkxKSavlAhauVslDsmGYdZ4kjkjY4bPRQuIizv
-	pDv07/VnzS5yiJHHivbEB7et/BB9/gR76ItdmPtGXx2XsUxmTYOYVmpxij+T8vLX
-X-Gm-Gg: AZFdTZeGOxgiVxRCW/4B8FWWg2C1dAawhBZl5BooHA34Dkp5BCAqTsC/qQCmVLUzzRw
-	DTUWcGH70SpCnKEsvnrmpz4WnGzKt2LGF2sXnAU1UeKnJcjTWg6luYYTyHqb73xht36ZpNEk0Wh
-	GVKQal5DYqToBBn/guvkZvT+eE/RDDO1eDnO7WuBnQWeXjyCkn0OVQrWBxBluzZOuMfL7TYPMjn
-	nB1y1PEC7lXmzLcVLqEZ1/iJleTHeziv2bJBETPtzccKrCP0vdyPdhumcyDO7DRip4GP39osWDO
-	b+NA0LKHofzAh/Gas9SBiCRb8CJt1/F0XsL0EVbtlVOt81IE1+X7+Nqm2H5vBgpuUHs95HC2qnZ
-	4Sk9P5T2wxRNyfDUlgUpOdG3KSDDsWF4uEwt68n+Srn7jgBlV11vmW5xwkvmu7geEqZJPIMavxV
-	5wymXnvHXm9AuPTFrzDWeeG4L6pQrImi9L5869JgI2kOH8L6Y9ZqCmmRR+9hAETtfWiKeIBbyCK
-	Tm6MQfkCc4WhhNh0j33TYfKjBTX2+qKyoGChu0SknWmlf24bae0eEBzgTSvw/OOLDuaQw1w5Mjw
-	JRBvBD7nCJ7bzHgg6exDlvUm6fuGkZpICEWFZcQ04guIhTY6RaQ0ema9hmufpybg2H4x0tvsWGZ
-	M7YteHrhZeBXtNg==
-X-Received: by 2002:a05:600c:1d07:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdcf8e3456mr378770365e9.26.1798563959822;
-        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
-Received: from [192.168.1.102] ([90.244.140.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm542992455e9.1.2026.12.29.09.05.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
-Message-ID: <b5acab18-6e12-4fee-9523-69cc67f3e8ff@gmail.com>
-Date: Tue, 29 Dec 2026 17:05:58 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
+	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566008;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
+	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
+	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
+	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
+	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
+	 tBlBrdf6YPl1Q==
+Date: Tue, 29 Dec 2026 17:39:43 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
+ from its specifier
+Message-ID: <20261229173943.22561bce@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -93,28 +90,75 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] leds: flash: Add support for the TI LM3643 dual
- LED flash driver
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ruslan Koreev <koreev.r@gmail.com>,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
-Content-Language: en-US
-From: Rillian Grant <rillian.grant@gmail.com>
-In-Reply-To: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-Hi Roman,
+On Tue, 29 Dec 2026 18:17:16 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-Thanks for testing, and good to know about the OCP81373. I'll add your 
-Tested-by to the driver patch in v4, which will be just the binding and 
-the driver. The ACPI board descriptions are moving to ipu-bridge.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> Consumers can get a channel only from their io-channels property. Some of
+> them refer to the channels in another way: a thermal monitor of a PMIC
+> ADC can be described by the node of the ADC, with each monitored channel
+> being one of its channel subnodes. Such a consumer has the node of the
+> provider and the channel number, but no io-channels property to look
+> them up in.
 
--- 
-Rillian Grant
+I think I follow what is going on here. Given folk who look at this
+may not be looking at the rest of the series, perhaps an illustrative snippet
+of dt in this description. e.g.
+
+            pm8150_adc: adc {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                #io-channel-cells = <1>;
+                #thermal-sensor-cells = <1>;
+
+
+                channel@4f {
+                    reg = <ADC5_AMUX_THM3_100K_PU>;
+                    qcom,ratiometric;
+                    qcom,hw-settle-time = <200>;
+                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
+                    label = "board_therm";
+                };
+            };
+
+> 
+> Split the lookup of the provider and the translation of the specifier out
+> of __fwnode_iio_channel_get() and export it, along with a resource managed
+> variant, to get the channel described by a specifier.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+One trivial thing below.  Otherwise looks fine to me.
+Given this code isn't exactly a low churn area, I'd probably want this one patch
+on an immutable branch (either that I create or someone else does).
+
+> +
+> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
+> +{
+> +	int err;
+> +
+> +	struct iio_channel *channel __free(kfree) =
+> +		kzalloc_obj(*channel);
+
+	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
+
+It's under 80 chars on one line. I wouldn't have minded if it was a bit over
+for that matter.
+
+> +	if (!channel)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	return_ptr(channel);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
+
+> 
 
