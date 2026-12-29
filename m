@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571182;
-	b=jFxyNq2nKr/yKoRI1Mjn1D3pJAIkiY6cysL+4gQsXfI0qmr2KHTCu7nfMmxcFnIpO6uu
-	 ydDixDM7KpuJZvi/zxrQUSYb0NCtDf3Ry9y1pSvJ7v1z+q6COJ6IKNJZn/C0peuJxyW5d
-	 ZVpUlJ5zq5DqIb+EEo3Rozrn/Fwum0/g21DIyERt5ujwMUKXCgCRnOQOU/l46n3CIPW3F
-	 4qd1UOE+iwLWTcWYeZicsg3hdBQo8PU5Dfg0ezvSWJjIdbf1rUozg2NRcJYhpFpULwS38
-	 N1PvNJmFkBF7CZYBGygapuJf51/kd+QcoInnPoXZ6dbkPVFRe5sNwHO+UJwMCrnZR3g==
+	t=1798571186;
+	b=1sGwaVFQ4DrTBrAEYnUZo616iraF6KRTx+Kd2dLulNWBeYfUP2msJWtyfwfSebds1sqP
+	 XMXFlmerBiCh3vkstatofBFhl23+ebeA7sYFiNOwsjuwCZrzujHfw0FnW9YMZ9veHJ5NT
+	 Prmgrck5ZZ0jLw3/PhdaRG7767tWflbaI9IfmrwZ1kkyDj1BPGNHD+QPzJIGry5mxwGYL
+	 XIMUy8fBEzX1lXLkCPOXA+/cVeN1LIJ+vbVGmByl9+CYYewWIxWfKEuTaecG1hd0K+kOC
+	 uhSkt3PeREfYmJoHPkgnQlJz8C7ANcU4IcRpiAeHay7tLQWdF058b5U+n4lbevXaTrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571186;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h8eiMWDkOaRyay39jem0ehkD7FwRBXKPJL5uPYNdlRg=;
-	b=DvWU25+u/D8aefe0Sm2/nF7bLSWTIvzc9/dLhE4oWnHa9jozr06XL7vX8QPsBZUBrzag
-	 k3BGshbCPhQ4LZRt6h6E4/tgyopye5CSmFsNQWUgXqkb2Mwe461uvKWiMlmMQvny+xzAi
-	 FTX5FmnrJj9EWc0FNFrr5pNSm6zKV4fHvctwvQs5bxdWQP+u+ijddaeSKG4VnvBkTh/zR
-	 5oP+DDu9p/ZKbpKXA5tFIRmt1aJy4FyzpFqDbli/JNUMY3T5O7gnqYIwgz1v8ytF3YDUK
-	 bum8njUEY8HG++stYoIG2apLNQxqmEJ22E3KjvYufJB6b8qNCL375KQgW0kJ1B5Of/g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+	b=lp7rHAXXPNQgyqNIyNnW4UVCsd5i3FmcY/HmwFQx/t3vszBOJv6pw3rDGxASnFPMGDSD
+	 SVayDIsptObiqtSALJIWQJFi3r11c/rcdKPp/Oz20QeQCaiUuB07nWCRiLkYywU26jBN8
+	 5XcAgTl/MDwdVssz26wTBnJAEHHKik4z53XJD/JfnTjGXbZchUeFU0U+FMbWhRi1prPzh
+	 EDsKC55uQcz2LbEbEpHa6w/C9y7YmLQoNWkh4o1axVv6AQ16fRPFwmveR3eYD4RgRQE3j
+	 wnT++tZOzC13K9tWfIIMRz8cW836XqjdFUjPc+ERZ6t8yMakfpGQ2zo5z8FLmSBk2ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmDAZ7zE;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osURJu0W;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F71606A68A
-	for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 19:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F71606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10CF3606A683
+	for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 19:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10CF3606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AmDAZ7zE
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so44400765e9.0
-        for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 11:06:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osURJu0W
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso3958073f8f.2
+        for <linux-leds@vger.kernel.org>; Tue, 29 Dec 2026 11:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798571180; x=1799175980; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h8eiMWDkOaRyay39jem0ehkD7FwRBXKPJL5uPYNdlRg=;
-        b=AmDAZ7zEYLYb8/cX+HmCugllKaeZv9zknptsbciz4+wO1Itc+Sv2Vc+M6wwXJD8VVq
-         4vlW1EoLQn2+6buSNj/FQ8NxOg92qUhKmASQlpyDrCKpNHURJ4XhYmLS/6J9bUtMIRUz
-         MqsRvfk6j2hvgC1iq879cd+Nj8ZJEIcKw2fPcgAGM4RsEDnM+tGz6A9y+oCiPJTAq0WM
-         XR+Zrq5O2OtXsDZ2NvnIuxNLs0t52+Jrd/2GGhN6zylBpiS4ik0pJ/EYnXzzl2W8uKgm
-         zt3TOBNuxa2OlAyjm1vW8b18PeKejNid6RnPo/p6GKMsHic9rUofSv4RlTRemS7HnsQ1
-         yjVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571180; x=1799175980;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798571184; x=1799175984; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h8eiMWDkOaRyay39jem0ehkD7FwRBXKPJL5uPYNdlRg=;
-        b=KzuvNgw4luKMKf4CgURinPODvL7Q945HvZkchaP76Cf5HX2jMxhob/+gI3evKZBc8k
-         oDogpqeBSDdt/4aDFeStvm2S3SCaB+SsaEz1XmffgzhPl9czPPqx+1klL64Fdkm7MWWs
-         /BZtPWgwLxJPle8fENUX6T26s9BsFSjDsD1cfKyj9RLAAI/QmLuul69pIu5oKLN2y/f+
-         AuBS63SjKboxvCwWSfnR++KY7Ef6Ki3baG92GFtdvvUYav+odPCzpMv5mYrbN30sUVwl
-         S+iSAi2N7SbNFm2Ebgc3AbvhaNmAHXf1IlZzaUCHOjBXAtpFdAiEYU3zEHVl7Eu1Syn+
-         99sA==
-X-Forwarded-Encrypted: i=1; AL+hErHSWbJG5VjAT9JSW6b/GkAenxXmMdQdeTGWl2Kw054N0SXutBEhFif4K6sxpxFigfEVs4zoLLpzjjK3@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbhebo6EfqRNgvVt52xUNWBDL03NEUuT3h6eOKSLJ7XIP7mZ1U
-	hoAX8lSkC1z2FfjM3ulzpx4paP8vXvIfGudiIdNl9zyYhdrrw6pKHkO7
-X-Gm-Gg: AZFdTZcxiKfPV4IepJ1AyCuAc+V4JpMiSbLmuPU/kPtAhPJTPmjLZziq4bAQc1uBZbJ
-	b5u7m1sJZ2kGLxvsBFtWAAvqMvpRfcjDkieqmXR4izbbzrkSBV1xOonyJMbuyPerCrBmrQllCkt
-	rOjvATOvvuUy6jjpSJ1dTEHNgEBB592rjIuxoETCWX7tjwjuotQUDsYLSabXaEBYUu1HEBMBl50
-	30MO0QfGg+B/WRC0quy0+I0MKbZVf9PcKMC8n9hURzc1M9WHtgom6F41JySXQa7bbrQcpfldkcl
-	YAgETBZzLWRJj6rVFKzf0pU2ta4jBfPyJbcsmL0d7Rgruj3d0UvxbmS8vT5qp73oMPaMYbimsxe
-	N/xDHMimXuI4kc3VFeBcI0g1aM4zC+vOwke8GMYAemaQr4/h6ZYFA+8YSK5P3LrtQHhmbuIfARI
-	4rSo8xZhSnUXM7Iy8k1JQ+HUgYKZ8CwGfOnyoLvR8RjgejS5slOd5cU6hyNFzlauuc1DmsXGfxt
-	gDVkc0jrBI9eqbuh15eY2pFv+gsoPqScPR+z/GYFynu6jKHzhs8+1Ni8YSTq86SQo1dy/5FcZv7
-	FDfG3eEo/X72vot3tFEikouMysWsz9fgQnXBSRJuuUi2OeybOZONqI4FJzcHccjSwmGXnyGOAmX
-	eEG4s9Ak6UA==
-X-Received: by 2002:a05:600c:c4ab:b0:4bd:b9c9:52f with SMTP id 5b1f17b1804b1-4bdcf8bb3e6mr415120345e9.31.1798571180027;
-        Tue, 29 Dec 2026 11:06:20 -0800 (PST)
+        bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+        b=osURJu0WuoJwfTbgEHKzD2hq4Y5xyhKT4SeR6uo/6lfipoEEJn0dFFJNt80zSaWUJ/
+         ozx6fY8a8JBLI0GW7ejLgLULR/Do4U7OBwxRkxOqzyGjKuIw378Smt10AqoXGhjSIYyW
+         l9oGz4f0R7DGY9GOjQItcZY0eMcQOeKJfmXp7ez4xX0s+robE2Bpexoks/eGeMTmrN0E
+         vXH46rQj/9GTJAj9V84yBRaxq253kj3ffKBQhZooTVCx5abj9FFk5bVNKzaOZV5VXZ99
+         QUGWph7I5YkHglJFo47oBsMfnl7DeLg8FOjxPGR7qr0W6RfGajBOpSSme1xqbIlPEyzZ
+         m/Mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798571184; x=1799175984;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+        b=flQiFNWRTc3Q24k/hV22Hi5uNGUPVAYIwQoHz46utXbUnuyKxAUlmCiSH7plYHp7TX
+         kCB0frvAhTD5X6Q1ESUF5MA3T253WvnUYOP16ZwvpMvFjPouUyhVX3zjnmJqRYOcqz4L
+         calHvZdi64aoGwgzjHiTu5+LmMU54LSRrCjnxRUvqkoYxFNaxwtXWzMJGhjRwOmaC6VF
+         epgqK9PKj+1dXXQSSiEGIiqwOvyWUglp9y0ysFbsYS8D3qZJc4h85I1YchJtVeyusCo5
+         QDyWznNNI3xb/Yjd+voUfimclo6Rxy3OKnocP4f7WoxNNwBbQxFB2kUyPmzxp4w+dyiE
+         K6vA==
+X-Forwarded-Encrypted: i=1; AL+hErHyaDvlbrsROjxriaLytwZOAmCLVfQP+2MX5wQS8XYN8k72TpHBCUoYXQ5hM5RHF+XgLfF2htvY7eLY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhfuWJGezQHX/NvUU86Ah5mQ0A2espIJoCoVmTWb5lXOLtywMi
+	j4HsD67NQU5k1HZ9lTdRRkwJObzS0P0GFWf89utzpGjdXhmuy9kU3SIH
+X-Gm-Gg: AZFdTZfvoiYhvMXo/6y0lWIXLkF5fLuljMvzmATGygo9FNyNr+su+rBHhwxVXqAzUqh
+	OPo2dH6PjTK4kt3wu9+RMAY8XTh9bVa1dvv9YsdkOfSQhu44O2edm3rMiWC6jCEQd98lCacRYdn
+	64VaEHsuNq4ZKJInLebGAnLuZzjCD9EoBC3XBiMh5xCqQJSFWo7j69/NzKHxtjhICjXw/RzFo7B
+	mpoZLhIumyLNnizDXxV0XPv5ktMLnaCSdqgGFjsbfg+A2vjm7wxdweeKUKTsbldDnTfyL35Tndu
+	y2UhWALUBaaXQPJvVNq3D6C6z3sbbvYSwR50klh+QwH1hvJcj5n0C7bpYRiG1iCiqaxVyOThZ7R
+	rm2o1iQGyWeG73fbW7pT/xjCVzrDnQibEPpDCQqSoNpDOaPO3Ym1Zb+jNlo8EFTyH7sB4qbr7c4
+	7fsCziSa3m9uhPAssKAdH6jxZgYXd9Pp+ZyqWvLJzugPpdavIXavGHHaPjlPI2qGbNg4gDlvb/h
+	J5erjChoPa8aaU9t4IXfeGeThu7aN8DRePa4Olk2WwpU/0JtasnCZYlPZX1eAX2zYdnBcrbB8DB
+	dPSC3Kj4TcqHbAxdHo5A+/Wja0AiKa8CKUBvYqSe7zGO7itSbppBSzmYtD0woTIMkBBscEFDPT4
+	b9hWj+osyveHpJpN+EVTc5yPoQIudK6A=
+X-Received: by 2002:a05:600c:c107:b0:4bd:ceae:96c1 with SMTP id 5b1f17b1804b1-4bdcf85bcfamr304025285e9.3.1798571184275;
+        Tue, 29 Dec 2026 11:06:24 -0800 (PST)
 Received: from rillian-arch ([90.244.140.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm811904285e9.5.2026.12.29.11.06.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm811904285e9.5.2026.12.29.11.06.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:06:18 -0800 (PST)
+        Tue, 29 Dec 2026 11:06:23 -0800 (PST)
 From: Rillian Grant <rillian.grant@gmail.com>
 To: lee@kernel.org,
 	pavel@kernel.org
@@ -92,11 +93,14 @@ Cc: griffin@kroah.com,
 	linux-leds@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Rillian Grant <rillian.grant@gmail.com>
-Subject: [PATCH v4 0/2] leds: flash: LM3643 dual LED flash driver
-Date: Tue, 29 Dec 2026 19:05:47 +0000
-Message-ID: <20261229190601.231571-1-rillian.grant@gmail.com>
+	Rillian Grant <rillian.grant@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v4 1/2] dt-bindings: leds: Document TI LM3643 dual LED flash driver
+Date: Tue, 29 Dec 2026 19:05:48 +0000
+Message-ID: <20261229190601.231571-2-rillian.grant@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229190601.231571-1-rillian.grant@gmail.com>
+References: <20261229190601.231571-1-rillian.grant@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -108,86 +112,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds a flash LED driver for the Texas Instruments
-LM3643. I wrote it to support the Windows Hello NIR illuminator on my
-ThinkPad X9-15 Gen 1, which has a single LED connected to both current
-sources. The driver has also been tested by Ruslan Koreev on a ThinkPad
-X1 Carbon Gen 14.
+Document Texas Instruments LM3643 dual LED flash driver devicetree
+bindings.
 
-On both ThinkPad models the chip is described by ACPI but has no _DSD.
-v3 supplied the missing child nodes from a DMI table in the driver. As
-suggested in review, those board descriptions will move to ipu-bridge
-and be posted separately. Until then the driver will not bind on these
-laptops.
-
-1/2 DT binding
-2/2 driver
-
-Changes in v4:
-- Rebased onto leds/for-leds-next
-- Drop 3/4 and 4/4: the board descriptions will be handled by
-  ipu-bridge (Sakari Ailus, Andy Shevchenko)
-- driver: add lm3643 to the subject prefix
-- driver: defer probe when an ACPI device has no LED child nodes to
-  support ipu-bridge registration
-- driver: fail probe if a required current or timeout limit is missing
-- driver: read the fault flags before enabling torch or flash, since
-  the datasheet says the chip stays in standby after a fault until
-  they are read
-- Collect Reviewed-by from Krzysztof Kozlowski and Tested-by from Roman
-  Vivchar. Roman tested v3 on an OCP81373, a register-compatible clone,
-  with the driver modified to support its device ID
-
-Changes in v3:
-- dt-bindings: document the enable-gpios (HWEN), flash-gpios (STROBE)
-  and vin-supply (IN) connections (Krzysztof Kozlowski)
-- dt-bindings: drop redundant minimum: 0, use led-controller as the node
-  name in the example and tidy formatting (Krzysztof Kozlowski)
-- driver: enable the optional vin-supply and drive the optional HWEN
-  GPIO high at probe
-- driver: reject an out-of-range max-brightness rather than clamping after
-  registration (previously LED core applied max-brightness exposing sysfs
-  before the clamp)
-- driver: allow a torch output to be switched off while the device is
-  flashing (previously returned -EBUSY)
-- driver: take the chip lock when claiming current outputs
-- driver: fix indentation in lm3643_torch_get_brightness()
-- 3/4, 4/4: use DMI_EXACT_MATCH for the DMI entries
-- 3/4: log use of the DMI description with dev_dbg() instead of
-  dev_info()
-
-Changes in v2:
-- Rebased onto leds/for-leds-next
-- dt-bindings: make flash-max-microamp, led-max-microamp and
-  flash-max-timeout-us required
-- driver: return device to standby state when the last output is
-  switched off (squashed fix provided by Ruslan Koreev)
-- New 3/4: DMI mechanism and entry for the X1 Carbon developed by
-  Ruslan. Plus a minor update to provide a reg property for consistency
-  with the DT bindings.
-- New 4/4: DMI entry for the X9-15 Gen 1 and update struct names to be
-  model-specific.
-
-v3: https://lore.kernel.org/all/20261011191026.149338-1-rillian.grant@gmail.com/
-v2: https://lore.kernel.org/all/20260928094302.86966-1-rillian.grant@gmail.com/
-v1: https://lore.kernel.org/all/20260821083620.68324-1-rillian.grant@gmail.com/
-
-Rillian Grant (2):
-  dt-bindings: leds: Document TI LM3643 dual LED flash driver
-  leds: flash: lm3643: Add support for the TI LM3643 dual LED flash
-    driver
-
- .../devicetree/bindings/leds/ti,lm3643.yaml   | 143 +++
- MAINTAINERS                                   |   7 +
- drivers/leds/flash/Kconfig                    |  12 +
- drivers/leds/flash/Makefile                   |   1 +
- drivers/leds/flash/leds-lm3643.c              | 824 ++++++++++++++++++
- 5 files changed, 987 insertions(+)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Rillian Grant <rillian.grant@gmail.com>
+---
+ .../devicetree/bindings/leds/ti,lm3643.yaml   | 143 ++++++++++++++++++
+ 1 file changed, 143 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/leds/ti,lm3643.yaml
- create mode 100644 drivers/leds/flash/leds-lm3643.c
 
-
-base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+diff --git a/Documentation/devicetree/bindings/leds/ti,lm3643.yaml b/Documentation/devicetree/bindings/leds/ti,lm3643.yaml
+new file mode 100644
+index 000000000000..63c5f09f3bd5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/ti,lm3643.yaml
+@@ -0,0 +1,143 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/ti,lm3643.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Texas Instruments LM3643 1500mA dual LED Flash Driver
++
++maintainers:
++  - Rillian Grant <rillian.grant@gmail.com>
++
++description: |
++  The LM3643 is a dual LED flash driver utilizing a synchronous boost converter
++  to provide power to two current sources.
++
++  The dual high-side current sources can be tied together to provide flash
++  currents up to 1.5A through a single LED.
++
++  Datasheet: https://www.ti.com/lit/ds/symlink/lm3643.pdf
++
++properties:
++  compatible:
++    enum:
++      - ti,lm3643
++
++  reg:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  enable-gpios:
++    description: GPIO connected to the HWEN pin.
++    maxItems: 1
++
++  flash-gpios:
++    description: GPIO connected to the STROBE pin.
++    maxItems: 1
++
++  vin-supply:
++    description: Supply connected to the IN line.
++
++patternProperties:
++  "^led@[0-1]$":
++    type: object
++    $ref: common.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        description: Index of the LED.
++        maximum: 1
++
++      led-sources:
++        minItems: 1
++        maxItems: 2
++        items:
++          maximum: 1
++
++      flash-max-microamp:
++        description: |
++          Maximum flash current through this LED. Each high-side current source
++          can provide up to 1.5A. The maximum current the boost can deliver is
++          1.5A across both sources.
++
++          Valid values for an LED connected to one source:
++            10900 - 1500000, step by 11725 (rounded down)
++          Valid values for an LED connected to both sources:
++            21800 - 1500000, step by 23450 (rounded down)
++        minimum: 10900
++        maximum: 1500000
++
++      led-max-microamp:
++        description: |
++          Maximum torch current through this LED. In torch mode each high-side
++          current source can provide up to 179mA.
++
++          Valid values for an LED connected to one source:
++            977 - 179000, step by 1400 (rounded down)
++          Valid values for an LED connected to both sources:
++            1954 - 358000, step by 2800 (rounded down)
++        minimum: 977
++        maximum: 358000
++
++      flash-max-timeout-us:
++        description:
++          The chip supports timeouts from 10ms to 100ms in increments of 10ms
++          and from 100ms to 400ms in increments of 50ms. The provided value
++          will be rounded down to a supported value.
++        minimum: 10000
++        maximum: 400000
++
++    required:
++      - reg
++      - led-sources
++      - flash-max-microamp
++      - led-max-microamp
++      - flash-max-timeout-us
++
++required:
++  - compatible
++  - reg
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        led-controller@63 {
++            compatible = "ti,lm3643";
++            reg = <0x63>;
++
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            enable-gpios = <&gpio 42 GPIO_ACTIVE_HIGH>;
++            flash-gpios = <&gpio 43 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vreg_flash>;
++
++            led@0 {
++                reg = <0>;
++                led-sources = <0>, <1>;
++
++                function = LED_FUNCTION_FLASH;
++                color = <LED_COLOR_ID_IR>;
++
++                flash-max-microamp = <750000>;
++                led-max-microamp = <180000>;
++                flash-max-timeout-us = <150000>;
++            };
++        };
++    };
 -- 
 2.98.0
 
