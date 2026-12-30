@@ -1,42 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627644;
-	b=AdSBFCGbzKy6mjJmxupZ893QggsoYna0SF+vbTfi3rO1AI3Xy954rxO2+wnj/64kqJ67
-	 jzq1FCntK5SJRjjnljapVpfcfmba9+qhe42LR01bAejuEMj3szYZNBN+YJs8dDdi9uwGF
-	 yUGvJFBbQ0AH/esvlYix0mdjrbx9c3zWdsXs6dkOAmoXLHk2Qlj8OpIETv1cW9ozBqVjS
-	 F8SVYsepILa9GQDsWpRDTydzJMouFvaIx5SFtuqjGx38WWYHBhgZ4NEWcbMe1O2skCwrW
-	 nL6vcnx0SlrX/HPt7Aif1G7OpGnafqxWVW2h/cg1eXFvO87692PTTYkJFx55EScmzOA==
+	t=1798644469;
+	b=u42dIUW5R7WOgpeUbqvLfBfqJ6Ij3UPU+eulRkpF7nYa1ii9IF8X/dzyt+jD0/B5sxwJ
+	 MUsCZNp3038GSCMv4OPN+bEqnqPadAJTVHUsbx4KNtYQ2T5Rfysfup5q4nbjjl0l6W/b2
+	 SsXbfuH1gWIwVr+XfG0ErW/FJjKE5/w0F4T26OxvPQz/xRHx08TVLX00+HzJGy2FitHvV
+	 qXSO5AfsyE4Ffqd97AQvmGDI1ua9oj9vl6OXKAy3eax7khoHlQRStJFYAiuBqgcmJlwb9
+	 5DnqP4A2tWbnKbh4Cre7DmTCrJUj0qDoFImI3/1QOPzOWaO7EezzYAK6AHzeDIrua2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627644;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authenticated-Id;
-	bh=hqrDdNOg2tQYOyiCnQkMufNuDrwCTp++3PIDLBfJnA4=;
-	b=G7Mx8Vijpxm0gIntD4Ny5f7vsRC8TmHGqicBFdxXyTh9Dqx0IeXMpXfZTDEPH/m3wLJi
-	 wibtIb7OjR4WdeeG3s2KPJnCEk6YipFNr+ErN4u3gtbRcVjvJkxxmOmKkjkKvbB+9JXal
-	 kyw6MD8fEwBIW1UodDrwjojvkSw0r7ZRCUfamMZf3pfxvqMa206l/Wcum31oe1xeIEWbM
-	 CXLcXaoX8JMrJIhn3LLDsyaL1qROPnzJ1buKjFqXXFpRl64kIYH8sQtyMv0yTrxIAbVIu
-	 i5ywk9Q5bBB4bx3hrCmOghZRM5jA7X64YMRADqYY4YmawFCmWM7vWO6U+0qJon4r4NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644469;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=;
+	b=COSmPsYFcaKZUgMsbPT/oglPCJSXVehbLfAy4Qi0/n+pcMrwYx7CNVTrvePviRmFyk/Q
+	 D8HsjI5dS6bFaiTgFyVIIsq91jLXO/16RLAIkDu0kQ4pfjRcPElmiQuqRto2S9kbQSHSi
+	 J2p+DxfRD0pftaX3/w3hZKf+fiwLXd8/amW9CWuyQxewhO+4LWWtC9Wut9IKmgKKs3QjS
+	 f+xmfe43FSoRLRH0Yi9BbT1FfiWwYAa+lPBlupEMOfseK1mtGKwcaP2lDaSPEWf2YA4DP
+	 KL2HnQnzQ9oK4chd+2B1VHLKlhtRhgLL4O/YmN2tsduDAseTrdYZSzJu/DE0IBPO+EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kubik.pl;
-	spf=pass smtp.mailfrom=kubik.pl;
-	arc=none smtp.remote-ip=213.239.133.37
-Received: from mail-e842.seohost-mail.eu (mail-e842.seohost-mail.eu [213.239.133.37])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E6E606A31F;
-	Wed, 30 Dec 2026 10:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
-Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=[10.86.52.3])
-	by h84.seohost.pl with esmtpa (Exim 4.99.5)
-	(envelope-from <piotr@kubik.pl>)
-	id 1xirD8-00000001h8j-1ulI;
-	Wed, 30 Dec 2026 11:47:14 +0100
-Message-ID: <b3b03e82-8081-4925-b645-7cf67bb26d4b@kubik.pl>
-Date: Wed, 30 Dec 2026 11:46:44 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D72606A31F;
+	Wed, 30 Dec 2026 15:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=; t=1798644468; x=1799854068; 
+	b=DV39KmF1HeHOXzir6Tyqo0SsILpAJFXxtaLnx4JZVP1+iGxAqzyJCV5/L/nXRiasTaSgcIlO+Ys
+	UML92U4ulEsa8oN5+59DlHE45bipBdOddnhmZwmPAY+Src+5rHNgU+3oAWRMhisuW2zqQTxZi76XB
+	tnkoUByWT1oNz2zLNKxpEEqk8JTFzuwC7njnBDzyNEN5GOneOAMWBGix2BD1TnMTecp74TgP6UyUI
+	pbrgpjZ5+9tuBzAddKQaVRS3e/sBy0CSiVaoQhzN66txAwmNNor9zGu3AVgsIAsBk8TWg1TMGZCNq
+	2Um9vLjbutGIMf5bj8cUBaFSbsU1F8oRmC6w==;
+Date: Wed, 30 Dec 2026 16:27:35 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Message-ID: <20261230162735.60e64877@kemnade.info>
+In-Reply-To: <20261228173021.55758-1-lukapanio@gmail.com>
+References: <20261205105528.33771db4@kemnade.info>
+	<20261228173021.55758-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -46,65 +67,38 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] leds: trigger: gpio: gpiod_put() on a borrowed
- (NONEXCLUSIVE) descriptor frees another driver's line
-To: Junzhe Yu <junzheyu1@gmail.com>, Lee Jones <lee@kernel.org>
-Cc: linux-leds@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pavel Machek <pavel@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Kees Cook <kees@kernel.org>
-References: <20261229110708.623785608-1-junzheyu1@gmail.com>
-Content-Language: en-US
-From: Piotr Kubik <piotr@kubik.pl>
-In-Reply-To: <20261229110708.623785608-1-junzheyu1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Authenticated-Id: piotr@kubik.pl
 
-On Tue, 29 Dec 2026 03:07:09 +0000, Junzhe Yu wrote:
-> gpio_trig_deactivate() and the request_threaded_irq() error path of
-> gpio_trig_activate() still call gpiod_put() on that descriptor
-> unconditionally.
+On Mon, 28 Dec 2026 18:30:21 +0100
+Luka Panio <lukapanio@gmail.com> wrote:
 
-Confirmed, my commit is wrong and should be reverted.
+> On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
+> >> +  awinic,pwm-input:
+> >> +    description:
+> >> +      The PWM input pin is connected and its duty cycle is combined with the
+> >> +      brightness set over I2C.
+> >> +    type: boolean
+> >> +  
+> > Hmm, shouln't this be a type object and a phandle for a pwm intput.
+> > But no idea what is a sane way to translate brightness input into pwm
+> > duty cycle and brightness register setting.
+> > The driver can just ignore that for now.  
+> 
+> Neither the Nexphone nor the Kobo uses the PWM input, so
+> for v3 I can drop the property and the driver will keep the PWM input
+> disabled, if you prefer that? If a board needs it later, it can be added as a proper
+> "pwms" phandle together with a way to split the brightness between the
+> two.
+> 
+Quoting writing-bindings.rst:
+- DO attempt to make bindings complete even if a driver doesn't support some
+  features. For example, if a device has an interrupt, then include the
+  'interrupts' property even if the driver is only polled mode.
 
-I reproduced it in QEMU on 7.4-rc3 with KASAN, gpio-sim
-and a small module that owns the line. 
-With two LEDs on the line, KASAN reports a use-after-free of the gpio_device, 
-freed from gpio_trig_deactivate(). 
-It also happens when the two LEDs are the only users of the line.
-With the flag removed, the same runs are clean and the owner keeps its line.
+so as long as we know how to describe it, then add it. So I would
+say a pwms phandle now in the bindings, but the code does not need to do
+anything now. We cannot test it now anyways.
 
-The revert does not lose the SFP case from my commit message, because
-that does not work in mainline. sfp_probe() requests the GPIO interrupts
-without IRQF_SHARED, so when sfp owns the line, request_threaded_irq()
-in the trigger fails with -EBUSY, and the error path frees the line that
-sfp still uses. When the trigger comes first, sfp fails to probe with
--EBUSY.  I didn't notice because the tree I used had a local sfp patch
-that also requests these GPIOs with GPIOD_FLAGS_BIT_NONEXCLUSIVE.
-Mainline does not have that patch.
-
-> if the SFP
-> sharing is still wanted, the gpio-shared-proxy mechanism (CONFIG_GPIO_SHARED
-> + CONFIG_GPIO_SHARED_PROXY) is the replacement gpiolib itself points to on
-> the borrowed path.
-
-That needs more work first. gpio_shared_of_traverse() only looks at
-"gpio(s)" and "*-gpio(s)" properties, so it skips "trigger-sources" and
-creates no proxy for the line. When I forced a proxy with a
-"trigger-sources-gpios" property, the interrupt was still a problem: the
-proxy returns the interrupt of the real line, so the trigger fails with
--EBUSY when sfp comes first, and sfp falls back to polling when the
-trigger comes first. With IRQF_SHARED added to sfp, both work. None of
-that should delay the revert.
-
-> Commit 26e15f2558f6 ("leds: trigger: gpio: Use
-> GPIOD_FLAGS_BIT_NONEXCLUSIVE", in v7.4)
-
-It has been in mainline since v7.2-rc1, and 6.12.y and 6.18.y got it
-through AUTOSEL in September, so the revert should have a Cc: stable.
-Could you send it as a formal patch with your Signed-off-by? 
-For the revert:
-
-Acked-by: Piotr Kubik <piotr@kubik.pl>
+Regards,
+Andreas
