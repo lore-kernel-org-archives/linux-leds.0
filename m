@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726762;
-	b=SIkOKSx8uR0puyGFh8D0MRak9D03H5f8IT5jS8AElRdo2TVFAvSQ5khpZ9+n+pqdI9Hx
-	 I8jahVmOJuoUktl5Q+fY5yh5A8pCz1y7FxJvjS+YqSunVLGUSxRlecaTnWHhe24ek3cv0
-	 4amnSqg62hI2jm2iLZEKJ4bZaFDDDrAbO3Yt8gkfnIm7YdQwQfjL/NNTulfhdSudOZqb0
-	 m5Mrs1bn5N2h4XiRW6/tAA2UjR6FSSTUtqTYZSsbNCC1Y0HyFFHlerZXK2cHDY/YPeHe4
-	 oVwHUTJ8SyPSdYXzPwpOhY/UIOrK5YTLAC1nh+1nhCfMtadZBmXfVaf0JmZTM0LrqjA==
+	t=1798728308;
+	b=AhHemq8vbTc4snBXHAxmYIXkojHRbo5GSdTW8mrdB8j9Eipc+Y1Di3f0UbIVXRJO6ojI
+	 EZU5p0jXeDasbJOygtF22NQVVGE7y9qxW/VHr93hirXYxCp2984fPis1QdlSCJaBRdGgt
+	 adazEHpiAZ82pSIDVS3B/VEOOYAlLL+TiHoom/2EyhFwRLW8pBPyd1nZWjosgntKjXc/g
+	 OuCIz70rcS7P8kWOsqvEUWiEGmAJrbxGUilkcLL2/Bg2qnfLfl+s/gYuzx79D2eWRM2jE
+	 1iMiKa/HZYFwe0kODW/SrlH4MsXihqswyVOWl7hnBM0PLOFKgL8qptfVfzjmnHCdNbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726762;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4lTmbXB/FGcjHaZFUVqVbZHkjMkdsL3N/+tE2DiVHHs=;
-	b=yCEs8viy/+XuDb1nQO7da6qkJBAWlmErTIg+WC5gwAWuy58ZJRrN0F3GZfUl2wK86wIe
-	 eKT51bw8p3Yf0XsuqQ6Ow5l4wraP8lcI5o3LYmwjN0WEFo0ECWjNRjb1Mzprmh1zFegt3
-	 2Cp9gwzs2DS3ZTq/JNu+PdAdtb1pCaC7fxXe0rO4l8V5+m4R00dYGm9QLpH0odi5gEdmw
-	 mhEpz7dr26AQbUWpzGyDG2F9opNqn1hgDC/NLtuL4edockflIM1v0O+Bvduuzn2skc4gh
-	 n/c0n21DrWOCOEJYLmum+zFLUlgyDxE34YIlzLCfKJwJscGcyVcUpEFuqOFBjalSaCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728308;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xfFie8iuAKOmiBTN9aRhsZ2smZ5bMfq2HYeNQ6LeleU=;
+	b=WiSEieI8NMaeUtWbP14c1+CZ8riLnwE9AdGctheErvZHKrBNZchB3jRM2kv+R22ShiXY
+	 R4xZgpRYrSyOFaFHDqUXexvqtKc75Eype5RH+CZPGwkhU6U2VGtOWWbW0gPwbJlfe/6f3
+	 jv4d4vvF3i4mpTkg6oYRx/Q9v1Q9/11d6Bc9Y13SMqjmOXsuK7EXxskqpZxEkjVg1LkN2
+	 dUGBSAok3qExlkA2meXt3qqcp589lyjPYnWDXG7cquNi31Ye+2kmQR2nOwULb8qRoT7Z2
+	 x0A+wL55P/jbzP9MfI1AY4qQ0Tc+7nbjCMbToPLHfWQconHfLOT36RjE8pYPhhcezIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooLm2HUC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZPSyp+lz;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD416606A683
-	for <linux-leds@vger.kernel.org>; Thu, 31 Dec 2026 14:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC671606A683;
+	Thu, 31 Dec 2026 14:45:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC671606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooLm2HUC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ABA71F000DA;
-	Thu, 31 Dec 2026 14:19:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798726762;
-	bh=4lTmbXB/FGcjHaZFUVqVbZHkjMkdsL3N/+tE2DiVHHs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ooLm2HUCipE1G+Q/rEqQyXUv1bJf8aCu8M5Dcpjwm/c3IwEmpHBG9zoF5BET1xoh4
-	 xDBh4LpkKVJGKtII687SrbWvAZRGlHDrL3hYTRkMFZX21zAz0Y2E6/Sb+AmUtImr7v
-	 twZzzv2x653fPINNa8KAgUnAbdrmdyS7yUjAZeDLX5DrBraEbisO1/hafvh+a6Uuy9
-	 YudCf/esvDDFdh3/vpQXlyfw/zKIRrcuZJgzPJul5/p5WRF5zG9BapsTH5Vq5aPCPb
-	 XsjIhF4jFDztL60p1ogZ7Pooxe+Ug06uEHQTNMQ0h989SR6GR/rxQ9qvmQsqrke4Xd
-	 BLQ6/rkofD+0A==
-Message-ID: <sashiko-outbox-294007@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] leds: rgb: mt6370: Turn off unused indicator outputs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Erik Inkinen" <erik.inkinen@erikinkinen.fi>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <b660e401754b0db8452f91fe8559a117477ca544.1798725461.git.erik.inkinen@erikinkinen.fi>
-References: <b660e401754b0db8452f91fe8559a117477ca544.1798725461.git.erik.inkinen@erikinkinen.fi>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=ZPSyp+lz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=xfFie8iuAKOmiBTN9aRhsZ2smZ5bMfq2HYeNQ6LeleU=; t=1798728307; x=1799937907; 
+	b=ZPSyp+lzCUf/iYqJ/2wqTQFk7/bTwsW13qlPCP2OY2BX/guoSkfgSDOd18vrI3xUyPGzDnPv4x7
+	mak+OnEADMeybvvwttsRKPgILsvKtvXKg3IPTIT5mqq86dRgkwT2n4v5vniyrY2tehow7KdWVHXSO
+	wAradfqs47icucfBcIT608+Ozl144WEiBh4VbFE0Pj/j5/dexOx7CTfMf+a6cXaPnhfFIqzXhB1lq
+	dkOtvZUEdb3lk7oNvyT+5LCEXsF6irM9YMSB0k4DdB4RzpiBYorl0+JYCEUHrP54MqMy9v996YThP
+	lMjJ4DvZQpgOrYEecjp46RXg+J0NPkt+W5pA==;
+Date: Thu, 31 Dec 2026 15:44:54 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: luka177 <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
+Message-ID: <20261231154454.3e407530@kemnade.info>
+In-Reply-To: <20261228172735.55206-1-lukapanio@gmail.com>
+References: <20261205131601.37d78f97@kemnade.info>
+	<20261207194548.065fdfaf@kemnade.info>
+	<20261228172735.55206-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,97 +67,29 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 14:19:21 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] leds: mt6370: mt6370_leds_probe() counts and registers
-  disabled DT children
-- [Low] leds: mt6370: inconsistent ISNK4 and unused sink policy when
-  count > 0
---
+On Mon, 28 Dec 2026 18:27:35 +0100
+luka177 <lukapanio@gmail.com> wrote:
 
-commit 97c4323f30ce17d3e15aca581ccdfb5a30242237
-Author: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> On Mon, 7 Dec 2026 19:45:48 +0100, Andreas Kemnade wrote:
+> > So the initial state problem is already part of the existing driver.
+> > I have sent a fix.
+> > PM extensions can wait for later.
+> >
+> > So this all is a
+> > Tested-by: Andreas Kemnade <andreas@kemnade.info>  
+> 
+> Thanks a lot for testing on the Kobo, and for the fix.
+> 
+> Your fix is based on top of this series, so unless you or Lee prefer
+> otherwise I will carry it in v3, with your
+> authorship ofc. 
 
-leds: rgb: mt6370: Turn off unused indicator outputs
+Yes, do it.
+I did not notice that dependency. In case Lee opts for a separate AW99703
+driver, I will resend it. based on the original aw99706 driver.
 
-This commit allows mt6370_leds_probe() to succeed when an indicator node
-has no LED child nodes, disabling all four current sinks and switching
-ISNK4 to software control without registering any LED class devices.
-
-> diff --git a/drivers/leds/rgb/leds-mt6370-rgb.c b/drivers/leds/rgb/leds-m=
-t6370-rgb.c
-> index 2c0ccd1ba7fbe..26c4b217d00e4 100644
-> --- a/drivers/leds/rgb/leds-mt6370-rgb.c
-> +++ b/drivers/leds/rgb/leds-mt6370-rgb.c
-> @@ -908,11 +908,12 @@ static int mt6370_leds_probe(struct platform_device=
- *pdev)
->  	unsigned int i =3D 0;
->  	int ret;
-> =20
-> +	if (!dev_fwnode(dev))
-> +		return dev_err_probe(dev, -EINVAL, "Missing indicator node\n");
-> +
->  	count =3D device_get_child_node_count(dev);
-> -	if (!count || count > MT6370_MAX_LEDS)
-> -		return dev_err_probe(dev, -EINVAL,
-> -				     "No child node or node count over max LED number %zu\n",
-> -				      count);
-> +	if (count > MT6370_MAX_LEDS)
-> +		return dev_err_probe(dev, -EINVAL, "Too many LEDs: %zu\n", count);
-
-[Severity: Medium]
-Does device_get_child_node_count() skip disabled LED child nodes?
-
-device_get_child_node_count() calls fwnode_get_child_node_count(), which
-counts every child node without checking fwnode_device_is_available(),
-and device_for_each_child_node_scoped() below also iterates unavailable
-children.
-
-If a board disables inherited LED child nodes with status =3D "disabled",
-count stays non-zero, bypassing the zero-child shutdown path and
-registering disabled LEDs instead of turning off the sinks.  Probe also
-fails with -EINVAL if total children exceed MT6370_MAX_LEDS.
-
-Using fwnode_for_each_available_child_node_scoped() to count and iterate
-available children would match the commit message.
-
-[ ... ]
-
-> @@ -934,6 +935,19 @@ static int mt6370_leds_probe(struct platform_device =
-*pdev)
->  	if (ret)
->  		return dev_err_probe(dev, ret, "Failed to allocate regmap field\n");
-> =20
-> +	if (!count) {
-> +		/* Clear the enables before taking software control of ISNK4. */
-> +		ret =3D regmap_field_write(priv->fields[F_RGB_EN], 0);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to disable current sinks\n");
-> +
-> +		ret =3D regmap_field_write(priv->fields[F_CHGIND_EN], 1);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "Failed to set CHRIND to SW\n");
-> +
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Should omitting channels in DT have the same policy whether count is zero
-or non-zero?
-
-When count > 0 and only a subset of channels is declared (such as led@0
-without led@3), this block is skipped.  mt6370_led_register() only writes
-F_CHGIND_EN when led->index =3D=3D MT6370_LED_ISNK4 to leave undeclared ISN=
-K4
-in hardware auto charge mode, and undeclared F_RGB_EN bits stay untouched.
-
-Either partially-populated boards with 1 to 3 LEDs still leave unused
-sinks and ISNK4 automatic charge control active, or forcing F_CHGIND_EN
-when count =3D=3D 0 disables hardware automatic charge indication on boards
-that intentionally omit OS-controlled LED children.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/b660e401754b0db8452=
-f91fe8559a117477ca544.1798725461.git.erik.inkinen@erikinkinen.fi?part=3D1
+Regards,
+Andreas
