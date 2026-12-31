@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698691;
-	b=tBPLcM2PxOTJ49yoGe7vegc50IuULIw3Jix1atLdTGWt/RJTJusf10mzk+AWROEdMCAF
-	 A5j3e3ZxMFBtMX2ICagr5i1/2H1MrdmNIxRxX3NXk/7G2CAZb12HstUJbS3xcDUIDlIxV
-	 WAVrTwh7M/Nha4G7OCW3Ht/kv56B0pXviun6e9O7N1uDSM0HXIbyoitXJVIHOEFgO53Pa
-	 LgnL2WPl4Rc5j/x+0PyyUQoG7uBaejghPN81zpMXNh963p+FC0ryXSnNuRy064VI0Zf/5
-	 BYho4NFFLf1odCU9f4CkX+lUSJltIFH5I7hAAy2DCwtDv7UbVWGLi0+FftasHsZgdzg==
+	t=1798698722;
+	b=BhNaRk6L8ah2HDM+gPdaYRYIgNVbuLfZYwcWkDeiodQYMQHX0kFrX9e64uvR/HNo/7oa
+	 xBROKjm56Did5xRJFv/T2R7J0MiMz8HWqV2h7JSUmvBy2lLdDpXdjt0iPM8jMSmrubmAN
+	 oeFEFgMYy4wMc/eBaRC6pnZvQEUke3fVgEHLlR7QAQLo9nXR1dbnkTcAL7ieTOpeFPqZz
+	 lMuyHzQPXrd1u3VaPpNKtf4RBBpQ8VK2F67jTX8VLhNhFwTQNyLvAR8rC0nX8Xuf6G9+/
+	 ajCVA3cJnHLuiUd2yBAfCPcG7//hMsHE5d3F0nC4cCSBbVwTBAZ77tsi8VoZFit5vDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698722;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QJGMP/U0cU9ggWGyraXO4bqqBbEmKcaKcc+5a3vdEC4=;
-	b=JV8TusVQG99BsUrZUs/a/J6Y1orE8CJEUAB3EaUdoDbv86kwRelHEN0bz2KEq/ayji4v
-	 wdroDzwA3mKDLCjOwyqWSTklIMSX+xJxDG32YZWWqngVacGfjoB8JencfBOGya9hqRMps
-	 hB7BGGDGXC5G7VIbm14RCJfd2qU4MQHzGsyrpB2MJAGG00eBAQG1hWxh1SpvUC59IFTrl
-	 q04NOT2q+Gfd5Nzb2ftiJPL2uAErRpvn6IFKrTDy0AUKYDHrwvSQTWtFdsy+8+m6q4e1q
-	 rSbonUgMWlmDFbilMmHGsiHrHC+Qn3rUPwBe/ceRBaacOh1EEv0lUrfHZWia0SsXU7A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Oj0dZQtxGC/3v7QFMYm2tX62ld4SGZYCAMZS8+iJTLk=;
+	b=hsj0QD5qyS2EHnFW7L2vSW0yJYGiYW+JmZIwjyVirK5oAScl7wqCQcZjIzozCuIzC7Qy
+	 QjqIusQsw7KbryGyaqAYtFgz7cReO2RJ6XwyFFE0mK9GWqvCnC6qL4SXBb2X1pDy8eKDA
+	 g2+1Uq5CWC3ln8YzLVFFQU/a3WNCQTpe7HN43sYmuzDhGgrKMWxOeaJO1xKGpicg0mXSr
+	 so3nHzRRRYVvUzrbFNFpszJ/SHgYl19Im9huB30cB/jZjdvh//0tre+MScark9bn6ViC5
+	 l3xLYO0YOCyWl78A/owPfLirLk6v8PX/Vagh5Yt2O33UhcMf3JNlDfcPMyqGLdj7iiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL8yqe3X;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFcy8Sox;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F82606A31F
-	for <linux-leds@vger.kernel.org>; Thu, 31 Dec 2026 06:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F82606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00E3606A31F
+	for <linux-leds@vger.kernel.org>; Thu, 31 Dec 2026 06:32:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00E3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YL8yqe3X
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cc4aa18f9afso2746101a12.3
-        for <linux-leds@vger.kernel.org>; Wed, 30 Dec 2026 22:31:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFcy8Sox
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so4399307a12.1
+        for <linux-leds@vger.kernel.org>; Wed, 30 Dec 2026 22:32:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798698690; x=1799303490; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QJGMP/U0cU9ggWGyraXO4bqqBbEmKcaKcc+5a3vdEC4=;
-        b=YL8yqe3XfYjfsOOsqcsWYiRB3P2tHfo2XkpIPAoe5UvYmHEi/crn5Kz6hm7vRjFOnn
-         xR52MaFT6jvM9SlRLz41bKO7Mg6gTv01azaq05DO7Li+VuVKc6+QQZ6vqS5i2dK53RKL
-         bZzCRMJGzDyBByDZA6/RutkW8d41zB7o0R1LpqMVeTIGsqLMoLuJ6jWtjq109FqNeukQ
-         MYKanGRu+8+sbEJuKKCrwcW8JSpWIDQ3ivT0n5lz5qjKLsraYJtj7JSFWQTA5IwJgc2v
-         dAcWkw0dIgrAlnQIMyAlIwHBy3U2PUOILRnTOBMI7VsFDAu/caKEvswEHwePcNOB/2Zi
-         bfOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698690; x=1799303490;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798698721; x=1799303521; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QJGMP/U0cU9ggWGyraXO4bqqBbEmKcaKcc+5a3vdEC4=;
-        b=jPucviTyUWp+TKFQgmCeGYhQup2l1e8kwP3LVCmjXCIHgSYSGjwXMo9zSFMavMCmk1
-         Y3v1N9q9Cb4FYZYT5wLcz9/2y/ryzccrZEUFv1GuYJdF6kEy6e5igL8GIxN+MzdrD/yr
-         sE/5mQtasQZh8nLIGIplwF7xo6cwsz48IEoovHfVDcmsdrq4jwz6yLB1H3V6A0wo7RHO
-         1TaWU3CH5jSmWYRMdA5EBWRa1YCfMIGcGa4Nezn5sOMifljQcADa7wVGLx8iVUW0ekK3
-         Nd1rPqlBwHhQ6mYd/Uxx/IF0kyVxBAgkWMDzhSaXm/YohSgrUBO+YJbjK1dBGXVEErav
-         uOXw==
-X-Forwarded-Encrypted: i=1; AL+hErFm5bHZvBXD2aNADEV/kBVo+XT2bGM3fbhR7zdyhYT4VDGv7b7VITrjbSbwkutmyFwoOJhBVH6vwvxe@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/+weL9dLqEjsIdFqgGzL+B9DxOm2Yc6tyHTE1Z/yRXnH/6vbC
-	6mHBLhM50Zmii7WCyFbxAivNSALay4tWqiYzg0irsg81ZPEmN4wC0ihmwIorG5mrcHHI55tH
-X-Gm-Gg: AZFdTZc/rejIpHzITAU6LltpOXeveWJ2cVmlrI5JYlR+eLizpPv0F04lg/iZ25zvBn+
-	jUuy3O2jMH3xyCwkohepWUkewn3IVEcANl9bbvOIvus8pgGn8wyhV0SwC9d2D3ZcOKwN+KbhWP/
-	HFeRKtwUn+RHFbRsJjsVd0K7S/pi+L1+yTmMvDSt3KJwQ0m2zfSsLhIIY/5YZbdfSr80ZpUigHJ
-	k9jIYNGhjTiBmSJvVspomO+RYUODnumcH7a8eznCKhahP0GJR4lpSZOqzx9sl4ujFwywtjs0ivM
-	uLK7JUWnQWWClgIFT4Ofof9HwcKG5QjFuQymmmlCA80eXrOS/vyX5ymx3j+hImzUhHY+AC0ijxi
-	05VgjXFL9DwkzACwQxsKSqHqd3PyqpPq5iCPzKkmPPUT8BabBCVxMJ+Q7FzWRyD7HsOEMXbQic/
-	f37M7+2js5JFu7I4AG16LBflGYM5jZzX4aZQys59Ic1jgiiWCxUC2mVnrBp6IMiyWI0ksmz4mHP
-	OzSMblf5C3/S9d7cwTIwGmDYUIIgj07Y33ef1mrB5xDMyCK0JUfrYjI+IwLIsZi+1VDmal6svcz
-	NDiyJ50EO16KUggCaCZDiUC57WWSekt6fSN5pRHJVFtKyz1/dBgdLU9hVNXtkLTbw19EPslwHby
-	UkEFqrYCJy9cvlCMHRTn3fMozAj6+aETf1s4G6pxlerWf9x6t9uZnJBHnSnnOp4mPPjPeiDsx1m
-	hN
-X-Received: by 2002:a17:90a:d353:b0:3bb:e9f4:c9c3 with SMTP id 98e67ed59e1d1-3bbe9f4cbffmr15098981a91.54.1798698690355;
-        Wed, 30 Dec 2026 22:31:30 -0800 (PST)
+        bh=Oj0dZQtxGC/3v7QFMYm2tX62ld4SGZYCAMZS8+iJTLk=;
+        b=JFcy8SoxjOk+95osokFJkPUPZeAkrrA6pQXtOElahnD2oUzKHdkYgED7mVk5np/bBA
+         vZz9UdmPsJcyNNjFwj3kc6Jzj2gQJEFX73jWYJqopUMyrGBhelIBX5UOl9fXPYQvXFlp
+         Fdflax+OUgKsWusAeK3VQB8mebUsZNQZayzPj+iF234r5RzrGMQd57D0zxyrCoNlCAjB
+         8K7980mzI6cPDRiVNZyD3M/783zhyZlmuFIW0cQyv5j1A2xSlsJLfFs5CoHkDlvJQ7Sx
+         1DSh2qDyXQvHEJMp0dcj2yKqbP07zDoORBb7WTSZ9T+ZYopcqm1U0LFGCtWHnwQUEgu9
+         uXZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698721; x=1799303521;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Oj0dZQtxGC/3v7QFMYm2tX62ld4SGZYCAMZS8+iJTLk=;
+        b=Lbn/TJAEOgG9G4sZU/2pZ8jw72zzINZEUCqSQYXU9qmnvTo0KFZIAFfU1K3NVGlZsp
+         CwXPsCDdaOmsEh/oZBNFsBSPQAT7aKZ1qF8vwdH7ggp/YNWyMBEXjvHl/B5zwIvaZ1Y4
+         18aQqxrNILK/xBNcvgbYh7VxtL0paL/RJFMRrwQqh8tReeL0VQcQhsTLeFHC2+BGr40T
+         BzQ3CxEpQzk6pch7uSSbrAW0aB4oksOGnckfGxT/GDRdPtm9zFT7JRdUKkXS5lS1agNa
+         rtsAV83PqsWcqhHwUwdEfZwlMlMdiS7OVcLTXv2xUk04uJQmxJfzFZJpxFoEl7gRFctu
+         Xk9w==
+X-Forwarded-Encrypted: i=1; AL+hErG5WmhygrioDSkJpEgwR3rbhJ8wUXrvYK2XOWNL13aE03FYvDtICu/APH32VrCU/8BpjMTyFTcQ0n16@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjOyD1NAQrCxcaX8G7rzyLh9x2aZS6bidZB5j7L+obd1kabMbS
+	KbJhFpzz/mBIoRapVlfGQ4u4rZkIyVTpV3Toda1X8+Dfv08uW7tSCGjW
+X-Gm-Gg: AZFdTZfvZaCfn0K0Toc4ThUDZJE02qKZAt2vtqtw4FU/TxKSFp4izAaSjmngX+5en/M
+	FaGsXsSHSsqNL9jHy52c1iwBJ/cSH5pdO2Vtlo176H1mQfQt+GVyaWYMTWg7PJ0lqNkom937pBh
+	6VTK28wn+7GdLrVbl+wXL5WSI/gs+6rbozG65mXDk2ZD2zzMysvy2YCeymGqlt9m1UuxR8ON28l
+	jKJ6rQifxQSA/7AnCZuZwN+Lmq0POs+/D3HmumAApovKFpjRoTs1vHVI17dCOB4gE1qDqalx0Z9
+	Rc4j7u20uFjvW7V3EFadLeCW1TyEkKRwnTEdYl8nY1GX+UAlyd+Z8Jgn7wTD+LkegV0WvUvyPov
+	E3vk6F19asGA7XbYXmzTZ98UjlQit9nrtwRRv56C+45gl1nxAKaBnHRjsj30oWPYbyi9Gca4cT/
+	JvPIqZ10zt28Qxcaz+tc0WGRukCdXmVQjHEABKkYIH5HupYG9bQUsfsXgelHisqpdeP9enk7Rl5
+	v4QEibCAJH/WhlLYgwTYJk2aV9ZihFlP0B0ogCVoDxAOd+VfAHI42dcgx/7WU63Fb85GNA7D0dj
+	lpur4+BDhABICrsrhGjqiElYUCIWiazeARGrl5kw0EJITR44UALfXdBq7nuqaFwUhvnPkDmzdiN
+	pkiS6yBcL6rvP99D2pjleL7q38tSh+SjL7woUiHGXSb/3t1ly8BeC3U4QFCf3wU5mCXkL9zCh2Z
+	0=
+X-Received: by 2002:a17:90b:3fc3:b0:3bb:96fe:f0c6 with SMTP id 98e67ed59e1d1-3bbbb479eb0mr18794487a91.36.1798698721029;
+        Wed, 30 Dec 2026 22:32:01 -0800 (PST)
 Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm39419440a91.2.2026.12.30.22.31.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm39419440a91.2.2026.12.30.22.31.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:31:30 -0800 (PST)
+        Wed, 30 Dec 2026 22:32:00 -0800 (PST)
 From: Carson White <carsonwhite060@gmail.com>
 To: lee@kernel.org,
 	pavel@kernel.org
 Cc: griffin@kroah.com,
 	linux-leds@vger.kernel.org
-Subject: [PATCH 0/2] leds: rgb: Fix KTD202x colors and Qualcomm LPG blink timing
-Date: Thu, 31 Dec 2026 15:30:30 +0900
-Message-ID: <20261231063032.847-1-carsonwhite060@gmail.com>
+Subject: [PATCH 1/2] leds: rgb: ktd202x: Keep dark components off when changing blink mode
+Date: Thu, 31 Dec 2026 15:30:31 +0900
+Message-ID: <20261231063032.847-2-carsonwhite060@gmail.com>
 X-Mailer: git-send-email 2.54.0.windows.1
+In-Reply-To: <20261231063032.847-1-carsonwhite060@gmail.com>
+References: <20261231063032.847-1-carsonwhite060@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -99,25 +102,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These independent fixes address two visible changes when switching
-an LED to hardware blinking.
+The brightness path disables zero-brightness components but keeps
+their old current settings. The blink path then enables every
+component, so a red LED can start blinking white if green and blue
+were previously on. Switching back to steady mode has the same
+problem.
 
-Patch 1 keeps zero-brightness components off on KTD202x devices.
-The regression test switches from white to red and then starts
-blinking. Patch 2 keeps Qualcomm LPG timing calculations wide enough
-for multi-second blink periods and uses the selected PWM resolution
-when reporting the delays.
+Keep all components in the update mask, but set the ON or PWM bits
+only for components with nonzero brightness. Initialize brightness
+in the temporary single-channel descriptor as well.
 
-I tested both drivers with local KUnit tests using memory-backed
-registers in QEMU on x86_64 and i386. I also cross-compiled the
-drivers for ARM64 and built the Aquaris X5 and DragonBoard 845c
-device trees. I have no hardware results.
+Fixes: 0ebdb7210943 ("leds: Add ktd202x driver")
+Signed-off-by: Carson White <carsonwhite060@gmail.com>
+---
+Replayed the three-channel configuration used by the BQ Aquaris X5.
+The red blink control byte changed from 0x2a to 0x02. Also tested
+steady mode and single-channel blinking.
 
-Coevon helped trace the blink paths and flagged the narrow period.
-Codex assisted with the fixes, tests and descriptions.
+Found by code inspection with Coevon. Codex assisted with the fix,
+regression tests and write-up. Tested in QEMU on x86_64 and i386
+with local KUnit tests. No hardware test.
 
-Carson White (2):
-  leds: rgb: ktd202x: Keep dark components off when changing blink mode
-  leds: rgb: qcom-lpg: Keep long blink periods in 64 bits
+ drivers/leds/rgb/leds-ktd202x.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+diff --git a/drivers/leds/rgb/leds-ktd202x.c b/drivers/leds/rgb/leds-ktd202x.c
+index f1822281c..31ac9f881 100644
+--- a/drivers/leds/rgb/leds-ktd202x.c
++++ b/drivers/leds/rgb/leds-ktd202x.c
+@@ -282,6 +282,9 @@ static int ktd202x_blink_set(struct ktd202x_led *led, unsigned long *delay_on,
+ 		int channel = subleds[i].channel;
+ 
+ 		ctrl_mask |= KTD202X_CHANNEL_CTRL_MASK(channel);
++		if (!subleds[i].brightness)
++			continue;
++
+ 		ctrl_on |= KTD202X_CHANNEL_CTRL_ON(channel);
+ 		ctrl_pwm1 |= KTD202X_CHANNEL_CTRL_PWM1(channel);
+ 	}
+@@ -349,6 +352,7 @@ static int ktd202x_blink_single_set(struct led_classdev *cdev,
+ 		return ktd202x_brightness_single_set(cdev, LED_OFF);
+ 
+ 	info.channel = led->index;
++	info.brightness = cdev->brightness;
+ 
+ 	return ktd202x_blink_set(led, delay_on, delay_off, &info, 1);
+ }
