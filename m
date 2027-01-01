@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791842;
-	b=sscSm3KLu2w7QVTI9W338lqqFYVewWAHKjuf/p60RN+DDk7oyXkM1fcr1uSDUILzwBfA
-	 qfcwC2qxeVK944tPIOGaWubmTT5aUcQH0PP2QqOhSjuWoqm989pJjW1gQ7FG20cdUWMqi
-	 mmpDUE6rUa3q+tBi4wzgLUPHaN5PgwtuecRhBO6gzuRoZ+xosakXBXDvQWfyMYKsxE2px
-	 QvGWfQy7Q9TJTAQLNSwnvL/1CY8jM33I0C/vIwkxPnsAjE61w8ac6f6V8Ma7yc0EqqoFR
-	 V7AdEGmF4KWbbMvqPp9mTFlGKKLI6tZMDtfYJmyeVGtAcCulQCkC2+wy+UtSPKT19kA==
+	t=1798792183;
+	b=ScmSPdnx5hv+nwRYsEzI3uRjn6UDl03LLRW3AinN8lljN0qEwcsGVzcNTUznNfHtwLXa
+	 Q+NrvDkSCz/NiDLlruO9cCE8reKh0v+Ef1yzRd0Xto+t7GJIOZmWNY+bXvsEuR8bY1cuP
+	 ZVtiQ6u4vLl4gJKYqIcTujz3/pNr1NNwUQ61Z8J2CpGgNTp6BoDa/plHPf2JvGnScHqtD
+	 eaBymfQRgQTx5Vc59CC2m5Iz9YDlJvR0fKHrdBikgLuJ8Arg/7AuoC/VMVV89jXRw6JfB
+	 Ee70V6I3iJC+WtbBpEhS7FgV6/z5mmaA6iLwH2UVBpHHHRRy01aT+F6mnlsJkB0kH7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798792183;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0NNfNIHNcZ6LRjmkl9vm7E1mZLB51LlCjcfjGKh9fGg=;
-	b=u377PFw1m0KTL/lEXF2cGtwhcHx2B/aNtPvT2KUk9PI4blRf+lGdomlIa8x8yA+iNIo8
-	 Qlx4CiXG0dr2YGyMv9O1KRxO7IrhuZezRPcl8AarTcHoy/mIAX0/K8S8FAyj8bt0LyQAY
-	 xnaV1yEy3Wgw0NRzc4FUCm4baPamdGqvIh8eZmg2nD6y8CSnJuuEedwuzbnpEeKCcms5n
-	 ZZjQu+hT8+mNHLH6dshNBjDY15XM9+hOMH9LvsDVmT1ZQ+7zdAeMpvOKVUk0j3fAOQvf2
-	 VGxsOMAnngzFKybTCcTL48AIhG2ZCuMoR2x00gWCs6suWb3tRvVRyLSiI1zdIXGkL6Q==
+	bh=/0vT0ZYRp/k1cVqUxZtDr7xq87vMRdPH5wz4fOvUyuQ=;
+	b=D/sesuMAmUCGaGthnP3Bam7l5dxRhZlLCl79YdJCiTd3yf5iPhcJl5ehSmXrxTjYG8E5
+	 1v1ztVuixdNwlyn5qyEdXSyGyks2H6SjD30v3r9EZ3bpAf9ezo1X19hXgb8wfPTBnn/AM
+	 ICBYJ9CS+8Y5ZrJmHWq7SI18+rfkPhZ7alY01rFUC56kBvYzQ6jTg3dmcA3ovkAKpJ0aq
+	 jBpAZ8bd1OXrbtjJ91K2i2sRYzTk3BaJxj6vL6cqm1/WgD0/33Ytiz7BlJVhRN/a9+NUI
+	 P9vHYTp+U3BA7N94+1rm3Uk7R5eixiK/Szrwh518Bhxq7THjBihsDLd8qxJVrgkChCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/n3MX+U";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBenkZfi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA50606A31F
-	for <linux-leds@vger.kernel.org>; Fri,  1 Jan 2027 08:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C683C606A683
+	for <linux-leds@vger.kernel.org>; Fri,  1 Jan 2027 08:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/n3MX+U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1BC1F000CA;
-	Fri,  1 Jan 2027 08:24:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBenkZfi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806271F000C4;
+	Fri,  1 Jan 2027 08:29:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798791842;
-	bh=0NNfNIHNcZ6LRjmkl9vm7E1mZLB51LlCjcfjGKh9fGg=;
+	s=k20260515; t=1798792183;
+	bh=/0vT0ZYRp/k1cVqUxZtDr7xq87vMRdPH5wz4fOvUyuQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j/n3MX+UGc5jBOHVTCgL9LllxgS9LyPRnJlCQPU2dusiHdK3AGbIupHggpS7GON+e
-	 i5rERQQ8AI41AGvgVMlpeiPXIM/bchxf/1GmgBnal9uN+8m2p/RY66I2LuKmlYtmNX
-	 TUBNI7MWLrEga3gu8dyY6xBrRYPXyGmV6XADqHmr1zWQmP/lm0SEGCT5X+XTlLpdBZ
-	 q7p5JwxjMcdKCGAoGqr2s4AXhGUxUpa4OmMJpnrbjQY+kdVY/RWBphhfbwuv52qXRe
-	 nVWgKDQHbjoXnr1FRO/ZZnurbSBxjsj6JCNe9KG9JALEYEwdcbcSt91mDErPpaaWuJ
-	 zOtIFyOywcOKw==
-Message-ID: <sashiko-outbox-294574@kernel.org>
+	b=QBenkZfibKd51MQUouPa4KaZ+Jf30dnv8ncBIg4C4xUaV3Ofu6yHpHHNImYTUucy/
+	 b9ziRzgBsIxLfzHc4hoClwb2iMQhqbzLq5xzF3oesQdgddYHntOsw8vT/nUgzuqDXg
+	 NzvO6w0/8AjpDMdAU7uYoqkP+NnaK4YcPuZuWw1exc+uPgoRkJ7oYqc+oh9vFoDf5a
+	 RPP7DsofGuguLkMFe+klRoNWGwUgXMnAwC0jeeGN2sawaxH45tB1z1fBrRz/PLHc2r
+	 d79U1qL6XnBkBjbk+2GSbGMDgb06Q0q4eHVkgDtbgoYUHYaO8jH6Z/ssjhSmnSyX6v
+	 3bwLSJh4/gvqA==
+Message-ID: <sashiko-outbox-294580@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/2] power: supply: chagall-battery: fix LED and polling
- errors
+Subject: Re: [PATCH] leds: as3668: use blocking brightness callback
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiawen Liu" <liu1298662399@gmail.com>
 Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20270101074556.176-1-liu1298662399@gmail.com>
-References: <20270101074556.176-1-liu1298662399@gmail.com>
+In-Reply-To: <20270101074557.366-1-liu1298662399@gmail.com>
+References: <20270101074557.366-1-liu1298662399@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -60,16 +59,28 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:24:01 +0000
+Date: Fri, 01 Jan 2027 08:29:43 +0000
 
-Sashiko has finished reviewing this 2-patch series:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] leds: as3668: lowercase description in commit subject
+--
 
-- Patch 2: no issues found.
-- Patch 1 ("power: supply: chagall-battery: use blocking LED cal..."): 1
-  potential issue (1 Medium)
+commit d7943e5a66e95ad7d7aefadb6940f89531636f6a
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-A detailed review has been sent as a separate reply to patch 1.
+leds: as3668: use blocking brightness callback
+
+This commit switches the AS3668 LED driver from brightness_set to
+brightness_set_blocking so I2C register updates run in a sleepable context
+and return I2C errors to callers.
+
+> leds: as3668: use blocking brightness callback
+
+[Severity: Low]
+The LEDs subsystem convention capitalizes the first word after the prefix in
+commit subjects ("leds: as3668: Use blocking brightness callback").
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074556.176-=
-1-liu1298662399@gmail.com
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074557.366-=
+1-liu1298662399@gmail.com?part=3D1
