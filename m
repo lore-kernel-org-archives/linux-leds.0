@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790243;
-	b=4qu1xfd1NRr139KeHI5c6htIY32g8HJ+Bv9hxCMRtLnT9BzsBijUpqdAQeIrFRSuHo+L
-	 TNzZK06ZQnxNPH5ip6rNYnpmQFA4GuvE0oIrKND1zXEFR8q1lDs80E/PwXotJG/hK6QWf
-	 M7okWpv2STiH1RwX+krGDU+7Nrnsj42sZ62VQ7pK/P8a02siD7K6+9EfgAgW0+HWxLC2m
-	 bKHYGoEMeEIAMdwr2DshRYTEIVigPPFMwxmJznR4ZXdX++/fkWpu7MFkyaWU7HNpUPRIv
-	 sVXNJhzXhJi/2+ArxuECj+ticPH5Y69SvcfbOo73A9zg/WfCDZQdPQ3iuq4gYLRjkXA==
+	t=1798790255;
+	b=O5nzDtO4P4jkcUayVQSjpePoGW4vDL6D4dIRli+Zab/irA6i4YIjvwLLbigVelMmcqCH
+	 4tr5BJ+hMV8BS5eKieFAnWcXAtQ3q3jYurguQjGoKRyBhE23sEy7fi3fP7HnKqYP3+gmS
+	 jl6gs97vj5OzJOdPQ9GQfyPfA1a+VZ8TgwM3oRc0A/CqWwPzlFwm8fvrOwEWLltUWbrvN
+	 eEC/5ttfiStxxg4t1JuIZ9o1uFmvautaINkPbkQ0YdEJsgPqBDXuItwNSPdWcUQBr+h0w
+	 QYToB2uPklDyHfWXQHn9+E91hMyypHrrhaTGqV5QBnA9tsOMS/zZb6szZ/9S2QZ3nTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790255;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ixkt59/gQ7SXLXGbYnPo0ZoYOSC2Z9qGsXOHRKS646U=;
-	b=3MqegMNSXmTLnoyHaHBBjiUfOuswRJtEzsd6cZPy2HrjcywFdRiqdIJ3N8tNfYFsLihy
-	 3ZdHoHFxk2Va6pG5rzRHJF9y4xd3HxSOsLi8SHhrOPGsP26/PgQmlnCcJlcvPUu2MEJMx
-	 oxDAdq+H1o/fTNBNx5Zlnc+qpYPTGIKBHN1IZK88y3vWKQ+4fkCdy1uSBgP1wWmVvehpt
-	 i0UH7DLjiBeYym/LQorhnQ3sBHx9nOAR5/BGfVHkkh0Wt2F/N7CqoPMJn6/zlm9T6Fm4y
-	 lQO5Mf4iD8RY1sz+PSaUq/Vspq1c6UZm3RiBDWx1xWq8eKhMXU1BbQNOGBwyzEkxTHw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=27gKDm/mwgip3zR5dw1FLEplVzxhHmA0U6OaEgRvHb4=;
+	b=ApmSe/IkKlRo8LTtEN56ivgOO5PExY3MIM6PRQNswOn+TIzSe9At2WLuHURsYpzIR2iN
+	 +vzOCUfbP3J+xzRNYxSEvhWRxgKwkraU55qzbqeP1CdSqrHIc2YF/HY8IgakC4rK9DQgs
+	 +Nq+52zjnUHFQGYE7tGYsxN8YdHc+MZajna2SgGbKTrERzb7T8flTRLwp5Yjx7i+V7+5J
+	 KMoe3nGFvy0XzKhbouZ1CXl7M47u3ws3YqaX+AKVt5kYsi1KnUvcEc936t2iFpdtVXaKn
+	 58Rb6WbYqstNRRBmNObVaEDQGMkkgO3QmvNARP7uZc5R9hEyjZI7l93XFzWhmF9izSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eg8xaa4w;
-	arc=none smtp.remote-ip=209.85.208.180
-Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Yn4m/y7y";
+	arc=none smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B50E606A31F
-	for <linux-leds@vger.kernel.org>; Fri,  1 Jan 2027 07:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B50E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418BB606A683
+	for <linux-leds@vger.kernel.org>; Fri,  1 Jan 2027 07:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418BB606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eg8xaa4w
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c4a50a7f89so60806731fa.2
-        for <linux-leds@vger.kernel.org>; Thu, 31 Dec 2026 23:57:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yn4m/y7y
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae5ab4fcdcso67661811fa.3
+        for <linux-leds@vger.kernel.org>; Thu, 31 Dec 2026 23:57:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790241; x=1799395041; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ixkt59/gQ7SXLXGbYnPo0ZoYOSC2Z9qGsXOHRKS646U=;
-        b=eg8xaa4wCCei6EisW434P4ExJSTx1dbOhr7Q8r3l4W1KnEaKJ1rlUkPazszWhi0+dp
-         ZEHFk119oB/g1BZoHeXUxHZr0dep5wEGOuR6VNR5C7DkCWoqfgoruR+3rgrNwXu8mkqp
-         GK4l9MhR0fEmXvBNKLbnJFo33s9gcES96DQd5DE8iKewbJcge81ujZ+7r8S2L9L6FDH/
-         MtADrKHnEzk8g7Aro1CGFq2kXDryOeAr1BeGypXfrTbxVBX/QYRJVwY26b7BLp9/xydB
-         XCvGLv+6lRh/9py90b6DW6C/Yof0qiB4jGKQwsaCwab1VoBLoZMUM9bfsJVPyWQYjj0G
-         ZMVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790241; x=1799395041;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798790253; x=1799395053; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Ixkt59/gQ7SXLXGbYnPo0ZoYOSC2Z9qGsXOHRKS646U=;
-        b=2QQK2GwT02cg8/U65iTx0CdWQ2GJ0b7jA51mEOJgFHg2SB7fBMh1Y5xaogmmG78fhD
-         XY2AdbsWMY13twvscvbsiFzmJZsgLL1DauRhyxY2catPPGQ5aZ5SoQXfJ/4aOdQK2t+B
-         Fg/2iNj2BVjniL+I5bEv6NbX9gANHGmwez66r9BDPNftollHRwW63KbDze3iekvWsNRw
-         929Y3P1O0+TYcohgyYVxHO5vA0oSnTe3wPOsxaoTQ/4Pj08H2LXWpp1tJCNClhizqrxZ
-         Wzn89ntHvgoS8TBCkzrT4qt+ccThsUFoZj5ET6+ywpOoR/7HC1wESeH8V9Xbdqs9QXlk
-         u4Vg==
-X-Forwarded-Encrypted: i=1; AL+hErFYh6CGHtcESCxtjxsH5XNz+63sZcGhxMvm9bIXscpAsIbE2a3GW/0trhUlb9UG9rkLRSIGS5HMJ8rL@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSp/bKpKqfhF1D7WOff09PSCLnUTZyAEmj+cECwB52q2vwZpQ8
-	l/BnS0C8yFhrRl8szEN6dk9Ka4HQ5Spho3sJwxoZRKgJCr+G4RgNL2ci
-X-Gm-Gg: AZFdTZfBgkZpVTRpKBhplf/6kqOq0A/IvoxxnzL2nksnPkUd4HWmXufUVVv/UQhtrVM
-	u+7oamnldQi8qaNauSgG8Lkb9amtInkvpaaCEeEL+VT2CFW+UMcKLN/byK8W22DfETqzIt8H7ty
-	zFmXseyJVxDzrAW+5EGYE4bvT1bGlnU6YzAYxIxKnf43VbRZC8VQy42C4FTqeSZOlgnaZocI3GP
-	OnxGDiVhxl7LBXA5ga9FgsuwP619qd+5lojm5QqRGgaFqLZEeJC/3qveiJAW+855kPWC64oa7w9
-	905SPoCSwfbt86/+8m6lYwm5Zc/hodfkJOWXf9hCIK2bvzmCQMQ3UaLwmVadeZr1TR0USSXcECE
-	IIa1CjVNXKSS1yMk/3X2ljC9fHWxmVFovFfQK7qWXT9zclVmKMDerNiyKkal5nQOZI9EUxyb9i+
-	w8Q+Re5k/bNHzr0Q+l6u9TPclp8TWEgh5aYK4btIX18Ybe49fLhnMeVr30uvrxGOV9nFVUmL8tO
-	QfrHt4/yi7TBU245JgsrFflbQojsGbT1XqV2Vx0/C5m3TOZ6ybwMD35TYVVQeaj9EYkWAvcAKEt
-	nKqmGwZJrK3EPRyJcNRE5nS2uT8vWoGkIfvbOE/Ychye8kmLLIY=
-X-Received: by 2002:a05:651c:1593:b0:3ac:efb1:6def with SMTP id 38308e7fff4ca-3c253b5ca59mr72233201fa.12.1798790240677;
-        Thu, 31 Dec 2026 23:57:20 -0800 (PST)
+        bh=27gKDm/mwgip3zR5dw1FLEplVzxhHmA0U6OaEgRvHb4=;
+        b=Yn4m/y7ybn2hTbxYaYDj6t7tXdIVogSabRemCoL5BO7jhrdEXAG/r68RLH7ynAFOnI
+         SRDebf+6RFMHIK+OCGTuu3tYaVZE/lkCtd6WbsTnrUmzxYESFIWIOU5NAiMOHZ5oBZRc
+         3O2ShrHARZxU9di6k89he6lx32jMdz14S2y7jhnPyJuklcO69pA+R+0fgYMTw2rEB+27
+         QTC9LcUxjlI0Qwd6YUJ7IQIklNA+OKnBdy2sOjPUZy3yvDcvEVDeFsCOnEbCp9lBBf+c
+         1pSd48fnf8A6AVu9iGuW7HtF+9JfkFh+xjBp+Q+CefIJTEr4g+eLcYkdtq7Cbg8Yi4fr
+         RHxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790253; x=1799395053;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=27gKDm/mwgip3zR5dw1FLEplVzxhHmA0U6OaEgRvHb4=;
+        b=I3IJpaM+RoDeU2p5I894L+ivMV569/VJPl5PT6aolUC6r2Jl68MIM7L+J1SF5AJNOv
+         X+Eo6LLq/1yPi/XTiQiA8oRofJcRPBx1cEJ9gEK1X0hA7Bj5zY77JCw9DWFdaAeWolDR
+         f2GHPmNJ35q2Ou1BGcc/NSsqgpJaNni1A7A2djZsjU0IF947Vmh37XhjmHVdNJVjyPXT
+         2MzlXF/9S/w30qDgNFS+8T7t+JFXNkxAbCV16jHuccdx5PGaGAUYXn60jV8Im0DY/W38
+         zG6heaKKDBsJ5Cjk9W65xyPe9UGaySELBY7wKPZ8u5q+ZNRnnIII2CI6XTiV3UJ9MBLw
+         thNg==
+X-Forwarded-Encrypted: i=1; AL+hErGcB5SFhyNxGftlazTD5FkCaJ2PP6Juqje57PX2hCx/kX8ocsetmsoe+PVackVW9vw88fP6GBrWO6A3@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJh9RukgROWcaSfqjjq8/xDOOH9TkwIIjKWo+vdOw5m29Ag2vR
+	J8PJh16wZnXh9vcEq4BJqRX+S1IsJijeiPatvSD3sjr2JeTVkzhT2kJk
+X-Gm-Gg: AZFdTZfe9ECb+tOR1Z2g5XJVhDsFK4zlg4+aSqB2OaGU3Ni9kiSuPDncGY/8L4Ua3Rr
+	Isupg/ikkuCcjh2rZhJp/DL81q2X+fdVYeAemymdnp8fO4PvwJyrWsz00pfPrFbiyWRJ6hlgosa
+	V1Dq/f0+h6caaLTt9weZaEI3vHVY8D7G4Jf1MNuo0er1x57jGC2xELxdbSTdrgTyVvbUPcJez6X
+	8bm2Z//5vKNhDme+k7lPY1KA1baGxhxo1FOPSHVDyrqm2jj9RGTciAoiU6TPgXSLXk7iDrSLFvl
+	uZFJewXWcZLDMJe3S0iZUv9awZ62NWEJTTzzWYsD0DZx/91NCZbgwAzUA3bwl5FxSnkfefNWvjv
+	+SlRdfu3eZ2f34JaoEMBhca4emnsmQ1AW3oPa6FQ4gQgWHN42/uyGGG3P+PgCyBMVnqI76vjPAv
+	FBLPT9MIh1UnMHf30HIC6bnF8wIJRK0Im6PX3hHeNYWDKm+2POBFFHMZdrbOZPBXoCuQZ7Sc9tu
+	UJ7WhN7GKMHakBH4owx+8iTGD7NHYvOJS8hhF4vHceBipF2VMRA9sateoeo/BGoLk/NK9zf5SFg
+	/SoHLHkBzbeRtSZmi2JZodkyr9IGthb3TuAID4bVt2Jp6lIm8yc=
+X-Received: by 2002:a2e:be9e:0:b0:3b0:24f1:3eff with SMTP id 38308e7fff4ca-3c254b207bdmr69010261fa.25.1798790253262;
+        Thu, 31 Dec 2026 23:57:33 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.57.18
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.57.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:57:20 -0800 (PST)
+        Thu, 31 Dec 2026 23:57:32 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Sebastian Reichel <sre@kernel.org>
 Cc: Lee Jones <lee@kernel.org>,
 	linux-pm@vger.kernel.org,
 	linux-leds@vger.kernel.org
-Subject: [PATCH 0/2] power: supply: chagall-battery: fix LED and polling errors
-Date: Fri,  1 Jan 2027 11:45:54 +0400
-Message-Id: <20270101074556.176-1-liu1298662399@gmail.com>
+Subject: [PATCH 1/2] power: supply: chagall-battery: use blocking LED callbacks
+Date: Fri,  1 Jan 2027 11:45:55 +0400
+Message-Id: <20270101074556.176-2-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270101074556.176-1-liu1298662399@gmail.com>
+References: <20270101074556.176-1-liu1298662399@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -99,11 +102,72 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch 1 moves the Chagall LED I2C writes to sleepable callbacks.
-Patch 2 keeps battery polling active after a failed status read.
+Both Chagall brightness callbacks write LED registers over I2C. The
+LED core may invoke brightness_set() where sleeping is forbidden, while
+those register writes can sleep.
 
-AI helped review and draft the changes. QEMU/KUnit injected the errors;
-no Chagall board was tested.
+Use brightness_set_blocking() for both LEDs. The LED core can then
+defer updates from atomic context, and synchronous callers receive
+I2C write errors.
+
+AI helped review and draft the changes. QEMU/KUnit checked context and
+injected regmap write errors.
+
+Fixes: fbc1d056d3f3 ("power: supply: Add driver for Pegatron Chagall battery")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+Validation: ARM32 object and Tegra30 Chagall DTB; QEMU/KUnit LED core
+callback context and synthetic regmap failure. No Chagall board test.
+
+diff --git a/drivers/power/supply/chagall-battery.c b/drivers/power/supply/chagall-battery.c
+index 23836ae96108..a7bdc6eab972 100644
+--- a/drivers/power/supply/chagall-battery.c
++++ b/drivers/power/supply/chagall-battery.c
+@@ -46,22 +46,22 @@ struct chagall_battery_data {
+ 	u16 last_state;
+ };
+ 
+-static void chagall_led_set_brightness_amber(struct led_classdev *led,
+-					     enum led_brightness brightness)
++static int chagall_led_set_brightness_amber(struct led_classdev *led,
++					    enum led_brightness brightness)
+ {
+ 	struct chagall_battery_data *cg =
+ 		container_of(led, struct chagall_battery_data, amber_led);
+ 
+-	regmap_write(cg->regmap, CHAGALL_REG_LED_AMBER, brightness);
++	return regmap_write(cg->regmap, CHAGALL_REG_LED_AMBER, brightness);
+ }
+ 
+-static void chagall_led_set_brightness_white(struct led_classdev *led,
+-					     enum led_brightness brightness)
++static int chagall_led_set_brightness_white(struct led_classdev *led,
++					    enum led_brightness brightness)
+ {
+ 	struct chagall_battery_data *cg =
+ 		container_of(led, struct chagall_battery_data, white_led);
+ 
+-	regmap_write(cg->regmap, CHAGALL_REG_LED_WHITE, brightness);
++	return regmap_write(cg->regmap, CHAGALL_REG_LED_WHITE, brightness);
+ }
+ 
+ static const enum power_supply_property chagall_battery_properties[] = {
+@@ -217,7 +217,7 @@ static int chagall_battery_probe(struct i2c_client *client)
+ 	cg->amber_led.name = "power::amber";
+ 	cg->amber_led.max_brightness = 1;
+ 	cg->amber_led.flags = LED_CORE_SUSPENDRESUME;
+-	cg->amber_led.brightness_set = chagall_led_set_brightness_amber;
++	cg->amber_led.brightness_set_blocking = chagall_led_set_brightness_amber;
+ 	cg->amber_led.default_trigger = "chagall-battery-charging";
+ 
+ 	ret = devm_led_classdev_register(dev, &cg->amber_led);
+@@ -227,7 +227,7 @@ static int chagall_battery_probe(struct i2c_client *client)
+ 	cg->white_led.name = "power::white";
+ 	cg->white_led.max_brightness = 1;
+ 	cg->white_led.flags = LED_CORE_SUSPENDRESUME;
+-	cg->white_led.brightness_set = chagall_led_set_brightness_white;
++	cg->white_led.brightness_set_blocking = chagall_led_set_brightness_white;
+ 	cg->white_led.default_trigger = "chagall-battery-full";
+ 
+ 	ret = devm_led_classdev_register(dev, &cg->white_led);
 
