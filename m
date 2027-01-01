@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798792183;
-	b=ScmSPdnx5hv+nwRYsEzI3uRjn6UDl03LLRW3AinN8lljN0qEwcsGVzcNTUznNfHtwLXa
-	 Q+NrvDkSCz/NiDLlruO9cCE8reKh0v+Ef1yzRd0Xto+t7GJIOZmWNY+bXvsEuR8bY1cuP
-	 ZVtiQ6u4vLl4gJKYqIcTujz3/pNr1NNwUQ61Z8J2CpGgNTp6BoDa/plHPf2JvGnScHqtD
-	 eaBymfQRgQTx5Vc59CC2m5Iz9YDlJvR0fKHrdBikgLuJ8Arg/7AuoC/VMVV89jXRw6JfB
-	 Ee70V6I3iJC+WtbBpEhS7FgV6/z5mmaA6iLwH2UVBpHHHRRy01aT+F6mnlsJkB0kH7Q==
+	t=1798798319;
+	b=klW5N0Jbcl+OoJ+/lFIyBO+UBCsfEYWEA+yK/NKePXd0eqRF7Paa2CyJ4rzUAmdxucq5
+	 25ultuW3FpzAHhm/RtaEz5wbZGUUB3GJ3egFoEyDn51FWMT+J8U0hlrc4G3pLm7vjyC6g
+	 GU18Kpt1RQ+sEBpflGZ74Lpuc7dO6Kop7aRshw9KJwo0ki0fliDhTuiqAm9UMDJkrTgJW
+	 PvLAitgIrDqubxtRhArF7WFt33VZzZqS184Z+6cKz+I+qcsM4nz/dWehZSsEkMNKFQooc
+	 rIj3HxvnfL8ahgX/kkauLPqT2V6LnqADjhDVDcDg7XP9cMGKJa2+33EVUYvwHnVL7LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798792183;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/0vT0ZYRp/k1cVqUxZtDr7xq87vMRdPH5wz4fOvUyuQ=;
-	b=D/sesuMAmUCGaGthnP3Bam7l5dxRhZlLCl79YdJCiTd3yf5iPhcJl5ehSmXrxTjYG8E5
-	 1v1ztVuixdNwlyn5qyEdXSyGyks2H6SjD30v3r9EZ3bpAf9ezo1X19hXgb8wfPTBnn/AM
-	 ICBYJ9CS+8Y5ZrJmHWq7SI18+rfkPhZ7alY01rFUC56kBvYzQ6jTg3dmcA3ovkAKpJ0aq
-	 jBpAZ8bd1OXrbtjJ91K2i2sRYzTk3BaJxj6vL6cqm1/WgD0/33Ytiz7BlJVhRN/a9+NUI
-	 P9vHYTp+U3BA7N94+1rm3Uk7R5eixiK/Szrwh518Bhxq7THjBihsDLd8qxJVrgkChCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798319;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dUzOYeKIkBk=;
+	b=sbg8Oxr3RY4sAvgdYjIRp/7m7VVqXap2IIgkQWya4jeBmlhBhbt+ieIBK/a244QgbbE7
+	 6+5I7/pvwKJGLGUwjlJM07Pucsh18QeQ4n0+MhzpKcjDhiECnYgb7exfSFM5Atxw08uz3
+	 cU9G8veThOWTFO3AkLcO7o6gY/TPcCYAaRcy0iKmsvT0LP+1mBqc0BicXd00N/Alzxuxs
+	 9qEqgBYHUtGC7BTZ0IIz2dHqcqbD5r7CuUP2KAW+ldD2IjXmRRxRkz0yPIJHLJCGPtVlY
+	 zsWBYjQ64aJD3W1rwKt7zHhnOfp8z54/++N9s8fFl3l+2Ok3ZhYD4dAtLh8LwGYubJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBenkZfi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C683C606A683
-	for <linux-leds@vger.kernel.org>; Fri,  1 Jan 2027 08:29:43 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE08606A683;
+	Fri,  1 Jan 2027 10:11:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE08606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QBenkZfi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806271F000C4;
-	Fri,  1 Jan 2027 08:29:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798792183;
-	bh=/0vT0ZYRp/k1cVqUxZtDr7xq87vMRdPH5wz4fOvUyuQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QBenkZfibKd51MQUouPa4KaZ+Jf30dnv8ncBIg4C4xUaV3Ofu6yHpHHNImYTUucy/
-	 b9ziRzgBsIxLfzHc4hoClwb2iMQhqbzLq5xzF3oesQdgddYHntOsw8vT/nUgzuqDXg
-	 NzvO6w0/8AjpDMdAU7uYoqkP+NnaK4YcPuZuWw1exc+uPgoRkJ7oYqc+oh9vFoDf5a
-	 RPP7DsofGuguLkMFe+klRoNWGwUgXMnAwC0jeeGN2sawaxH45tB1z1fBrRz/PLHc2r
-	 d79U1qL6XnBkBjbk+2GSbGMDgb06Q0q4eHVkgDtbgoYUHYaO8jH6Z/ssjhSmnSyX6v
-	 3bwLSJh4/gvqA==
-Message-ID: <sashiko-outbox-294580@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] leds: as3668: use blocking brightness callback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: linux-leds@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20270101074557.366-1-liu1298662399@gmail.com>
-References: <20270101074557.366-1-liu1298662399@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dU
+	zOYeKIkBk=; b=pACiNJ8ezdWBVT+PJN/zZTRbkWimmkBKygYj761SgUdASOv1Hb
+	FUlo7WQDL8WSQeQSc7tuSbHZwH+QPP7Qtf+i8R7a4wXwtWJ1NKGDZxY4QEUvGyvC
+	EefWi6VyZGhcafRe7N+LHwuPIR4rGAq0/FJ2bBo8n+poBI3azejqcvKkY=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBH0ETaezdrYIu5AQ--.522S2;
+	Fri, 01 Jan 2027 18:11:38 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: lukapanio@gmail.com
+Cc: lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	deller@gmx.de,
+	griffin@kroah.com,
+	junjie.cao@linux.dev,
+	mitltlatltl@gmail.com,
+	andreas@kemnade.info,
+	dri-devel@lists.freedesktop.org,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-fbdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
+Date: Fri,  1 Jan 2027 18:11:11 +0800
+Message-ID: <20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
+References: <20261205005118.884885-1-lukapanio@gmail.com> <20261205005118.884885-4-lukapanio@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -59,28 +75,34 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:29:43 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBH0ETaezdrYIu5AQ--.522S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYL7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
+	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
+	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
+	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87
+	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIE
+	c7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I
+	0En4kS14v26r4a6rW5MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU87Ef5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gApso
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] leds: as3668: lowercase description in commit subject
---
+> +	ret = aw99706_chip_id_read(aw);
+> +	if (ret != AW99706_ID) {
 
-commit d7943e5a66e95ad7d7aefadb6940f89531636f6a
-Author: Jiawen Liu <liu1298662399@gmail.com>
+The old code also reports a failed read as an unknown chip ID.
+In a host test with regmap_read() stubbed, probe returned -ENODEV
+both for -EIO and for a successful read of 0x00.
 
-leds: as3668: use blocking brightness callback
+Since you're moving this check and adding err_power_off, could
+you handle ret < 0 first and jump there with ret unchanged?
+That would preserve the I2C error and still deassert HWEN.
 
-This commit switches the AS3668 LED driver from brightness_set to
-brightness_set_blocking so I2C register updates run in a sleepable context
-and return I2C errors to callers.
+Assisted-by: pi coding agent (LLM) for analysis, host testing and drafting
 
-> leds: as3668: use blocking brightness callback
-
-[Severity: Low]
-The LEDs subsystem convention capitalizes the first word after the prefix in
-commit subjects ("leds: as3668: Use blocking brightness callback").
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074557.366-=
-1-liu1298662399@gmail.com?part=3D1
