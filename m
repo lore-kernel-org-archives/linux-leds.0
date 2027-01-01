@@ -1,71 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798798319;
-	b=klW5N0Jbcl+OoJ+/lFIyBO+UBCsfEYWEA+yK/NKePXd0eqRF7Paa2CyJ4rzUAmdxucq5
-	 25ultuW3FpzAHhm/RtaEz5wbZGUUB3GJ3egFoEyDn51FWMT+J8U0hlrc4G3pLm7vjyC6g
-	 GU18Kpt1RQ+sEBpflGZ74Lpuc7dO6Kop7aRshw9KJwo0ki0fliDhTuiqAm9UMDJkrTgJW
-	 PvLAitgIrDqubxtRhArF7WFt33VZzZqS184Z+6cKz+I+qcsM4nz/dWehZSsEkMNKFQooc
-	 rIj3HxvnfL8ahgX/kkauLPqT2V6LnqADjhDVDcDg7XP9cMGKJa2+33EVUYvwHnVL7LQ==
+	t=1798809589;
+	b=rcyw0fqlazKKhBB1DLd5Ry8jfBKNpK+jiFZv2LwnNnuY9G+fvzg+AKP0jl/HDWLB+tLl
+	 YDtx2n88DFx0Uu5tdLvnghNB4YFIw4n7hvEw3EqYKMnFB0pHCWwMAUOilmEx0a+eFTInR
+	 uNaq2BNBcymEDaLei5WpCjseXgPyhQnQreBiX7AX1gUvb13pylPhNa8yQ/94jwxELTVCV
+	 IUxdHXmfgS5vP1fYmd77gq8s5fqxMoi9HC062svQ3vBEOgXDtV8X/JebtReXckNCwa0xJ
+	 ePHj62S0a6y45K9SqzBnjzE+MUIygh3YU5t/6C4zToW2v3mdqM9a1qJEoVhiHKDYoVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798809589;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dUzOYeKIkBk=;
-	b=sbg8Oxr3RY4sAvgdYjIRp/7m7VVqXap2IIgkQWya4jeBmlhBhbt+ieIBK/a244QgbbE7
-	 6+5I7/pvwKJGLGUwjlJM07Pucsh18QeQ4n0+MhzpKcjDhiECnYgb7exfSFM5Atxw08uz3
-	 cU9G8veThOWTFO3AkLcO7o6gY/TPcCYAaRcy0iKmsvT0LP+1mBqc0BicXd00N/Alzxuxs
-	 9qEqgBYHUtGC7BTZ0IIz2dHqcqbD5r7CuUP2KAW+ldD2IjXmRRxRkz0yPIJHLJCGPtVlY
-	 zsWBYjQ64aJD3W1rwKt7zHhnOfp8z54/++N9s8fFl3l+2Ok3ZhYD4dAtLh8LwGYubJA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=o4T15lDwM6YB3ZrNr48jNlRMXWCb4MnE5pfBdpsDptA=;
+	b=Y8qCWHBZ4EoZtzzGqkN2TFOi0JJ8FrjtmmAFz+soN1yn2Xndve3XQZ9YZ10QSwqOpNfA
+	 lGu+JCqmi5LiYbbtpCKCe60dDYC+4fBisagj7dREhdKO1Xa4tHWnOJ+n4OnFKlWTb0zYq
+	 fJ8QFzCAQRMWS7R+qt4phyWj7weBf7YwjX7UfgdADzmTdaHwnmsNKKQLAEw4+4N552xht
+	 ATPdZyHhyfqqcc7imUlGiix+bNfWYocoMiwggX5hxN4JEpy6H+pYRMpuTDt2m7ZDdx97o
+	 4bFLldQ6e1h0HKzjVrxIpbOGvh0IrKT7jPw0BuSPg2ldNh3dsjBcKGnDLAJ2a/SJ/nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DEE08606A683;
-	Fri,  1 Jan 2027 10:11:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEE08606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oIB0dCrN;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B290B606A31F;
+	Fri,  1 Jan 2027 13:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B290B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pACiNJ8e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=j1V8fXCCmNDN5cKscsQct+T4V7tFf/n/dU
-	zOYeKIkBk=; b=pACiNJ8ezdWBVT+PJN/zZTRbkWimmkBKygYj761SgUdASOv1Hb
-	FUlo7WQDL8WSQeQSc7tuSbHZwH+QPP7Qtf+i8R7a4wXwtWJ1NKGDZxY4QEUvGyvC
-	EefWi6VyZGhcafRe7N+LHwuPIR4rGAq0/FJ2bBo8n+poBI3azejqcvKkY=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBH0ETaezdrYIu5AQ--.522S2;
-	Fri, 01 Jan 2027 18:11:38 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: lukapanio@gmail.com
-Cc: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	pavel@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	deller@gmx.de,
-	griffin@kroah.com,
-	junjie.cao@linux.dev,
-	mitltlatltl@gmail.com,
-	andreas@kemnade.info,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oIB0dCrN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o4
+	T15lDwM6YB3ZrNr48jNlRMXWCb4MnE5pfBdpsDptA=; b=oIB0dCrNhLWUbmg/04
+	XasQmdzH2GSCx0c2rNyWvU9pGh0E2DXALc+WIgWFivXP53EaaRYcPhkHA/nR6+m+
+	o2AXc3xjF6RB/pDEAXjfIFii+gwkwbXYH9qGQxZjteJzA6YLvD56dOeuag8+307D
+	/Qziyu7K7884gY8367s1csnek=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3N8bhpzdrR6w0Sg--.8933S2;
+	Fri, 01 Jan 2027 21:19:29 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: griffin@kroah.com,
+	javier.carrasco.cruz@gmail.com,
 	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/6] backlight: aw99706: Enable the chip before reading its ID
-Date: Fri,  1 Jan 2027 18:11:11 +0800
-Message-ID: <20270101101134.2728054-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205005118.884885-4-lukapanio@gmail.com>
-References: <20261205005118.884885-1-lukapanio@gmail.com> <20261205005118.884885-4-lukapanio@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] leds: bd2606mvv: fix fwnode reference leaks in bd2606mvv_probe()
+Date: Fri,  1 Jan 2027 21:19:29 +0800
+Message-ID: <20270101131929.3169430-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -76,33 +64,95 @@ List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBH0ETaezdrYIu5AQ--.522S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYL7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
-	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
-	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
-	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87
-	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIE
-	c7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I
-	0En4kS14v26r4a6rW5MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVW8ZVWrXwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU87Ef5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gApso
+X-CM-TRANSID:_____wD3N8bhpzdrR6w0Sg--.8933S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr4DJw1rZF1rGF48WrW3KFg_yoW5Ww1UpF
+	WrC3WY9r45XFyxWrZIyFyavF1fGFyxJFWUCF4fG347AF1rAF4xXr1xtayaqFy3GFWxZF15
+	Jr1UJ3W8GF4DJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joXdbUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QHKG2s3p+G2kwAA3C
 
-> +	ret = aw99706_chip_id_read(aw);
-> +	if (ret != AW99706_ID) {
+bd2606mvv_probe() stores child fwnode references obtained via
+fwnode_handle_get() in led_fwnodes[]. If a later child node is missing
+"reg" or has an invalid or duplicate "reg", the loop returns directly
+and leaks all previously stored references. On the registration loop,
+references are also only released on failure, leaking them on success.
 
-The old code also reports a failed read as an unknown chip ID.
-In a host test with regmap_read() stubbed, probe returned -ENODEV
-both for -EIO and for a successful read of 0x00.
+Jump to a shared err_put_fwnodes cleanup path on early child-node
+errors, and put and clear each led_fwnodes[i] entry immediately after
+devm_led_classdev_register_ext() returns. This mirrors drivers such as
+leds-lt3593 and leds-lm3692x.
 
-Since you're moving this check and adding err_power_off, could
-you handle ret < 0 first and jump there with ret unchanged?
-That would preserve the I2C error and still deassert HWEN.
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 and probe-tested in ARM64 QEMU (xlnx-zcu102
+cdns-i2c, Linux 7.4-rc3) with valid and missing-reg DT child nodes
+(zero warnings); not tested on real hardware.
 
-Assisted-by: pi coding agent (LLM) for analysis, host testing and drafting
+Fixes: ffbf1fcb4214 ("leds: bd2606mvv: Fix device child node usage in bd2606mvv_probe()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/leds/leds-bd2606mvv.c | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/leds/leds-bd2606mvv.c b/drivers/leds/leds-bd2606mvv.c
+index d43fd363d..0bcb83b71 100644
+--- a/drivers/leds/leds-bd2606mvv.c
++++ b/drivers/leds/leds-bd2606mvv.c
+@@ -73,7 +73,7 @@ static int bd2606mvv_probe(struct i2c_client *client)
+ 	struct fwnode_handle *led_fwnodes[BD2606_MAX_LEDS] = { 0 };
+ 	int active_pairs[BD2606_MAX_LEDS / 2] = { 0 };
+ 	int err, reg;
+-	int i, j;
++	int i;
+ 
+ 	if (!dev_fwnode(dev))
+ 		return -ENODEV;
+@@ -96,10 +96,12 @@ static int bd2606mvv_probe(struct i2c_client *client)
+ 
+ 		err = fwnode_property_read_u32(child, "reg", &reg);
+ 		if (err)
+-			return err;
++			goto err_put_fwnodes;
+ 
+-		if (reg < 0 || reg >= BD2606_MAX_LEDS || led_fwnodes[reg])
+-			return -EINVAL;
++		if (reg < 0 || reg >= BD2606_MAX_LEDS || led_fwnodes[reg]) {
++			err = -EINVAL;
++			goto err_put_fwnodes;
++		}
+ 
+ 		led = &priv->leds[reg];
+ 		led_fwnodes[reg] = fwnode_handle_get(child);
+@@ -124,15 +126,22 @@ static int bd2606mvv_probe(struct i2c_client *client)
+ 		err = devm_led_classdev_register_ext(dev,
+ 						     &priv->leds[i].ldev,
+ 						     &init_data);
++		fwnode_handle_put(led_fwnodes[i]);
++		led_fwnodes[i] = NULL;
+ 		if (err < 0) {
+-			for (j = i; j < BD2606_MAX_LEDS; j++)
+-				fwnode_handle_put(led_fwnodes[j]);
+-			return dev_err_probe(dev, err,
+-					     "couldn't register LED %s\n",
+-					     priv->leds[i].ldev.name);
++			err = dev_err_probe(dev, err,
++					    "couldn't register LED %s\n",
++					    priv->leds[i].ldev.name);
++			goto err_put_fwnodes;
+ 		}
+ 	}
+ 	return 0;
++
++err_put_fwnodes:
++	for (i = 0; i < BD2606_MAX_LEDS; i++)
++		fwnode_handle_put(led_fwnodes[i]);
++
++	return err;
+ }
+ 
+ static const struct of_device_id __maybe_unused of_bd2606mvv_leds_match[] = {
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.43.0
 
