@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898548;
-	b=sZSzE/98Qp6EUZgsUd5+G/C+V6yVbFAwrCDYB12sUxq/ODaDq742X3sPj6k/K3BPlE+3
-	 RPTcy27NA1/9FwyZ98HVpDCJ+ja7chzauuLf4q55dta3CTydkDCCIiju2oOuqRsEerhFB
-	 JI/vKVEOccEKoY6XZBzeugLv4LMxJgSGwzTaZrUUaVJu1R0QSDd1FqWO06B3H9VQyXnfO
-	 u+ZMpX7X34Dc7rzie0SGAYgU15up6nHBCfd4ub1AgCLtTCfxYE3busanQivAuScIW1+px
-	 9iw0P/GJAUYbvsx1WkmvpZvIMdf7nJEvm1dRsULJjtThJR45E0d+41aTbOoiNNUejSQ==
+	t=1798898554;
+	b=CfofKLTi4Fe88UHMubqZfxgoAr6wnaY/rpo/X0VtXw2ovd0aGDXHrcESw/YvOE1zknuo
+	 mVbljUSbhK3jwfpo0RHH50DR8p7P7eu9gp+RUwJT6qeasnlmYPzCk5roNNGQzv13smZ/A
+	 vuHHm3eqDkudypcMmGmeeTsXDHmBr9g0y57f//+GaGdUJgKDgJJa8LzJCw774uUO5zLdM
+	 F5Ir3csRtASMTuGKygk68vDn7qWZUW1YK4kAFowu0wsahB0hbiVpcwn/zbUSymeQ7AnNz
+	 GAjGQpu5BlUHSF4+2hS1jeyQEQ8gLLA8RvbeHDe00OtDYC3Ahz9S+x9aTJ/OwFM1EnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898554;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KPtYJ693Lm6n5A5jr0bXYAuVI2U7EWBuGKgLx1vl7Z0=;
-	b=UglV2RXLUd+bEWNoNPBfbh4eaTOYhNNN/ufC4oyuACNV1b3bQcUXs0n6NM9UqEXTI6vb
-	 K9/RHaIQ9IMJICIVAwiZD5k72IpsN+fyG8TMGw4AEs7C7UQqg/TjjN0l61utYD/p+OlCy
-	 23X6DdBYqj7Gysp+0Rgv6/awszULNDpIj3kCmIWq0g/HIqfak3IZ195x00H3fdJNn0LuX
-	 x6J7lxqvmFDyQS7QbktQhbvVqa7eYqBD/FnTaeqjluqXht6GWsc3VEPnCmj14v7XimsRv
-	 wLEKT4TZ1/W2sXOGfwRO+F6Q1IIMh4yNWZlr2dgE96kpdibbldD0tGWuZzzZUzMSH6g==
+	bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
+	b=L4mMKYWlwIIbCRPwMNYcRCGmjD+tKfjoM//cPEqdoYdvqrOT/s8eoVfhmCg/oKrtrqq4
+	 oqTg5HVH6TrlL1WKkXedAwL5pb8n0zir0VGP5/nLgA62vhsQ6K6XHMWb4stwvMZMB5kmm
+	 8hF/EDiY4nvnman4NyERgZtaeaHambV/QZKJIClWU5qwE/jXjzlkBh+ebtiYxE6xZW/FB
+	 HDmW6CYvWPYjyL8JCxNo+scGbdhu+AwXrV7aJDJ62/h6IjAeinmK33ItdTDfon3XcrNN6
+	 f/6dYx9bPNOtKG/H1uM7cd+hu/MuuVBt9sFfRsHlxmNdrvHQqwKaRc8g5Rhaqe+sTDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HflrHl4c;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pjdHT/OR";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB1F606A683
-	for <linux-leds@vger.kernel.org>; Sat,  2 Jan 2027 14:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB1F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B53606A683
+	for <linux-leds@vger.kernel.org>; Sat,  2 Jan 2027 14:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B53606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HflrHl4c
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso17902748eec.0
-        for <linux-leds@vger.kernel.org>; Sat, 02 Jan 2027 06:02:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjdHT/OR
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a3a7cb097so17514925eec.0
+        for <linux-leds@vger.kernel.org>; Sat, 02 Jan 2027 06:02:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898547; x=1799503347; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798898552; x=1799503352; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KPtYJ693Lm6n5A5jr0bXYAuVI2U7EWBuGKgLx1vl7Z0=;
-        b=HflrHl4cqegKW6U+rgA8xwQhrkWdjbIfQ6et9BRd6cE8p79fyWTaBsSVoFCIx+ceiE
-         93AM8kRqE6vwaMepf1B+43AHIBa/hruQg6Af6YeJpTG9jQY4XhLAvUdPjeZWmRnZTehN
-         I3v/+HDtMEw5dY2TPosw+ZsKywKzWMXzs507YvqDktWg+lttjYaUQpuf/ZcwZIV+XIrm
-         A+ikwWS5segaKMXRrGvnLlCSr/X+IXgHOd6Mhn5kD9xtfgcrVxYcoJRasoj4JUneN2WW
-         8lj3HxM4CK8nbVUJ4npz+MuDYcaPd9B7kE5pWLClu++1Z0VeYYpeUr5bafNH+f5Hj//p
-         wbCQ==
+        bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
+        b=pjdHT/ORF5r2rbpYKft/ro7WfUlu6EMYNKI79+inOUyYnNMgPm4wvFugMJNdEgFrMt
+         DadzlHoazsjDW4Ljeqm/qUqLrpRl/CLRNRc7cvjga4wSTaru8MYrNC14yfcP3kayAnre
+         a1fUCbCgcVlWBiEb3r/nTrr/PqtjiYmkzLfYHmEA61YQh6Ojol5HwlXUVPwuy5UnusEk
+         B9Je//FknxqjaX1EeGZwpDJIolW/N2u3TYy4uWL19LxmDHBL7ydIYHSExlgSMZ5tVWZj
+         wpBTM7nppk1o97rj3eXjhGob9bs8pXV6lJa6Bu+p3E3OwJyj6ZR+fu79q9+p0lJgTV/S
+         S8FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898547; x=1799503347;
+        d=1e100.net; s=20260707; t=1798898552; x=1799503352;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KPtYJ693Lm6n5A5jr0bXYAuVI2U7EWBuGKgLx1vl7Z0=;
-        b=xUHgesJcM54LsvrFWEq84c9HWOkM9TgbbWb15328CXFgrr9vVRRcf3phYuITjhIYhC
-         m+qW+z86hibkCM+UBptK/YwjX+TTfKvqPxZYXnNaOZkxSrtBjkNhqActh+BBeTO6anHF
-         ey6KFyn1xZjKpQsV33KxMky+NihImQeGaIZUhRgEPAFugxXC7b03cPoY5Hw8DzKl6Zyx
-         T9VE9CyRi5fWxl7OIHQdE0vzFChj6t7WrDKuklt0OWdz6IQ+mGf1bnOg8JbANMW/JXkF
-         J31PSS0Tgm1J2WlOOG2FrkD0+wtrAyz4pBBKMpty7IRObLP4CMLmTXykb+zV99uMd8ym
-         uMAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHONIejERwI8NXGikTrw224WfHTDGezSWG/79LEfAQeqpV8n4sjldpBV/siXeYMhlhdBF7k2jTAzPV2@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfG4WSNGgspUiCoxwTcetSAbyA8yInaE6S2IVD2sWaj37wjHuq
-	RLgJc7E15GXPXET8vwnCzJ3q0X8CxUYgowxUfTdmvXjlzIcn9AugGuUz
-X-Gm-Gg: AZFdTZeAWOLvOzwhcpY02vxjNlhROCuP7frg0CGzFDSksQmYNjbIhPr2oYWPn0O3l01
-	R94bNlKUgYU9phAdIE/xvv5HnMkRGvtHAx/nqGaBuqDuOT1cZ+k5E5ks5IbATJFvpTd81hMfl2m
-	afD6gIz4I1wN/uAY6NLTM7M63jMNOkE77BfVNa76IMhiQQXvvPHpY2DTzSXh9DH7XtE+nY2t89O
-	mLqO8FHOZJv3gXsnOA0WwxtdiF52lS7xEyUUrai9z6qwDa6i0WtYT0EnbXeeep/CjvdUMcerdFN
-	q85xmKIdArRRtc0NbwKQ93Z3bl5knyyFmL9p1P7Y8guAsOk1vmDL3V31tE3VsSiiL+Tfp4DMBJN
-	aGIGW09TN8sQVGHkXwH2GQk6otO0m2OgkLElI1M9nkI+eJ8zFgUnxA7QJzyYfvJHbVj8wrKTdVo
-	Td3pl9PisBN1tKaQXBC4bJQB6oDij/1wG067SiKUIcmMR5fRSoeZ0ztxIvbBiXWlN9T8QLJ5Cx6
-	3VLhmiAYnHj9Cq+3xhxMKYBYLHEW0j4lLy10wZImlAslz+RIsFoEPAJ4HPPamoxWKI8Yb7aiy/S
-	nPLVocTH0S6b5v9U6SzUjJ+eu2sEj9362y8Bn327AZzVNtoCFRktVomk8VGhgJID6/eHXcBFfJz
-	bodVDoedNwIVM6WA9
-X-Received: by 2002:a05:7300:504:b0:38a:b962:e61a with SMTP id 5a478bee46e88-38b180cde8fmr52341371eec.4.1798898546853;
-        Sat, 02 Jan 2027 06:02:26 -0800 (PST)
+        bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
+        b=lix1LD6AEKuhPWylHvtY2q+YSMGVVxeNAAKkbMfSiPccZGKL5IVePaMYKOsl275ySB
+         33whu8DLGa1lt0kMXqYou1+xemjM1NcEA8vXEORjCRdMrmN7UIeUjvo9vVeMOBulc4ZZ
+         WKALDPu3W6jQZ9YE2kzJwLS3V87ZyYVGRU3rcohnTGTbqvOjuV1cJvylOojb6QVXn9cU
+         NOcIXWHb6XaXimYdE62Hi09ARg6JOyQl+2EoAarxJXsCLFy8AUZmQ/92utrb52zUMmy+
+         mi02o8/tvul25DEjM0cml2drMEF7KsJxi9+B9BFlRZD1++IH0Xu4nseyUvP7O+A9r51t
+         cxlw==
+X-Forwarded-Encrypted: i=1; AL+hErFoq2WQb8kk1nvOrZKWsgMdQWhfaJOLRfp76z3+WpDult6OUM5hCLbWNPJsWKzsR3ki5anfDL88ofOE@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPsW7kTgGpifZXbJWaeYz5ZrGDxYfo6LKUmsfQnek4lyLwu8b9
+	gX52/PEaoTOrEx/k/C3ciW7dZCu2zn/ov+knwKXLH1gc0Ez7iukTSJqj
+X-Gm-Gg: AZFdTZdroHVxSwD8kfJHj07pBGfLu3q0QtwR7tjJjpHvRNsU8m9DAenOHLnWO7Bhe0X
+	X7uWuMen8dyWFOaVA1mzPkKpW/r0lQNGj7UzX7Nhxoj4NuFvD7wThFleL+VxsVSHyMMJCxC9Pjx
+	8W8CxrRmVZiJ/wAwJDMTA8BTjHyByLkCZLsGDdlYXRcy/QIoy0RCpLkw4MgATZE6wKLc3sowbke
+	io1qJAsy2Er3efbE9K+ubrYF2h0Thr5i49TR5S6xYFBfPwL4K9Nugqig23x4aBYaKwd93TsyY2q
+	Il7NtpQz+eirM4j0MJO1TG4J873ckppekjgKqZprzUyggjtXfJgPUzmVwt6yafg7iDKUI0KA//M
+	TKpw1sKPB+Q+87rJnV1aEgJlGrwmxyoBKtnibxyoHPH4AlaJ/sFshnIIEnQ627wJ0IYUEsB2/iF
+	RhF0592plbMeZGfdpmiQtQ5pTGozyMKe5U9p0B5yABjuIZcYhI9VsFoerlGovLvK2wnjA+tbAcX
+	4Ja9ZfpZbClmiod7uyQ/8irnozeT1yKCX72drQ+7dvSNC2HhODa5fEauJBiWGAfcJd1+ujLdnBm
+	u6A+Taz1I/f1csNJ8vDmxzv7dUuJKCEyuuPekQ5FWGN7YMqVv1I6YhqXLZI1+44YbxP8tj4wK1t
+	Rt/4knE74OG5z2t3j
+X-Received: by 2002:a05:7300:80d5:b0:376:19bd:2af9 with SMTP id 5a478bee46e88-38b2787ba68mr53223271eec.5.1798898552079;
+        Sat, 02 Jan 2027 06:02:32 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:02:26 -0800 (PST)
+        Sat, 02 Jan 2027 06:02:31 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
@@ -95,9 +95,9 @@ Cc: Chuanhong Guo <gch981213@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 1/4] dt-bindings: vendor-prefixes: add an entry for WorldSemi
-Date: Sat,  2 Jan 2027 19:32:10 +0530
-Message-ID: <20270102140204.ac2bee5a9f9f5f2a@lapis-mainline>
+Subject: [PATCH v5 2/4] dt-bindings: vendor-prefixes: Add Xinglight
+Date: Sat,  2 Jan 2027 19:32:11 +0530
+Message-ID: <20270102140204.17c4ebb369d935b9@lapis-mainline>
 In-Reply-To: <20270102140204.027e74fabc082e1e@lapis-mainline>
 References: <20270102140204.027e74fabc082e1e@lapis-mainline>
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -111,32 +111,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chuanhong Guo <gch981213@gmail.com>
+Shenzhen Chengxing Electronic Technology Co., Ltd. sells LEDs under
+the Xinglight brand, including addressable RGB LEDs with a built-in
+controller.
 
-Add vendor prefix for WorldSemi that makes WS2812B
-individually-addressable RGB LEDs.
-
-Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-Link: https://lore.kernel.org/r/20221212045558.69602-2-gch981213@gmail.com
+Link: https://www.xinglight.cn/index.php?c=category&id=88
 Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
  1 file changed, 2 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 3dbc42c2ade9..07a1fb35e1b4 100644
+index 07a1fb35e1b4..a458854173a8 100644
 --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
 +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1969,6 +1969,8 @@ patternProperties:
-     description: Wobo
-   "^wolfvision,.*":
-     description: WolfVision GmbH
-+  "^worldsemi,.*":
-+    description: WorldSemi Co., Limited
-   "^x-powers,.*":
-     description: X-Powers
-   "^xen,.*":
+@@ -1985,6 +1985,8 @@ patternProperties:
+     description: Xillybus Ltd.
+   "^xingbangda,.*":
+     description: Shenzhen Xingbangda Display Technology Co., Ltd
++  "^xinglight,.*":
++    description: Shenzhen Chengxing Electronic Technology Co., Ltd.
+   "^xinpeng,.*":
+     description: Shenzhen Xinpeng Technology Co., Ltd
+   "^xiphera,.*":
 -- 
 2.98.0
 
