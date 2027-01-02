@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899059;
-	b=ORjP9DxuBdoSM/tPxtc7h1yS+Yv7cjhJ1HiBh6pj8/1Fnb8WSFWptTbactfT+ksSOwk7
-	 D/J8F6fvHuI41Iz7cqnYjJmgFOU0zUup4XP49qCQ+BSEs/SsK+5yhO9cGdZry7J6xDFZf
-	 weWLNiZ5e7BTqBxvS8YvIzTuLMCtD52dNR/ixomqGmqKb0akSWVpMLkChdeMuojNq+1DT
-	 0f+UOP9Pyg65gySQtsQNRuYam+F4K9f0FsVhXQik59UXb34Mks2cNZeubLCKGFsRYLzZ0
-	 3MWEXluwhd9+Rd/u900fwaC6oZGo8247gWthajlxXWz80Kzym7qZjGO0r5jlA+GSvZg==
+	t=1798899234;
+	b=OSydRq8Lj3f6wZf2Z+SZ8kwvogmKXDhntlSC3gLcNGe8v+oOMKn/RkCKp1PWldbSkudm
+	 QdbkkRQ6iNn6Zobal0vZ2DTqupTD3mMcGJzl+K2nx0OzHaeBemWGuLus40w0Ud5CnEy/w
+	 hHgdmmH/AnQlv7lo2Z+FVbhS6ZVv1TImrgiZnj+XhnINmXpPPnW9vh4nvhBRMY3yYiwGr
+	 ixE80C/rsBQJrsmn4494l29jSi9aumN38S8J3Yyv/eCLl8DbWUk9GIcL8laur+C8Nhugo
+	 lgERVXeST3KgkoZHgAGuBMgNehArM0qwXcWu0f3PP/BNGveuQcPWNnq5Hhk3EgGT66g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899234;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VW9phZlGoH2q7NGO5QkdE0gxd/qd6y0BFb3lN6yLwaQ=;
-	b=SXqs+br3aSKNcxMliAJABRjvgN29VnZOp5V1GnxEXARhEf+Z1mw/hdbKNdbGeJfD8P0U
-	 SfxdEVBIFORZKw2w7JANTC8gjZItKgeDXVWdZV+2fjzinAYRAYriL19Wfd/O6cVno+CLf
-	 +dSITE8yX/p2H0aHA0pxhVG2bpMRMXbNhm8CM/ZYF18cd3usYu9+ZbDft7XzEec5KyXWs
-	 Tpm1PpMlibKZBCtxzyQb/21+h49/xI+VrD5jNtvoJVXG/TmGCjDHUgZmJANr46nHL8l/H
-	 FaPHLoNS9fydzk6UkclINFncNBbXuD9a+syP1yYeYbs/of8DgjvNVY+4iyrDTGlM1LQ==
+	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
+	b=FAsz+ZBXIkwVT3i2UOD7yvmQdkcaUbhg1mNnoI9Fdu4tmeGC0ft9OheuHPyxIOP4i2kS
+	 njYRuOBQ5gthZLkMEOEOtj24Uj6EnLxFVaqTvaH+zP4dqRtfy836U6V5dLJwlIlNtURnd
+	 fO6WDgE+pRFR36oZNM06iNrF7JdkxuBCXoxyLsDr06qLpcp7lgAKEe+tNyxGCe5ultcG2
+	 A6mr7ibLifZb1YwFI6FYa7kSTVwY2pm4j0tf62psN5DTBJTgwNPHUisGrY0N6lCYNTypn
+	 KwjvD5dfsO/RY6byGfUoIPah0fbf8qsonQW96xjSQLdVS6eNWrG1WkHbjC9NR4Oarbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTsPEN2q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62F9606A31F;
-	Sat,  2 Jan 2027 14:10:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C695A606A31F;
+	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cTsPEN2q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A81F1F000D4;
-	Sat,  2 Jan 2027 14:10:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izEWxYXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5754B1F000C4;
+	Sat,  2 Jan 2027 14:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798899059;
-	bh=VW9phZlGoH2q7NGO5QkdE0gxd/qd6y0BFb3lN6yLwaQ=;
+	s=k20260515; t=1798899234;
+	bh=0zT/TqGKth8y/jMkB+qjwyNd0b+3Bnp3BAl/nCivrOQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cTsPEN2qJIakqDT1lqpwoXh/soSDWs9lKkqIMKIC/NO80irhbaW7P31QziFFjxSs+
-	 DZOrEYZjXw8OX6fqZ0Bt+hffTbYYeSCDMq9cLHPU3RsinobBgs2cxnZjVzoJn4bLS+
-	 FLRDETAsxM/qbLfmdczDO4CEtZDpjZMishHOB+AGLNN79FPfjAnVeihI+oy+HojhcG
-	 s8yaHC0hbrluhoWpMC03YGiFot66aHtN8S3M5KY24OHxW3I4HCeggiMjxN5J69I7yi
-	 YKvz4Xq9FUFa2hNfr3rVDPUmPEXGZEaGfAUyAfCq+7DXr9aFYsYdWou4Yit7diXTfe
-	 C+SOFabmoyIfQ==
-Message-ID: <sashiko-outbox-295505@kernel.org>
+	b=izEWxYXiFHwBs9pneUikP+48LWIkhY6da2o3CmqElYgfL6KKC2gt0dLMiFXVNlMK8
+	 O+JqMwlNU5iLMk6Kja5+6Vaw8X3o4OM45+wyKSJrTsPqxMuL7JLOQGwvR0bC9lZCJd
+	 y5z/j0n20T3PTWHe24lmBmC4kN6MPPQ8XkyLHx51FXngxUuybkspj3r/T4t/+cn05K
+	 8uU86gkcSrRYcx8U9JaiJJB49iGJe311IbOfl3zQRnWiqfDahXJq4ILbROHBtZmt6I
+	 BCy84rQz21PMzmMg0HmhRl7ax4up8nXw7k9o14J/9Nz18dtEWGR+RVSoZSrJ3txhX8
+	 WGwa6GfetQ8uA==
+Message-ID: <sashiko-outbox-295512@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 3/4] dt-bindings: leds: Add worldsemi,ws2812b
+Subject: Re: [PATCH v5 4/4] leds: rgb: Add driver for SPI driven WorldSemi
+ WS2812B LEDs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Utsav Balar" <utsavbalar1231@gmail.com>
 Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
-In-Reply-To: <20270102140204.0a79062ee9e3c00b@lapis-mainline>
+In-Reply-To: <20270102140204.c890994975fe298c@lapis-mainline>
 References: <20270102140204.027e74fabc082e1e@lapis-mainline>
- <20270102140204.0a79062ee9e3c00b@lapis-mainline>
+ <20270102140204.c890994975fe298c@lapis-mainline>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-leds@vger.kernel.org
@@ -60,123 +61,144 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 14:10:57 +0000
+Date: Sat, 02 Jan 2027 14:13:53 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] dt-bindings: leds: out-of-spec ws2812b fallback for
-  xinglight,xl-3210rgbc
-- [Medium] dt-bindings: leds: spi-max-frequency hardcodes 4-cycle driver
-  encoding
-- [Medium] dt-bindings: leds: multi-led@10..3ff rejected by
-  leds-class-multicolor.yaml
-- [Low] dt-bindings: leds: multi-led child schema unnecessarily requires
-  function
+- [Medium] leds: ws2812b_probe() does not check spi_max_transfer_size()
+  against buf_size
+- [Medium] leds: ws2812b_probe() does not validate SPI speed, mode, or
+  bits_per_word
+- [Medium] leds: ws2812b_probe() uses high-order contiguous kmalloc for
+  ddata->leds
+- [Medium] leds: ws2812b per-LED suspend/resume and unbind cause O(N^2)
+  SPI traffic
+- [Low] leds: ws2812b_probe() accepts empty chains and enables vdd
+  prematurely
 --
 
-commit cd7885e4374b29db92d98b8ddb5d2f1704d48f03
+commit a7926458a00520f9e2ac559c91d35871c6021e78
 Author: Utsav Balar <utsavbalar1231@gmail.com>
 
-dt-bindings: leds: Add worldsemi,ws2812b
+leds: rgb: Add driver for SPI driven WorldSemi WS2812B LEDs
 
-This commit adds a Devicetree binding schema for WorldSemi WS2812B
-(and compatible Xinglight XL-3210RGBC-WS2812B) RGB LED chains driven
-over an SPI MOSI line, along with a MAINTAINERS entry.
+This commit adds a multicolor LED driver for chained WorldSemi WS2812B
+(NeoPixel) RGB LEDs driven via an SPI controller's MOSI line.
 
-Link: https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatas=
-heet_V6.1_EN.pdf
-Link: https://www.xinglight.cn/uploadfile/202508/4726637b4f95172.pdf
-Link: https://lore.kernel.org/r/20221212045558.69602-3-gch981213@gmail.com
+Link: https://lore.kernel.org/r/20221212045558.69602-4-gch981213@gmail.com
 
-> diff --git a/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yam=
-l b/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
+> diff --git a/drivers/leds/rgb/leds-ws2812b.c b/drivers/leds/rgb/leds-ws28=
+12b.c
 > new file mode 100644
-> index 0000000000000..dcab64e4e0514
+> index 0000000000000..c32c020d74832
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
+> +++ b/drivers/leds/rgb/leds-ws2812b.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - const: worldsemi,ws2812b
-> +      - items:
-> +          - const: xinglight,xl-3210rgbc-ws2812b
-> +          - const: worldsemi,ws2812b
+> +	led->mc_cdev.led_cdev.flags =3D LED_CORE_SUSPENDRESUME;
+> +	led->mc_cdev.led_cdev.brightness_set_blocking =3D ws2812b_set;
 
 [Severity: Medium]
-Should xinglight,xl-3210rgbc-ws2812b declare worldsemi,ws2812b as a
-fallback compatible?
+Can setting LED_CORE_SUSPENDRESUME on each LED cause O(N^2) SPI traffic on
+suspend and resume?
 
-At 3.0 to 3.2 MHz with four SPI cycles per bit, the only in-spec
-worldsemi,ws2812b logic-1 pulse is 625 to 667 ns, which is 233 to 275 ns
-below the Xinglight datasheet minimum of 900 ns.  Relying on bench
-measurements from one board means drivers matching worldsemi,ws2812b can
-corrupt LED color data on other Xinglight lots or operating conditions
-that adhere to the datasheet timing.
+led_classdev_suspend() and led_classdev_resume() run once per LED, and
+ws2812b_set() unconditionally transmits the full chain buffer. For a
+1024-LED chain (12,544 bytes, ~32 ms at 3.2 MHz), N full-chain writes take
+over 30 seconds on suspend and queue 1024 items onto the global ordered
+leds_wq on resume, starving all other blocking LEDs.
 
-> +  reg:
-> +    maxItems: 1
-> +
-> +  spi-max-frequency:
-> +    minimum: 3000000
-> +    maximum: 3200000
-
-[Severity: Medium]
-Should spi-max-frequency be required and constrained to 3.0 to 3.2 MHz,
-with the description fixing four SPI clock cycles per data bit?
-
-spi-max-frequency is defined in spi-peripheral-props.yaml as an upper
-bus speed ceiling that controllers may round down, not a fixed operating
-band.  Four clock cycles per LED bit is a driver encoding choice rather
-than a hardware property of the WS2812B protocol.
-
-Baking this into the binding rejects boards whose SPI controllers cannot
-synthesize 3.0 to 3.2 MHz or need finer timing (such as 8 cycles at
-6.4 MHz).  Leaving spi-max-frequency optional and unconstrained, as in
-ir-spi-led.yaml, would avoid locking the ABI to one encoding.
+The same fan-out happens in led_classdev_unregister() on unbind or probe
+rollback, because ws2812b_set() writes the full chain even when the LED's
+encoded words did not change. Implementing driver-level dev_pm_ops for a
+single chain transfer and skipping spi_write() in ws2812b_set() when
+led->wire[] is unchanged would avoid this.
 
 [ ... ]
 
-> +patternProperties:
-> +  "^multi-led@[0-9a-f]+$":
-> +    type: object
-> +    $ref: leds-class-multicolor.yaml#
-> +    unevaluatedProperties: false
-> +
-> +    properties:
-> +      reg:
-> +        maximum: 1023
+> +static int ws2812b_probe(struct spi_device *spi)
 
 [Severity: Medium]
-Will dtbs_check reject multi-led@10 through multi-led@3ff because of
-leds-class-multicolor.yaml?
+Should ws2812b_probe() validate spi->max_speed_hz, spi->mode, and
+spi->bits_per_word?
 
-This binding allows reg up to 1023, but the referenced schema in
-Documentation/devicetree/bindings/leds/leds-class-multicolor.yaml only
-matches a single hex digit in its $nodename pattern:
+The fixed 4-bit encoding in ws2812b_encode() and the 1024-bit reset
+sequence require a 3.0 to 3.2 MHz clock, MSB-first bit order, and
+continuous 8-bit transfers. __spi_setup() silently clamps spi->max_speed_hz
+to the controller maximum when it is 0 or exceeds what the controller
+supports, leaving slower controllers or non-DT instantiations outside the
+WS2812B timing window with no error.
 
-  pattern: "^multi-led(@[0-9a-f]|-[0-9]+)?$"
-
-Any chain with more than 16 LEDs will fail schema validation unless
-leds-class-multicolor.yaml is updated first to allow @[0-9a-f]+.
+SPI_LSB_FIRST also reverses bit order inside each byte, and SPI_CS_WORD
+causes spi_split_transfers() to split transfers into 1-word chunks with
+pauses. Rejecting speeds outside 3.0 to 3.2 MHz, non-8 bits_per_word, and
+incompatible mode flags during probe would prevent silent wire-protocol
+corruption.
 
 [ ... ]
 
-> +    required:
-> +      - reg
-> +      - color
-> +      - function
+> +	device_for_each_child_node_scoped(dev, node) {
+> +		if (!fwnode_property_read_u32(node, "reg", &cascade) && cascade < WS28=
+12B_MAX_LEDS)
+> +			num_leds =3D max(num_leds, cascade + 1);
+> +	}
 
 [Severity: Low]
-Does each multi-led child node need to require function?
+What happens when no child LED nodes are defined and num_leds stays 0?
 
-Neither leds-class-multicolor.yaml nor common.yaml requires it, and
-led_compose_name() already handles nodes with color and no function.
-Making it required causes dtbs_check failures on general-purpose RGB
-strips without a fixed LED_FUNCTION_* role.
+ws2812b_probe() never checks for an empty chain, so it allocates a
+reset-only buffer, enables the vdd regulator, transmits 256 zero bytes, and
+succeeds with zero registered LEDs while leaving vdd powered on. When child
+nodes exist with invalid reg properties, it also powers on vdd and runs
+spi_write() before ws2812b_register_led() rejects them.
+
+Validating child positions and rejecting num_leds =3D=3D 0 before enabling =
+vdd
+and issuing spi_write() would avoid powering hardware for an empty or
+invalid configuration.
+
+> +
+> +	ddata =3D devm_kzalloc_flex(dev, *ddata, leds, num_leds);
+
+[Severity: Medium]
+Can devm_kzalloc_flex() here turn into a high-order contiguous allocation
+that fails on fragmented systems?
+
+Each struct ws2812b_led embeds a full struct led_classdev_mc (~500 bytes on
+64-bit kernels), so num_leds up to WS2812B_MAX_LEDS (1024) requests a
+512 KB to 1 MB physically contiguous kmalloc block via devres, exceeding
+PAGE_ALLOC_COSTLY_ORDER starting around 65 LEDs and wasting memory on
+sparse chains.
+
+Unlike ddata->buf, ddata->leds[] is never passed to SPI DMA. Allocating
+struct ws2812b_led per child node with a small bitmap for duplicate
+position checks (or using kvcalloc()) would avoid high-order kmalloc stalls
+and -ENOMEM probe failures.
+
+[ ... ]
+
+> +	num_words =3D num_leds * WS2812B_NUM_COLORS + 2 * WS2812B_RESET_WORDS;
+> +	ddata->buf =3D devm_kcalloc(dev, num_words, sizeof(*ddata->buf), GFP_KE=
+RNEL);
+> +	if (!ddata->buf)
+> +		return -ENOMEM;
+> +	ddata->buf_size =3D num_words * sizeof(*ddata->buf);
+
+[Severity: Medium]
+Does ws2812b_probe() need to check that ddata->buf_size fits within
+spi_max_transfer_size(spi)?
+
+For up to 1024 LEDs, ddata->buf_size reaches 12,544 bytes. When a transfer
+exceeds the controller's limit, spi_split_transfers() silently splits it
+into multiple transfers instead of returning an error, introducing
+inter-transfer pauses that corrupt WS2812B bit timings or trigger the
+280 us reset latch mid-chain.
+
+Checking ddata->buf_size against spi_max_transfer_size(spi) and
+spi_max_message_size(spi) during probe would fail unsupported chain lengths
+explicitly instead of producing garbled LED output.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102140204.027e=
-74fabc082e1e@lapis-mainline?part=3D3
+74fabc082e1e@lapis-mainline?part=3D4
