@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798882824;
-	b=IF3tPKEoKjC7hmLNnB1biGUQe24YJJtH46RI6bwWfFdPJ2o+8rtajYc4gCajWa9gE5GC
-	 z2QZtct3BZ33I7WBNZ/fVFrplQrmp2zZiFOW7yW/CVZSZhi2GFEdEHVBKYtGWt0qMQgTJ
-	 MdM/ZcYoTODI7r99wa3WpeHtsQUiK0/0H4uQn/nKmEsiFQTXSXf3zAJuyhVqqZP23KxNX
-	 2qnXzToogNaetBgqRJphX/FIYR7ajwtG9TD3P9td4k59pRE11i05I85zwZAXnDIISyy0w
-	 OYPYB/Vme9wTZbQMq9ymSMoXHpUU05o+uw1qvWa3wQZ1GNn1LoMPRoyBur7apyAE5og==
+	t=1798892405;
+	b=UW3iA1TlKjUgV6yKW5mtoB9aORVwFOWf/WK3mBn7/bBsYtzDa16gN2YaN+i3J+DyHml9
+	 6v8m5fykuaifqSkLsaP8747PqwMqSDw3RhIf8/SoXnLdrU42o3/N7z4+TXX/ZlUBzufo3
+	 adg/g+/MVW6kYuFGqLV64VLIFMhlPgVKXojlswf/eBRGKsWBAG11LkZx2QTK4dPbojLIh
+	 2yVF/u1Jeg7f5YfWwgS6HQolPKHdtxykvjpxc7sIVyOb2Xand7TqYN32FEs7yITdB9sqo
+	 mLC6NfRs/At2yd1KT6kH0M8daMh3S/SLeWroxy4P3DQs3NjTpzAGyTYcfqVt/i98ANw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882824;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n++md9FRb3cPsNY1ZYFsJmQJGvwL0imiAAjAx6iYb74=;
-	b=LMOuWO++gRYDUOwTsAeks69yqT952ChPpPwv+seoezT1iqcaFv8vpAfy+57CYI1l8Rvc
-	 92v1InWohKJSymjtDs+Loh7pe387MVeMtgA5WUVi5R6RQmle07bAZwdrn2krZoVIVF9GT
-	 LHTeI9dWDXtSwGbvaWJG2hXLkIfmVY9O8oeAyB5ZuceIQhuYapE7QtjGV3fz6Xpj/Dir8
-	 GRbCUxOV8OCEIT27PKrJvgIVJcRlBw2acUWYjMlDk6SFKiprlESX1Ja9r1uaqYgEKOh5Z
-	 PXwW5m86nnR4hSYgXNHavuwP8+qmXpxGh6xSz1bromhr8b+GPaLvTHTpFDAKyZaX2dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798892405;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
+	b=QZHRjNrN8GoDrcVCbV1CENCcsR5MU6/zOH060yxWGN8yfWtDPMbm/hwqej/OTIMF/Z5U
+	 Gqc2yBRGoprzk+75XTHcM6Va8HQhXcUqbFToFA2wRnBIBCIv4moTfOgcyCoUv0DG0lR1i
+	 8jzFjQm4c2dq+hTgL9Oy5G21CYGFjFom0/XS7yWGPKCBj1VIfQTp8NIv83wndIOqy3aV2
+	 /jdaidr1ECeYG+o9EBFfL36IIqr3dE+zqBHpZkA2b9KHPlPfUHwGk3wwn9cb+z/8Bev8A
+	 2URmwSI/1Q/EPZGlfo6wtq+PdeyBMGhzYwROsTNIFP9a3gf13c8Ou25Iq/9B29nW/Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZMfLtb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTeCF+zi;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B4606A31F;
-	Sat,  2 Jan 2027 09:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEA5606A31F
+	for <linux-leds@vger.kernel.org>; Sat,  2 Jan 2027 12:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BEA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqZMfLtb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B10F1F000C4;
-	Sat,  2 Jan 2027 09:40:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798882824;
-	bh=n++md9FRb3cPsNY1ZYFsJmQJGvwL0imiAAjAx6iYb74=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gqZMfLtbntlPH3oj8RSAkx3xiVmInz6lgVbxt8lVT0eRMseOyBwl4uJqYZ29w7FTY
-	 TbEQ0Bfnj2P9EbB4GS2t83otlJOms4rMx2pLvn4DBI4OK0RYpeUmoPEtSt6+IdoFN0
-	 JxjmpeIGj9uAf9P2tMMKKcP14IROnExqskO/K8pyC5WCdqP21Dc/1E0eMXZGdZ25tq
-	 gFThb203eQ0P3yJX7io4nX7wmlRVo4KfKXgCfCK6ZyPc9abbRKvUKK5/4fwz7w9hsC
-	 aSAwKJluLO5q1/kFVDcwC5IcYgjTHng3Ib7NTIJvjJVHfbeMeh1jaszgBRHloTvLOx
-	 cmxUrBMhk+8XQ==
-Date: Sat, 2 Jan 2027 10:40:19 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Leonardo Brstilo <leonardobrs285@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com, 
-	pavel@kernel.org, griffin@kroah.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, deller@gmx.de, dri-devel@lists.freedesktop.org, 
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-fbdev@vger.kernel.org, andersson@kernel.org, quic_kgunda@quicinc.com
-Subject: Re: [PATCH v2 1/2] dt-bindings: backlight: qcom-wled: add PM7325B
- compatible
-Message-ID: <20270102-careful-naughty-pronghorn-15f010@quoll>
-References: <78e28421f5739e623438884bf1df8311.leonardobrs285@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTeCF+zi
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so14036002eec.1
+        for <linux-leds@vger.kernel.org>; Sat, 02 Jan 2027 04:20:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798892404; x=1799497204; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
+        b=WTeCF+ziWwb8l2E14dIPjlAZxT+1ZhUIrJVaSrLacKfELq4lsbz59Q8oQAl3Tl6trT
+         4pSRbh3YW5jHkHE3A2VXQb9Uit+Rrh3IBO3qIhhLtTxwSuN0VP+qT67TCUbuBqoVRTP3
+         t4s86Qb5d68h33kErSvJyY5AEWd4hDl9nnrKYPxArPtq2QGzMIIKbqaY9B0S9OrlfriM
+         LoqbsNxSLGY7fP9NkmjzhrIxeHHe1LtyTSgQYNZtcYxsgwpxWiq/1jItbXhS9PYLz4Z5
+         16kDiJD6ydiFZU6g1R8wjhYYVJT2tHdtigczzFMtzA3YFYGuJJsfSGj5r+2RKJLEZQ+H
+         Lidg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798892404; x=1799497204;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JFIYJ6qv984jGRuCIZ/KMEjOgj4I+ZfnDUqMc99aFV0=;
+        b=zH3Te0WOaMVr8ShUsBJK+FfUoxqbxT+klc24VFIfd98/G4A9XhhHf4HX3dfDdJgqCb
+         hQHfIYVkTRDhygIKmArr35iPjYl5425KT5d1W8EACPYQnq6+eBJlvjiE/Bx4aWEGevPS
+         Dc5zKT7daFIGWCVtKD6sKt7054sk0WlwAbya4TP/3K3Hb+f7i3uxIHHR61jai45wozit
+         6mcfCjv7fei9i+CaJ5vQibqIz99Z+6hh/T1qTKmEE7XVlyvmg579pVKRvjZRSpg0ieDY
+         gv5KP4pTbzxvnPQsbQDqNIM7IwhRXcgCtNc04TWEmIWLO9/Meg7bld91lJ4D2pP9Tn7C
+         mRAQ==
+X-Forwarded-Encrypted: i=1; AL+hErEylz9hkC2xLSA1d5+ZyAwpEksEzzC/5BOiqldnk/AFF/Z45N+Kt+fvQUujPFp+kRiNjRACGBV9kzJo@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3SYDSqEw7UxeLQZyslDYr7zS74jYUeidCRRhr2oJ7PpsqarCW
+	DEtUNTbj668tXznAlOPf80napwl0B0jW8xzwgzML9pnbdOSI6X9B4554
+X-Gm-Gg: AZFdTZfszZtsSBHHLYN1cUhj77OOy02qCWAGO8bML+WQ90yDn/yNmZu/1cxeqpVd39c
+	Eug5zzBPl/O+LfdJEZQ8FEXtASM2IzTAAsuY3AKO1Ugpic5h4d4opvHA6TOJTcloQ1+6nD80BJx
+	ynzl828NqmZ0t5fLo2eZkD9+K6BrSySfskll7BUDZmcddBUzcNPaiaJja9vPsYxnRScoGjYOXN4
+	BG8+g4BtDiNT6NI9bz83orJONciRGIrcOhtHet0Ncr5r5lngYu35Mi/j3WLzENiYlUJMU2fPpja
+	P7bR5D3VolZzkCIuLTz4G1Hy3S34VlXoBs+NEgDfCmGyMp55z0PylRma6lfYPoYZ56KzEfmAz13
+	9BRN1uguN+yKwOIPy2LQHxlQz2JY17KprgvyH4uo28FO/kop2yEU2C6NJ1Z/QDziIkKsNflB2t3
+	DfJeJdUlI6vCFjDz6edJACXwCsu/Rd4PwQj+iRATNJgqHh2pprN/dWtJGlz7ZnUhgiVoZMcpsMX
+	lZZ6QD3+idD0eIQpir4APGeZAT4x8dV50ciyz5V3l1bZJcCimihmVW5ckYB8T3PloQ+wk+dPaPO
+	d0sXa2f5y0wh/aovi5XVoHqDzTHaGLJNQ5LuW4aQPG2SMb2s8a4iUr2zsdZEkMV8N284e8abaka
+	abGMRN+OdakZgAnXL
+X-Received: by 2002:a05:7300:1825:b0:38d:d54:5cea with SMTP id 5a478bee46e88-38d0d545ebfmr41457198eec.29.1798892403646;
+        Sat, 02 Jan 2027 04:20:03 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm77942406eec.6.2027.01.02.04.20.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 04:20:03 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Chuanhong Guo <gch981213@gmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/3] leds: add driver for SPI driven WorldSemi WS2812B RGB LEDs
+Date: Sat,  2 Jan 2027 17:49:57 +0530
+Message-ID: <20270102121949.3089a87e3773d6f3@lapis-mainline>
+In-Reply-To: <20221212045558.69602-1-gch981213@gmail.com>
+References: <20221212045558.69602-1-gch981213@gmail.com>
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -60,64 +100,22 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <78e28421f5739e623438884bf1df8311.leonardobrs285@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 04:58:22PM +0000, Leonardo Brstilo wrote:
-> The PM7325B/PM8350B PMIC integrates a WLED backlight controller that
-> shares the WLED5 programming interface of the PM8150L (same register
-> layout, 15-bit brightness). Document the new qcom,pm7325b-wled
-> compatible and group it with qcom,pm8150l-wled in the WLED5 brightness
-> constraint block so dtbs_check applies the 0..32767 limits.
-> 
-> The compatible is intentionally not made a fallback of qcom,pm8150l-wled
-> even though the programming interface is shared: the WLED block sits at
-> a different offset within the PMIC peripheral space (control/sink bases
-> 0xfb00/0xfc00 versus 0xd800/0xd900 for PM8150L) and uses a different
-> interrupt, so a device node describing the PM7325B block cannot be
-> correctly matched and operated by the qcom,pm8150l-wled compatible
-> alone. Per Documentation/devicetree/bindings/writing-bindings.rst, a
-> fallback compatible should not be added when software cannot use it to
-> match and bind to a device and still operate correctly.
-> 
-> Used by the Motorola Edge 2021 (berlna) panel backlight.
-> 
-> Signed-off-by: Leonardo Brstilo <leonardobrs285@gmail.com>
-> ---
->  Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml b/Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml
-> index bca00b774bb0..18110766e292 100644
-> --- a/Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml
-> +++ b/Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml
-> @@ -25,6 +25,7 @@ properties:
->        - qcom,pm660l-wled
->        - qcom,pm6150l-wled
->        - qcom,pm8150l-wled
-> +      - qcom,pm7325b-wled
+Hi Chuanhong,
 
-where is any user of that?
+are you still working on this driver?
 
->  
->    reg:
->      minItems: 1
-> @@ -217,6 +218,7 @@ allOf:
->          compatible:
->            contains:
->              enum:
-> +              - qcom,pm7325b-wled
->                - qcom,pm8150l-wled
->  
->      then:
-> --
-> v2: split the DT binding change into a separate patch ahead of the driver
-> change, per Documentation/devicetree/bindings/submitting-patches.rst.
+I need it for the LEDs of a PamirAI Lapis One (RK3576). I have reworked
+your v4 along the review comments: the colour order comes from the
+compatible, as you and Krzysztof agreed, the color-index property and the
+remove function are gone, and a data bit is sent as four SPI bits, so that
+the timing fits the current WS2812B datasheet.
 
-? Please read the docs above. They explicitly ask NOT TO submit this
-separately from driver patchset.
+If you don't plan a v5 yourself, I would like to post mine. Your vendor
+prefix patch stays yours, and the driver keeps your copyright line. If you
+would rather continue, I can send you my changes and test on my board.
 
-Best regards,
-Krzysztof
-
+Thanks,
+Utsav
