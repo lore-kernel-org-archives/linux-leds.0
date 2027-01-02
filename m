@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798893592;
-	b=BGxiCJrefn215FXnoZN/W/sU//aG8VT9sngOlC+7oPcmXseKvIJQQp8stszlKqzgU3BA
-	 cDTv2R4UhtzhAQxFWhVNcIgWpEhw8RqbqrDL081tQRik35Yk/szDbrAwl9aUNkPIx0ZEN
-	 sFnh0ea3qXO2/oaTTq8KC4FUzuO6qA9Ohy3Dk3ENkipABdlHIoL5rwwA3WEAP61sPX6LL
-	 eEBkwFTGPvMStoO/on3p97m+a4V7fsqWmrT51DqTmmFF7B435fDp0KHJRN15unXBJSco5
-	 Mo6YNDfrajxZY49ev058BgTH2HR+2qupQ/X5UZLNUjPaChpWPLGCSDJ4yB72bVoir4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798893592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
-	b=CXJZQcFQbuQrK3/DZeCjUDGYm0ppzlLfY5aejKxTvDZ2pvZEsqxA7Q+om4FHxap0LS2t
-	 gz1t597Ge6Yd3POWQbOJS5kANHX6nbgUA1jtLxspvXj5aLTNv8S+GYotLr1yOkaPBghIz
-	 MAGRG9T4UMxo61M7TR6abZZS7+CDIvelOxHcKzNwBE9+KIE/Oyf6TJ5kwOaxDtQiptI6U
-	 mR+sYIxKJy82yrhVks/efwj9CJN6p7/J8Mca5FXihJKpYCwC8gTs9fye1ZnnDgsQzRTAX
-	 zEcghuUHW+wJwCSg1LwZZO53z8FVPcrd5WpOpnO+JvIB23c4lmpBBHwykQoJ1RoCYCA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="E/xZ21Ro";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798896714;
+	b=esypd07DU897cIXUlnFqbNR25dY/yp6TUooF7zSruKkQ9Yg8c5lbsMd7zYXy2wLK/LUn
+	 NpPCUejuC+0to0C0hXBbWC7lhd0LPI/R3SbQw+tKnIhhUhtckHL5kg//hq+mPDYdSZJWx
+	 FcaBPHvJi+4UEDeEU8OL5cIQolCrXoB19xPMuD8S94TnvsFFf1EJbJr+v10bfSw8OJvfd
+	 QRwtkHDeyB0S4Sd2TNg5B7k8nTCRfrl6U+xf8muT0c44oxG8OIZRiDJbF8ra+hkohUVhD
+	 PPmJJSnpGQroAM9JGRpHCK4esklwdlO41RGMRojyQwy/Zf1sQgOo2kgzIPpz0BOPmyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798896714;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=DuAlx1QJdPYhasq9ALzZrddBKEgHj03b1AAfPcGZH7o=;
+	b=bC3Rp4UQkCNs+B98afKNav20ubZ+NXTuzTApfzvWwCZxTpY0ISCO8zmgLLgOdlh/sXpx
+	 o5VU9PF4VGPns7r/4i2mHHbxXjuDYpvzemEIp301TUl+Iny/YCYaLbQIhEFBFIth9pYXc
+	 67cm00GxpxYG1c0Kl7zeudwHEyStPvRNctqUqSav5u816aDP8JGvFiHJKNOMpKCdOKwGP
+	 q1P0leFvvYsnN3AoUjWWAAfYDdotZcYbyjpRE2izc7RmV3vJTRDiPZ+B7xUSW4cl1cwNG
+	 INacEEGhk0/AaeYl0zVp0Diu4fzRxSEvZpst7XGWVatASiL1EORrPmwnEJc3edxHQNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=lKNrKzkb;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b="m/yYXCiB";
+	arc=none smtp.remote-ip=23.251.234.52
+Received: from e234-52.smtp-out.ap-northeast-1.amazonses.com (e234-52.smtp-out.ap-northeast-1.amazonses.com [23.251.234.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F19606A683
-	for <linux-leds@vger.kernel.org>; Sat,  2 Jan 2027 12:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66F19606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CC9606A687;
+	Sat,  2 Jan 2027 13:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CC9606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E/xZ21Ro
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-8665dbe1d36so6115310a34.1
-        for <linux-leds@vger.kernel.org>; Sat, 02 Jan 2027 04:39:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798893591; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fWEByP//7o6aFUOUQiB4HyIcTZLFznKRay0+d1m93GHM2hgXs0lmDycYJ7plTJLCte
-         SwI8on5SGN5ZqtdEG2qoGLghvUd6Dg1YCxRJJn3N2kjMBE+tnt/j2f2FS2W28MRH1Z9K
-         S4x6bHmAImWyqbCdH4098CEWZR2QUUyohDGjRckFsIfsTKewpNzHqFrk0q1KibxFdRhv
-         tnHENKMJlH8nyzsd0jLKgN+JwvhvydN/cgvlZDNJ4xJd09XPmC6Wj3GrmEkc9RlPPR3r
-         oDHyGO/Jw9Vukh4hWsxCuvJLCjCYonFr/E3llAXPmySUyr/FnjNWkk172mcFkleVJdC/
-         hzog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
-        fh=Mm/gd7I7e5mljCizvvGr02m9M2lgISUN/qFa0zzbVkE=;
-        b=Q6VRicZI7hQG8vNQ+VeHhAv00OCT6G3Rmp4TGYoa34t9w83CIOKG4hMT1BUVwCujo0
-         FbBdwq+5zcid03AaMR7NGqRtWsUXyFd4NLGJCn1Q8RrEwUsLFf/YLLaC0HXka9Lo9Ka4
-         OeT2yda1eMy4ncdSgrMs/SnEymMh+QQOUL08AHY/b+sjit4x/4hLY53V39vJY2B6ckQW
-         Za1eayiJNLDVBEr1byI7qfwcujcQronWybUqN+XIpQuMIhmT+vBvfFcA5N608jwQVyVw
-         oWuXHmVoYkbZg5t9xnwrFvEzxDQrum7adpS/opwm9Sxe/Ct+1hxi646OtR7xrEZ9JhHw
-         Ew0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798893591; x=1799498391; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
-        b=E/xZ21RopirDgsnHeQX1a4hSLVMAlJtCoZ+SqurBgP8cJS52HxgaeyClpkPr7uy2Yz
-         wRuYJ1KOGaIGHf21lFjB5iI/wBO5qyGYfRql+t4FTds/yYMxoR8Wdmn8633N2Jo16bL0
-         4VnvoHI966b26LT+m1xwpZE8WbtBwW7eOFqjBuqFSeIVAcw+eXKJcajCD9Hk+WmW7k7I
-         /U2HjsS2FSmmHw+r5XwrQBd/OJL+nll2syGtcHWutOc5FoocYmlJyoPbiN681txANtfn
-         KKD+taMrdoOIP2YZmbvhFzYBPLQ4fbEqmSUBI/B5HD6Cb7p+/F2ZLdy6onDqp1I3PdoM
-         EVpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798893591; x=1799498391;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zGmGW7H+/wUHqBe0PZX/3bFY9yacQhyQwFc8tDuMYjM=;
-        b=ICfm7zNuVtMTdaPQVeLVdFp6hgLQWZPUoVxnhQAdWt011guWMaMlOpsafsjNlR25jZ
-         iIwYPD9jZpjhjf7aCv3kkyRGwUnFwfxhuPoRGU15eES1dCtfctfxfb+TMuNi+6aAqo97
-         SKoPSoioBAk3un48M08BfrVFuAA1juEcs6/vskC/375WFNsAksZVLon63sS/lvyt7SNf
-         xHA8eqVpHDtpbWnYavEPb9O1kS9fAIElYJE4i5nDhU3kcGNLTqRCBzj7oBmdwE/QtYlM
-         u0SIf1N6RVN7uYwRpVSUL3R1a+fnufbtVoX6mCXRPQNVu4IheClFoaY+YPoIoiyu/Qdq
-         eE4g==
-X-Forwarded-Encrypted: i=1; AL+hErH1uAZHDeETVW4criQGF13RbiRYDeRRpTKnYWGwqRBFYnHPW30pySChxTYQfu1iOSfeA+76eooxg0Zc@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKzVFb1pzMbIPHXcHx/HzFieFlvpcTyYHgV0hsq7tK6Lo3msAo
-	Lhqr13O5pVsULnai13owKdB//v70ucCBe6uOnEHoyDusY6vEE3AF/9W/WBD/BXhUW+NCQDEUgMJ
-	biEvqvNNktRLl3VIS0htS9YURwNqKMlA=
-X-Gm-Gg: AZFdTZfvA46WzGLmkH7foO7fa02xpA2FvHyudCxDjhzVbz+/ZPiBoVnCQl5GEyrfLov
-	7Sz69TfnzGcpGAuBPF6NAsP8c1YatxVqo9necFQnqNN33gg6L/qfN6h42DDWLHTOFnhdxGUXY7P
-	AK1CiGpBZaflVIUrqYSnptRQatdGvYz4ieDUwik4Q4MWKNMKqGk1L9pycu+DzHcempXmSzP8S6z
-	in2JgzvWpkFXrLOuUbsXol8xfOaeN+AETfQJEgLiLX+OSXjUnB0pbWbrQKIP36c/AYu9e9I2t+r
-	8sW2NWMsuvcLYqWgmyRCHr7vYCGdXM8bA8h0gw60KWbUeHeMmqe1FkedCuc/a8yDdDRHiTzv6Pc
-	NFjg5Pmr6aQ25CRf0U4iIkbpilQvDyayvQIpJx48BIFkJt7ue09nAok1A4MymjHX+D/jJbI79Lc
-	WeQLmSlpechihW19KUEWr5j7E=
-X-Received: by 2002:a05:6808:6712:b0:587:8a9:4652 with SMTP id
- 5614622812f47-589a0594323mr24279772b6e.2.1798893591271; Sat, 02 Jan 2027
- 04:39:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=lKNrKzkb;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=m/yYXCiB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798896713;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=uehB4df41zs0+AgC3vC73ODvE4mQejQ8bcY7c/iPq2M=;
+	b=lKNrKzkbD2AqTnFO/qWXORbgMpY71vYyTNZlbafr+i6X+o96zOy8PUOFV/jFdSnR
+	Cnf15rZ1JkDthegG8aYlrQJY7aUdaVCnic+N1YTI5fxEHT2PjhK4BJoy1hyZqFj5wdO
+	P+ISodr6pDnJm16+AZobUqWd5rgBbpGJtmMt16X0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798896713;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=uehB4df41zs0+AgC3vC73ODvE4mQejQ8bcY7c/iPq2M=;
+	b=m/yYXCiBAu1QkKX+WRoETNgeXCMO8e/fVx9vS7e0GBJEAUX5F4OB65rjCn1qElIB
+	MyZtp41HVX9J/Bhd4iNByrPmg9MrXpqhA86KfvOO0vse3Hz0KwacArrl7cz8mQgrhr2
+	MFHEAYuA590sLoRHcerl2AEXQOeVmimNO3qTJfoE=
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: lee@kernel.org, pavel@kernel.org
+Cc: griffin@kroah.com, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, andersson@kernel.org, 
+	abelvesa@kernel.org, fenglin.wu@oss.qualcomm.com, 
+	ukleinek@kernel.org, linux-pwm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org
+Subject: [PATCH v2] leds: rgb: qcom-lpg: Keep glitch removal enabled on
+ active channels
+Message-ID: <010601a2d6997c6a-4dd761a4-cc9e-4b52-a247-a9ac5e2f1d39-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 2 Jan 2027 13:31:52 +0000
 X-Mailing-List: linux-leds@vger.kernel.org
 List-Id: <linux-leds.vger.kernel.org>
 List-Post: <mailto:linux-leds@vger.kernel.org>
@@ -105,55 +71,82 @@ List-Unsubscribe: <mailto:linux-leds+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-leds+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20221212045558.69602-1-gch981213@gmail.com> <20270102121949.3089a87e3773d6f3@lapis-mainline>
-In-Reply-To: <20270102121949.3089a87e3773d6f3@lapis-mainline>
-From: Chuanhong Guo <gch981213@gmail.com>
-Date: Sat, 2 Jan 2027 20:39:40 +0800
-X-Gm-Features: Aa3M54q0CVOZpAPQXtsAaX0_qCIr7m1x05459lKqJHLy6bXqP1ygC5i9fjjZYJM
-Message-ID: <CAJsYDVJzviGJSJJ3cHT+yQcOKmaHDNA_A9ujAgjwSAW8K0Dd3g@mail.gmail.com>
-Subject: Re: [PATCH v4 0/3] leds: add driver for SPI driven WorldSemi WS2812B
- RGB LEDs
-To: Utsav Balar <utsavbalar1231@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski+dt@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2027.01.02-23.251.234.52
 
-Hi!
+The backlight on the Surface Laptop 7 can briefly flash brighter when
+dimming, even as the duty cycle written to the PMK8550 decreases.
 
-On Sat, Jan 2, 2027 at 8:20=E2=80=AFPM Utsav Balar <utsavbalar1231@gmail.co=
-m> wrote:
->
-> Hi Chuanhong,
->
-> are you still working on this driver?
+lpg_apply() sets LPG_ENABLE_GLITCH_REMOVAL before programming the
+channel but clears it again after requesting a sync. The PWM period
+may still be in progress at that point.
 
-No. I'm not working on upstreaming that anymore.
+Leave glitch removal enabled while=
+ the output is active so that the
+new settings take effect at a period =
+boundary. Only clear the bit
+when disabling the output. This also covers =
+channels used by RGB LEDs.
 
-> I need it for the LEDs of a PamirAI Lapis One (RK3576). I have reworked
-> your v4 along the review comments: the colour order comes from the
-> compatible, as you and Krzysztof agreed,
+Fixes: 24e2d05d1b68 ("leds: Add driver for =
+Qualcomm LPG")
+Suggested-by: Fenglin Wu <fenglin.wu@oss.qualcomm.com>
+Link: https://lore.kernel.org/all/6ba496d8-d255-4f02-92d3-16f13f6dcd6b@oss.=
+qualcomm.com/
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+Changes since the RFC:
+- Drop the subtype and ownership checks as Fenglin =
+suggested.
+- Add a Fixes tag for the original driver, which already cleared=
+ the
+  bit after sync, before high-resolution PWM support was added.
 
-I later felt this idea was annoying to implement. There are so many
-WS2812B clones with unknown vendor and model names. Figuring
-out the exact part names will be difficult so it's likely to end up being
-the ws2812b-rgb form which is already NACKed...
+RFC: https://lore.kernel.org/all/010601a2c1566d76-b22f768c-0750-4a5a-a57f-6=
+ac1cca2bd57-000000@ap-northeast-1.amazonses.com/
 
-I don't mind seeing how far the original compatible idea can go.
+On my 13.8-inch Surface =
+Laptop 7 the high-resolution PWM change in
+the RFC appeared to reduce =
+flashing. I did not capture the waveform
+or test other channel types on =
+hardware.
 
-> the color-index property and the
-> remove function are gone, and a data bit is sent as four SPI bits, so tha=
-t
-> the timing fits the current WS2812B datasheet.
->
-> If you don't plan a v5 yourself, I would like to post mine. Your vendor
-> prefix patch stays yours, and the driver keeps your copyright line. If yo=
-u
-> would rather continue, I can send you my changes and test on my board.
+Built leds-qcom-lpg.o with ARCH=3Darm64 W=3D1. A mock regmap =
+test swept
+4096 brightness levels up and down on standard and =
+high-resolution
+PWMs and checked disable and re-enable. It also exercised =
+RGB brightness,
+blink and pattern transitions with register and SDAM lookup=
+ tables.
 
-Go for it :)
+I used OpenAI Codex to revise the patch and message and run the =
+tests.
 
---=20
-Regards,
-Chuanhong Guo
+ drivers/leds/rgb/leds-qcom-lpg.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git =
+a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
+index 98e39e03b9a15160d9fa2dcb0aa3600526e81d12..10c3b86aea86f2df8ac3f12334f=
+849db20b9444d 100644
+--- a/drivers/leds/rgb/leds-qcom-lpg.c
++++ b/drivers/leds/rgb/leds-qcom-lpg.c
+@@ -796,7 +796,10 @@ static void =
+lpg_apply(struct lpg_channel *chan)
+ 		lpg_sdam_apply_lut_control(chan);
+ 	else
+ 		lpg_apply_lut_control(chan);
+-	lpg_enable_glitch(chan);
++
++	/* Keep updates aligned to period boundaries while the output is on. */
++	if (!chan->enabled)
++		lpg_enable_glitch(chan);
+ }
+=20
+ static void lpg_brightness_set(struct lpg_led *led, struct led_classdev =
+*cdev,
+
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
